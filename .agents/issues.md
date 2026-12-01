@@ -167,6 +167,9 @@ Found while using them (#8). Add each when a task needs it:
   compiled font, not in another UFO; a label that finds no free room
   is left out (the JSON has every point); the legend is one line and
   is cut off on a page narrower than about 700 pixels.
+- `render --ref` and `shape --font` open a single font only: a font
+  collection (`.ttc`) ends in a `TTLibFileIsCollectionError`
+  traceback.
 - `shape`: one line per text, no wrapping; the gap between two glyphs
   is horizontal only; anchors are not drawn; it does not say which
   lookups fired.
@@ -210,6 +213,27 @@ its changes with a glyph-by-glyph comparison instead (points, contours,
 Hausdorff distance of the filled outline). Fix: compare static outlines
 exactly first (points, then filled shape by skia XOR), and fall back to
 raster only for the tolerance.
+
+### SW-54 The reference fonts are not fetched by the tools (task)
+
+`notes/reference-fonts.md` lists 11 open families (35 font files,
+5.0 MB). `swinter render --ref` and `swinter shape --font` take one
+by path; no command fetches them. They are on the build machine only,
+outside the repo, so a comparison cannot be repeated on another
+machine or in CI, and nothing checks that a file is the listed
+version.
+
+- Upstreams, as fetched 2026-12-01: a tag archive and an attached
+  tarball on GitHub, a zip from gust.org.pl, a tarball from
+  ftp.gnu.org, six families from `google/fonts` at commit `3be84ec`,
+  a zip from the publisher's site (Fixel: its URL carries no version).
+- Two archives hold no licence text (TeX Gyre Heros, Fixel); for
+  those it came from the licence's own site.
+- Proposal: a pinned download with SHA-256 per file, cached per user,
+  the way `fontspector` is fetched (`swinter.lint.fontspector`,
+  SW-10): URL, version and digest in the tools, the licence text
+  saved beside each font, a name instead of a path (`--ref
+  nimbus-sans`). Nothing enters the repo (D-19).
 
 ### SW-12 Proof pages (task)
 
@@ -335,6 +359,26 @@ pair `public.kern1.quotedblright` + `public.kern2.iotadieresisgreek`
 is -128 in Regular (advance 406 instead of 534), and the ink overlaps
 by 51 / 114 / 132 units at `wght` 100 / 400 / 900. Same in Inter.
 Check the other quote groups before the dieresis letters, test first.
+
+### SW-55 `ЇЇ` touches, `її` is kerned far apart (bug)
+
+Found 2026-12-01 while comparing the reference fonts
+(`notes/reference-fonts.md`), with `swinter shape` on Inter's build
+of `4f5f496`. Not fixed. Least ink gap and kerning at `wght` 100 /
+400 / 900, in font units:
+
+| Text       | Gap, `opsz` 14   | Gap, `opsz` 32     | Kerning, `opsz` 14 |
+| ---------- | ---------------- | ------------------ | ------------------ |
+| `ЇЇ`       | 12 / -107 / -218 | -116 / -173 / -294 | none               |
+| `її`, `ïï` | 286 / 179 / 102  | 268 / 173 / 63     | +340 / +340 / +310 |
+
+- `ЇЇ` (U+0407 twice: "her" in Ukrainian capitals): the two dieresis
+  overlap. `Ї` advances 550 and its dieresis is 658 wide in Regular.
+- `її`: the pair is kerned, so the second stem stands 836 units after
+  the first where `іі` has 496: a hole inside the word.
+- Same cause as SW-20: the dieresis is wider than its letter. What
+  other fonts do (narrower dieresis, a ligature, kerning both cases):
+  `notes/reference-fonts.md`, "Measured". Test first; fix with SW-20.
 
 ### SW-33 Marks do not attach on Cyrillic and Greek (bug)
 
