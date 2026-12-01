@@ -1,0 +1,374 @@
+"""Run every check of ``swinter diff`` and collect the report."""
+
+from __future__ import annotations
+
+import bisect
+import time
+from contextlib import contextmanager
+from pathlib import Path
+
+from . import tables
+from .corpus import Corpus, build_corpus
+from .font import Font
+from .glyphmap import GlyphMap, build_glyph_map
+from .layout import Layout
+from .locations import compare_locations
+from .outlines import (
+    compare_outlines,
+    ink_difference,
+    outline_stats,
+    svg_path,
+)
+from .report import CheckStats, Difference, Report
+from .shaping import ShapingComparison, shape_run
+
+DEFAULT_COORD_TOLERANCE = 1.0
+DEFAULT_POSITION_TOLERANCE = 1.0
+
+
+@contextmanager
+def _timed(report: Report, name: str):
+    start = time.perf_counter()
+    yield
+    report.timings[name] = report.timings.get(name, 0.0) + (
+        time.perf_counter() - start
+    )
+
+
+def run_diff(
+    font_path: Path,
+    ref_path: Path,
+    coord_tolerance: float = DEFAULT_COORD_TOLERANCE,
+    position_tolerance: float = DEFAULT_POSITION_TOLERANCE,
+) -> Report:
+    """Compare ``font_path`` against ``ref_path`` by behaviour.
+
+    Args:
+        font_path: The font under test.
+        ref_path: The reference font.
+        coord_tolerance: Largest outline point difference, in font
+            units, that still counts as equal.
+        position_tolerance: Same, for advances, kerning and offsets.
+
+    Returns:
+        The report; nothing is printed or written.
+    """
+
+    report = Report(font={}, reference={}, tolerances={
+        "coordinate_units": coord_tolerance,
+        "position_units": position_tolerance,
+    })
+    start = time.perf_counter()
+
+    with _timed(report, "load"):
+        font, ref = Font(font_path), Font(ref_path)
+        report.font, report.reference = font.describe(), ref.describe()
+
+    with _timed(report, "tables"):
+        tables.check_names(font, ref, report)
+        tables.check_fvar(font, ref, report)
+        tables.check_avar(font, ref, report)
+        tables.check_stat(font, ref, report)
+        tables.check_metric_tables(font, ref, report)
+        tables.check_mvar_tags(font, ref, report)
+        tables.check_layout_features(font, ref, report)
+
+    with _timed(report, "corpus"):
+        layouts = [Layout(font), Layout(ref)]
+        corpus = build_corpus(font, ref, layouts)
+        _check_lookup_coverage(layouts, corpus, report)
+        locations = compare_locations(font, ref)
+        report.locations = [loc.to_json() for loc in locations]
+
+    # -- Glyph map, from shaping at the default location ---------------------
+    with _timed(report, "glyph map"):
+        default = {tag: d for tag, _, d, _ in ref.axes}
+        font.set_location(default)
+        ref.set_location(default)
+        adv_f, adv_r = _advances(font), _advances(ref)
+        shaped = [(shape_run(font, run, adv_f), shape_run(ref, run, adv_r))
+                  for run in corpus.runs]
+        gmap = build_glyph_map(font, ref, _aligned(corpus.runs, shaped))
+        _check_glyph_set(font, ref, gmap, report)
+        _check_cmap(font, ref, gmap, report)
+        tables.check_gdef(font, ref, gmap, report)
+        tables.check_glyf(font, ref, gmap, report)
+
+    # -- Per location: outlines, metrics, shaping ----------------------------
+    outline_diffs: dict[str, Difference] = {}
+    metric_diffs: dict[str, Difference] = {}
+    outline_stats_ = {"equal": 0, "within_tolerance": 0, "reordered": 0,
+                      "max_delta_within_tolerance": 0.0}
+    shaping = ShapingComparison(font, ref, gmap.f2r, position_tolerance)
+    n_metrics = 0
+
+    for loc in locations:
+        font.set_location(loc.coords)
+        ref.set_location(loc.coords)
+        adv_f, adv_r = _advances(font), _advances(ref)
+
+        with _timed(report, "outlines"):
+            _compare_glyphs(font, ref, gmap, loc.id, adv_f, adv_r,
+                            coord_tolerance, position_tolerance,
+                            outline_diffs, outline_stats_)
+
+        with _timed(report, "metrics"):
+            n_metrics += tables.compare_metrics_at(font, ref, loc.id,
+                                                   metric_diffs)
+
+        with _timed(report, "shaping"):
+            if loc.coords == default:
+                pairs = shaped
+            else:
+                pairs = [(shape_run(font, run, adv_f),
+                          shape_run(ref, run, adv_r))
+                         for run in corpus.runs]
+            for run, (sf, sr) in zip(corpus.runs, pairs, strict=True):
+                shaping.compare(run, loc.id, sf, sr)
+
+    for diff in (*outline_diffs.values(), *metric_diffs.values(),
+                 *shaping.diffs.values()):
+        report.add(diff)
+
+    # -- Coverage ------------------------------------------------------------
+    n_loc = len(locations)
+    report.cover("outlines", len(gmap.f2r) * n_loc, "glyph x location",
+                 glyphs=len(gmap.f2r), locations=n_loc, **outline_stats_)
+    report.cover("metrics", n_metrics, "metric x location")
+    runs = corpus.runs
+    for kind, check in (("chars", "shaping"), ("feature", "shaping"),
+                        ("kerning", "kerning"), ("marks", "marks")):
+        units = sum(len(r.units) for r in runs if r.kind == kind)
+        report.cover(check, units * n_loc, "unit x location")
+    report.coverage["shaping"].extra.update(
+        characters=corpus.counts["chars"],
+        features=corpus.counts["features"],
+        feature_examples=corpus.counts["feature_examples"],
+        feature_states=2,
+        runs=len(runs),
+    )
+    report.coverage["kerning"].extra.update(
+        pairs=corpus.counts["kerning_pairs"],
+        adjacent_pairs=sum(len(r.units) for r in runs
+                           if r.kind == "kerning"),
+        cross_script_pairs_skipped=corpus.counts[
+            "kerning_cross_script_skipped"],
+    )
+    report.coverage["marks"].extra.update(
+        sequences=corpus.counts["mark_sequences"]
+    )
+    report.coverage["not_compared"] = CheckStats(
+        compared=0, unit="", extra={"items": tables.NOT_COMPARED}
+    )
+    report.timings["total"] = time.perf_counter() - start
+    return report
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+
+
+def _advances(font: Font) -> list[int]:
+    return [font.advance(g) for g in range(len(font.glyph_order))]
+
+
+def _aligned(runs, shaped):
+    """Yield glyph id lists of units whose two outputs line up."""
+
+    for run, (sf, sr) in zip(runs, shaped, strict=True):
+        if sf.clusters == sr.clusters:
+            yield sf.gids, sr.gids
+            continue
+        for lo, hi in run.unit_spans:
+            a, b = _cluster_range(sf.clusters, lo, hi)
+            c, d = _cluster_range(sr.clusters, lo, hi)
+            if sf.clusters[a:b] == sr.clusters[c:d]:
+                yield sf.gids[a:b], sr.gids[c:d]
+
+
+def _cluster_range(clusters: list[int], lo: int, hi: int):
+    return (bisect.bisect_left(clusters, lo),
+            bisect.bisect_left(clusters, hi))
+
+
+def _check_lookup_coverage(layouts: list[Layout], corpus: Corpus,
+                           report: Report) -> None:
+    """Report every lookup of either font that no shaped test reaches.
+
+    A lookup type the corpus cannot build tests for (cursive or
+    contextual positioning, today) fails here, loudly, instead of
+    passing unseen.
+    """
+
+    totals = {}
+    for side, layout, reached in zip(("font", "reference"), layouts,
+                                     corpus.reached, strict=True):
+        lookups = layout.lookups
+        for (table, li), info in sorted(lookups.items()):
+            if (table, li) in reached:
+                continue
+            feats = ", ".join(info["features"]) or "no feature"
+            why = ("used by no feature or rule, dead" if info["dead"]
+                   else "reached by no test")
+            report.add(Difference(
+                check="coverage", id=f"coverage:{side}:{table}:{li}",
+                message=f"{side} {table} lookup {li} (type {info['type']}, "
+                        f"{feats}): {why}",
+                detail={"side": side, "table": table, "lookup": li,
+                        **info},
+            ))
+        totals[side] = {"lookups": len(lookups),
+                        "reached": len(reached & lookups.keys())}
+    report.cover("lookups", sum(t["lookups"] for t in totals.values()),
+                 "lookups of both fonts", **totals)
+
+
+def _glyph_info(font: Font, ref: Font, gmap: GlyphMap, f: int,
+                r: int) -> dict:
+    cps = ref.codepoints_of.get(r) or font.codepoints_of.get(f, [])
+    return {
+        "font": font.glyph_order[f],
+        "reference": ref.glyph_order[r],
+        "codepoints": [f"U+{cp:04X}" for cp in cps],
+        "chars": "".join(chr(cp) for cp in cps),
+        "paired_by": gmap.source.get(f),
+    }
+
+
+def _compare_glyphs(font, ref, gmap, loc_id, adv_f, adv_r, coord_tol,
+                    pos_tol, outline_diffs, stats) -> None:
+    """Compare outline and advance of every paired glyph at one location."""
+
+    for f, r in gmap.f2r.items():
+        name = ref.glyph_order[r]
+
+        if abs(adv_f[f] - adv_r[r]) > pos_tol:
+            key = f"advance:{name}"
+            diff = outline_diffs.get(key)
+            if diff is None:
+                diff = outline_diffs[key] = Difference(
+                    check="advance", id=key,
+                    message=f"advance of {name} differs",
+                    detail={"glyph": _glyph_info(font, ref, gmap, f, r)},
+                )
+            diff.locations.append({"location": loc_id, "font": adv_f[f],
+                                   "reference": adv_r[r]})
+
+        ops_f, ops_r = font.outline(f), ref.outline(r)
+        verdict = compare_outlines(ops_f, ops_r, coord_tol)
+        if verdict.equal:
+            if verdict.max_delta == 0 and not verdict.reordered:
+                stats["equal"] += 1
+            else:
+                stats["within_tolerance"] += 1
+                stats["reordered"] += verdict.reordered
+                stats["max_delta_within_tolerance"] = max(
+                    stats["max_delta_within_tolerance"], verdict.max_delta
+                )
+            continue
+
+        key = f"outline:{name}"
+        diff = outline_diffs.get(key)
+        if diff is None:
+            info = _glyph_info(font, ref, gmap, f, r)
+            diff = outline_diffs[key] = Difference(
+                check="outline", id=key,
+                message=f"outline of {name} {info['chars']!r} differs",
+                detail={"glyph": info},
+            )
+        sf, sr = outline_stats(ops_f), outline_stats(ops_r)
+        diff.locations.append({
+            "location": loc_id,
+            "structure": "same" if verdict.max_delta is not None
+            and sf["points"] == sr["points"] else "differs",
+            "max_point_delta": verdict.max_delta,
+            "ink_difference_units2": ink_difference(font, f, ref, r),
+            "font": {**sf, "path": svg_path(ops_f)},
+            "reference": {**sr, "path": svg_path(ops_r)},
+        })
+
+
+def _check_glyph_set(font: Font, ref: Font, gmap: GlyphMap,
+                     report: Report) -> None:
+    """Report unpaired glyphs, and renamed ones as one record."""
+
+    for f, name in enumerate(font.glyph_order):
+        if f not in gmap.f2r:
+            report.add(Difference(
+                check="glyphset", id=f"glyphset:font-only:{name}",
+                message=f"glyph {name} has no counterpart in reference",
+                detail={"glyph": name, "side": "font"},
+            ))
+    for r, name in enumerate(ref.glyph_order):
+        if r not in gmap.r2f:
+            report.add(Difference(
+                check="glyphset", id=f"glyphset:reference-only:{name}",
+                message=f"glyph {name} has no counterpart in font",
+                detail={"glyph": name, "side": "reference"},
+            ))
+
+    renamed = [
+        [font.glyph_order[f], ref.glyph_order[r]]
+        for f, r in sorted(gmap.f2r.items())
+        if font.glyph_order[f] != ref.glyph_order[r]
+    ]
+    if renamed:
+        report.add(Difference(
+            check="glyphset", id="glyphset:names",
+            message=f"{len(renamed)} paired glyphs have other names",
+            detail={"pairs": renamed},
+        ))
+    moved = sum(1 for f, r in gmap.f2r.items() if f != r)
+    by_source: dict[str, int] = {}
+    for src in gmap.source.values():
+        by_source[src] = by_source.get(src, 0) + 1
+    report.cover("glyphset", len(font.glyph_order), "glyphs in font",
+                 reference_glyphs=len(ref.glyph_order),
+                 paired=len(gmap.f2r), paired_by=by_source,
+                 other_glyph_id=moved)
+
+
+def _check_cmap(font: Font, ref: Font, gmap: GlyphMap,
+                report: Report) -> None:
+    """Report code points mapped in one font only, or to unpaired glyphs."""
+
+    cps = sorted(set(font.cmap) | set(ref.cmap))
+    for cp in cps:
+        f, r = font.cmap.get(cp), ref.cmap.get(cp)
+        label = f"U+{cp:04X}"
+        if f is None or r is None:
+            side = "font" if r is None else "reference"
+            report.add(Difference(
+                check="cmap", id=f"cmap:{label}",
+                message=f"{label} {chr(cp)!r} mapped only in {side}",
+                detail={"codepoint": label, "char": chr(cp), "side": side},
+            ))
+        elif gmap.f2r.get(f) != r:
+            report.add(Difference(
+                check="cmap", id=f"cmap:{label}",
+                message=f"{label} {chr(cp)!r} maps to unpaired glyphs",
+                detail={"codepoint": label, "char": chr(cp),
+                        "font": font.glyph_order[f],
+                        "reference": ref.glyph_order[r]},
+            ))
+
+    def uvs(f: Font) -> dict:
+        out = {}
+        for st in f.tt["cmap"].tables:
+            if st.format == 14:
+                for vs, entries in st.uvsDict.items():
+                    for cp, g in entries:
+                        out[(cp, vs)] = g
+        return out
+
+    uf, ur = uvs(font), uvs(ref)
+    for key in sorted(set(uf) | set(ur)):
+        if (key in uf) != (key in ur):
+            report.add(Difference(
+                check="cmap", id=f"cmap:U+{key[0]:04X}+U+{key[1]:04X}",
+                message="variation sequence in one font only",
+                detail={"codepoint": f"U+{key[0]:04X}",
+                        "selector": f"U+{key[1]:04X}"},
+            ))
+    report.cover("cmap", len(cps), "code points",
+                 variation_sequences=len(set(uf) | set(ur)))
