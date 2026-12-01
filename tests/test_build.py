@@ -6,8 +6,8 @@ import subprocess
 
 from fontTools.ttLib import TTFont
 
-from swinter.build import read_version, stamp_version, version_string
 from swinter.paths import repo_root
+from swinter.version import read_version, stamp_version, version_string
 
 
 def test_version_txt_parses():
@@ -33,7 +33,7 @@ def test_stamp_version_writes_head_and_names(make_font):
 
 
 def test_git_commit_marks_a_dirty_tree(tmp_path):
-    from swinter.build import git_commit
+    from swinter.version import git_commit
 
     def git(*args):
         subprocess.run(["git", "-C", str(tmp_path), *args], check=True,

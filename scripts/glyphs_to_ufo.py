@@ -31,6 +31,10 @@ here, once, so the sources say it themselves:
 - the variable font family name, `Inter Variable`, and its PostScript
   names, from `gen-var-designspace.py` and `bake-vf.py`;
 - the 9 text instances only, as `fvar` holds them;
+- the 18 static instances (text and Display), with the names and
+  `OS/2` values Inter's static fonts had, in a second designspace per
+  style, `Inter-{Roman,Italic}-Static.designspace`: `fontc` writes
+  every instance of a designspace into `fvar` (SW-30);
 - STAT labels, from `bake-vf.py`, as designspace 5 axis labels;
 - decomposition of transformed components, from
   `postprocess-designspace.py`, and flattening of nested components,
@@ -49,13 +53,14 @@ Glyphs source and fails if one is lost.
 
 Dropped on purpose (SW-4): backup layers (with their guidelines and
 backgrounds), side-bearing formulas (kept as numbers), other Glyphs lib
-keys and user data, the Display instances (no `fvar` entry), the WWS
-names of the Display masters (static Display fonts only).
+keys and user data, the WWS names of the masters (the static
+instances carry their own).
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import logging
 import shutil
 import time
@@ -119,6 +124,72 @@ def full_name(style: str) -> str:
     """Full name: ``Inter Variable Bold``, plain family for Regular."""
 
     return FAMILY if style == "Regular" else f"{FAMILY} {style}"
+
+
+def static_ps_name(family: str, style: str) -> str:
+    """PostScript name of a static font: ``InterDisplay-BoldItalic``.
+
+    The default name of Inter's static build: family and style without
+    spaces.
+    """
+
+    return f"{family}-{style}".replace(" ", "")
+
+
+# ---------------------------------------------------------------------------
+# Static instances
+
+# What a Glyphs instance holds beyond its names and location, and where
+# it goes. Two parameters repeat what the masters say, so they need no
+# record: `Has WWS Names`, false on every Display instance, keeps
+# fsSelection bit 8 off, the default; `italicAngle` is the masters'
+# angle (Glyphs counts it positive to the right, UFO negative).
+INSTANCE_PARAMETERS = {"panose": "openTypeOS2Panose"}
+INSTANCE_PROPERTIES = {
+    "WWSFamilyName": "openTypeNameWWSFamilyName",
+    "WWSSubfamilyName": "openTypeNameWWSSubfamilyName",
+}
+INSTANCE_DEFAULTS = {"Has WWS Names": False}
+PARAMETERS_KEY = "com.schriftgestaltung.customParameters"
+PROPERTIES_KEY = "com.schriftgestaltung.properties"
+
+
+def static_instance(inst, ital: AxisDescriptor, italic_angle: float):
+    """Turn a Glyphs instance into a static font's designspace instance.
+
+    Names and location stay as `glyphsLib` made them; the instance's
+    panose and WWS names move into ``public.fontInfo`` of its lib, the
+    designspace 5 place for per-instance font info. Raises on any other
+    Glyphs parameter, or one that disagrees with the masters, so nothing
+    is dropped unseen.
+    """
+
+    lib = dict(inst.lib)
+    parameters = dict(lib.pop(PARAMETERS_KEY, []))
+    properties = dict(lib.pop(PROPERTIES_KEY, []))
+    info = {}
+    for key, value in parameters.items():
+        if key in INSTANCE_PARAMETERS:
+            info[INSTANCE_PARAMETERS[key]] = value
+        elif key == "italicAngle":
+            if -float(value) != italic_angle:
+                raise SystemExit(f"{inst.styleName}: italic angle {value}")
+        elif INSTANCE_DEFAULTS.get(key, not value) != value:
+            raise SystemExit(f"{inst.styleName}: unknown parameter {key}")
+    for key, value in properties.items():
+        if key not in INSTANCE_PROPERTIES:
+            raise SystemExit(f"{inst.styleName}: unknown property {key}")
+        info[INSTANCE_PROPERTIES[key]] = value
+    if lib:
+        raise SystemExit(f"{inst.styleName}: unknown lib keys {sorted(lib)}")
+
+    inst.name = None
+    inst.filename = None
+    inst.postScriptFontName = static_ps_name(inst.familyName,
+                                             inst.styleName)
+    inst.location[ital.name] = ital.default
+    inst.lib = {"public.fontInfo": dict(sorted(info.items()))}
+    return inst
 
 
 # ---------------------------------------------------------------------------
@@ -376,7 +447,10 @@ def convert(root: Path, out: Path, style: str, version: tuple[int, int]
     doc.addAxis(ital)
     doc.elidedFallbackName = DEFAULT_STYLE[style]
 
-    # -- Instances: the text ones, named as in fvar -------------------------
+    # -- Instances: all for the static fonts, the text ones for fvar ---------
+    angle = doc.findDefault().font.info.italicAngle or 0
+    statics = [static_instance(copy.deepcopy(i), ital, angle)
+               for i in doc.instances]
     opsz = next(a for a in doc.axes if a.tag == "opsz")
     doc.instances = [
         i for i in doc.instances if i.location[opsz.name] == TEXT_OPSZ
@@ -442,8 +516,12 @@ def convert(root: Path, out: Path, style: str, version: tuple[int, int]
         src.path = str(out / src.filename)
         src.font.save(src.path, overwrite=True)
     doc.write(out / f"Inter-{style}.designspace")
-    print(f"{style}: {len(doc.sources)} masters, {len(doc.instances)} "
-          f"instances, {time.perf_counter() - t:.1f}s")
+    variable = len(doc.instances)
+    doc.instances = statics
+    doc.write(out / f"Inter-{style}-Static.designspace")
+    print(f"{style}: {len(doc.sources)} masters, {variable} variable and "
+          f"{len(statics)} static instances, "
+          f"{time.perf_counter() - t:.1f}s")
 
 
 def main() -> None:

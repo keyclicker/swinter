@@ -5,6 +5,12 @@ point lies within the coordinate tolerance. Contour order and start
 points do not matter: a renderer fills the same area either way. When
 the structure differs, the difference is measured as ink: both glyphs
 are rasterized on one grid and the differing coverage is summed.
+
+Static fonts may also match by shape (`shape_mismatch`): there only the
+filled area is behaviour, and two compilers that remove overlaps and
+convert curves differently draw the same shape with other points. In a
+variable font the points are behaviour too, since they interpolate, so
+variable fonts are compared by points only.
 """
 
 from __future__ import annotations
@@ -185,3 +191,72 @@ def ink_difference(font: Font, gid_f: int, ref: Font, gid_r: int) -> float:
 
 # Byte map for `bytes.translate`: A8 coverage to 0 or 1.
 _HALF = bytes(1 if v >= 128 else 0 for v in range(256))
+
+
+# ---------------------------------------------------------------------------
+# Shape
+
+SHAPE_GRID_UNITS = 2
+"""Pixel size of the shape check, in font units.
+
+At 1 unit the check costs about 7 times as much (31 s of CPU per font
+of 2,987 glyphs, against 4.5 s) and resolves the same: over the 36
+static fonts, 68,963 glyphs of other structure were at most 3 units
+thick at 1 unit per pixel, 2 pixels at 2.
+"""
+
+SHAPE_LIMIT_PIXELS = 32
+"""Where `shape_mismatch` stops measuring: 64 units is a broken glyph."""
+
+
+def shape_mismatch(font: Font, gid_f: int, ref: Font, gid_r: int) -> float:
+    """Thickness of the area inked by exactly one glyph, in font units.
+
+    Both glyphs are rasterized at their font's current location onto one
+    grid of `SHAPE_GRID_UNITS` units per pixel; a pixel is inked from
+    half coverage. The result is the side of the largest square of
+    pixels that fits into the area where the two differ, times the grid:
+    0 for equal shapes, the grid size for a boundary that moved by less
+    than a pixel, and large for a missing contour, a filled counter or a
+    glyph drawn at another weight. Capped at `SHAPE_LIMIT_PIXELS`.
+
+    The square grows one pixel per step by eroding the difference with
+    its left, upper and upper-left neighbours. The image is one big
+    integer, a byte per pixel, rows of ``width`` bytes; a margin of
+    `SHAPE_LIMIT_PIXELS` empty columns on the right keeps a row's start
+    from eroding against the previous row's end.
+    """
+
+    ext_f = font.hb_font.get_glyph_extents(gid_f)
+    ext_r = ref.hb_font.get_glyph_extents(gid_r)
+    boxes = [e for e in (ext_f, ext_r) if e and e.width and e.height]
+    if not boxes:
+        return 0.0
+
+    s = SHAPE_GRID_UNITS
+    x0 = min(e.x_bearing for e in boxes) // s - 1
+    x1 = -(-max(e.x_bearing + e.width for e in boxes) // s) + 1
+    y0 = min(e.y_bearing + e.height for e in boxes) // s - 1
+    y1 = -(-max(e.y_bearing for e in boxes) // s) + 1
+    width = x1 - x0 + SHAPE_LIMIT_PIXELS
+    extents = hb.RasterExtents(x_origin=x0, y_origin=y0, width=width,
+                               height=y1 - y0, stride=width)
+
+    images = []
+    for f, gid in ((font, gid_f), (ref, gid_r)):
+        raster = hb.RasterDraw()
+        raster.scale_factor = (s, s)
+        raster.extents = extents
+        raster.draw_glyph(f.hb_font, gid)
+        images.append(int.from_bytes(raster.render().buffer.translate(_HALF)))
+
+    diff = images[0] ^ images[1]
+    left, up = 8, 8 * width
+    side = 0
+    while diff and side < SHAPE_LIMIT_PIXELS:
+        # Drop empty rows at the bottom: smaller numbers, same result.
+        low = (diff & -diff).bit_length() - 1
+        diff >>= (low // up) * up
+        diff &= (diff >> left) & (diff >> up) & (diff >> (left + up))
+        side += 1
+    return float(side * s)

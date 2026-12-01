@@ -220,17 +220,38 @@ def _fields(f: Font, tag: str) -> dict:
     return out
 
 
-def check_metric_tables(font: Font, ref: Font, report: Report) -> None:
-    """Compare `head`, `hhea`, `OS/2`, `post` field by field."""
+# Fields computed from the outlines' points, not set by the sources.
+BBOX_FIELDS = {
+    "head": {"xMin", "yMin", "xMax", "yMax"},
+    "hhea": {"minLeftSideBearing", "minRightSideBearing", "xMaxExtent"},
+}
 
-    n = 0
+
+def check_metric_tables(font: Font, ref: Font, report: Report,
+                        bbox_tolerance: float | None = None) -> None:
+    """Compare `head`, `hhea`, `OS/2`, `post` field by field.
+
+    With ``bbox_tolerance`` (static fonts compared by shape), the
+    `BBOX_FIELDS` may differ by that many units: they follow from the
+    outlines, which may differ as much.
+    """
+
+    n, near = 0, 0
     for tag in ("head", "hhea", "OS/2", "post"):
-        if tag in font.tt and tag in ref.tt:
-            n += _compare_maps(report, tag, _fields(font, tag),
-                               _fields(ref, tag), tag)
-        elif tag in font.tt or tag in ref.tt:
-            _add(report, tag, "table", f"{tag} only in one font")
-    report.cover("tables", n, "fields of head/hhea/OS/2/post")
+        if tag not in font.tt or tag not in ref.tt:
+            if tag in font.tt or tag in ref.tt:
+                _add(report, tag, "table", f"{tag} only in one font")
+            continue
+        a, b = _fields(font, tag), _fields(ref, tag)
+        if bbox_tolerance is not None:
+            for key in BBOX_FIELDS.get(tag, ()):
+                if a[key] != b[key] and abs(a[key] - b[key]) <= bbox_tolerance:
+                    a[key] = b[key]
+                    near += 1
+        n += _compare_maps(report, tag, a, b, tag)
+    extra = {} if bbox_tolerance is None else {
+        "bbox_fields_within_shape_tolerance": near}
+    report.cover("tables", n, "fields of head/hhea/OS/2/post", **extra)
 
 
 def check_mvar_tags(font: Font, ref: Font, report: Report) -> None:

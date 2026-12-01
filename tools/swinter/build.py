@@ -1,7 +1,12 @@
-"""``swinter build``: compile the variable fonts with `fontc`.
+"""``swinter build``: compile the variable fonts, cut the static ones.
 
-Steps per font: compile, stamp the version, compress to WOFF2. The
-fonts build in parallel; `fontc` itself is multi-threaded too.
+Variable fonts, per font: compile with `fontc`, stamp the version,
+compress to WOFF2. Both build in parallel; `fontc` itself is
+multi-threaded too. That is all ``swinter build`` does by default.
+
+Static fonts (``--static``, or by name) are cut from a variable font
+as soon as it is compiled, in worker processes, while the WOFF2
+compression runs (see `swinter.static`).
 
 Everything the font says about itself lives in the sources. The build
 adds only what exists at build time: the version from `version.txt`
@@ -11,13 +16,19 @@ and the git commit.
 from __future__ import annotations
 
 import argparse
+import multiprocessing
 import os
 import shutil
 import subprocess
 import sys
 import sysconfig
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import (
+    Future,
+    ProcessPoolExecutor,
+    ThreadPoolExecutor,
+    as_completed,
+)
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -26,6 +37,8 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.stat import buildVFStatTable
 
 from swinter.paths import build_dir, repo_root
+from swinter.static import StaticInstance, build_static, read_instances
+from swinter.version import git_commit, read_version, stamp_version
 
 # ---------------------------------------------------------------------------
 # What to build
@@ -33,20 +46,69 @@ from swinter.paths import build_dir, repo_root
 
 @dataclass(frozen=True)
 class Target:
-    """One variable font: its source and its output file stem."""
+    """One variable font: its sources and its output file stem.
+
+    Attributes:
+        source: The designspace `fontc` compiles.
+        name: Output file stem.
+        static: The designspace of the static fonts cut from it.
+    """
 
     source: str
     name: str
+    static: str
 
 
 TARGETS = (
-    Target("sources/Inter-Roman.designspace", "InterVariable"),
-    Target("sources/Inter-Italic.designspace", "InterVariable-Italic"),
+    Target("sources/Inter-Roman.designspace", "InterVariable",
+           "sources/Inter-Roman-Static.designspace"),
+    Target("sources/Inter-Italic.designspace", "InterVariable-Italic",
+           "sources/Inter-Italic-Static.designspace"),
 )
 
 # Everything else comes from the sources, e.g. the decomposition of
 # transformed components is a filter in each UFO's lib.
 FONTC_ARGS: tuple[str, ...] = ()
+
+
+@dataclass
+class Plan:
+    """What one run builds: variable fonts and the statics of each."""
+
+    targets: list[Target]
+    statics: dict[str, list[StaticInstance]]
+
+
+def make_plan(root: Path, names: list[str], static: bool) -> Plan:
+    """Resolve the command line into a `Plan`.
+
+    Args:
+        root: Repository root.
+        names: Font names, variable or static; empty means all variable
+            fonts.
+        static: Also every static font of the chosen variable fonts.
+
+    Raises:
+        ValueError: A name is neither a variable nor a static font.
+    """
+
+    instances = {t.name: read_instances(root / t.static) for t in TARGETS}
+    static_of = {i.stem: t for t, group in instances.items() for i in group}
+    by_name = {t.name: t for t in TARGETS}
+
+    unknown = set(names) - by_name.keys() - static_of.keys()
+    if unknown:
+        raise ValueError(f"unknown font: {', '.join(sorted(unknown))}")
+
+    chosen = {n for n in names if n in by_name} if names else set(by_name)
+    picked = {static_of[n] for n in names if n in static_of}
+    targets = [t for t in TARGETS if t.name in chosen | picked]
+    statics = {
+        t.name: [i for i in instances[t.name]
+                 if (static and t.name in chosen) or i.stem in names]
+        for t in targets
+    }
+    return Plan(targets, statics)
 
 
 # ---------------------------------------------------------------------------
@@ -58,16 +120,22 @@ def add_parser(subparsers) -> None:
 
     p = subparsers.add_parser(
         "build",
-        help="compile the variable fonts",
-        description="Compile the variable fonts into build/fonts/var.",
+        help="compile the variable fonts, cut the static ones",
+        description="Compile the variable fonts into build/fonts/var; "
+        "with --static or by name, cut static fonts into "
+        "build/fonts/static.",
     )
     p.add_argument(
         "fonts", nargs="*", metavar="NAME",
-        help="fonts to build, by output name (default: all): "
-        + ", ".join(t.name for t in TARGETS),
+        help="fonts to build, by output name (default: the variable "
+        "fonts): " + ", ".join(t.name for t in TARGETS) + ", or a static "
+        "font such as Inter-Bold; a static font builds its variable font",
     )
+    p.add_argument("--static", action="store_true",
+                   help="also cut every static font of the variable fonts "
+                   "built")
     p.add_argument("--no-woff2", action="store_true",
-                   help="skip the WOFF2 files")
+                   help="skip the WOFF2 files of the variable fonts")
     p.set_defaults(func=run)
 
 
@@ -75,40 +143,103 @@ def run(args: argparse.Namespace) -> int:
     """Build the requested fonts; return the exit code."""
 
     root = repo_root()
-    unknown = set(args.fonts) - {t.name for t in TARGETS}
-    if unknown:
-        print(f"unknown font: {', '.join(sorted(unknown))}", file=sys.stderr)
+    try:
+        plan = make_plan(root, args.fonts, args.static)
+    except ValueError as e:
+        print(e, file=sys.stderr)
         return 2
-    targets = [t for t in TARGETS if not args.fonts or t.name in args.fonts]
-    version = read_version(root)
-    commit = git_commit(root)
+    version, commit = read_version(root), git_commit(root)
 
     start = time.perf_counter()
-    with ThreadPoolExecutor(max_workers=len(targets)) as pool:
-        jobs = [
-            pool.submit(build_one, root, t, version, commit,
-                        woff2=not args.no_woff2)
-            for t in targets
-        ]
-        results = [job.result() for job in jobs]
+    variable, statics = build(root, plan, version, commit,
+                              woff2=not args.no_woff2)
 
-    for path, timings in results:
+    for path, timings in variable:
         steps = ", ".join(f"{k} {v:.2f}s" for k, v in timings.items())
         print(f"{path.relative_to(root)}  ({steps})")
-    print(f"built {len(results)} fonts in {time.perf_counter() - start:.2f}s")
+    if statics:
+        times = [t for _, t in statics]
+        folder = statics[0][0].parent.relative_to(root)
+        print(f"{folder}/  {len(statics)} static fonts  "
+              f"(each {min(times):.2f}-{max(times):.2f}s)")
+    print(f"built {len(variable)} variable and {len(statics)} static fonts "
+          f"in {time.perf_counter() - start:.2f}s")
     return 0
+
+
+# ---------------------------------------------------------------------------
+# Pipeline
+
+
+def build(root: Path, plan: Plan, version: tuple[int, int], commit: str,
+          woff2: bool):
+    """Run the plan; return the variable and static results.
+
+    Threads compile and compress the variable fonts (`fontc` runs in a
+    subprocess, Brotli releases the GIL). The static fonts are pure
+    Python, so they get processes, started only when there is one to
+    cut. Spawned, not forked: the same on every OS, and safe next to
+    the running threads.
+    """
+
+    out_var = build_dir(root) / "fonts" / "var"
+    out_static = build_dir(root) / "fonts" / "static"
+    out_var.mkdir(parents=True, exist_ok=True)
+    n_static = sum(len(v) for v in plan.statics.values())
+    if n_static:
+        out_static.mkdir(parents=True, exist_ok=True)
+
+    variable: list[tuple[Path, dict[str, float]]] = []
+    static_jobs: list[Future] = []
+    woff2_jobs: dict[Future, int] = {}
+    processes = None
+    if n_static:
+        processes = ProcessPoolExecutor(
+            max_workers=min(n_static, os.cpu_count() or 1),
+            mp_context=multiprocessing.get_context("spawn"),
+        )
+
+    try:
+        with ThreadPoolExecutor(max_workers=len(plan.targets)) as threads:
+            compiled = {
+                threads.submit(compile_variable, root, t, version, commit): t
+                for t in plan.targets
+            }
+            for job in as_completed(compiled):
+                target = compiled[job]
+                ttf, timings = job.result()
+                variable.append((ttf, timings))
+                for instance in plan.statics[target.name]:
+                    static_jobs.append(processes.submit(
+                        build_static, ttf, instance, out_static, version,
+                        commit,
+                    ))
+                if woff2:
+                    woff2_jobs[threads.submit(write_woff2, ttf)] = (
+                        len(variable) - 1
+                    )
+
+            for job, index in woff2_jobs.items():
+                variable[index][1]["woff2"] = job.result()
+        statics = [job.result() for job in static_jobs]
+    finally:
+        if processes is not None:
+            processes.shutdown(cancel_futures=True)
+
+    order = {t.name: i for i, t in enumerate(TARGETS)}
+    variable.sort(key=lambda r: order[r[0].stem])
+    return variable, statics
 
 
 # ---------------------------------------------------------------------------
 # Steps
 
 
-def build_one(root: Path, target: Target, version: tuple[int, int],
-              commit: str, woff2: bool) -> tuple[Path, dict[str, float]]:
-    """Compile, stamp and compress one font; return its path and times."""
+def compile_variable(root: Path, target: Target, version: tuple[int, int],
+                     commit: str) -> tuple[Path, dict[str, float]]:
+    """Compile and stamp one variable font; return its path and times."""
 
     out_dir = build_dir(root) / "fonts" / "var"
-    out_dir.mkdir(parents=True, exist_ok=True)
     ttf = out_dir / f"{target.name}.ttf"
     timings: dict[str, float] = {}
 
@@ -120,17 +251,20 @@ def build_one(root: Path, target: Target, version: tuple[int, int],
     t = time.perf_counter()
     font = TTFont(ttf)
     stamp_version(font, version, commit)
-    if target.source.endswith(".designspace"):
-        build_stat(font, root / target.source)
+    build_stat(font, root / target.source)
     font.save(ttf)
     timings["stamp"] = time.perf_counter() - t
-
-    if woff2:
-        t = time.perf_counter()
-        font.flavor = "woff2"
-        font.save(ttf.with_suffix(".woff2"))
-        timings["woff2"] = time.perf_counter() - t
     return ttf, timings
+
+
+def write_woff2(ttf: Path) -> float:
+    """Write the WOFF2 next to ``ttf``; return the time it took."""
+
+    t = time.perf_counter()
+    font = TTFont(ttf)
+    font.flavor = "woff2"
+    font.save(ttf.with_suffix(".woff2"))
+    return time.perf_counter() - t
 
 
 def fontc_executable() -> str:
@@ -176,70 +310,3 @@ def build_stat(font: TTFont, designspace: Path) -> None:
     doc = DesignSpaceDocument.fromfile(designspace)
     vf = doc.getVariableFonts()[0]
     buildVFStatTable(font, doc, vf.name)
-
-
-# ---------------------------------------------------------------------------
-# Version
-
-
-def read_version(root: Path) -> tuple[int, int]:
-    """Return ``(major, minor)`` from `version.txt`, e.g. ``4.2``."""
-
-    text = (root / "version.txt").read_text(encoding="utf-8").strip()
-    major, minor = text.split(".")
-    return int(major), int(minor)
-
-
-def git_commit(root: Path) -> str:
-    """Return the short commit hash, or ``src`` outside a git checkout.
-
-    A tree with uncommitted or untracked files gets ``-dirty``, e.g.
-    ``1a2b3c4-dirty``: the font was not built from that commit alone.
-    """
-
-    def git(*args: str) -> str:
-        proc = subprocess.run(["git", "-C", str(root), *args],
-                              capture_output=True, text=True, check=True)
-        return proc.stdout.strip()
-
-    try:
-        commit = git("rev-parse", "--short", "HEAD")
-        dirty = git("status", "--porcelain") != ""
-    except (OSError, subprocess.CalledProcessError):
-        return "src"
-    if not commit:
-        return "src"
-    return f"{commit}-dirty" if dirty else commit
-
-
-def version_string(version: tuple[int, int]) -> str:
-    """Format a version the OpenType way: ``(4, 2)`` -> ``4.002``."""
-
-    return f"{version[0]}.{version[1]:03d}"
-
-
-def stamp_version(font: TTFont, version: tuple[int, int],
-                  commit: str) -> None:
-    """Write the version and commit into `head` and name ids 3 and 5.
-
-    A patch of the compiled font, the one the build keeps: the commit
-    exists only at build time, so no source can hold it. The formats
-    are Inter's: ``Version 4.002;git-1a2b3c4`` and
-    ``4.002;git-1a2b3c4;RSMS;InterVariable-Regular``.
-    """
-
-    ver = version_string(version)
-    tag = f"git-{commit}" if commit != "src" else commit
-    name = font["name"]
-
-    family = (name.getDebugName(16) or name.getDebugName(1) or "")
-    style = (name.getDebugName(17) or name.getDebugName(2) or "")
-    vendor = font["OS/2"].achVendID.strip()
-    unique = (f"{ver};{tag};{vendor};{family.replace(' ', '')}-"
-              f"{style.replace(' ', '')}")
-
-    font["head"].fontRevision = float(ver)
-    name.removeNames(nameID=3)
-    name.removeNames(nameID=5)
-    name.setName(unique, 3, 3, 1, 0x409)
-    name.setName(f"Version {ver};{tag}", 5, 3, 1, 0x409)

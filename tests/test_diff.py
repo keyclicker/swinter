@@ -202,3 +202,144 @@ def test_cli_writes_json_and_sets_exit_code(make_font, tmp_path: Path):
     assert main(args) == 0
     accept.write_text(rule.format(2))
     assert main(args) == 1
+
+
+# ---------------------------------------------------------------------------
+# Static fonts: shapes, bounding boxes, folders
+
+
+def _static(make_font, name: str, **options) -> Path:
+    """A static copy of the test font, cut at Bold."""
+
+    from fontTools.ttLib import TTFont
+
+    from swinter.static import StaticInstance, cut_instance
+
+    bold = StaticInstance("Test-Bold", "Test", "Bold", "Test", "bold",
+                          (("wght", 700),))
+    path = make_font(name, **options)
+    cut_instance(TTFont(path), bold).save(path)
+    return path
+
+
+def _redraw(path: Path, glyph: str, contours, out: Path) -> Path:
+    """Save ``path`` as ``out`` with ``glyph`` drawn from point lists.
+
+    Each contour is a list of on-curve points, joined by lines. The
+    bounding box fields of `head` and `hhea` are kept as they were.
+    """
+
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    from fontTools.ttLib import TTFont
+
+    font = TTFont(path, recalcBBoxes=False)
+    pen = TTGlyphPen(None)
+    for points in contours:
+        pen.moveTo(points[0])
+        for p in points[1:]:
+            pen.lineTo(p)
+        pen.closePath()
+    glyf = font["glyf"]
+    glyf[glyph] = pen.glyph()
+    glyf[glyph].recalcBounds(glyf)
+    font.save(out)
+    return out
+
+
+# The `A` of the Bold test font: a box, 20..440 x 0..700, drawn as the
+# test font draws it, and the same box with a counter.
+A_BOX = [(20, 0), (20, 700), (440, 700), (440, 0)]
+A_COUNTER = [(100, 100), (300, 100), (300, 600), (100, 600)]
+
+
+def test_static_outline_of_other_points_matches_by_shape(make_font,
+                                                         tmp_path):
+    base = _static(make_font, "base")
+    split = [(20, 0), (20, 350), (20, 700), (440, 700), (440, 0)]
+    other = _redraw(base, "A", [split], tmp_path / "split.ttf")
+
+    report = run_diff(other, base)
+
+    assert report.differences == []
+    assert report.coverage["outlines"].extra["same_shape"] == 1
+    assert report.tolerances["shape_units"] == 4
+
+
+def test_static_shape_change_is_found(make_font, tmp_path):
+    base = _static(make_font, "base")
+    holed = _redraw(base, "A", [A_BOX, A_COUNTER], tmp_path / "holed.ttf")
+    # Same contours, the counter drawn the outer box's way: filled.
+    filled = _redraw(base, "A", [A_BOX, A_COUNTER[::-1]],
+                     tmp_path / "filled.ttf")
+    nudged = _redraw(base, "A", [[(20, 0), (20, 700), (450, 700),
+                                  (440, 0)]], tmp_path / "nudged.ttf")
+
+    hole = run_diff(holed, filled)
+    nudge = run_diff(nudged, base)
+
+    (diff,) = [d for d in hole.differences if d.check == "outline"]
+    assert diff.id == "outline:A"
+    assert diff.locations[0]["shape_mismatch_units"] >= 64
+    (diff,) = [d for d in nudge.differences if d.check == "outline"]
+    assert 4 < diff.locations[0]["shape_mismatch_units"] <= 10
+
+
+def test_shape_tolerance_is_for_static_fonts_only(make_font):
+    # 3 units wider `a`: other points, within the shape tolerance.
+    static = run_diff(_static(make_font, "s3", wide_a=3),
+                      _static(make_font, "s0"))
+    variable = run_diff(make_font("v3", wide_a=3), make_font("v0"))
+
+    assert static.differences == []
+    assert static.coverage["outlines"].extra["same_shape"] == 2  # a, aacute
+    assert "outline:a" in {d.id for d in variable.differences}
+    assert "shape_units" not in variable.tolerances
+
+
+def test_static_bounding_box_may_differ_as_much_as_shapes(make_font,
+                                                          tmp_path):
+    from fontTools.ttLib import TTFont
+
+    base = _static(make_font, "base")
+
+    def with_xmax(delta: int) -> Path:
+        font = TTFont(base, recalcBBoxes=False)
+        font["head"].xMax += delta
+        out = tmp_path / f"xmax{delta}.ttf"
+        font.save(out)
+        return out
+
+    near = run_diff(with_xmax(4), base)
+    far = run_diff(with_xmax(5), base)
+
+    assert near.differences == []
+    assert near.coverage["tables"].extra[
+        "bbox_fields_within_shape_tolerance"] == 1
+    assert [d.id for d in far.differences] == ["head:xMax"]
+
+
+def test_accept_rule_may_name_several_fonts(tmp_path: Path):
+    accept = tmp_path / "accept.toml"
+    accept.write_text('[[accept]]\nids = ["a"]\nhits = 1\nkind = "x"\n'
+                      'cause = "y"\nfont = ["Roman", "Bold"]\n')
+
+    assert len(load_accept_rules(accept, "Bold")) == 1
+    assert load_accept_rules(accept, "Italic") == []
+
+
+def test_cli_diffs_folders_by_file_name(make_font, tmp_path: Path):
+    import shutil
+
+    fonts, refs = tmp_path / "fonts", tmp_path / "refs"
+    fonts.mkdir()
+    refs.mkdir()
+    for name in ("one", "two"):
+        shutil.copy(make_font(name), fonts / f"{name}.ttf")
+        shutil.copy(make_font(name), refs / f"{name}.ttf")
+    args = ["diff", str(fonts), str(refs), "--json", str(tmp_path / "json")]
+
+    assert main(args) == 0
+    assert (tmp_path / "json" / "two.json").is_file()
+
+    shutil.copy(make_font("three"), refs / "three.ttf")
+    assert main(args) == 1

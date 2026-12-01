@@ -9,6 +9,16 @@ single positioning such as `cpsp`); kerning; every mark on every base;
 `GSUB` and `GPOS` lookup of both fonts must be reached by a test. See
 the modules for how each check works.
 
+Two static fonts are compared at their one location; an outline of
+other points still matches when its shape is the same within
+--shape-tolerance (static fonts only: in a variable font the points
+interpolate, so they are behaviour too).
+
+Given two folders, it compares every TTF of the first with the file of
+the same name in the second, in parallel, and prints one line per font
+and the full summary of each that fails. A font of either folder
+without a partner fails the run.
+
 Exit code: 0 when every difference is accepted (or there is none) and
 every accept rule accepted exactly its expected number, 1 otherwise, 2
 on bad input.
@@ -17,12 +27,18 @@ on bad input.
 from __future__ import annotations
 
 import argparse
+import multiprocessing
+import os
 import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 
 from .engine import (
     DEFAULT_COORD_TOLERANCE,
     DEFAULT_POSITION_TOLERANCE,
+    DEFAULT_SHAPE_TOLERANCE,
     run_diff,
 )
 from .report import load_accept_rules
@@ -37,17 +53,19 @@ def add_parser(subparsers) -> None:
         description=__doc__.split("\n\n", 1)[1],
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    p.add_argument("font", type=Path, help="the font under test")
-    p.add_argument("reference", type=Path, help="the font to match")
+    p.add_argument("font", type=Path,
+                   help="the font under test, or a folder of them")
+    p.add_argument("reference", type=Path,
+                   help="the font to match, or a folder of them")
     p.add_argument(
         "--json", type=Path, metavar="PATH",
-        help="where to write every difference "
-        "(default: build/diff/<font name>.json)",
+        help="where to write every difference (default: "
+        "build/diff/<font name>.json); with folders, a folder",
     )
     p.add_argument(
         "--accept", type=Path, metavar="TOML",
         help="known differences: [[accept]] tables with ids, hits, kind, "
-        "cause, and optional detail and font (file stem)",
+        "cause, and optional detail and font (file stem, or a list)",
     )
     p.add_argument(
         "--tolerance", type=float, default=DEFAULT_COORD_TOLERANCE,
@@ -61,6 +79,13 @@ def add_parser(subparsers) -> None:
         help="advance, kerning and offset tolerance in font units "
         f"(default {DEFAULT_POSITION_TOLERANCE:g})",
     )
+    p.add_argument(
+        "--shape-tolerance", type=float, default=DEFAULT_SHAPE_TOLERANCE,
+        metavar="UNITS",
+        help="static fonts: thickest outline mismatch in font units "
+        f"that is still the same shape (default "
+        f"{DEFAULT_SHAPE_TOLERANCE:g})",
+    )
     p.add_argument("--examples", type=int, default=5, metavar="N",
                    help="examples per check in the summary (default 5)")
     p.set_defaults(func=run)
@@ -69,24 +94,111 @@ def add_parser(subparsers) -> None:
 def run(args: argparse.Namespace) -> int:
     """Compare, print the summary, write the JSON; return the exit code."""
 
-    for path in (args.font, args.reference, args.accept):
-        if path is not None and not path.is_file():
+    if args.accept is not None and not args.accept.is_file():
+        print(f"not a file: {args.accept}", file=sys.stderr)
+        return 2
+    if args.font.is_dir() and args.reference.is_dir():
+        return run_folders(args)
+    for path in (args.font, args.reference):
+        if not path.is_file():
             print(f"not a file: {path}", file=sys.stderr)
             return 2
 
+    out = args.json or Path("build", "diff", f"{args.font.stem}.json")
     try:
-        rules = (load_accept_rules(args.accept, args.font.stem)
-                 if args.accept else [])
+        outcome = diff_one(args.font, args.reference, args.accept, out,
+                           _tolerances(args), args.examples)
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 2
+    print(outcome.summary)
+    print(f"json: {out}")
+    return 0 if outcome.passed else 1
+
+
+def _tolerances(args: argparse.Namespace) -> tuple[float, float, float]:
+    return args.tolerance, args.position_tolerance, args.shape_tolerance
+
+
+@dataclass(frozen=True)
+class Outcome:
+    """One diff, reduced to what the terminal shows.
+
+    Attributes:
+        passed: Every difference accepted and every rule exact.
+        summary: The full summary text.
+        line: Counts in one line, for the folder table.
+    """
+
+    passed: bool
+    summary: str
+    line: str
+
+
+def diff_one(font: Path, reference: Path, accept: Path | None, out: Path,
+             tolerances: tuple[float, float, float], examples: int
+             ) -> Outcome:
+    """Compare one pair and write its JSON.
+
+    Raises:
+        ValueError: The accept file is malformed.
+    """
+
+    rules = load_accept_rules(accept, font.stem) if accept else []
+    report = run_diff(font, reference, *tolerances)
+    report.apply_accept_rules(rules)
+    report.write_json(out)
+    total, open_ = len(report.differences), len(report.open_differences)
+    line = (f"{total:>4} differences, {open_} open, "
+            f"{len(report.rule_problems)} rule problems, "
+            f"{report.timings['total']:.1f}s")
+    return Outcome(report.passed, report.summary_text(examples), line)
+
+
+# ---------------------------------------------------------------------------
+# Folders
+
+
+def run_folders(args: argparse.Namespace) -> int:
+    """Diff every font of a folder against its namesake; exit code."""
+
+    fonts = {p.name: p for p in sorted(args.font.glob("*.ttf"))}
+    refs = {p.name: p for p in sorted(args.reference.glob("*.ttf"))}
+    if not fonts:
+        print(f"no TTF in {args.font}", file=sys.stderr)
+        return 2
+    try:
+        if args.accept:
+            load_accept_rules(args.accept)
     except ValueError as e:
         print(e, file=sys.stderr)
         return 2
 
-    report = run_diff(args.font, args.reference, args.tolerance,
-                      args.position_tolerance)
-    report.apply_accept_rules(rules)
+    out_dir = args.json or Path("build", "diff")
+    pairs = sorted(fonts.keys() & refs.keys())
+    start = time.perf_counter()
+    workers = min(len(pairs), os.cpu_count() or 1) or 1
+    with ProcessPoolExecutor(
+        max_workers=workers, mp_context=multiprocessing.get_context("spawn"),
+    ) as pool:
+        jobs = {
+            name: pool.submit(diff_one, fonts[name], refs[name], args.accept,
+                              out_dir / f"{fonts[name].stem}.json",
+                              _tolerances(args), args.examples)
+            for name in pairs
+        }
+        results = {name: job.result() for name, job in jobs.items()}
 
-    out = args.json or Path("build", "diff", f"{args.font.stem}.json")
-    report.write_json(out)
-    print(report.summary_text(args.examples))
-    print(f"json: {out}")
-    return 0 if report.passed else 1
+    failed = [name for name, o in results.items() if not o.passed]
+    for name in failed:
+        print(results[name].summary, end="\n\n")
+    for name, o in results.items():
+        print(f"{'ok  ' if o.passed else 'FAIL'}  {name:<34} {o.line}")
+    lonely = sorted(fonts.keys() ^ refs.keys())
+    for name in lonely:
+        side = args.font if name in fonts else args.reference
+        print(f"FAIL  {name:<34} only in {side}")
+
+    print(f"\n{len(pairs) - len(failed)} of {len(pairs) + len(lonely)} fonts "
+          f"pass in {time.perf_counter() - start:.1f}s; json: {out_dir}/")
+    return 0 if not failed and not lonely else 1

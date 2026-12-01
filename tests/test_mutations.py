@@ -1,6 +1,6 @@
 """Break one thing in a built font: ``swinter diff`` must report it.
 
-Builds Roman from `sources/` (about half a second), applies every
+Takes Roman compiled from `sources/` (fixture `roman`), applies every
 mutation below to one copy, and diffs the copy against the build once
 (about 7 s). Each mutation touches a different place, so each test
 checks that its own difference shows up, at its own id.
@@ -13,13 +13,8 @@ from pathlib import Path
 import pytest
 from fontTools.ttLib import TTFont
 
-from swinter.build import compile_font
 from swinter.diff.engine import run_diff
 from swinter.diff.report import Report
-from swinter.paths import repo_root
-
-ROOT = repo_root(Path(__file__).parent)
-SOURCE = ROOT / "sources" / "Inter-Roman.designspace"
 
 # ---------------------------------------------------------------------------
 # Mutations: each changes one rule of the compiled font
@@ -111,25 +106,15 @@ MUTATIONS = (shift_cpsp, raise_top_anchor_of_o, loosen_T_o,
 
 
 @pytest.fixture(scope="module")
-def built(tmp_path_factory) -> Path:
-    """Roman, compiled from the sources."""
-
-    work = tmp_path_factory.mktemp("build")
-    out = work / "InterVariable.ttf"
-    compile_font(SOURCE, out, work / "fontc")
-    return out
-
-
-@pytest.fixture(scope="module")
-def report(built: Path) -> Report:
+def report(roman: Path) -> Report:
     """The diff of the mutated copy against the build."""
 
-    font = TTFont(built)
+    font = TTFont(roman)
     for mutate in MUTATIONS:
         mutate(font)
-    mutated = built.with_name("mutated.ttf")
+    mutated = roman.with_name("mutated.ttf")
     font.save(mutated)
-    return run_diff(mutated, built)
+    return run_diff(mutated, roman)
 
 
 def _ids(report: Report, check: str) -> dict[str, dict]:
@@ -140,8 +125,8 @@ def _ids(report: Report, check: str) -> dict[str, dict]:
 # Tests
 
 
-def test_components_are_flat(built: Path):
-    assert TTFont(built)["maxp"].maxComponentDepth == 1
+def test_components_are_flat(roman: Path):
+    assert TTFont(roman)["maxp"].maxComponentDepth == 1
 
 
 def test_cpsp_change_is_found(report: Report):
@@ -177,3 +162,152 @@ def test_nothing_else_differs(report: Report):
                       "coverage"}
     coverage = _ids(report, "coverage")
     assert all(d["dead"] for d in coverage.values()), coverage
+
+
+# ---------------------------------------------------------------------------
+# Static fonts: outlines compare by shape, so break shapes
+
+
+def _redraw(font: TTFont, name: str, edit) -> None:
+    """Replace a simple glyph by ``edit(contours)``.
+
+    Contours are `RecordingPen` value lists, one per contour.
+    """
+
+    from fontTools.pens.recordingPen import RecordingPen
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+
+    rec = RecordingPen()
+    font.getGlyphSet()[name].draw(rec)
+    contours, current = [], []
+    for op in rec.value:
+        current.append(op)
+        if op[0] == "closePath":
+            contours.append(current)
+            current = []
+
+    pen = TTGlyphPen(None)
+    for contour in edit(contours):
+        for op, args in contour:
+            getattr(pen, op)(*args)
+    glyf = font["glyf"]
+    glyf[name] = pen.glyph()
+    glyf[name].recalcBounds(glyf)
+
+
+def fill_counter_of_o(font: TTFont) -> None:
+    """Draw the counter of `o` the outer contour's way round."""
+
+    from fontTools.pens.recordingPen import RecordingPen
+    from fontTools.pens.reverseContourPen import ReverseContourPen
+
+    def edit(contours):
+        outer, counter = contours
+        rec = RecordingPen()
+        reverse = ReverseContourPen(rec)
+        for op, args in counter:
+            getattr(reverse, op)(*args)
+        return [outer, rec.value]
+
+    _redraw(font, "o", edit)
+
+
+def raise_crossbar_of_H(font: TTFont, by: int = 10) -> None:
+    """Raise the top corners of the crossbar of `H` by ``by`` units."""
+
+    def edit(contours):
+        (contour,) = contours
+        top = max(p[1] for op, args in contour for p in args
+                  if 0 < p[1] < 1490)
+        return [[(op, tuple((x, y + by) if y == top else (x, y)
+                            for x, y in args)) for op, args in contour]]
+
+    _redraw(font, "H", edit)
+
+
+def split_stem_of_l(font: TTFont) -> None:
+    """Add a point in the middle of the right edge of `l`: same shape."""
+
+    def edit(contours):
+        (contour,) = contours
+        (x, y0), (_, y1) = contour[0][1][0], contour[1][1][0]
+        return [[contour[0], ("lineTo", ((x, (y0 + y1) // 2),)),
+                 *contour[1:]]]
+
+    _redraw(font, "l", edit)
+
+
+def widen_head_bbox(font: TTFont) -> None:
+    """Claim a bounding box 10 units wider than the outlines'."""
+
+    font["head"].xMax += 10
+
+
+STATIC_MUTATIONS = (fill_counter_of_o, raise_crossbar_of_H, split_stem_of_l,
+                    widen_head_bbox)
+
+
+@pytest.fixture(scope="module")
+def static_report(inter_bold: Path) -> Report:
+    """The diff of a mutated Inter Bold against the static build."""
+
+    font = TTFont(inter_bold, recalcBBoxes=False)
+    for mutate in STATIC_MUTATIONS:
+        mutate(font)
+    mutated = inter_bold.with_name("mutated.ttf")
+    font.save(mutated)
+    return run_diff(mutated, inter_bold)
+
+
+def _users_of(font: Path, *bases: str) -> set[str]:
+    """Glyphs that are or contain one of ``bases``."""
+
+    font = TTFont(font)
+    glyf = font["glyf"]
+
+    def uses(name: str) -> bool:
+        glyph = glyf[name]
+        return glyph.isComposite() and any(
+            c.glyphName in bases for c in glyph.components)
+
+    return {n for n in font.getGlyphOrder() if n in bases or uses(n)}
+
+
+def test_filled_counter_is_found(static_report: Report):
+    outline = {d.id: d for d in static_report.differences
+               if d.check == "outline"}
+    (where,) = outline["outline:o"].locations
+    assert where["shape_mismatch_units"] >= 64
+
+
+def test_moved_edge_is_found_by_its_thickness(static_report: Report):
+    outline = {d.id: d for d in static_report.differences
+               if d.check == "outline"}
+    (where,) = outline["outline:H"].locations
+    assert 4 < where["shape_mismatch_units"] <= 10
+
+
+def test_same_shape_of_other_points_is_no_difference(static_report: Report,
+                                                     inter_bold: Path):
+    users = _users_of(inter_bold, "l")
+    ids = {d.id for d in static_report.differences}
+    assert not {f"outline:{g}" for g in users} & ids
+    assert static_report.coverage["outlines"].extra["same_shape"] == len(
+        users)
+
+
+def test_bounding_box_beyond_the_shape_tolerance_is_found(
+        static_report: Report):
+    head = [d for d in static_report.differences if d.check == "head"]
+    assert [d.id for d in head] == ["head:xMax"]
+
+
+def test_static_mutations_stay_where_they_were_made(static_report: Report,
+                                                    inter_bold: Path):
+    expected = {f"outline:{g}" for g in _users_of(inter_bold, "o", "H")}
+    outline = {d.id for d in static_report.differences
+               if d.check == "outline"}
+
+    assert outline == expected
+    assert {d.check for d in static_report.differences} == {
+        "outline", "head", "coverage"}

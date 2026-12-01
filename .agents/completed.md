@@ -2,6 +2,31 @@
 
 Finished issues, newest first. Moved here from `issues.md`.
 
+## SW-40 Stale ruff exclude in `pyproject.toml`
+
+Done 2026-11-30, #6. The exclude of `docs` and `misc` went with the
+folders SW-9 removed.
+
+## SW-30 Static instances for Display
+
+Done 2026-11-30, #6.
+
+`sources/Inter-Roman-Static.designspace` and
+`Inter-Italic-Static.designspace` hold the 18 static fonts per style
+(9 text, 9 Display): family, style, style map, PostScript name and
+location, panose and WWS names in the instance lib's
+`public.fontInfo`. Axes, masters and lib are those of the variable
+designspace (a test holds them equal); `fontc` would put all 18 into
+`fvar` (tried), so they are a second file (SW-36). `fvar` keeps its 9.
+
+`scripts/glyphs_to_ufo.py` writes them from Inter's Glyphs instances
+(glyphsLib 6.7.1) and fails on any instance parameter it does not
+carry over; rerun, every other file of `sources/` stays byte-identical.
+The static build applies them by the UFO spec's rules (`ufo2ft`'s):
+no names in code. Against Inter's 36 static TTFs, `name`, `OS/2`,
+`head`, `hhea`, `post` agree but for the git commit and Inter Thin's
+panose (SW-35).
+
 ## SW-9 Strip the repo
 
 Done 2026-11-30, #5.

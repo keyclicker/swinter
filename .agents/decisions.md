@@ -47,16 +47,19 @@ Options:
 3. A PR comment with the verdict and the artifact link
    (`pull-requests: write`, again via `workflow_run`).
 
-Recommended: 1 now, 3 when design PRs start; 2 only if unzipping
-proves a real cost.
+Since D-18 the list of visual changes must be in the PR itself, so
+the artifact alone no longer does.
+
+Recommended: 3 now; 2 only if unzipping proves a real cost.
 
 ### D-12 Hinting for static fonts (was SW-7)
 
-Needed before: SW-6.
+Needed before: the rest of SW-6.
 
 Inter hints its static TTFs with `ttfautohint` and its static OTFs
 with `psautohint`; its variable and web fonts ship unhinted. Hinting
-mostly matters on Windows at low resolution.
+mostly matters on Windows at low resolution. #6 builds the 36 static
+TTFs unhinted; everything below is one more step on them.
 
 Facts, from building `4f5f496` with Inter's pipeline (36 static fonts)
 and from the tools' release pages, 2026-11-30:
@@ -69,19 +72,61 @@ and from the tools' release pages, 2026-11-30:
 | Size      | +27%, +6% as WOFF2    | about double                  |
 
 - `ttfautohint-py` 0.6.1 (2026-07) has wheels for Linux x86_64, macOS
-  and Windows; none for Linux arm64.
+  and Windows; none for Linux arm64. `uv lock` takes it with the
+  project's required environments: Linux arm64 gets the sdist, built
+  from source there.
 - AFDKO is active: 5.0.1, 2026-05.
 - `tilvisan` writes TrueType hints and takes `ttfautohint`'s options.
   First released 2026; v0.2.2, 2026-11-20. Not tested here.
 - No Rust tool was found that writes PostScript hints.
 
+Facts on #6's static TTFs, tried outside the project, 2026-11-30, on
+the 24-thread build machine:
+
+- Hinted TTF: `ttfautohint-py` 0.6.1 with Inter's options
+  (`--stem-width-mode=qqq --no-info`, the family's hinted Regular or
+  Italic as `--reference`) runs on all 36: 0.11 s per font alone,
+  0.46 s wall for 36 in parallel; 15.7 MB (Inter's 15.2 MB).
+- Close to Inter's `static-ttf-hinted/`: every glyph of the 36 fonts
+  in FreeType 2.13.2 at 9, 11, 12, 13, 14, 16 and 20 px, 742,140
+  renders per mode. Monochrome, where hints place every pixel: 93.8%
+  identical bitmaps. For scale: unhinted ours against Inter's unhinted
+  87.9%, Inter's hinted against its own unhinted 11.3%. Grayscale:
+  96.3% within 32/255 per pixel (31.5% identical, the unhinted fonts
+  31.3%: sub-unit outline differences). Advances: identical in 742,134,
+  although ours lack USE_MY_METRICS.
+- OTF (CFF): `fontc` writes TrueType outlines only. Converting with
+  fontTools alone works: quadratic to cubic (`qu2cu`, 1 unit) into
+  CFF charstrings, 0.85 s for Inter Regular, 644 KB. `swinter diff`
+  against Inter's `static-otf/Inter-Regular.otf` finds nothing beyond
+  the TTF's accepted differences (by shape, no outline differs).
+  Subroutinized with `cffsubr` 0.4.0 (wheels, bundles AFDKO's `tx`):
+  0.8 s, 338 KB. `otfautohint` (AFDKO 5.0.1): 1.8 s wall, 10.4 s CPU
+  per font, then subroutinized again: 369 KB (Inter's hinted OTF:
+  626 KB, not subroutinized after hinting). `otfautohint` needs
+  BlueValues and stems in the CFF Private dict; a TTF has none, so
+  they would come from each master's `postscriptBlueValues`,
+  `postscriptStemSnapH/V`, interpolated per instance. A second
+  compiler is not needed.
+- Collections and web fonts: `Inter.ttc` of 36 fonts with shared
+  tables (fontTools `TTCollection`) in 0.18 s, 10.8 MB unhinted,
+  13.8 MB hinted (Inter's, hinted: 13.3 MB). WOFF2 of the 36 statics:
+  2.5 s wall in parallel, 0.62 s per font alone, 4.4 MB (Inter's
+  `web/`: 4.2 MB). `Inter.otc` would follow from the OTFs the same way.
+
 Options:
 
-1. Hinted TTF only, no OTF. One hinting tool instead of two.
-2. Both, as Inter: hinted TTF and hinted OTF (`otfautohint`).
-3. Unhinted TTF only.
+1. Hinted TTF only, no OTF: `ttfautohint-py`, a second of build time,
+   plus `.ttc` and WOFF2 if wanted. One hinting tool, dormant upstream.
+2. Both, as Inter: hinted TTF, and CFF OTF converted from it with
+   fontTools, `cffsubr` and `otfautohint`; two more dependencies
+   (AFDKO is large), blue zones per instance from the sources, about
+   3.5 s per OTF.
+3. Unhinted TTF only, as #6 builds now.
 
-Recommended: 1.
+Recommended: 1. Hinting reproduces Inter's closely and costs under a
+second; a CFF OTF adds nothing a TTF lacks for the software D-9 is
+for, and doubles the hinting toolchain.
 
 ### D-13 Drop the Display optical size? (was SW-14)
 
@@ -134,9 +179,39 @@ Options:
 Recommended: 1. Later gates compare against `master`'s build instead
 (SW-10), so the reference matters only until the port is accepted.
 
+### D-17 Static fonts kern as the variable font, not as Inter's statics
+
+Needed before: the first release with static fonts (SW-26).
+
+Inter's static fonts kern 2 to 44 pairs per font otherwise than
+Inter's own variable font at the same location: its static build
+interpolated each instance's kerning from the sparse master kerning.
+Ours are cut from the variable font, so they kern as it does. Checked
+on all 36: every kerning, mark and shaping difference to Inter's
+statics is the same as between Inter's variable font cut there and
+Inter's statics; ours against that cut, none. Largest, in font
+units: `Ƚ¬` 163 (Inter Black), `~Ж` 151 (Inter ExtraLight), `Ţũ` 149
+(Inter Display Black), `Ẏ…` 128 (Inter ExtraLight). Listed in
+`accepted-differences.toml`.
+
+Options:
+
+1. Keep: statics and the variable font agree, by construction.
+2. Reproduce Inter's static kerning: per-instance kerning from sparse
+   masters, a second kerning path.
+
+Recommended: 1, taken until decided.
+
 ## Decided
 
 All by the maintainer, unless the entry says otherwise.
+
+### D-18 Every visual change is shown and approved by a human
+
+2026-11-30. A PR contains all its visual changes, not a sample, and
+none of them merges without the maintainer's explicit approval.
+Agents do not approve visual changes. How the tools hold this: SW-10
+(the gate), D-21 (where the PR shows the list).
 
 ### D-11 No trademarks of proprietary fonts
 

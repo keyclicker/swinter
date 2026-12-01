@@ -42,8 +42,9 @@ time.
 - **A sane match.** Same glyph set, character map, features, kerning
   and metrics. Minor compiler differences are accepted and listed, not
   fixed.
-- **People verify by eye.** Every change to what the font renders
-  ships with a preview the maintainer can open.
+- **People verify by eye.** Every PR shows all the visual changes it
+  makes, on a preview the maintainer can open. Nothing visual merges
+  without the maintainer's explicit approval.
 - **Port everything, then drop.** Roman and Italic, text and Display,
   variable and static fonts all move to the new stack. What to drop is
   decided afterwards.

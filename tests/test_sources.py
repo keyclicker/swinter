@@ -4,11 +4,13 @@
   minimal git diff.
 - Values that must agree across masters do.
 - Masters are interpolation-compatible, glyph by glyph.
+- Each static designspace is its variable one with other instances.
 """
 
 from __future__ import annotations
 
 import filecmp
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -17,12 +19,13 @@ import ufoLib2
 from fontTools.designspaceLib import DesignSpaceDocument
 from fontTools.ufoLib import fontInfoAttributesVersion3
 
-from swinter.build import read_version
+from swinter.build import TARGETS
 from swinter.paths import repo_root
+from swinter.version import read_version
 
 ROOT = repo_root(Path(__file__).parent)
 SOURCES = ROOT / "sources"
-DESIGNSPACES = sorted(SOURCES.glob("*.designspace"))
+DESIGNSPACES = [ROOT / t.source for t in TARGETS]
 UFOS = sorted(SOURCES.glob("*.ufo"))
 
 # fontinfo that may differ per master; everything else must agree.
@@ -62,6 +65,27 @@ def masters(request) -> list[ufoLib2.Font]:
 def test_there_are_twelve_masters():
     assert len(DESIGNSPACES) == 2
     assert len(UFOS) == 12
+
+
+def test_every_designspace_is_built():
+    built = {ROOT / p for t in TARGETS for p in (t.source, t.static)}
+    assert set(SOURCES.glob("*.designspace")) == built
+
+
+@pytest.mark.parametrize("target", TARGETS, ids=[t.name for t in TARGETS])
+def test_static_designspace_shares_axes_masters_and_lib(target):
+    """Only the instances differ: axes, masters and lib are written twice.
+
+    `fontc` puts every instance of a designspace into `fvar`, so the
+    static fonts' 18 instances cannot live next to the 9 of `fvar`.
+    """
+
+    variable = ET.parse(ROOT / target.source).getroot()
+    static = ET.parse(ROOT / target.static).getroot()
+    for tag in ("axes", "sources", "lib"):
+        assert ET.tostring(variable.find(tag)) == ET.tostring(
+            static.find(tag)), tag
+    assert len(variable.find("instances")) == 9
 
 
 # ---------------------------------------------------------------------------

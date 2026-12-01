@@ -90,8 +90,9 @@ class AcceptRule:
         cause: Why it differs, one line.
         detail: Optional values the difference's ``detail`` must have,
             e.g. ``{font = 0, reference = 1517}``.
-        font: Optional file stem of the font the rule is for, e.g.
-            ``InterVariable-Italic``; without it, the rule is for all.
+        fonts: File stems of the fonts the rule is for, e.g.
+            ``("InterVariable-Italic",)``; empty, the rule is for all.
+            In TOML, ``font``: one stem or a list of them.
         matched: Ids the rule accepted in this run.
     """
 
@@ -100,7 +101,7 @@ class AcceptRule:
     kind: str
     cause: str
     detail: dict[str, Any] = field(default_factory=dict)
-    font: str | None = None
+    fonts: tuple[str, ...] = ()
     matched: list[str] = field(default_factory=list)
 
     def matches(self, diff: Difference) -> bool:
@@ -132,7 +133,7 @@ def load_accept_rules(path: Path, font: str | None = None
 
     Args:
         path: The TOML file.
-        font: File stem of the font under test. Rules for another font
+        font: File stem of the font under test. Rules for other fonts
             are left out; rules without ``font`` are always kept.
 
     Raises:
@@ -150,12 +151,15 @@ def load_accept_rules(path: Path, font: str | None = None
                              f"(detail, font optional), got {sorted(r)}")
         if not r["ids"] or not all(isinstance(x, str) for x in r["ids"]):
             raise ValueError(f"{where}: ids must be a non-empty list")
-        if r.get("font", font) != font:
+        fonts = r.get("font", [])
+        fonts = (fonts,) if isinstance(fonts, str) else tuple(fonts)
+        if not all(isinstance(x, str) for x in fonts):
+            raise ValueError(f"{where}: font must be a stem or a list")
+        if fonts and font not in fonts:
             continue
         rules.append(AcceptRule(
             ids=tuple(r["ids"]), hits=r["hits"], kind=r["kind"],
-            cause=r["cause"], detail=r.get("detail", {}),
-            font=r.get("font"),
+            cause=r["cause"], detail=r.get("detail", {}), fonts=fonts,
         ))
     return rules
 

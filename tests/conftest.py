@@ -46,6 +46,7 @@ class Options:
         nested: Build ``aacute`` from ``acute.cmp``, itself a component
             of ``acutecomb``: same outline, component depth 2.
         dead_lookup: Add a GSUB lookup that no feature uses.
+        overlap: Draw ``V`` as two overlapping boxes.
     """
 
     kern: int = -80
@@ -56,15 +57,19 @@ class Options:
     cv01_label: str = "Alternate a"
     nested: bool = False
     dead_lookup: bool = False
+    overlap: bool = False
 
 
-def _box(x0: int, y0: int, x1: int, y1: int):
+def _box(x0: int, y0: int, x1: int, y1: int, *more: tuple[int, ...]):
+    """A glyph of one box, or more: each extra 4-tuple is another box."""
+
     pen = TTGlyphPen(None)
-    pen.moveTo((x0, y0))
-    pen.lineTo((x0, y1))
-    pen.lineTo((x1, y1))
-    pen.lineTo((x1, y0))
-    pen.closePath()
+    for bx0, by0, bx1, by1 in ((x0, y0, x1, y1), *more):
+        pen.moveTo((bx0, by0))
+        pen.lineTo((bx0, by1))
+        pen.lineTo((bx1, by1))
+        pen.lineTo((bx1, by0))
+        pen.closePath()
     return pen.glyph()
 
 
@@ -92,7 +97,8 @@ def _master(weight: int, opts: Options) -> TTFont:
         ".notdef": _box(50, 0, 450, 700),
         "space": TTGlyphPen(None).glyph(),
         n["A"]: _box(20, 0, 20 + stem * 3, 700),
-        n["V"]: _box(30, 0, 30 + stem * 3, 700),
+        n["V"]: _box(30, 0, 30 + stem * 3, 700,
+                     *[(60, 300, 60 + stem * 4, 400)] * opts.overlap),
         n["a"]: _box(40, 0, 40 + stem * 2 + opts.wide_a, 500),
         n["a.ss01"]: _box(
             40, 0, 60 + stem * 2 + opts.wide_alt, 500,
@@ -174,6 +180,36 @@ def build_test_font(path: Path, **options) -> Path:
 
     font, _, _ = build_variable(doc)
     font.save(path)
+    return path
+
+
+@pytest.fixture(scope="session")
+def roman(tmp_path_factory) -> Path:
+    """Inter Roman, compiled from `sources/` once per session (0.5 s)."""
+
+    from swinter.build import TARGETS, compile_font
+    from swinter.paths import repo_root
+
+    target = TARGETS[0]
+    work = tmp_path_factory.mktemp("roman")
+    out = work / f"{target.name}.ttf"
+    compile_font(repo_root(Path(__file__).parent) / target.source, out,
+                 work / "fontc")
+    return out
+
+
+@pytest.fixture(scope="session")
+def inter_bold(roman: Path, tmp_path_factory) -> Path:
+    """Inter Bold, cut from `roman` by the static build (1.3 s)."""
+
+    from swinter.build import TARGETS
+    from swinter.paths import repo_root
+    from swinter.static import build_static, read_instances
+
+    static = repo_root(Path(__file__).parent) / TARGETS[0].static
+    (bold,) = [i for i in read_instances(static) if i.stem == "Inter-Bold"]
+    path, _ = build_static(roman, bold, tmp_path_factory.mktemp("static"),
+                           (4, 2), "abc")
     return path
 
 

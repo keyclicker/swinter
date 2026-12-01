@@ -1,6 +1,8 @@
 # Known differences between `swinter build` and Inter from its old
-# build (`make var` at 4f5f496). Read by
-# `swinter diff FONT REFERENCE --accept accepted-differences.toml`.
+# build at 4f5f496: the variable fonts (`make var`) and the 36 static
+# TTFs (`build/fonts/static/*.ttf`, unhinted). Read by
+# `swinter diff FONT REFERENCE --accept accepted-differences.toml`,
+# where FONT and REFERENCE may be folders.
 #
 # Kinds:
 #   compiler      fontc 2.0.1 vs fontmake 3.9 + ufo2ft 3.2.3
@@ -9,9 +11,9 @@
 #   source        in Inter's sources, so in both fonts
 #
 # Each rule lists exact difference ids (no patterns) and `hits`, how
-# many it must accept; any other count fails the diff. `detail`
-# (optional) pins values of the difference, `font` (optional) limits
-# the rule to one font, by file stem.
+# many it must accept in each font it is for; any other count fails
+# the diff. `detail` (optional) pins values of the difference, `font`
+# (optional) limits the rule to fonts by file stem, one or a list.
 
 # -- name, STAT -------------------------------------------------------------
 
@@ -101,6 +103,7 @@ kind = "build-time"
 cause = "name ids 3 and 5 carry the git commit; the reference is from 4f5f496"
 
 [[accept]]
+font = ["InterVariable", "InterVariable-Italic"]
 ids = ["STAT:axis opsz", "name:3/1/0x409/>=256/Optical Size"]
 hits = 2
 kind = "old-pipeline"
@@ -154,3 +157,330 @@ hits = 1
 detail = { font = 0, reference = 1279 }
 kind = "compiler"
 cause = "ufo2ft set USE_MY_METRICS on composites, fontc sets none; hmtx is the same, only FreeType's glyph loader advances differ (Inter: Thin Italic Lcaron 1152 vs hmtx 1142). See SW-6"
+
+# == Static fonts ==============================================================
+#
+# Against `static-ttf/` of the reference build. Outlines differ in
+# point structure (overlaps removed after, not before, the conversion
+# to quadratic curves) and are compared by shape; none differs beyond
+# `--shape-tolerance`. The rules above without `font` hold here too.
+
+[[accept]]
+font = [
+    "Inter-Thin",
+    "Inter-ExtraLight",
+    "Inter-Light",
+    "Inter-Regular",
+    "Inter-Medium",
+    "Inter-SemiBold",
+    "Inter-Bold",
+    "Inter-ExtraBold",
+    "Inter-Black",
+    "InterDisplay-Thin",
+    "InterDisplay-ExtraLight",
+    "InterDisplay-Light",
+    "InterDisplay-Regular",
+    "InterDisplay-Medium",
+    "InterDisplay-SemiBold",
+    "InterDisplay-Bold",
+    "InterDisplay-ExtraBold",
+    "InterDisplay-Black",
+]
+ids = ["features:GSUB params null name ids"]
+hits = 1
+detail = { count = 48 }
+kind = "compiler"
+cause = "cvXX FeatureParams without a tooltip, sample or parameter label: fontc writes name id 0xFFFF, feaLib wrote 0; both mean none"
+
+[[accept]]
+font = [
+    "Inter-ThinItalic",
+    "Inter-ExtraLightItalic",
+    "Inter-LightItalic",
+    "Inter-Italic",
+    "Inter-MediumItalic",
+    "Inter-SemiBoldItalic",
+    "Inter-BoldItalic",
+    "Inter-ExtraBoldItalic",
+    "Inter-BlackItalic",
+    "InterDisplay-ThinItalic",
+    "InterDisplay-ExtraLightItalic",
+    "InterDisplay-LightItalic",
+    "InterDisplay-Italic",
+    "InterDisplay-MediumItalic",
+    "InterDisplay-SemiBoldItalic",
+    "InterDisplay-BoldItalic",
+    "InterDisplay-ExtraBoldItalic",
+    "InterDisplay-BlackItalic",
+]
+ids = ["features:GSUB params null name ids"]
+hits = 1
+detail = { count = 42 }
+kind = "compiler"
+cause = "cvXX FeatureParams without a tooltip, sample or parameter label: fontc writes name id 0xFFFF, feaLib wrote 0; both mean none"
+
+[[accept]]
+font = [
+    "Inter-Thin",
+    "Inter-ExtraLight",
+    "Inter-Light",
+    "Inter-Regular",
+    "Inter-Medium",
+    "Inter-SemiBold",
+    "Inter-Bold",
+    "Inter-ExtraBold",
+    "Inter-Black",
+    "InterDisplay-Thin",
+    "InterDisplay-ExtraLight",
+    "InterDisplay-Light",
+    "InterDisplay-Regular",
+    "InterDisplay-Medium",
+    "InterDisplay-SemiBold",
+    "InterDisplay-Bold",
+    "InterDisplay-ExtraBold",
+    "InterDisplay-Black",
+    "Inter-ThinItalic",
+    "Inter-ExtraLightItalic",
+    "Inter-LightItalic",
+    "Inter-Italic",
+    "Inter-MediumItalic",
+    "Inter-SemiBoldItalic",
+    "Inter-BoldItalic",
+    "Inter-ExtraBoldItalic",
+    "Inter-BlackItalic",
+    "InterDisplay-ThinItalic",
+    "InterDisplay-ExtraLightItalic",
+    "InterDisplay-LightItalic",
+    "InterDisplay-Italic",
+    "InterDisplay-MediumItalic",
+    "InterDisplay-SemiBoldItalic",
+    "InterDisplay-BoldItalic",
+    "InterDisplay-ExtraBoldItalic",
+    "InterDisplay-BlackItalic",
+]
+ids = ["glyf:use_my_metrics"]
+hits = 1
+detail = { font = 0 }
+kind = "compiler"
+cause = "ufo2ft set USE_MY_METRICS on 1,273 to 1,517 composites per font, fontc sets none and the instancer adds none; hmtx is the same. Matters with hinting only (D-12)"
+
+[[accept]]
+font = "Inter-Thin"
+ids = ["OS/2:panose"]
+hits = 1
+kind = "source"
+cause = "Inter's Thin master has panose 2 11 2 3 2 0 2 2 0 4, its Thin instance 2 0 2 3 0 0 0 2 0 4 like every other; Inter's static build took the master's for the instance on it, ours takes the instance's"
+
+# -- Kerning --------------------------------------------------------------------
+
+[[accept]]
+font = [
+    "Inter-Thin",
+    "Inter-ExtraLight",
+    "Inter-Light",
+    "Inter-Regular",
+    "Inter-ThinItalic",
+    "Inter-ExtraLightItalic",
+    "Inter-LightItalic",
+    "Inter-Italic",
+    "InterDisplay-Thin",
+    "InterDisplay-ExtraLight",
+    "InterDisplay-Light",
+    "InterDisplay-Regular",
+    "InterDisplay-Medium",
+    "InterDisplay-SemiBold",
+    "InterDisplay-Bold",
+    "InterDisplay-ExtraBold",
+    "InterDisplay-Black",
+    "InterDisplay-ThinItalic",
+    "InterDisplay-ExtraLightItalic",
+    "InterDisplay-LightItalic",
+    "InterDisplay-Italic",
+    "InterDisplay-MediumItalic",
+    "InterDisplay-SemiBoldItalic",
+    "InterDisplay-BoldItalic",
+    "InterDisplay-ExtraBoldItalic",
+    "InterDisplay-BlackItalic",
+]
+ids = [
+    "kerning:ɏŤ",
+    "kerning:ɏƮ",
+    "kerning:ɏȾ",
+]
+hits = 3
+kind = "old-pipeline"
+cause = "Inter's static build interpolated each instance's kerning from the sparse master kerning; Inter's own variable font, cut at the same location, kerns these pairs as ours does (checked for all 36)"
+
+[[accept]]
+font = [
+    "Inter-Thin",
+    "Inter-ExtraLight",
+    "Inter-Light",
+    "Inter-Regular",
+    "Inter-Medium",
+    "Inter-SemiBold",
+    "Inter-Bold",
+    "Inter-ExtraBold",
+    "Inter-Black",
+    "Inter-ThinItalic",
+    "Inter-ExtraLightItalic",
+    "Inter-LightItalic",
+    "Inter-Italic",
+    "Inter-MediumItalic",
+    "Inter-SemiBoldItalic",
+    "Inter-BoldItalic",
+    "Inter-ExtraBoldItalic",
+    "Inter-BlackItalic",
+    "InterDisplay-Thin",
+    "InterDisplay-ExtraLight",
+    "InterDisplay-Light",
+    "InterDisplay-Regular",
+    "InterDisplay-ThinItalic",
+    "InterDisplay-ExtraLightItalic",
+    "InterDisplay-LightItalic",
+    "InterDisplay-Italic",
+]
+ids = [
+    "kerning:\uEE8Eρ",
+]
+hits = 1
+kind = "old-pipeline"
+cause = "Inter's static build interpolated each instance's kerning from the sparse master kerning; Inter's own variable font, cut at the same location, kerns these pairs as ours does (checked for all 36)"
+
+[[accept]]
+font = [
+    "Inter-Thin",
+    "Inter-ExtraLight",
+    "Inter-Light",
+    "Inter-Regular",
+    "Inter-Medium",
+    "Inter-SemiBold",
+    "Inter-Bold",
+    "Inter-ExtraBold",
+    "Inter-Black",
+    "Inter-ThinItalic",
+    "Inter-ExtraLightItalic",
+    "Inter-LightItalic",
+    "Inter-Italic",
+    "Inter-MediumItalic",
+    "Inter-SemiBoldItalic",
+    "Inter-BoldItalic",
+    "Inter-ExtraBoldItalic",
+    "Inter-BlackItalic",
+    "InterDisplay-Black",
+    "InterDisplay-BlackItalic",
+]
+ids = [
+    "kerning:~Ж",
+]
+hits = 1
+kind = "old-pipeline"
+cause = "Inter's static build interpolated each instance's kerning from the sparse master kerning; Inter's own variable font, cut at the same location, kerns these pairs as ours does (checked for all 36)"
+
+[[accept]]
+font = [
+    "Inter-Thin",
+    "Inter-ExtraLight",
+    "Inter-Light",
+    "Inter-Regular",
+    "Inter-ThinItalic",
+    "Inter-ExtraLightItalic",
+    "Inter-LightItalic",
+    "Inter-Italic",
+    "InterDisplay-Thin",
+    "InterDisplay-ExtraLight",
+    "InterDisplay-Light",
+    "InterDisplay-Regular",
+    "InterDisplay-ThinItalic",
+    "InterDisplay-ExtraLightItalic",
+    "InterDisplay-LightItalic",
+    "InterDisplay-Italic",
+]
+ids = [
+    "kerning:Ẏ…",
+    "kerning:Ỵ…",
+    "kerning:Ỷ…",
+    "kerning:Ỹ…",
+]
+hits = 4
+kind = "old-pipeline"
+cause = "Inter's static build interpolated each instance's kerning from the sparse master kerning; Inter's own variable font, cut at the same location, kerns these pairs as ours does (checked for all 36)"
+
+[[accept]]
+font = [
+    "Inter-Black",
+    "Inter-BlackItalic",
+    "InterDisplay-Black",
+    "InterDisplay-BlackItalic",
+]
+ids = [
+    "kerning:·Ж",
+    "kerning:Ţµ",
+    "kerning:Ţũ",
+    "kerning:Ţƶ",
+    "kerning:Ţɀ",
+    "kerning:Ţʐ",
+    "kerning:Ƚ¬",
+    "kerning:Ƚ·",
+    "kerning:Ж¬",
+    "kerning:Ṫƶ",
+    "kerning:Ṫɀ",
+    "kerning:Ṫʐ",
+    "kerning:Ṱƶ",
+    "kerning:Ṱɀ",
+    "kerning:Ṱʐ",
+]
+hits = 15
+kind = "old-pipeline"
+cause = "Inter's static build interpolated each instance's kerning from the sparse master kerning; Inter's own variable font, cut at the same location, kerns these pairs as ours does (checked for all 36)"
+
+[[accept]]
+font = [
+    "Inter-Black",
+    "Inter-BlackItalic",
+]
+ids = [
+    "kerning:[ȉ",
+    "kerning:Ţ·",
+    "kerning:Ţü",
+    "kerning:Ť·",
+]
+hits = 4
+kind = "old-pipeline"
+cause = "Inter's static build interpolated each instance's kerning from the sparse master kerning; Inter's own variable font, cut at the same location, kerns these pairs as ours does (checked for all 36)"
+
+[[accept]]
+font = [
+    "InterDisplay-Black",
+    "InterDisplay-BlackItalic",
+]
+ids = [
+    "kerning:îȋ",
+    "kerning:ĩì",
+    "kerning:ĩî",
+    "kerning:ĩǐ",
+    "kerning:īì",
+    "kerning:īî",
+    "kerning:īĵ",
+    "kerning:īƝ",
+    "kerning:īǐ",
+    "kerning:ĭì",
+    "kerning:ĭî",
+    "kerning:ĭǐ",
+    "kerning:ǐĩ",
+    "kerning:ǐȋ",
+    "kerning:ȉĩ",
+    "kerning:ȉȋ",
+    "kerning:ȋĵ",
+    "kerning:ȋƝ",
+    "kerning:ḯì",
+    "kerning:ḯî",
+    "kerning:ḯĵ",
+    "kerning:ḯƝ",
+    "kerning:ḯǐ",
+    "kerning:ỉĩ",
+    "kerning:ỉȋ",
+]
+hits = 25
+kind = "old-pipeline"
+cause = "Inter's static build interpolated each instance's kerning from the sparse master kerning; Inter's own variable font, cut at the same location, kerns these pairs as ours does (checked for all 36)"

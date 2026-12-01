@@ -21,6 +21,11 @@ website and templates are gone (SW-9); everything in the tree is used.
   in `features/` (masters only `include` it). Anchors, widths and GDEF
   categories are Inter's (glyphsLib 6.7.1); notes, mark colours,
   guidelines and background layers are kept for editing
+- `sources/Inter-*-Static.designspace`: the static fonts, 18 per
+  style: same axes, masters and lib as the variable designspace (a
+  test holds them equal), other instances, with their names, panose
+  and WWS names. Separate because `fontc` puts every instance into
+  `fvar`
 - `tools/swinter/`: the CLI; `tests/`: pytest
 - `accepted-differences.toml`: known differences from Inter's build,
   by exact id and hit count
@@ -41,13 +46,24 @@ Commands:
 
 ```sh
 uv sync                     # once
-uv run swinter build        # build/fonts/var/*.ttf, *.woff2, ~3 s
+uv run swinter build        # build/fonts/var/*.ttf, *.woff2, ~2.5 s
+uv run swinter build --static   # + build/fonts/static/*.ttf (36), ~6 s
+uv run swinter build Inter-Bold # one static font and its variable font
 uv run swinter diff FONT REFERENCE --accept accepted-differences.toml
-                            # ~7 s per font
+                            # ~7 s per variable font
+uv run swinter diff build/fonts/static REF/static-ttf \
+    --accept accepted-differences.toml   # folders: 36 fonts, ~35 s
 uv run swinter proof --before DIR   # build/proof/index.html, <1 s
-uv run pytest               # incl. source and mutation checks, ~23 s
+uv run pytest               # incl. source and mutation checks, ~30 s
 uv run ruff check
 ```
+
+Static fonts are cut from the variable fonts (`tools/swinter/static.py`):
+an edit to the sources reaches them through the variable font, so
+`swinter build` alone is the loop; `--static` when the statics matter.
+Two static fonts compare by shape: other points pass when the outlines
+are within `--shape-tolerance` (4 units); variable fonts compare by
+points.
 
 `swinter proof` writes the page a person judges a change on: before
 and after in the browser's own rendering, the differences of `swinter
@@ -94,8 +110,14 @@ Agents keep no memory between sessions. `.agents/` is the project's.
 - Linux first, FOSS only. The tools stay cross-platform: no step may
   need one OS, or proprietary software such as the Glyphs app or
   RoboFont.
-- A change to what the font renders or shapes ships with a preview the
-  maintainer can open and judge. No preview, not done.
+- A PR shows every visual change it makes: all of them, not a sample.
+  Visual is anything a reader could see: outlines, widths, kerning,
+  mark positions, substitutions, line metrics. The list is `swinter
+  diff` against the base; the PR body states it and the proof page
+  shows it. A PR meant to change nothing visual shows an empty list.
+- Nothing visual merges without the maintainer's explicit approval of
+  that list. An agent never approves a visual change, its own or
+  another agent's, and never accepts one by adding an accept rule.
 - Never use the trademarks of proprietary fonts: not in files, code,
   commits, branch names, PRs or comments. Name open fonts instead.
 - Reference fonts (Nimbus Sans, TeX Gyre Heros) are for looking and
