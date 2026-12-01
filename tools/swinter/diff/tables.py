@@ -364,14 +364,11 @@ def check_gdef(font: Font, ref: Font, gmap: GlyphMap,
 
     sf = mark_sets(gf, lambda g: names_r[gmap.f2r.get(font.gid_of[g], 0)])
     sr = mark_sets(gr, lambda g: g)
-    for s in (sf - sr):
-        _add(report, "GDEF", f"markset:{min(s)}",
-             f"mark glyph set of {len(s)} glyphs only in font",
-             glyphs=sorted(s))
-    for s in (sr - sf):
-        _add(report, "GDEF", f"markset:{min(s)}",
-             f"mark glyph set of {len(s)} glyphs only in reference",
-             glyphs=sorted(s))
+    for side, only in (("font", sf - sr), ("reference", sr - sf)):
+        for s in only:
+            _add(report, "GDEF", f"markset:{side}:{min(s)}",
+                 f"mark glyph set of {len(s)} glyphs only in {side}",
+                 glyphs=sorted(s), side=side)
 
     # Ligature carets: present or not, per glyph.
     def carets(table) -> set[str]:
