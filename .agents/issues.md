@@ -17,6 +17,11 @@ here (D-28):
    SW-19.
 4. Stage 2.
 
+Stage 0 leftovers, fitted in without moving that order: SW-6
+(hinted static TTFs, D-12), SW-60 (Thin zones), SW-61 and SW-62
+(background layers and models, worth having for hand edits in
+Fontra).
+
 Before the 1.0 release: SW-56, a version scheme.
 
 ## Stage 0: port and tools
@@ -42,13 +47,17 @@ static TTF and OTF for 9 weights x upright/italic x text/Display.
 - Not used: `fontc --instance` builds only instances on a master (Inter
   Thin in 0.25 s); for Inter Bold it stops, "fontc doesn't
   interpolate".
-- Left, waits for D-12: hinting, OTF (CFF), `Inter.ttc`, `Inter.otc`,
-  static WOFF2. Each is a step on the static TTFs; facts and timings
-  in D-12.
-- Left with hinting: USE_MY_METRICS. Inter's static TTFs set it on
+- To do, by D-12: hint the 36 static TTFs with `ttfautohint-py`,
+  Inter's options. Each output below is a step on the static TTFs;
+  facts and timings in D-12.
+- To do with hinting: USE_MY_METRICS. Inter's static TTFs set it on
   1,273 to 1,517 composites per font, ours on none; hinted with
   `ttfautohint`, FreeType gave the same advance in 742,134 of 742,140
   renders without it (D-12).
+- Open, not decided by D-12: `Inter.ttc`, static WOFF2.
+- Later (D-12): OTF (CFF) and `Inter.otc`, as one more output step.
+- Show hinted fonts in the modes a reader sees (grayscale,
+  subpixel), not 1-bit: D-12.
 - Components are flat (`flattenComponents` filter, depth 1), as Inter
   built them; keep it so for hinting.
 
@@ -177,7 +186,7 @@ Found while using them (#8). Add each when a task needs it:
 
 - `render`: measures ink only along horizontal and vertical cuts, so
   the true thickness of a diagonal or a curve is not a number yet;
-  kerning and background layers are not drawn; a reference glyph is
+  kerning is not drawn (background layers: SW-61); a reference glyph is
   found by character only (`--ref-char` for the rest), and only in a
   compiled font, not in another UFO; a label that finds no free room
   is left out (the JSON has every point); the legend is one line and
@@ -249,6 +258,36 @@ version.
   SW-10): URL, version and digest in the tools, the licence text
   saved beside each font, a name instead of a path (`--ref
   nimbus-sans`). Nothing enters the repo (D-19).
+
+### SW-60 Deepen the Thin alignment zones to 24 (task)
+
+D-22, step 1. `postscriptBlueValues` of Thin, Thin Italic, Display
+Thin and Display Thin Italic are 16 deep (`[-16, 0, 1118, 1134, 1490,
+1506]`, Display x-height 1056 to 1072); the other masters 24. Make the
+three zones of the four 24 deep, as the others: the metadata then
+describes the drawing. No outline moves. `fontc` ignores the values
+(D-22: every table identical but the `head` timestamp), and
+`ttfautohint` takes its zones from the outlines, so no font changes;
+`swinter render` and its `near-line` check do. Once it lands, snap
+to 24 in the Thin masters, never to 16.
+
+### SW-61 `swinter render` draws background layers (task)
+
+D-29. The 2,072 background layers are kept as editing aids, but no
+tool of ours shows them (moved here from SW-42). Draw the layer under
+the glyph, in its own colour, with `-m all` and `--focus` as for the
+outline; in the JSON, its contours and which glyph it matches (SW-62).
+
+### SW-62 Write down which glyph each glyph follows (task)
+
+D-29. About half the background layers are another glyph laid under
+as a model (`e` over `o`, `3` over `8`: 47% of 2,072, D-29). A frozen
+copy goes stale once its model is redrawn. Write the relations down
+as a text list (glyph follows glyph, per master where they differ),
+from the point-by-point match of D-29, so a tool can lay the current
+model under a glyph (in `swinter render`, beside SW-61's layer). The
+list is also the order of work for a redraw: the model first, then
+the glyphs that follow it.
 
 ### SW-57 Commit Inter's reference fonts through Git LFS (task)
 
@@ -511,8 +550,11 @@ units deep, the round shapes go further: in Thin 66 bottoms end 4
 below the baseline zone and 42 end 8 below it, 70 tops end 4 above
 the cap zone; Display Thin 52, 15 and 51. In Regular and Black the
 zones (24 deep) hold the commonest depths, -20 (72 and 82 points) and
--24 (27 and 11); 8 and 18 bottoms end 8 below them. Whether the zones
-or the outlines move is D-22. `near-line` also catches shapes that
+-24 (27 and 11); 8 and 18 bottoms end 8 below them. D-22 decided it
+in two steps: the Thin zones go to 24 (SW-60, no outline moves);
+then, here, the overshoot of round shapes is made consistent within
+each master (Thin has bottoms at -16, -20 and -24), a visual change
+with its own approval. `near-line` also catches shapes that
 pass a line by accident (a mark 3 above the cap zone): look before
 fixing.
 
