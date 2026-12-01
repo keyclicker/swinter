@@ -10,6 +10,46 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
+### D-20 Require CI before merging into `master`
+
+Needed before: merging the port.
+
+CI (`.github/workflows/ci.yml`, #5) runs `Check` on three OSes and
+`Proof` on every PR, but nothing stops a merge while it is red: the
+repo has no branch protection or ruleset.
+
+Options:
+
+1. A ruleset on `master`: the three `Check` jobs required, `Proof`
+   not (it only reports). Stacked PRs into `agents/*` stay free.
+2. Nothing; the maintainer looks at the checks by hand.
+
+Recommended: 1, once the stack of #1 to #5 is merged (the rule would
+block merges while `master` has no CI).
+
+### D-21 How a PR shows its proof page
+
+Needed before: Stage 1 (design PRs).
+
+CI uploads the page as the `proof` artifact: a zip to download and
+unpack, linked from the job summary. Opening it in one click needs a
+host, and every host needs a write permission CI has not got
+(`contents: read` only).
+
+Options:
+
+1. Keep the artifact. No permission; two clicks and an unzip.
+2. GitHub Pages, one folder per PR (`pages: write`, `id-token: write`
+   in a separate workflow on `workflow_run`, so PR code never runs
+   with write access). Pages has one site per repo: deploys of
+   parallel PRs replace each other unless a branch holds all of them
+   (`contents: write`).
+3. A PR comment with the verdict and the artifact link
+   (`pull-requests: write`, again via `workflow_run`).
+
+Recommended: 1 now, 3 when design PRs start; 2 only if unzipping
+proves a real cost.
+
 ### D-12 Hinting for static fonts (was SW-7)
 
 Needed before: SW-6.

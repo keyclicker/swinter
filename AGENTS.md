@@ -13,7 +13,8 @@ Not a fork to send back: nothing here is meant to be PR'd to
 Ported to the stack in `.agents/general-plan.md`; the design is still
 Inter `353b61b9f` (family name `Inter Variable`). The port waits for
 the maintainer's look at its preview (`swinter proof`). Stage 0
-continues: static fonts (SW-6), CI (SW-8).
+continues: static fonts (SW-6), safety net (SW-10). Inter's old build,
+website and templates are gone (SW-9); everything in the tree is used.
 
 - `sources/`: UFO 3 masters (`Inter-*.ufo`, 6 per style),
   `Inter-Roman.designspace`, `Inter-Italic.designspace`, feature code
@@ -23,9 +24,18 @@ continues: static fonts (SW-6), CI (SW-8).
 - `tools/swinter/`: the CLI; `tests/`: pytest
 - `accepted-differences.toml`: known differences from Inter's build,
   by exact id and hit count
+- `accepted-base-differences.toml`: differences every PR has against
+  its base build (the git commit in the names, a dead lookup)
+- `.github/workflows/ci.yml`: on every PR and on `master`. `Check`:
+  ruff, pytest, build on Linux, macOS, Windows; the Linux fonts as the
+  `fonts` artifact. `Proof` (PRs): diff and proof page against the
+  base branch's build, the `proof` artifact, counts in the job
+  summary. It reports and never fails on differences; it passes with a
+  notice when the base has no uv project (today `master`)
+- `notes/inter/`: what Inter knew and the build does not read: stems,
+  scaler values for sups and small caps, sample texts, install notes.
+  See its README
 - `scripts/glyphs_to_ufo.py`: the one-off conversion, kept for record
-- `Makefile`, `misc/tools/`, `docs/`: Inter's old build and website;
-  they no longer work without the Glyphs sources. SW-9 removes them.
 
 Commands:
 

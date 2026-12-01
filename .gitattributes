@@ -1,9 +1,4 @@
-# Use CRLF for line endings in the Windows install "readme" file
-misc/dist/install-win.txt text eol=crlf
-misc/dist/about[[:space:]]hinted[[:space:]]fonts.txt text eol=crlf
-
-# Exclude some stuff from diffs and stats
-# note: docs/* and examples/* are considered "linguist-documentation" by default
-misc/ttf2woff/* linguist-vendored
-misc/UnicodeData.txt linguist-generated
-Pipfile.lock linguist-generated
+# Check out text with LF on every OS. A CRLF checkout on Windows would
+# break the byte-exact ufoLib2 round trip of `sources/` and would put
+# the OS into what the build reads.
+* text=auto eol=lf

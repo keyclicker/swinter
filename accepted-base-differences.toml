@@ -1,0 +1,17 @@
+# Differences every pull request has against its base branch, read by
+# the CI proof job: `swinter diff PR_FONT BASE_FONT --accept
+# accepted-base-differences.toml`. Same format as
+# `accepted-differences.toml`. A rule that stops matching shows up as
+# open in the job summary: fix the rule in the same PR.
+
+[[accept]]
+ids = ["name:3/1/0x409/3", "name:3/1/0x409/5"]
+hits = 2
+kind = "build-time"
+cause = "name ids 3 and 5 carry the git commit, which differs by definition"
+
+[[accept]]
+ids = ["coverage:font:GSUB:2", "coverage:reference:GSUB:2"]
+hits = 2
+kind = "source"
+cause = "lookup sub_tt2 ('used by ss05') in Inter's feature code: no feature or rule uses it, so no text can reach it"

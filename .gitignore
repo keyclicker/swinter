@@ -1,31 +1,17 @@
-*.pyc
-*.pyo
-*.so
-*.ttx
-*.o
-*.d
-*.core
-*.obj
-*.exe
-*.diff
-_*.ignore
-*~
-*.sublime*
-**/*.glyphspackage/UIState.plist
-**/*(Autosaved).glyphs
-.DS_Store
-nohup.out
-.vscode/
-
-build
-/_*
-/githash.txt
-
-/src/FontInspector.html
-/src/svg
+# Build output: fonts, diff reports, proof pages. Never commit it.
+/build/
 
 # Python tooling (uv, pytest, ruff)
 .venv/
 __pycache__/
+*.py[co]
 .pytest_cache/
 .ruff_cache/
+
+# Editors and OS
+.vscode/
+.idea/
+*~
+*.swp
+.DS_Store
+Thumbs.db

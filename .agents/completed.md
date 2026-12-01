@@ -2,6 +2,57 @@
 
 Finished issues, newest first. Moved here from `issues.md`.
 
+## SW-9 Strip the repo
+
+Done 2026-11-30, #5.
+
+Removed 230 files, 10.4 MB: `docs/` (85, Inter's website), `misc/`
+(134: the old build scripts, `fontbuildlib`, vendored `ttf2woff`,
+Glyphs and RoboFont scripts, docker and vm files, Unicode 12.1 data),
+`.github/` (5: Inter's workflows, funding, issue templates),
+`Makefile`, `Pipfile`, `Pipfile.lock`, `src/googlefonts-fixes.yaml`,
+`CONTRIBUTING.md` (the Glyphs workflow), `CODE_OF_CONDUCT.md` (Inter's
+contact).
+
+Kept in `notes/inter/` (15 files, 143 KB, moved with history), as
+nothing in the new build reads them but later stages need them: stem
+widths, scaler values for sups, dnom and small caps, the fraction
+table (Stages 3, 4); Inter's lab sample texts, feature samples and
+language list (SW-12, D-15); end-user install notes and `inter.css`
+(SW-26). Dropped as derivable or dead: the Unicode data (Python has
+it), a word list of unclear licence, an old `e` drawing at 2816 UPM.
+
+New `README.md`. `.gitattributes`: LF checkouts on every OS (the UFO
+round trip is byte-exact). `.gitignore` cut to `/build/`, Python and
+editor files. New `.editorconfig`, hands off `sources/`.
+
+## SW-8 CI
+
+Done 2026-11-30, #5.
+
+`.github/workflows/ci.yml`, on every PR and on pushes to `master`;
+`contents: read`, no secrets, superseded runs cancelled, 20 min
+timeouts, uv cache on `uv.lock`.
+
+- `Check` on Linux, macOS, Windows: `uv sync --locked`, ruff, pytest,
+  `swinter build`. First run green on all three, no platform fix
+  needed. Wall time: Linux 1m00s, macOS 2m07s, Windows 2m30s; pytest
+  is most of it (43 s, 94 s, 111 s; 23 s on the build machine). The
+  Linux build is the `fonts` artifact (1.7 MB).
+- `Proof` (PRs, Linux, 1m00s): builds the merge commit and the base
+  branch, `swinter diff` per font (14 s each) with
+  `accepted-base-differences.toml` (the git commit in name ids 3 and
+  5, the dead lookup `sub_tt2`), `swinter proof`, the `proof` artifact
+  (page + diff JSON, 2.0 MB), counts in the job summary. On #5: 4
+  differences per font, 0 open.
+- `Proof` fails only when the tooling breaks (PR build, diff exit 2,
+  proof). Open differences are a warning annotation and a list in the
+  summary: a design PR changes glyphs on purpose, a person judges. A
+  base without `pyproject.toml` + `uv.lock` (today `master`) or with a
+  failing build gives a notice and a pass.
+- Not in CI: Inter's reference fonts (D-16), `fontspector` (SW-10).
+  Open: D-20 (required checks), D-21 (the page as a link).
+
 ## SW-5 Match report and preview for the port
 
 Done 2026-11-30: the report in #2 and #3, the preview in #4.

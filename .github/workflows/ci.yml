@@ -1,0 +1,151 @@
+# Check: lint, tests and a build on Linux, macOS and Windows, the proof
+# that the toolchain is cross-platform. Proof: on pull requests, compare
+# the PR's fonts with the base branch's and write the verdict.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Fail when uv.lock is out of date instead of rewriting it.
+  UV_LOCKED: "1"
+
+jobs:
+  check:
+    name: Check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.0  # no major tag upstream
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - run: uv sync --locked
+      - run: uv run ruff check
+      - run: uv run pytest
+      - run: uv run swinter build
+
+      - name: Upload fonts
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v7
+        with:
+          name: fonts
+          path: build/fonts/
+          if-no-files-found: error
+          retention-days: 30
+
+  proof:
+    name: Proof
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_REF: ${{ github.base_ref }}
+
+    steps:
+      # The PR side is the merge commit, so the comparison shows exactly
+      # what merging would change.
+      - uses: actions/checkout@v7
+        with:
+          path: pr
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.base_ref }}
+          path: base
+
+      - uses: astral-sh/setup-uv@v10.4.0  # no major tag upstream
+        with:
+          enable-cache: true
+          cache-dependency-glob: "*/uv.lock"
+
+      - name: Build the PR
+        working-directory: pr
+        run: |
+          uv sync --locked
+          uv run swinter build
+
+      # A base from before the port (no pyproject.toml) or with a broken
+      # build is not this PR's fault: report it, do not fail.
+      - name: Build the base
+        id: base
+        working-directory: base
+        run: |
+          if [ ! -f pyproject.toml ] || [ ! -f uv.lock ]; then
+            echo "skip=\`$BASE_REF\` has no uv project, it cannot" \
+              "be built with the new toolchain" >> "$GITHUB_OUTPUT"
+          elif ! { uv sync --locked && uv run swinter build; }; then
+            echo "skip=\`swinter build\` failed on \`$BASE_REF\`" \
+              >> "$GITHUB_OUTPUT"
+          fi
+
+      # Exit code 1 means open differences: a report, not a failure.
+      # Anything else (2: bad input, a crash) breaks the job.
+      - name: Diff
+        if: steps.base.outputs.skip == ''
+        working-directory: pr
+        run: |
+          for font in build/fonts/var/*.ttf; do
+            before="../base/build/fonts/var/$(basename "$font")"
+            if [ ! -f "$before" ]; then
+              echo "::notice::$(basename "$font") is new in this PR"
+              continue
+            fi
+            status=0
+            uv run swinter diff "$font" "$before" \
+              --accept accepted-base-differences.toml || status=$?
+            if [ "$status" -gt 1 ]; then exit "$status"; fi
+          done
+
+      - name: Proof page
+        if: steps.base.outputs.skip == ''
+        working-directory: pr
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          uv run swinter proof --before ../base/build/fonts/var \
+            --title "#$PR against $BASE_REF" \
+            --before-label "$BASE_REF $(git -C ../base rev-parse --short HEAD)" \
+            --after-label "#$PR ${HEAD_SHA::8}"
+
+      - name: Upload the proof page
+        id: upload
+        if: steps.base.outputs.skip == ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: proof
+          path: |
+            pr/build/proof/
+            pr/build/diff/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Verdict
+        working-directory: pr
+        env:
+          SKIP: ${{ steps.base.outputs.skip }}
+          ARTIFACT: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          shopt -s nullglob
+          uv run python .github/scripts/proof_summary.py \
+            --summary "$GITHUB_STEP_SUMMARY" --base "$BASE_REF" \
+            --artifact "$ARTIFACT" --skip "$SKIP" build/diff/*.json

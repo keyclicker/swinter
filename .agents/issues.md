@@ -32,27 +32,20 @@ static TTF and OTF for 9 weights x upright/italic x text/Display.
 - Components are flat (`flattenComponents` filter, depth 1), as Inter
   built them; keep it so for hinting.
 
-### SW-8 CI (task)
-
-GitHub Actions on every PR: build, tests, lint, and the fonts plus the
-proof page as artifacts. Inter's workflows (`build-fonts.yml`,
-`pages.yml`) go.
-
-### SW-9 Strip the repo (task)
-
-After the port. Remove `docs/` (Inter's website), the Pages workflow,
-`FUNDING.yml`, `misc/glyphs-scripts`, `misc/rf-scripts`, docker and vm
-files, the Google Fonts and dist targets, and every script the new
-build does not use. New `README.md`; rewrite `AGENTS.md` "State".
-
 ### SW-10 Safety net (task)
 
 - Shaping tests: text in, expected glyphs and positions out.
 - `fontspector` lint with a baseline that may only go down. On the raw
   `fontc` build of Roman: 83 pass, 7 fail, 11 warn, 25 skip. Not
   triaged.
-- Merge gate: `swinter diff` against `master`. The changed glyphs must
-  match what the PR claims. Needs SW-28.
+- Merge gate: `swinter diff` against the base branch. CI runs it on
+  every PR since #5 (job `Proof`) and writes the counts into the job
+  summary, but only reports: open differences pass. Left: the PR must
+  say which glyphs it means to change, and a check that the open
+  differences match that claim; then the gate may fail.
+- Comparison with Inter's own build (`accepted-differences.toml`) is
+  not in CI: it needs the reference fonts, D-16.
+- Lint (`fontspector`) is not in CI yet.
 - Done in #3, `tests/test_sources.py`: master compatibility,
   agreement of family values across masters, dense kerning, ufoLib2
   round trip.
@@ -112,6 +105,12 @@ against the glyph set, e.g. every `X.tf` with an `X` has
 generator is a later option; not needed while the glyph set is
 Inter's.
 
+### SW-40 Stale ruff exclude in `pyproject.toml` (task)
+
+`[tool.ruff] extend-exclude = ["docs", "misc"]` names folders SW-9
+removed (#5). Harmless; drop it, with its comment, at the next change
+of `pyproject.toml`.
+
 ### SW-11 Agent tools (task)
 
 - `render`: one glyph from source, with nodes, metrics and a reference
@@ -134,7 +133,13 @@ the PR by CI.
   differs at; English and Ukrainian text, 13 sizes, the character set
   with changed glyphs marked. Checked in Chromium 157 and Firefox
   161, light and dark, 1280 and 390 px wide.
-- Left: generation per PR in CI (SW-8), against `master`'s build.
+- Done (#5): CI builds the page for every PR against the base
+  branch's build and uploads it as the `proof` artifact, with the diff
+  JSON; the job summary links it. A base without the uv project (today
+  `master`) is skipped with a notice.
+- Left: the page as a link on the PR itself (an artifact is a zip to
+  download); GitHub Pages or a PR comment needs write permissions,
+  D-21.
 - Left: overlays of the reference fonts (Nimbus Sans, TeX Gyre Heros)
   for Stage 4; a third font set would do.
 - Left: glyphs without a code point appear only when their outline
