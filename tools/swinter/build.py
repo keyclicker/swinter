@@ -195,16 +195,25 @@ def read_version(root: Path) -> tuple[int, int]:
 
 
 def git_commit(root: Path) -> str:
-    """Return the short commit hash, or ``src`` outside a git checkout."""
+    """Return the short commit hash, or ``src`` outside a git checkout.
+
+    A tree with uncommitted or untracked files gets ``-dirty``, e.g.
+    ``1a2b3c4-dirty``: the font was not built from that commit alone.
+    """
+
+    def git(*args: str) -> str:
+        proc = subprocess.run(["git", "-C", str(root), *args],
+                              capture_output=True, text=True, check=True)
+        return proc.stdout.strip()
 
     try:
-        proc = subprocess.run(
-            ["git", "-C", str(root), "rev-parse", "--short", "HEAD"],
-            capture_output=True, text=True, check=True,
-        )
+        commit = git("rev-parse", "--short", "HEAD")
+        dirty = git("status", "--porcelain") != ""
     except (OSError, subprocess.CalledProcessError):
         return "src"
-    return proc.stdout.strip() or "src"
+    if not commit:
+        return "src"
+    return f"{commit}-dirty" if dirty else commit
 
 
 def version_string(version: tuple[int, int]) -> str:

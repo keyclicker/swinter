@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import subprocess
+
 from fontTools.ttLib import TTFont
 
 from swinter.build import read_version, stamp_version, version_string
@@ -28,6 +30,25 @@ def test_stamp_version_writes_head_and_names(make_font):
     assert name.getDebugName(5) == "Version 4.002;git-abc1234"
     vendor = font["OS/2"].achVendID.strip()
     assert name.getDebugName(3) == f"4.002;git-abc1234;{vendor};Test-Regular"
+
+
+def test_git_commit_marks_a_dirty_tree(tmp_path):
+    from swinter.build import git_commit
+
+    def git(*args):
+        subprocess.run(["git", "-C", str(tmp_path), *args], check=True,
+                       capture_output=True)
+
+    assert git_commit(tmp_path) == "src"
+    git("init", "-q")
+    (tmp_path / "a.txt").write_text("a")
+    git("add", "a.txt")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "a")
+    clean = git_commit(tmp_path)
+    assert len(clean) >= 7 and "-" not in clean
+
+    (tmp_path / "b.txt").write_text("b")
+    assert git_commit(tmp_path) == f"{clean}-dirty"
 
 
 def test_stamp_version_without_git(make_font):
