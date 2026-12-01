@@ -487,23 +487,50 @@ def test_every_variation_region_is_sampled(make_font, tmp_path):
                                                              50.0)
 
 
-def test_feature_variation_bounds_are_sampled(make_font, tmp_path):
+def test_a_gap_between_feature_variations_is_found(make_font, tmp_path):
     from fontTools.varLib.featureVars import addFeatureVariations
 
-    def swap(upto: float):
-        return lambda font: addFeatureVariations(
-            font, [([{"wght": (0.4, upto)}], {"a": "a.ss01"})])
+    def swap(*ranges: tuple[float, float]):
+        return lambda font: addFeatureVariations(font, [
+            ([{"wght": r}], {"a": "a.ss01"}) for r in ranges])
 
-    # Both swap `a` from `wght` 520; one stops at 550, one at 580.
+    # One swaps `a` for `wght` 460..550; the other leaves 490..505 out.
     base = make_font("base")
-    short = _edited(base, tmp_path / "short.ttf", swap(0.5))
-    long = _edited(base, tmp_path / "long.ttf", swap(0.6))
+    whole = _edited(base, tmp_path / "whole.ttf", swap((0.2, 0.5)))
+    gap = _edited(base, tmp_path / "gap.ttf", swap((0.2, 0.3),
+                                                   (0.35, 0.5)))
 
-    report = run_diff(short, long)
+    report = run_diff(gap, whole)
 
+    # No bound of either font lies inside the gap: only the steps next
+    # to 490 and 505 do.
     (shaping,) = [d for d in report.differences if d.id == "shaping:a"]
-    # HarfBuzz rounds 580 past the stored bound, 0.59998.
-    assert [loc["location"] for loc in shaping.locations] == ["wght=579.99"]
+    where = [float(loc["location"].removeprefix("wght="))
+             for loc in shaping.locations]
+    assert len(where) == 2
+    assert all(490 < w < 505 for w in where)
+
+
+def test_what_locations_cannot_sample_is_named(make_font):
+    from fontTools.ttLib import newTable
+    from fontTools.varLib.featureVars import addFeatureVariations
+
+    from swinter.diff.font import Font
+    from swinter.diff.locations import unsupported
+
+    font = Font(make_font("base"))
+    font.tt["avar"] = newTable("avar")
+    font.tt["avar"].majorVersion, font.tt["avar"].segments = 2, {}
+    addFeatureVariations(font.tt, [([{"wght": (0.2, 0.5)}],
+                                    {"a": "a.ss01"})])
+    record = font.tt["GSUB"].table.FeatureVariations.FeatureVariationRecord
+    record[0].ConditionSet.ConditionTable[0].Format = 3
+
+    assert unsupported(font) == [
+        "avar version 2: its mappings are not read",
+        "GSUB FeatureVariations condition format 3: its bounds are not "
+        "sampled",
+    ]
 
 
 def test_variation_sequence_target_is_compared(make_font, tmp_path):
@@ -536,6 +563,7 @@ def test_variation_sequence_target_is_compared(make_font, tmp_path):
     (lambda f: f["maxp"].__setattr__("maxStackElements", 64),
      "hinting:maxp.maxStackElements"),
     (lambda f: f.__setitem__("TEST", _raw_table("TEST")), "table:TEST"),
+    (lambda f: _round_xy(f, (True, False)), "glyf:round_xy_to_grid"),
 ])
 def test_what_steers_rasterizing_is_compared(make_font, tmp_path, edit,
                                              expected):
@@ -543,6 +571,17 @@ def test_what_steers_rasterizing_is_compared(make_font, tmp_path, edit,
     report = run_diff(_edited(base, tmp_path / "e.ttf", edit), base)
 
     assert [d.id for d in report.differences] == [expected]
+
+
+def _round_xy(font, on: tuple[bool, ...]) -> None:
+    """Set ROUND_XY_TO_GRID on the components of `aacute` as ``on``."""
+
+    from fontTools.ttLib.tables._g_l_y_f import ROUND_XY_TO_GRID
+
+    for component, flag in zip(font["glyf"]["aacute"].components, on,
+                               strict=True):
+        component.flags &= ~ROUND_XY_TO_GRID
+        component.flags |= ROUND_XY_TO_GRID if flag else 0
 
 
 def _program_table(tag: str):

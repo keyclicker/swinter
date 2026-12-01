@@ -42,9 +42,10 @@ uv run swinter proof --before OLD/var   # build/proof/index.html
 outlines, hinting, tables), exactly: a point moved by one unit is a
 difference. `--other-compiler` is only for Inter's own build; a
 report made with it says so, and `swinter proof` refuses it.
-`swinter proof` writes a page to judge the change by eye, for the
-variable fonts. Until the first release CI runs only when started by
-hand, so run them yourself.
+`swinter proof` writes a page to judge the change by eye: it draws
+the variable fonts and counts the static reports, which it requires.
+Until the first release CI runs only when started by hand, so run
+them yourself.
 
 To look at the design itself, as pictures and as numbers:
 

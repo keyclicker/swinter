@@ -18,7 +18,7 @@ import argparse
 import json
 from pathlib import Path
 
-from swinter.diff.report import describe_tolerances
+from swinter.diff.report import not_a_list
 
 EXAMPLES = 5
 """Open differences listed per check; the proof page has the rest."""
@@ -46,9 +46,11 @@ def main() -> int:
     else:
         reports = [json.loads(r.read_text(encoding="utf-8"))
                    for r in args.reports]
-        loose = [r for r in reports if not r.get("exact")]
-        if loose:
-            lines += refused(loose)
+        problems = {Path(r["font"]["path"]).name: not_a_list(r)
+                    for r in reports}
+        problems = {k: v for k, v in problems.items() if v}
+        if problems:
+            lines += refused(problems)
             code = 2
         else:
             lines += verdict(reports, args.artifact)
@@ -58,15 +60,15 @@ def main() -> int:
     return code
 
 
-def refused(reports: list[dict]) -> list[str]:
-    """Return the Markdown lines for reports that are not exact."""
+def refused(problems: dict[str, str]) -> list[str]:
+    """Return the Markdown lines for reports that are no list."""
 
-    names = ", ".join(f"`{Path(r['font']['path']).name}`" for r in reports)
-    print(f"::error title=Proof::{len(reports)} reports made with "
-          "tolerances; run `swinter diff` without them")
-    return [f"**Refused**: {names} compared "
-            f"{describe_tolerances(reports[0].get('tolerances', {}))}. "
-            "Run `swinter diff` without tolerances.", ""]
+    print(f"::error title=Proof::{len(problems)} reports are no list of "
+          "visual changes; see the job summary")
+    lines = ["**Refused**: these reports are no list of visual changes.",
+             ""]
+    lines += [f"- `{name}`: {why}" for name, why in problems.items()]
+    return [*lines, ""]
 
 
 def verdict(reports: list[dict], artifact: str) -> list[str]:

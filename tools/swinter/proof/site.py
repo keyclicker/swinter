@@ -60,6 +60,8 @@ class Proof:
         after: The "after" fonts by style.
         reports: ``swinter diff`` JSON by style, for styles that have
             one.
+        static: The static fonts' reports, reduced to `static_row`;
+            None when they were not compared, which the page says.
         title: The page title.
         labels: Names of the two sides, ``{"before": ..., "after": ...}``;
             a missing side is named after its font's version.
@@ -70,6 +72,7 @@ class Proof:
     before: dict[str, FontFile]
     after: dict[str, FontFile]
     reports: dict[str, dict[str, Any]] = field(default_factory=dict)
+    static: list[dict[str, Any]] | None = None
     title: str = ""
     labels: dict[str, str] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
@@ -146,6 +149,7 @@ def page_data(proof: Proof) -> dict[str, Any]:
                                 ("after", proof.after))
         },
         "styles": styles,
+        "static": proof.static,
         "names": names,
         "texts": {
             "hero": texts.HERO,
@@ -156,6 +160,19 @@ def page_data(proof: Proof) -> dict[str, Any]:
             "lines": texts.LINES,
         },
     }
+
+
+def static_row(report: dict[str, Any], path: Path) -> dict[str, Any]:
+    """Reduce a static font's report to what the page lists of it.
+
+    The page draws no static glyph (SW-73): it says how many
+    differences each report holds and where they are listed.
+    """
+
+    total, open_ = report["summary"]["differences"], report["summary"][
+        "open"]
+    return {"font": Path(report["font"]["path"]).name, "report": str(path),
+            "differences": total, "open": open_, "accepted": total - open_}
 
 
 # ---------------------------------------------------------------------------

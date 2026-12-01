@@ -13,7 +13,7 @@ from .corpus import Corpus, build_corpus
 from .font import Font
 from .glyphmap import GlyphMap, build_glyph_map
 from .layout import Layout
-from .locations import compare_locations
+from .locations import compare_locations, unsupported
 from .outlines import (
     SHAPE_GRID_UNITS,
     compare_outlines,
@@ -133,6 +133,14 @@ def run_diff(font_path: Path, ref_path: Path,
         corpus = build_corpus(font, ref, layouts)
         _check_lookup_coverage(layouts, corpus, report)
         locations = compare_locations(font, ref)
+        for side, f in (("font", font), ("reference", ref)):
+            for what in unsupported(f):
+                report.add(Difference(
+                    check="locations", id=f"locations:{side}:{what}",
+                    message=f"{side}: {what}; the diff may miss changes "
+                            "between the sampled locations",
+                    detail={"side": side, "unsupported": what},
+                ))
         report.locations = [loc.to_json() for loc in locations]
 
     # -- Glyph map, from shaping at the default location ---------------------

@@ -509,15 +509,21 @@ def check_glyf(font: Font, ref: Font, gmap: GlyphMap,
 
     ff, fr = _glyph_flags(font), _glyph_flags(ref)
     for flag in GLYPH_FLAGS:
-        uf = {n for n, flags in ff.items() if flag in flags}
-        ur = {n for n, flags in fr.items() if flag in flags}
-        only_f = sorted(nr for nf, nr in pairs if nf in uf and nr not in ur)
-        only_r = sorted(nr for nf, nr in pairs if nf not in uf and nr in ur)
-        if only_f or only_r:
+        # Per glyph: which of its components (or itself) carry the flag.
+        wf = {n: tuple(flag in part for part in p) for n, p in ff.items()}
+        wr = {n: tuple(flag in part for part in p) for n, p in fr.items()}
+        uf = {n for n, on in wf.items() if any(on)}
+        ur = {n for n, on in wr.items() if any(on)}
+        differ = sorted(nr for nf, nr in pairs if wf[nf] != wr[nr])
+        if differ:
             _add(report, "glyf", flag.lower(),
-                 f"{flag} on {len(uf)} glyphs, reference {len(ur)}",
-                 font=len(uf), reference=len(ur),
-                 only_in_font=only_f, only_in_reference=only_r)
+                 f"{flag} differs on {len(differ)} glyphs; on {len(uf)}, "
+                 f"reference {len(ur)}",
+                 font=len(uf), reference=len(ur), glyphs=differ,
+                 only_in_font=sorted(nr for nf, nr in pairs
+                                     if nf in uf and nr not in ur),
+                 only_in_reference=sorted(nr for nf, nr in pairs
+                                          if nf not in uf and nr in ur))
     report.cover("glyf", len(pairs), "glyphs",
                  max_component_depth={"font": max(df.values(), default=0),
                                       "reference": max(dr.values(),
@@ -561,26 +567,28 @@ their offsets. The other flags only encode the points.
 """
 
 
-def _glyph_flags(font: Font) -> dict[str, set[str]]:
-    """Glyph name -> the `GLYPH_FLAGS` set on it or any component."""
+def _glyph_flags(font: Font) -> dict[str, tuple[set[str], ...]]:
+    """Glyph name -> the `GLYPH_FLAGS` of each component, in order.
+
+    A simple glyph is one part, with OVERLAP_SIMPLE or nothing; an empty
+    glyph has no part.
+    """
 
     glyf = font.tt["glyf"]
     out = {}
     for name in font.glyph_order:
         glyph = glyf[name]
         if glyph.isComposite():
-            bits = 0
-            for c in glyph.components:
-                bits |= c.flags
-            flags = {f for f, bit in GLYPH_FLAGS.items()
-                     if f != "OVERLAP_SIMPLE" and bits & bit}
+            out[name] = tuple(
+                {f for f, bit in GLYPH_FLAGS.items()
+                 if f != "OVERLAP_SIMPLE" and c.flags & bit}
+                for c in glyph.components)
         elif glyph.numberOfContours > 0:
             # The overlap bit is defined on the first point only.
             simple = glyph.flags[0] & flagOverlapSimple
-            flags = {"OVERLAP_SIMPLE"} if simple else set()
+            out[name] = ({"OVERLAP_SIMPLE"} if simple else set(),)
         else:
-            flags = set()
-        out[name] = flags
+            out[name] = ()
     return out
 
 

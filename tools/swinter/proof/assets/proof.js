@@ -418,20 +418,54 @@ function heading(number, title, note) {
 
 // The verdict in three short sentences: how many, are they explained,
 // how many to look at. Each is `[text, tone]`.
-function headline(styles) {
+function headline(styles, statics) {
+  // The static fonts are listed, not drawn (SW-73), but they count:
+  // "no differences" means none in either.
+  const staticLine = staticHeadline(statics);
   if (!styles.length) {
-    return [["No diff data.", ""], ["Compare by eye.", ""]];
+    return [["No diff data.", ""], ["Compare by eye.", ""], staticLine];
   }
   const sum = (key) => styles.reduce((n, s) => n + s.diff[key], 0);
   const [total, open, check] = [sum("total"), sum("open"), sum("check")];
-  if (!total) return [["No differences found.", "good"]];
+  const staticTotal = (statics || []).reduce(
+    (n, r) => n + r.differences, 0);
+  if (!total && statics && !staticTotal) {
+    return [["No differences found.", "good"]];
+  }
 
   const counts = styles.map((s) => `${fmt(s.diff.total)} in ${s.name}`);
   return [
-    [`${plural(total, "difference")}: ${counts.join(", ")}.`, ""],
-    open ? [`${fmt(open)} unexplained.`, "bad"] : ["All explained.", "good"],
+    [`${plural(total, "difference")} in the variable fonts: `
+      + `${counts.join(", ")}.`, ""],
+    total > 0 && (open ? [`${fmt(open)} unexplained.`, "bad"]
+      : ["All explained.", "good"]),
     check > 0 && [`${fmt(check)} to check by eye.`, "signal"],
+    staticLine,
   ].filter(Boolean);
+}
+
+// One sentence on the static fonts: not compared, or how many of
+// their differences are open and where they are listed.
+function staticHeadline(statics) {
+  if (!statics) return ["Static fonts not compared.", "bad"];
+  const changed = statics.filter((r) => r.open);
+  if (!changed.length) {
+    return [`Static fonts: none unexplained in ${statics.length}.`, "good"];
+  }
+  const open = changed.reduce((n, r) => n + r.open, 0);
+  return [`Static fonts: ${fmt(open)} unexplained in `
+    + `${plural(changed.length, "font")}, listed in their reports, `
+    + "not drawn here.", "bad"];
+}
+
+// The static fonts with open differences, one each, with the report.
+function staticList(statics) {
+  const changed = (statics || []).filter((r) => r.open);
+  if (!changed.length) return null;
+  const folder = changed[0].report.replace(/[^/\\]*$/, "");
+  return h("p", { class: "same" }, h("b", null, "Static fonts: "),
+    changed.map((r) => `${r.font} ${fmt(r.open)} open`).join(", "),
+    `. Reports in ${folder}.`);
 }
 
 function renderVerdict() {
@@ -453,7 +487,7 @@ function renderVerdict() {
 
   fill(document.getElementById("verdict"),
     h("p", { class: "eyebrow" }, `${D.title} · ${D.generated}`),
-    h("h1", null, headline(styles).map(([text, tone]) => h(
+    h("h1", null, headline(styles, D.static).map(([text, tone]) => h(
       "span", { class: tone || null }, text, " "))),
     h("p", { class: "compared" },
       h("span", { class: "tag before" }, "before"), D.sides.before.label,
@@ -462,8 +496,10 @@ function renderVerdict() {
       h("span", { class: "fam" },
         `${one.after.family} · ${D.styles.map((s) => s.name).join(", ")}`)),
     same.length > 0 && h("p", { class: "same" },
-      h("b", null, "Identical: "), same.join(", "), "."),
+      h("b", null, "Identical in the variable fonts: "), same.join(", "),
+      "."),
     alerts,
+    staticList(D.static),
     styles.length > 0 && matchTable(styles),
     styles.length > 0 && h("p", { class: "fine" },
       h("b", null, "Mode: "), `${styles[0].diff.mode}. `,

@@ -31,6 +31,30 @@ def describe_tolerances(tolerances: dict[str, float]) -> str:
             "visual changes")
 
 
+def is_exact(tolerances: dict[str, float]) -> bool:
+    """True when no tolerance can have hidden a difference."""
+
+    return not any(tolerances.get(k) for k in TOLERANCE_KEYS)
+
+
+def not_a_list(report: dict[str, Any]) -> str | None:
+    """Why a report's JSON is no list of visual changes; None if it is.
+
+    Read from the tolerances it records, never from its ``exact``
+    field: a list is what an exact diff found.
+    """
+
+    tolerances = report.get("tolerances")
+    if not isinstance(tolerances, dict) or not {
+            "coordinate_units", "position_units"} <= tolerances.keys():
+        return ("it records no tolerances, so nothing says it is exact; "
+                "run `swinter diff` again")
+    if not is_exact(tolerances):
+        return (f"made {describe_tolerances(tolerances)}; run `swinter "
+                "diff` without `--other-compiler` or tolerances")
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Records
 
@@ -105,7 +129,7 @@ class Report:
     def exact(self) -> bool:
         """True when no tolerance hid a difference: a PR's list."""
 
-        return not any(self.tolerances.get(k) for k in TOLERANCE_KEYS)
+        return is_exact(self.tolerances)
 
     def add(self, diff: Difference) -> None:
         """Record one difference."""

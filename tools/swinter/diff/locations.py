@@ -3,15 +3,19 @@
 Per axis, the interesting values are: the axis ends and default, every
 named-instance coordinate, and every place where a variation of either
 font bends: the start, peak and end of every region (`gvar`, `cvar`,
-and the variation stores of `HVAR`, `VVAR`, `MVAR` and `GDEF`) and both
-bounds of every `FeatureVariations` condition, mapped back through
-`avar`. The locations are the cross product of those values over the
-axes, from both fonts.
+and the variation stores of `HVAR`, `VVAR`, `MVAR` and `GDEF`), and
+every bound of a `FeatureVariations` condition with the F2Dot14 step
+just outside it, mapped back through `avar`. The locations are the
+cross product of those values over the axes, from both fonts.
 
-That grid is complete for the variations: between its lines every
+That grid is complete for the variations. Between its lines every
 region's scalar is linear on each axis, so two fonts that agree at
-every grid point agree everywhere (deltas, not the rounding of a
-renderer). A condition switches on at its bounds, which the grid holds.
+every grid point agree there too (deltas, not the rounding of a
+renderer). A condition is a step, not a slope: between two bounds of
+either font every condition is on or off throughout, and the step next
+to each bound lies in that stretch, so the grid holds one point of
+each. What this module does not read, `avar` version 2 and condition
+formats other than 1, `unsupported` names, and the diff reports it.
 
 For Inter that is `wght` 100..900 in steps of 100 times `opsz` 14 and
 32: every named instance, its counterpart at the other `opsz` end, and
@@ -124,11 +128,42 @@ def _bends(font: Font) -> dict[str, set[float]]:
         for record in records:
             for cond in record.ConditionSet.ConditionTable:
                 if cond.Format == 1:
-                    normalized[tags[cond.AxisIndex]].update(
-                        (cond.FilterRangeMinValue, cond.FilterRangeMaxValue))
+                    normalized[tags[cond.AxisIndex]].update(_around(
+                        cond.FilterRangeMinValue, cond.FilterRangeMaxValue))
 
     return {tag: {_to_user(font, tag, v) for v in values}
             for tag, values in normalized.items()}
+
+
+def _around(*bounds: float) -> set[float]:
+    """Each bound and the F2Dot14 step on either side, within -1..1."""
+
+    step = 1 / 16384
+    return {min(1.0, max(-1.0, b + d)) for b in bounds
+            for d in (-step, 0.0, step)}
+
+
+def unsupported(font: Font) -> list[str]:
+    """What of the font's variations this module cannot sample.
+
+    Each would leave locations unsampled where the font may change, so
+    the diff reports them instead of passing.
+    """
+
+    out = []
+    if "avar" in font.tt and getattr(font.tt["avar"], "majorVersion",
+                                     1) >= 2:
+        out.append("avar version 2: its mappings are not read")
+    for tag in ("GSUB", "GPOS"):
+        table = font.tt[tag].table if tag in font.tt else None
+        records = getattr(getattr(table, "FeatureVariations", None),
+                          "FeatureVariationRecord", None) or []
+        formats = {cond.Format for record in records
+                   for cond in record.ConditionSet.ConditionTable}
+        for fmt in sorted(formats - {1}):
+            out.append(f"{tag} FeatureVariations condition format {fmt}: "
+                       "its bounds are not sampled")
+    return out
 
 
 def _to_user(font: Font, tag: str, value: float) -> float:

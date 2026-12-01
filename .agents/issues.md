@@ -192,13 +192,21 @@ seam has no distance, so the proof page shows 0 for it. #10 measured
 filled outlines (3.0 units at most). Add it to the diff for outlines
 of other structure.
 
-### SW-73 The proof page shows the variable fonts only (task)
+### SW-73 The proof page draws no static glyph (task)
 
-Found in SW-72. The whole build is diffed (SW-71), but `swinter
-proof` pairs a Roman and an Italic font, so the differences of the 36
-static fonts reach only the JSON and CI's job summary. #10 changed
-statics alone: its page would be empty. Show static differences on
-the page, at least as a list per font with the glyphs drawn.
+Found in SW-72. Since #18 `swinter proof` requires a report for each
+static font and states their open counts ("Static fonts: 207
+unexplained in 18 fonts, listed in their reports, not drawn here" for
+#10), but the page draws none of them: the maintainer reads the JSON
+to see what changed. Draw static differences on the page, a group
+per kind as for the variable fonts.
+
+### SW-75 Diff run time grows with the cross product of locations (task)
+
+Found in SW-72. Locations are every combination of the sampled values
+per axis (`locations.compare_locations`). Inter: 18, 7.5 s for the
+Roman. One extra `gvar` region on `wght` and `opsz` (start, peak and
+end on each): 60 locations, 16.7 s (reviewer's measure).
 
 ### SW-74 Lookups that only `FeatureVariations` reach count as unreached (bug)
 
