@@ -1,8 +1,8 @@
 # Issues
 
 Open work: tasks and found bugs. Ordered by stage, see
-`general-plan.md`. Finished ones move to `completed.md`. Decisions,
-open or made, live in `decisions.md`.
+`general-plan.md`. Finished ones are deleted here and get one entry
+in `completed.md`. Decisions, open or made, live in `decisions.md`.
 
 Kinds: `task`, `bug`.
 
