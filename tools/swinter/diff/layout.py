@@ -1,0 +1,592 @@
+"""Read `GSUB` and `GPOS` to decide what text to shape.
+
+Glyph names differ between compilers, and HarfBuzz takes text, not
+glyphs. So the corpus is built in two steps:
+
+1. A *recipe* per glyph: the shortest text, plus the features to turn
+   on, that makes HarfBuzz output that glyph. Code points come from
+   `cmap`; other glyphs are reached through the `GSUB` lookups.
+2. *Examples*: per `GSUB` feature, the inputs its lookups act on; per
+   kerning rule, the pair it kerns; per mark attachment, base + mark.
+   Each is turned into text through the recipes.
+
+Both fonts are read and the union of their examples is shaped, so a
+rule that exists in only one font is still exercised in the other.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
+from functools import cache
+
+from .font import Font
+
+Features = tuple[tuple[str, int], ...]
+"""Sorted ``(tag, value)`` pairs; value 1 is on, 0 is off."""
+
+DEFAULT_LANG = "dflt"
+
+# GPOS features HarfBuzz turns on by default for horizontal text.
+GPOS_DEFAULT_ON = {"kern", "mark", "mkmk", "dist", "abvm", "blwm", "curs"}
+
+# Bases for mark-to-mark tests, first one in the font wins. They have
+# few or no precomposed forms, so HarfBuzz rarely composes the first
+# mark away: dotted circle, turned v, o.
+MARK_TEST_BASES = (0x25CC, 0x028C, 0x006F)
+
+
+# ---------------------------------------------------------------------------
+# Recipes
+
+
+@dataclass(frozen=True)
+class Recipe:
+    """Text and settings that make HarfBuzz output a glyph.
+
+    Attributes:
+        text: Code points.
+        features: Features to set, beyond HarfBuzz's defaults.
+        language: OpenType language system tag, or ``dflt``.
+    """
+
+    text: tuple[int, ...]
+    features: Features = ()
+    language: str = DEFAULT_LANG
+
+    def cost(self) -> tuple:
+        """Sort key: fewer features, then shorter text, then lower."""
+
+        return _cost(self)
+
+    def with_feature(self, tag: str, value: int = 1) -> Recipe:
+        """Return this recipe with one more feature set."""
+
+        merged = dict(self.features)
+        merged[tag] = max(merged.get(tag, 0), value)
+        return Recipe(self.text, tuple(sorted(merged.items())),
+                      self.language)
+
+    def without_feature(self, tag: str) -> Recipe:
+        """Return this recipe with ``tag`` removed from its features."""
+
+        return Recipe(
+            self.text,
+            tuple(f for f in self.features if f[0] != tag),
+            self.language,
+        )
+
+
+@cache
+def _cost(r: Recipe) -> tuple:
+    return (r.language != DEFAULT_LANG, len(r.features), len(r.text),
+            r.text, r.features)
+
+
+def concat(parts: Iterable[Recipe]) -> Recipe:
+    """Join recipes into one: texts appended, features merged."""
+
+    text: list[int] = []
+    features: dict[str, int] = {}
+    language = DEFAULT_LANG
+    for part in parts:
+        text.extend(part.text)
+        for tag, value in part.features:
+            features[tag] = max(features.get(tag, 0), value)
+        if part.language != DEFAULT_LANG:
+            language = part.language
+    return Recipe(tuple(text), tuple(sorted(features.items())), language)
+
+
+# ---------------------------------------------------------------------------
+# Lookup access
+
+
+def _subtables(lookup, ext_type: int) -> Iterator[tuple[int, object]]:
+    """Yield ``(type, subtable)``, unwrapping extension subtables."""
+
+    for st in lookup.SubTable:
+        if lookup.LookupType == ext_type:
+            yield st.ExtensionLookupType, st.ExtSubTable
+        else:
+            yield lookup.LookupType, st
+
+
+def _feature_lookups(table) -> dict[str, dict[int, set[str]]]:
+    """Feature tag -> lookup index -> OpenType language tags using it."""
+
+    out: dict[str, dict[int, set[str]]] = defaultdict(
+        lambda: defaultdict(set)
+    )
+    if table is None or table.ScriptList is None:
+        return out
+    records = table.FeatureList.FeatureRecord
+    for script in table.ScriptList.ScriptRecord:
+        systems = [(DEFAULT_LANG, script.Script.DefaultLangSys)]
+        systems += [
+            (ls.LangSysTag.strip(), ls.LangSys)
+            for ls in script.Script.LangSysRecord
+        ]
+        for lang, langsys in systems:
+            if langsys is None:
+                continue
+            for fi in langsys.FeatureIndex:
+                rec = records[fi]
+                for li in rec.Feature.LookupListIndex:
+                    out[rec.FeatureTag][li].add(lang)
+    return out
+
+
+def _class_members(class_defs: dict[str, int], universe: Iterable[str],
+                   cls: int) -> list[str]:
+    """Return the glyphs of class ``cls``; class 0 is everything else."""
+
+    if cls == 0:
+        return [g for g in universe if g not in class_defs]
+    return [g for g, c in class_defs.items() if c == cls]
+
+
+def _context_rules(lt: int, st, universe: list[str]
+                   ) -> Iterator[tuple[list[list[str]], list[tuple[int, int]]]]:
+    """Yield the rules of a (chain) context subtable.
+
+    Each rule is ``(positions, nested)``: candidate glyphs per position
+    in text order, and ``(position, lookup index)`` for each nested
+    lookup. Backtrack sequences are stored closest-first, so they are
+    reversed here.
+    """
+
+    chain = lt == 6
+    fmt = st.Format
+
+    def records(rule):
+        recs = getattr(rule, "SubstLookupRecord", None)
+        if recs is None:
+            recs = getattr(rule, "PosLookupRecord", [])
+        return [(r.SequenceIndex, r.LookupListIndex) for r in recs]
+
+    if fmt == 3:
+        if chain:
+            back = [c.glyphs for c in reversed(st.BacktrackCoverage)]
+            inp = [c.glyphs for c in st.InputCoverage]
+            ahead = [c.glyphs for c in st.LookAheadCoverage]
+        else:
+            back, inp, ahead = [], [c.glyphs for c in st.Coverage], []
+        yield back + inp + ahead, [(len(back) + i, li)
+                                   for i, li in records(st)]
+        return
+
+    if fmt == 1:
+        sets = (getattr(st, "ChainSubRuleSet", None)
+                or getattr(st, "SubRuleSet", None)
+                or getattr(st, "ChainPosRuleSet", None)
+                or getattr(st, "PosRuleSet", None) or [])
+        for first, ruleset in zip(st.Coverage.glyphs, sets, strict=False):
+            if ruleset is None:
+                continue
+            rules = (getattr(ruleset, "ChainSubRule", None)
+                     or getattr(ruleset, "SubRule", None)
+                     or getattr(ruleset, "ChainPosRule", None)
+                     or getattr(ruleset, "PosRule", None) or [])
+            for rule in rules:
+                back = [[g] for g in reversed(getattr(rule, "Backtrack", []))]
+                inp = [[first]] + [[g] for g in rule.Input]
+                ahead = [[g] for g in getattr(rule, "LookAhead", [])]
+                yield back + inp + ahead, [(len(back) + i, li)
+                                           for i, li in records(rule)]
+        return
+
+    if fmt == 2:
+        if chain:
+            bdef = st.BacktrackClassDef.classDefs
+            idef = st.InputClassDef.classDefs
+            adef = st.LookAheadClassDef.classDefs
+            sets = (getattr(st, "ChainSubClassSet", None)
+                    or getattr(st, "ChainPosClassSet", None) or [])
+        else:
+            bdef = adef = {}
+            idef = st.ClassDef.classDefs
+            sets = (getattr(st, "SubClassSet", None)
+                    or getattr(st, "PosClassSet", None) or [])
+        coverage = set(st.Coverage.glyphs)
+        for first_cls, ruleset in enumerate(sets):
+            if ruleset is None:
+                continue
+            rules = (getattr(ruleset, "ChainSubClassRule", None)
+                     or getattr(ruleset, "SubClassRule", None)
+                     or getattr(ruleset, "ChainPosClassRule", None)
+                     or getattr(ruleset, "PosClassRule", None) or [])
+            first = [g for g in _class_members(idef, universe, first_cls)
+                     if g in coverage]
+            for rule in rules:
+                back = [_class_members(bdef, universe, c)
+                        for c in reversed(getattr(rule, "Backtrack", []))]
+                inp = [first] + [_class_members(idef, universe, c)
+                                 for c in rule.Input]
+                ahead = [_class_members(adef, universe, c)
+                         for c in getattr(rule, "LookAhead", [])]
+                yield back + inp + ahead, [(len(back) + i, li)
+                                           for i, li in records(rule)]
+
+
+# ---------------------------------------------------------------------------
+# Font layout analysis
+
+
+class Layout:
+    """Recipes and test examples for one font.
+
+    Args:
+        font: The font to analyse.
+    """
+
+    MAX_ROUNDS = 5
+
+    def __init__(self, font: Font) -> None:
+        self.font = font
+        tt = font.tt
+        self.gsub = tt["GSUB"].table if "GSUB" in tt else None
+        self.gpos = tt["GPOS"].table if "GPOS" in tt else None
+        self.gsub_features = _feature_lookups(self.gsub)
+        self.gpos_features = _feature_lookups(self.gpos)
+        self.recipes: dict[str, Recipe] = {}
+        self.mark_base = next(
+            (cp for cp in MARK_TEST_BASES if cp in font.cmap), None
+        )
+
+        self.feature_examples: dict[str, set[Recipe]] = defaultdict(set)
+        self.pairs: set[tuple[Recipe, Recipe, str]] = set()
+        self.mark_tests: set[tuple[tuple[Recipe, ...], str]] = set()
+
+        self._seed_recipes()
+        self._close_recipes()
+        self._collect_pairs_and_marks()
+
+    # -- Recipes -------------------------------------------------------------
+
+    def _offer(self, glyph: str, recipe: Recipe) -> bool:
+        """Keep ``recipe`` for ``glyph`` if it is cheaper; report change."""
+
+        old = self.recipes.get(glyph)
+        if old is None or recipe.cost() < old.cost():
+            self.recipes[glyph] = recipe
+            return True
+        return False
+
+    def _seed_recipes(self) -> None:
+        names = self.font.glyph_order
+        for cp, gid in sorted(self.font.cmap.items()):
+            self._offer(names[gid], Recipe((cp,)))
+
+    def _best(self, candidates: Iterable[str]) -> str | None:
+        """Return the candidate glyph with the cheapest recipe."""
+
+        best = None
+        for g in candidates:
+            r = self.recipes.get(g)
+            if r is not None and (best is None or
+                                  r.cost() < self.recipes[best].cost()):
+                best = g
+        return best
+
+    def _close_recipes(self) -> None:
+        """Run the GSUB lookups until no recipe gets cheaper.
+
+        The last round also records the feature examples, so they use
+        the final, cheapest recipes.
+        """
+
+        if self.gsub is None:
+            return
+        for round_ in range(self.MAX_ROUNDS):
+            last = round_ == self.MAX_ROUNDS - 1
+            changed = self._gsub_round(record=False)
+            if not changed or last:
+                self._gsub_round(record=True)
+                return
+
+    def _lang_for(self, langs: set[str]) -> str:
+        """Pick the language system to test a lookup under."""
+
+        return DEFAULT_LANG if DEFAULT_LANG in langs else sorted(langs)[0]
+
+    def _gsub_round(self, record: bool) -> bool:
+        changed = False
+        lookups = self.gsub.LookupList.Lookup
+        for tag, by_lookup in sorted(self.gsub_features.items()):
+            for li, langs in sorted(by_lookup.items()):
+                lang = self._lang_for(langs)
+                changed |= self._apply_lookup(
+                    lookups, li, tag, lang, record, nested=False
+                )
+        return changed
+
+    def _apply_lookup(self, lookups, li: int, tag: str, lang: str,
+                      record: bool, nested: bool,
+                      context: Recipe | None = None,
+                      only: Iterable[str] | None = None) -> bool:
+        """Derive recipes from one lookup; record examples if asked.
+
+        ``context`` replaces the input recipe for nested lookups, which
+        need the whole rule text. ``only`` limits the input glyphs.
+        """
+
+        changed = False
+        examples = self.feature_examples[tag]
+        only = set(only) if only is not None else None
+
+        def recipe_for(g: str) -> Recipe | None:
+            r = context if context is not None else self.recipes.get(g)
+            if r is None:
+                return None
+            r = r.with_feature(tag)
+            if lang != DEFAULT_LANG:
+                r = Recipe(r.text, r.features, lang)
+            return r
+
+        def note_example(g: str) -> None:
+            r = self.recipes.get(g)
+            if record and not nested and r is not None:
+                ex = r.without_feature(tag)
+                if lang != DEFAULT_LANG:
+                    ex = Recipe(ex.text, ex.features, lang)
+                examples.add(ex)
+
+        for lt, st in _subtables(lookups[li], ext_type=7):
+            if lt in (1, 2, 3):
+                mapping = (st.mapping if lt in (1, 2) else st.alternates)
+                for g, out in mapping.items():
+                    if only is not None and g not in only:
+                        continue
+                    note_example(g)
+                    base = recipe_for(g)
+                    if base is None:
+                        continue
+                    outs = [out] if lt == 1 else list(out)
+                    for i, o in enumerate(outs):
+                        r = base
+                        if lt == 3 and not nested:
+                            r = base.with_feature(tag, i + 1)
+                        changed |= self._offer(o, r)
+
+            elif lt == 4:
+                for first, ligs in st.ligatures.items():
+                    if only is not None and first not in only:
+                        continue
+                    for lig in ligs:
+                        parts = [first, *lig.Component]
+                        rs = [self.recipes.get(g) for g in parts]
+                        if any(r is None for r in rs):
+                            continue
+                        joined = concat(rs)
+                        if record and not nested:
+                            ex = joined.without_feature(tag)
+                            if lang != DEFAULT_LANG:
+                                ex = Recipe(ex.text, ex.features, lang)
+                            examples.add(ex)
+                        r = (context or joined).with_feature(tag)
+                        if lang != DEFAULT_LANG:
+                            r = Recipe(r.text, r.features, lang)
+                        changed |= self._offer(lig.LigGlyph, r)
+
+            elif lt in (5, 6):
+                changed |= self._apply_context(
+                    lookups, lt, st, tag, lang, record, nested
+                )
+
+            elif lt == 8:
+                back = [c.glyphs for c in reversed(st.BacktrackCoverage)]
+                ahead = [c.glyphs for c in st.LookAheadCoverage]
+                reps = [self._best(c) for c in back] + [None] + [
+                    self._best(c) for c in ahead]
+                for g, o in zip(st.Coverage.glyphs, st.Substitute,
+                                strict=True):
+                    text = self._rule_text(reps, len(back), pick=g)
+                    if text is None:
+                        continue
+                    if record and not nested:
+                        examples.add(text.without_feature(tag))
+                    changed |= self._offer(o, text.with_feature(tag))
+        return changed
+
+    def _rule_text(self, reps: list[str | None], vary: int = -1,
+                   pick: str | None = None) -> Recipe | None:
+        """Text for a context rule, from one glyph per position.
+
+        ``reps`` holds the cheapest glyph per position; ``pick`` replaces
+        the one at position ``vary``.
+        """
+
+        parts = []
+        for i, g in enumerate(reps):
+            if i == vary:
+                g = pick
+            r = self.recipes.get(g) if g is not None else None
+            if r is None:
+                return None
+            parts.append(r)
+        return concat(parts)
+
+    def _apply_context(self, lookups, lt: int, st, tag: str, lang: str,
+                       record: bool, nested: bool) -> bool:
+        changed = False
+        universe = list(self.recipes)
+        for positions, nested_lookups in _context_rules(lt, st, universe):
+            reps = [self._best(c) for c in positions]
+            if not nested_lookups:
+                text = self._rule_text(reps)
+                if text is not None and record and not nested:
+                    self.feature_examples[tag].add(
+                        self._localize(text.without_feature(tag), lang)
+                    )
+                continue
+
+            for pos, nested_li in nested_lookups:
+                if pos >= len(positions):
+                    continue
+                for g in positions[pos]:
+                    text = self._rule_text(reps, pos, pick=g)
+                    if text is None:
+                        continue
+                    text = self._localize(text, lang)
+                    if record and not nested:
+                        self.feature_examples[tag].add(
+                            text.without_feature(tag)
+                        )
+                    changed |= self._apply_lookup(
+                        lookups, nested_li, tag, lang, record,
+                        nested=True, context=text, only=[g],
+                    )
+        return changed
+
+    @staticmethod
+    def _localize(recipe: Recipe, lang: str) -> Recipe:
+        if lang == DEFAULT_LANG:
+            return recipe
+        return Recipe(recipe.text, recipe.features, lang)
+
+    # -- GPOS examples -------------------------------------------------------
+
+    def _gpos_feature_of(self) -> dict[int, tuple[str, str]]:
+        """Lookup index -> (feature tag, language) using it."""
+
+        out = {}
+        for tag, by_lookup in sorted(self.gpos_features.items()):
+            for li, langs in by_lookup.items():
+                out.setdefault(li, (tag, self._lang_for(langs)))
+        return out
+
+    def _with_gpos_feature(self, r: Recipe, tag: str, lang: str) -> Recipe:
+        if tag not in GPOS_DEFAULT_ON:
+            r = r.with_feature(tag)
+        return self._localize(r, lang)
+
+    def _collect_pairs_and_marks(self) -> None:
+        if self.gpos is None:
+            return
+        owner = self._gpos_feature_of()
+        lookups = self.gpos.LookupList.Lookup
+        for li, (tag, lang) in sorted(owner.items()):
+            for lt, st in _subtables(lookups[li], ext_type=9):
+                if lt == 2:
+                    for left, right in _pair_rules(st, self._best):
+                        rl = self.recipes.get(left)
+                        rr = self.recipes.get(right)
+                        if rl and rr:
+                            self.pairs.add((
+                                self._with_gpos_feature(rl, tag, lang),
+                                self._with_gpos_feature(rr, tag, lang),
+                                tag,
+                            ))
+                elif lt in (4, 5, 6):
+                    for seq in _mark_rules(lt, st, self._best):
+                        rs = [self.recipes.get(g) for g in seq]
+                        if lt == 6 and self.mark_base is not None:
+                            rs = [Recipe((self.mark_base,)), *rs]
+                        if all(rs):
+                            rs = [self._with_gpos_feature(r, tag, lang)
+                                  for r in rs]
+                            self.mark_tests.add((tuple(rs), tag))
+
+
+def _value_is_set(value) -> bool:
+    """True if a GPOS ValueRecord moves anything, deltas included."""
+
+    if value is None:
+        return False
+    return any(getattr(value, k) for k in vars(value))
+
+
+def _pair_rules(st, best) -> Iterator[tuple[str, str]]:
+    """Yield the glyph pairs that exercise a PairPos subtable.
+
+    Format 1: every pair record. Format 2: for each class pair that
+    moves anything, every member of the first class against the
+    cheapest second, and the cheapest first against every member of the
+    second class. That catches a glyph that sits in another class.
+    """
+
+    if st.Format == 1:
+        for first, pairset in zip(st.Coverage.glyphs, st.PairSet,
+                                  strict=True):
+            for rec in pairset.PairValueRecord:
+                yield first, rec.SecondGlyph
+        return
+
+    cd1 = st.ClassDef1.classDefs
+    cd2 = st.ClassDef2.classDefs
+    firsts: dict[int, list[str]] = defaultdict(list)
+    for g in st.Coverage.glyphs:
+        firsts[cd1.get(g, 0)].append(g)
+    seconds: dict[int, list[str]] = defaultdict(list)
+    for g, c in cd2.items():
+        seconds[c].append(g)
+
+    for c1, rec1 in enumerate(st.Class1Record):
+        for c2, rec2 in enumerate(rec1.Class2Record):
+            if c2 == 0 or not (_value_is_set(rec2.Value1)
+                               or _value_is_set(getattr(rec2, "Value2",
+                                                        None))):
+                continue
+            left_rep = best(firsts[c1])
+            right_rep = best(seconds[c2])
+            if left_rep is None or right_rep is None:
+                continue
+            for g in firsts[c1]:
+                yield g, right_rep
+            for g in seconds[c2]:
+                yield left_rep, g
+
+
+def _mark_rules(lt: int, st, best) -> Iterator[tuple[str, ...]]:
+    """Yield glyph sequences that exercise a mark attachment subtable.
+
+    Every base against the cheapest mark of each class, and every mark
+    against the cheapest base.
+    """
+
+    if lt == 6:
+        coverage, array = st.Mark1Coverage, st.Mark1Array
+    else:
+        coverage, array = st.MarkCoverage, st.MarkArray
+    marks: dict[int, list[str]] = defaultdict(list)
+    for g, rec in zip(coverage.glyphs, array.MarkRecord, strict=True):
+        marks[rec.Class].append(g)
+
+    if lt == 4:
+        bases = st.BaseCoverage.glyphs
+    elif lt == 5:
+        bases = st.LigatureCoverage.glyphs
+    else:
+        bases = st.Mark2Coverage.glyphs
+
+    reps = [m for m in (best(ms) for ms in marks.values()) if m]
+    for base in bases:
+        for mark in reps:
+            yield base, mark
+    base_rep = best(bases)
+    if base_rep is not None:
+        for ms in marks.values():
+            for mark in ms:
+                yield base_rep, mark
