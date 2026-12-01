@@ -2,7 +2,7 @@
 <glyph name="_part.bottom_rthook_left_lc" format="2">
   <advance width="640"/>
   <note>
-Shoult match _part.bottom_lfthook
+Should match _part.bottom_lfthook
 </note>
   <anchor x="522" y="0" name="_bottomr"/>
   <outline>

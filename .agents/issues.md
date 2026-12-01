@@ -291,6 +291,9 @@ from the point-by-point match of D-29, so a tool can lay the current
 model under a glyph (in `swinter render`, beside SW-61's layer). The
 list is also the order of work for a redraw: the model first, then
 the glyphs that follow it.
+Seed: Inter's glyph notes "based on /x", "mirror of /x", "/x + /y"
+(123: 81 Roman glyphs, 42 Italic; by keyword, then by hand); move them
+into the list once it exists.
 
 ### SW-57 Commit Inter's reference fonts through Git LFS (task)
 

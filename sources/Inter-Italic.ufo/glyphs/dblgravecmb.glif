@@ -2,7 +2,7 @@
 <glyph name="dblgravecmb" format="2">
   <unicode hex="030F"/>
   <note>
-match acutedblnosp
+match acutedblcomb
 </note>
   <anchor x="699" y="1118" name="_top"/>
   <anchor x="773" y="1558" name="top"/>

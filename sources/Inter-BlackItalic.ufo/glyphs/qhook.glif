@@ -4,7 +4,6 @@
   <unicode hex="02A0"/>
   <note>
 decomposed q + custom tail
-!post:removeoverlap
 </note>
   <anchor x="857" y="-402" name="bottom"/>
   <anchor x="903" y="-162" name="cross"/>

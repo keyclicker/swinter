@@ -80,6 +80,10 @@ it.
   background layers (D-29: about half show the glyph a shape was built
   from, SW-62). Anchors, widths and GDEF categories are
   Inter's (glyphsLib 6.7.1).
+- A glyph note holds design intent and what must stay in sync ("redraw
+  together with /X"): the same text in every master of a style, `/name`
+  naming a real glyph (tested). What a glyph is built from goes into
+  SW-62's list, not a new note; open bugs into `.agents/issues.md`.
 - The loop: edit, `swinter render GLYPH -m all --before HEAD`, then
   `swinter build` and `swinter shape` or `swinter diff`. Static fonts
   are cut from the variable ones, so they follow.

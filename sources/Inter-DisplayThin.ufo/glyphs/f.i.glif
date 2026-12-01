@@ -2,9 +2,6 @@
 <glyph name="f.i" format="2">
   <advance width="426"/>
   <unicode hex="EE0E"/>
-  <note>
-!flatten
-</note>
   <anchor x="211" y="0" name="bottom"/>
   <anchor x="211" y="745" name="cross"/>
   <anchor x="290" y="1490" name="top"/>

@@ -2,9 +2,6 @@
 <glyph name="Kabashkircyrillic" format="2">
   <advance width="1838"/>
   <unicode hex="04A0"/>
-  <note>
-!post:RemoveOverlap
-</note>
   <anchor x="1659" y="0" name="cyrtic"/>
   <anchor x="1201" y="1490" name="top"/>
   <outline>

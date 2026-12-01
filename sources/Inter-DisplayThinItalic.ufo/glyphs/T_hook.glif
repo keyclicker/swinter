@@ -2,9 +2,6 @@
 <glyph name="Thook" format="2">
   <advance width="1171"/>
   <unicode hex="01AC"/>
-  <note>
-!post:RemoveOverlap
-</note>
   <anchor x="566" y="1490" name="topl"/>
   <outline>
     <component base="Thook.base" xOffset="49"/>
