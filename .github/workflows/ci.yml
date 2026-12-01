@@ -2,13 +2,15 @@
 # macOS and Windows, the proof that the toolchain is cross-platform.
 # Proof: on pull requests, compare the PR's fonts with the base
 # branch's and write the verdict.
+#
+# On demand only until the first release (D-20): the Actions tab, or
+# `gh workflow run CI --ref BRANCH`. Bring back `pull_request` and
+# `push: {branches: [master]}` before the release (SW-26).
 
 name: CI
 
 on:
-  pull_request:
-  push:
-    branches: [master]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -57,6 +59,9 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  # Needs a pull request: its base branch, number and head commit. A
+  # manual run has none, so the job is skipped until `pull_request`
+  # is a trigger again.
   proof:
     name: Proof
     if: github.event_name == 'pull_request'

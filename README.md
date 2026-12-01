@@ -39,7 +39,8 @@ uv run swinter proof --before OLD   # build/proof/index.html
 
 `swinter diff` compares by behaviour (shaping, kerning, marks,
 outlines, tables); `swinter proof` writes a page to judge the change
-by eye. CI does both for every pull request against its base branch.
+by eye. Until the first release CI runs only when started by hand, so
+run them yourself.
 
 To look at the design itself, as pictures and as numbers:
 

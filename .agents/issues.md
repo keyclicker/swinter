@@ -6,6 +6,19 @@ open or made, live in `decisions.md`.
 
 Kinds: `task`, `bug`.
 
+## Next
+
+The port is merged and accepted (2026-12-01). The order of work from
+here (D-28):
+
+1. SW-52: the blind spot of `swinter diff`.
+2. SW-13: Fontra for hand edits.
+3. Stage 1: the page of all alternates (D-15), then SW-17, SW-18,
+   SW-19.
+4. Stage 2.
+
+Before the 1.0 release: SW-56, a version scheme.
+
 ## Stage 0: port and tools
 
 ### SW-6 Static fonts (task)
@@ -56,19 +69,21 @@ static TTF and OTF for 9 weights x upright/italic x text/Display.
   239 `check`, 10 `naming`.
 - #10 fixed SW-44: 10,933 findings now (10,092 `defect`), all in
   Inter's build too.
-- Merge gate: `swinter diff` against the base branch. CI runs it on
-  every PR since #5 (job `Proof`) and writes the counts into the job
-  summary, but only reports: open differences pass. Left, by D-18:
-  - the complete list of visual changes lands in the PR (D-21), with
-    the proof page;
+- Merge gate: `swinter diff` against the base branch. CI's `Proof`
+  job (#5) runs it on a PR and writes the counts into the job summary,
+  but only reports: open differences pass. Since D-20 CI runs on
+  demand only and `Proof` needs a PR, so until the first release the
+  agent runs the diff locally. Left, by D-18:
+  - the complete list of visual changes lands in the PR body (D-21);
+    the proof page stays local and goes to the maintainer;
   - the PR states the changes it means to make, and the gate fails
     when the open differences are not exactly those;
-  - a PR with any visual change is not mergeable until the maintainer
-    approved it (a ruleset on `master`, with D-20);
   - an accept rule added in a PR counts as a visual change of that
-    PR.
+    PR;
+  - not now (D-20): a ruleset on `master` that blocks a PR with
+    visual changes until the maintainer approved it.
 - Comparison with Inter's own build (`accepted-differences.toml`) is
-  not in CI: it needs the reference fonts, D-16.
+  not in CI: it needs the reference fonts in the repo, SW-57.
 - Done in #3, `tests/test_sources.py`: master compatibility,
   agreement of family values across masters, dense kerning, ufoLib2
   round trip.
@@ -235,11 +250,45 @@ version.
   saved beside each font, a name instead of a path (`--ref
   nimbus-sans`). Nothing enters the repo (D-19).
 
+### SW-57 Commit Inter's reference fonts through Git LFS (task)
+
+D-16, option 4. Inter's build of `4f5f496` (2 variable and 36 static
+TTFs, 14 MB) is on the build machine only, outside the repo, so a
+comparison with Inter (`accepted-differences.toml`) cannot be repeated
+anywhere else.
+
+- Into `reference/`; `.gitattributes` already sends `*.ttf` to LFS. A
+  note beside them: what built them, from which commit.
+- `4f5f496` is the old root commit (D-26): the tree of `2ae8af19` plus
+  47 binary files, so the fonts' sources are those of `master`'s root.
+- Only a job that compares fetches them: each checkout that does
+  counts against the LFS bandwidth quota. `Check` checks out with
+  `lfs: true` today; it must leave `reference/` out.
+- Since the port is accepted (D-8), gates compare against `master`'s
+  build; the reference measures Swinter against Inter.
+
+### SW-59 Where a PR's rendered images are stored (task)
+
+D-21: a PR body may show a few rendered images when its change is
+small. The image must live somewhere the PR body can link to, and the
+repo holds binary files only through Git LFS (D-19, D-26). Not chosen
+yet; options, none tried:
+
+- Drag them into the PR body in GitHub's web editor: GitHub hosts
+  them, nothing enters the repo. Not checked whether an agent can
+  upload them without the browser.
+- Commit them through LFS on the PR branch and link the file: LFS
+  quota, and every image lands in `master`'s history with the PR's
+  squashed commit (D-25).
+- A separate branch or repo for images, through LFS: kept out of
+  `master`, still in the account's LFS quota.
+- Assets of a GitHub release, one per PR or a shared one.
+
 ### SW-12 Proof pages (task)
 
 One HTML page per PR: before and after, reference overlays, a size
-waterfall, English and Ukrainian text, a weight slider. Attached to
-the PR by CI.
+waterfall, English and Ukrainian text, a weight slider. Built locally;
+the agent that finishes the PR sends it to the maintainer (D-21).
 
 - Done (#4): `swinter proof --before DIR [--after DIR] [--diff JSON]`
   writes a static site (HTML, CSS, JS, `data.js`, the four fonts) in
@@ -252,11 +301,9 @@ the PR by CI.
   161, light and dark, 1280 and 390 px wide.
 - Done (#5): CI builds the page for every PR against the base
   branch's build and uploads it as the `proof` artifact, with the diff
-  JSON; the job summary links it. A base without the uv project (today
-  `master`) is skipped with a notice.
-- Left: the page as a link on the PR itself (an artifact is a zip to
-  download); GitHub Pages or a PR comment needs write permissions,
-  D-21.
+  JSON; the job summary links it. A base without the uv project (such
+  as `master` before the port) is skipped with a notice. CI runs on
+  demand only since D-20, and the page is not meant for the PR (D-21).
 - Left: overlays of the reference fonts (Nimbus Sans, TeX Gyre Heros)
   for Stage 4; a third font set would do.
 - Left: glyphs without a code point appear only when their outline
@@ -487,6 +534,11 @@ Italic). Fix in the sources, with SW-21: place the handles on the
 segment, then the loops leave the variable fonts. A visual change of
 the variable fonts.
 
+2026-12-01, the maintainer: fix it completely, the drawing there is
+sloppy anyway. So not only the segments that loop at the 36 static
+locations: every segment of this kind in the 12 masters, until the
+static build finds no loop to drop.
+
 ### SW-51 Pinholes and hairline gaps from Inter (bug)
 
 Found in #10, also in Inter's own static fonts. `ɦ` and `ɧ` have a
@@ -556,9 +608,10 @@ Heros Regular gives the same boxes for `R` and within 17 units for
   to 1034 at y 380, none at y 420) to a tip at x 1499, y 0, 21 inside
   the bowl's right edge, and a lowest point of -121.
 
-Against Nimbus Sans Bold, at Black: advance 1368 / 1479 (`R`), 1222 /
-1139 (`a`), 1612 / 1593 (`Q`). Our Black is wider than its Bold in
-`a` and `Q`: compare weights by stem before comparing widths.
+To redo: Nimbus Sans Bold was compared with our Black (advance 1368 /
+1479 `R`, 1222 / 1139 `a`, 1612 / 1593 `Q`), but it matches our
+`wght` 700: `H` stem 307 against our 305 (`notes/reference-fonts.md`,
+2026-12-01). Measure its widths against `--at wght=700`.
 
 ### SW-23 Lower the dot of `i` (task)
 
@@ -724,7 +777,34 @@ Found by `swinter lint` (#9), inherited from Inter. `usWinAscent` is
 is 2314 (`Ǻ`, Display Black) and the lowest -706 (U+0347, Black). GDI
 clips what lies outside them. The fonts set `USE_TYPO_METRICS`, so
 raising the two changes line spacing only in software that ignores
-that bit, which is the call of D-23.
+that bit, which is the call of D-23. Decided: raise them; the work is
+SW-58, which closes this.
+
+### SW-58 Raise the Windows line metrics (task)
+
+D-23, option 1; closes SW-49. Set `usWinAscent` 2314 and
+`usWinDescent` 706, the extremes of all fonts (`Ǻ`, Display Black;
+U+0347, Black).
+
+- No master sets `openTypeOS2WinAscent` or `openTypeOS2WinDescent`
+  now: the compiler writes `hhea`'s 1984 and 494. Set both in all 12
+  masters; `tests/test_sources.py` keeps family values equal across
+  masters. Check that the 36 static fonts follow.
+- The rules of `family/win_ascent_and_descent` in `accepted-lint.toml`
+  go with it.
+- A visual change (line metrics): its own PR, its list of changes,
+  the maintainer's approval (D-18).
+
+### SW-56 A version scheme for the font (task)
+
+Needed before: the 1.0 release (D-28). Related: SW-26.
+
+The fonts carry Inter's version: `version.txt` says 4.2, and every
+master `versionMajor` 4, `versionMinor` 2. The build writes
+`version.txt` and the git commit into name ids 3 and 5 and `head`
+(`tools/swinter/version.py`). To settle with the maintainer: numbers
+before 1.0 (0.x, so nothing looks like Inter 4), what bumps them, git
+tags, and one place that holds the number.
 
 ### SW-25 Triage the upstream issues (task)
 
@@ -736,5 +816,6 @@ around apostrophes and quotes), `#820` (U+0313), `#831` (composite
 
 ### SW-26 First release (task)
 
-Own version line (Inter's `version.txt` says 4.2), release artifacts,
-install instructions for Linux, macOS and Windows.
+Own version line (SW-56; Inter's `version.txt` says 4.2), release
+artifacts, install instructions for Linux, macOS and Windows. Before
+it, CI runs on PRs and pushes to `master` again (D-20).

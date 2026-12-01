@@ -267,9 +267,11 @@ writing work today.
 
 ## SW-1 Start the repo from an Inter snapshot
 
-Done 2026-11-30, commit `4f5f496`.
+Done 2026-11-30, commit `4f5f496`; rewritten 2026-12-01 as `2ae8af19`
+(D-26).
 
-One root commit holding the tree of `rsms/inter@353b61b9f`, unchanged.
-Inter's history (1,955 commits, 552 MB) and its 76 tags are left out:
-the snapshot packs to about 10 MB. Upstream fixes can still be
-cherry-picked from a temporary `upstream` remote.
+One root commit holding the tree of `rsms/inter@353b61b9f` without its
+47 binary files (D-26). Inter's history (1,955 commits, 552 MB) and
+its 76 tags are left out: a clone of `master` is about 10.5 MiB
+(2026-12-01). Upstream fixes can still be cherry-picked from a
+temporary `upstream` remote.
