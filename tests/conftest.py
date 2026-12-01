@@ -1,0 +1,136 @@
+"""Shared fixtures: a tiny variable font built in memory.
+
+The test font has a `wght` axis (400-700), two masters, a `kern` pair,
+an `ss01` alternate and a mark with an anchor: enough to exercise every
+check of ``swinter diff`` without the real fonts.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from pathlib import Path
+
+import pytest
+from fontTools.designspaceLib import (
+    AxisDescriptor,
+    DesignSpaceDocument,
+    InstanceDescriptor,
+    SourceDescriptor,
+)
+from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import TTFont
+from fontTools.varLib import build as build_variable
+
+UPEM = 1000
+NAMES = {
+    "A": "A", "V": "V", "a": "a", "a.ss01": "a.ss01",
+    "acutecomb": "acutecomb",
+}
+
+
+def _box(x0: int, y0: int, x1: int, y1: int):
+    pen = TTGlyphPen(None)
+    pen.moveTo((x0, y0))
+    pen.lineTo((x0, y1))
+    pen.lineTo((x1, y1))
+    pen.lineTo((x1, y0))
+    pen.closePath()
+    return pen.glyph()
+
+
+def _master(weight: int, kern: int, names: dict[str, str],
+            wide_a: int) -> TTFont:
+    """One master: boxes whose stems grow with ``weight``."""
+
+    stem = weight // 5
+    n = {k: names.get(k, k) for k in NAMES}
+    order = [".notdef", "space", n["A"], n["V"], n["a"], n["a.ss01"],
+             n["acutecomb"]]
+
+    fb = FontBuilder(UPEM, isTTF=True)
+    fb.setupGlyphOrder(order)
+    fb.setupCharacterMap({0x20: "space", 0x41: n["A"], 0x56: n["V"],
+                          0x61: n["a"], 0x301: n["acutecomb"]})
+    glyphs = {
+        ".notdef": _box(50, 0, 450, 700),
+        "space": TTGlyphPen(None).glyph(),
+        n["A"]: _box(20, 0, 20 + stem * 3, 700),
+        n["V"]: _box(30, 0, 30 + stem * 3, 700),
+        n["a"]: _box(40, 0, 40 + stem * 2 + wide_a, 500),
+        n["a.ss01"]: _box(40, 0, 60 + stem * 2, 500),
+        n["acutecomb"]: _box(-150, 550, -50, 650),
+    }
+    fb.setupGlyf(glyphs)
+    advances = {g: 600 for g in order}
+    advances[n["acutecomb"]] = 0
+    glyf = fb.font["glyf"]
+    fb.setupHorizontalMetrics({
+        g: (advances[g], getattr(glyf[g], "xMin", 0)) for g in order
+    })
+    fb.setupHorizontalHeader(ascent=800, descent=-200)
+    fb.setupNameTable({"familyName": "Test", "styleName": "Regular"})
+    fb.setupOS2(sTypoAscender=800, sTypoDescender=-200, usWinAscent=800,
+                usWinDescent=200)
+    fb.setupPost()
+    fb.addOpenTypeFeatures(f"""
+        languagesystem DFLT dflt;
+        languagesystem latn dflt;
+        @MARKS = [{n["acutecomb"]}];
+        @BASES = [{n["A"]} {n["V"]} {n["a"]} {n["a.ss01"]}];
+        table GDEF {{ GlyphClassDef @BASES, , @MARKS, ; }} GDEF;
+        feature ss01 {{ sub {n["a"]} by {n["a.ss01"]}; }} ss01;
+        feature kern {{ pos {n["A"]} {n["V"]} {kern}; }} kern;
+        markClass {n["acutecomb"]} <anchor -100 500> @TOP;
+        feature mark {{
+            pos base {n["a"]} <anchor {150 + stem} 500> mark @TOP;
+        }} mark;
+    """)
+    return fb.font
+
+
+def build_test_font(
+    path: Path,
+    kern: int = -80,
+    names: dict[str, str] | None = None,
+    wide_a: int = 0,
+) -> Path:
+    """Build the test variable font into ``path``.
+
+    Args:
+        path: Output TTF.
+        kern: Kerning of ``AV``.
+        names: Glyph renames, e.g. ``{"a.ss01": "a.alt"}``.
+        wide_a: Extra width of the ``a`` box, an outline change.
+    """
+
+    doc = DesignSpaceDocument()
+    axis = AxisDescriptor()
+    axis.tag, axis.name = "wght", "Weight"
+    axis.minimum, axis.default, axis.maximum = 400, 400, 700
+    doc.addAxis(axis)
+    for weight in (400, 700):
+        src = SourceDescriptor()
+        src.font = _master(weight, kern, names or {}, wide_a)
+        src.location = {"Weight": weight}
+        src.name = f"w{weight}"
+        doc.addSource(src)
+    for weight, style in ((400, "Regular"), (700, "Bold")):
+        inst = InstanceDescriptor()
+        inst.familyName, inst.styleName = "Test", style
+        inst.location = {"Weight": weight}
+        doc.addInstance(inst)
+
+    font, _, _ = build_variable(doc)
+    font.save(path)
+    return path
+
+
+@pytest.fixture
+def make_font(tmp_path: Path) -> Callable[..., Path]:
+    """Return a factory: ``make_font("name", **options)`` -> path."""
+
+    def factory(name: str = "base", **options) -> Path:
+        return build_test_font(tmp_path / f"{name}.ttf", **options)
+
+    return factory
