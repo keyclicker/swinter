@@ -33,7 +33,8 @@ and accepted by the maintainer (2026-12-01); the design is still Inter
   scaler values, sample texts
 - `notes/reference-fonts.md`: the open reference fonts and what each
   is for
-- `scripts/glyphs_to_ufo.py`: the one-off conversion, for the record
+- `scripts/glyphs_to_ufo.py`: the one-off conversion, for the record;
+  `clear_background_unicodes.py`: after Fontra (SW-64)
 
 ## Commands
 
@@ -82,6 +83,27 @@ it.
 - The loop: edit, `swinter render GLYPH -m all --before HEAD`, then
   `swinter build` and `swinter shape` or `swinter diff`. Static fonts
   are cut from the variable ones, so they follow.
+
+## Hand edits in Fontra
+
+The maintainer edits in Fontra, on its own checkout (branch
+`agents/hand-edits`, never pushed). What it writes: SW-13.
+
+- For outlines, anchors, components, widths and kerning values. Not
+  for Font Info, sources or axes, features: those it writes wrong,
+  partly unseen (SW-13); they stay scripted edits. Not measured yet:
+  SW-63.
+- The pencil column of the Glyph sources panel edits all 6 masters
+  at once; an edit in one master only may break compatibility, saved
+  without a warning.
+- Only `glyphs*/*.glif` and `kerning.plist` may come out of a session.
+- His edit to a PR, when he says it is done: stop Fontra; `git status`
+  in its checkout, and revert anything else, telling him; run
+  `scripts/clear_background_unicodes.py` (SW-64); carry the change to
+  a new branch from `origin/master` and reset the checkout; `pytest`,
+  `ruff check`, `swinter render GLYPH -m all --before origin/master`,
+  `build`, `diff` against the base, `proof`; open the PR with the full
+  list of visual changes for his approval; start Fontra again.
 
 ## Memory
 

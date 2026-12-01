@@ -2,7 +2,9 @@
 
 - ufoLib2 load + save changes no byte, so a scripted edit makes a
   minimal git diff.
-- Values that must agree across masters do.
+- Values that must agree across masters do; the lib holds no editor
+  state.
+- Each master declares its own weight, not the default master's.
 - Masters are interpolation-compatible, glyph by glyph.
 - Each static designspace is its variable one with other instances.
 """
@@ -148,6 +150,14 @@ def test_build_filters_are_inters(masters):
                        "flattenComponents"]
 
 
+def test_lib_holds_shared_keys_only(masters):
+    """Only the build's keys: an editor's own would agree across masters
+    and pass the check above (Fontra adds `xyz.fontra.*` to all six)."""
+
+    for font in masters:
+        assert set(font.lib) == SHARED_LIB, font.path
+
+
 def test_kerning_is_dense(masters):
     """Every rule in every master: no compiler-specific sparse filling."""
 
@@ -161,6 +171,43 @@ def test_features_live_in_one_file(masters):
     assert text.startswith("include(features/") and text.endswith(");")
     included = SOURCES / text[len("include("):-len(");")]
     assert included.is_file()
+
+
+# ---------------------------------------------------------------------------
+# What each master declares
+
+# Index of the weight digit (bWeight) in `openTypeOS2Panose`.
+PANOSE_WEIGHT = 2
+
+
+@pytest.mark.parametrize("target", TARGETS, ids=[t.name for t in TARGETS])
+def test_masters_declare_their_own_weight(target):
+    """`OS/2` weight class and panose weight follow the master's `wght`.
+
+    Fontra's Font Info copies the default master's values into every
+    master (Black 900 to 400), and no font shows it today: the variable
+    font reads the default master, the static fonts their instances.
+    The weight class is the master's user `wght`; the panose weight is
+    that of the static instance at the master's location. The other
+    panose digits are left alone: Thin's are open (SW-35).
+    """
+
+    doc = DesignSpaceDocument.fromfile(ROOT / target.source)
+    wght = doc.getAxisByTag("wght")
+    panose = {
+        tuple(sorted(i.location.items())):
+            i.lib["public.fontInfo"]["openTypeOS2Panose"]
+        for i in DesignSpaceDocument.fromfile(ROOT / target.static).instances
+    }
+
+    for source in doc.sources:
+        info = ufoLib2.Font.open(source.path).info
+        weight = wght.map_backward(source.location[wght.name])
+        assert info.openTypeOS2WeightClass == weight, source.filename
+
+        static = panose[tuple(sorted(source.location.items()))]
+        assert (info.openTypeOS2Panose[PANOSE_WEIGHT]
+                == static[PANOSE_WEIGHT]), source.filename
 
 
 # ---------------------------------------------------------------------------
