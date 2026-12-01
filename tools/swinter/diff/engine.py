@@ -5,6 +5,7 @@ from __future__ import annotations
 import bisect
 import time
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 
 from . import tables
@@ -24,11 +25,33 @@ from .outlines import (
 from .report import CheckStats, Difference, Report
 from .shaping import ShapingComparison, shape_run
 
-DEFAULT_COORD_TOLERANCE = 1.0
-DEFAULT_POSITION_TOLERANCE = 1.0
 
-DEFAULT_SHAPE_TOLERANCE = 4.0
-"""Thickest outline mismatch two static fonts may have, in font units.
+@dataclass(frozen=True)
+class Tolerances:
+    """How far two fonts may differ and still match, in font units.
+
+    Attributes:
+        coordinate: Largest outline point difference.
+        position: Same, for advances, kerning and offsets.
+        shape: For two static fonts: the thickest outline mismatch that
+            is still the same shape, measured on a raster
+            (`shape_mismatch`); 0 compares them by points only. The
+            bounding box fields of `head` and `hhea`, which follow from
+            the outlines, may differ by as much.
+    """
+
+    coordinate: float = 0.0
+    position: float = 0.0
+    shape: float = 0.0
+
+
+EXACT = Tolerances()
+"""The default, and the one a PR's list of visual changes uses: any
+difference counts, a moved point, a dropped contour, a unit of kerning.
+Two builds of one commit differ in nothing."""
+
+OTHER_COMPILER = Tolerances(coordinate=1.0, position=1.0, shape=4.0)
+"""For a reference built by another compiler: Inter's own build.
 
 Two compilers draw the same static glyph with other points: Inter's
 build removed overlaps on cubic curves and then converted them to
@@ -38,14 +61,18 @@ the quadratics; both round points to integers (up to 0.7 units each).
 Measured on the 36 static fonts: 68,963 glyphs of other structure, at
 most 2 pixels of `SHAPE_GRID_UNITS` thick, at most 3 units at 1 unit
 per pixel. 4 units is 0.002 em: a fifth of a pixel at 100 px per em.
+The variable fonts round their instances apart: points differ by up
+to 0.99 units in 387 glyphs of Roman and 266 of Italic. Exact, the 36
+statics give 96,760 open differences, 77,859 outlines and 18,673 mark
+offsets among them; with these tolerances, none.
 
-Safe because the design is checked elsewhere: the variable fonts are
-compared by points, and a static font is cut from one. What this check
-must catch is the static build going wrong, a missing contour, a filled
-counter, overlaps merged into another shape, which is tens of units or
-more. A static font cut at another location shows in the advances,
-compared within `DEFAULT_POSITION_TOLERANCE`: Inter Regular cut at
-`wght` 402 instead of 400 moves 16 advances, at 410 1,606.
+Safe there because the design is the same on both sides; this mode
+checks that our build of it does not go wrong: a missing contour, a
+filled counter, overlaps merged into another shape, which is tens of
+units or more. A static font cut at another location shows in the
+advances: Inter Regular cut at `wght` 402 instead of 400 moves 16
+advances, at 410 1,606. Never for a PR's own list: a change of the
+design by a unit or two would pass.
 """
 
 
@@ -58,34 +85,23 @@ def _timed(report: Report, name: str):
     )
 
 
-def run_diff(
-    font_path: Path,
-    ref_path: Path,
-    coord_tolerance: float = DEFAULT_COORD_TOLERANCE,
-    position_tolerance: float = DEFAULT_POSITION_TOLERANCE,
-    shape_tolerance: float = DEFAULT_SHAPE_TOLERANCE,
-) -> Report:
+def run_diff(font_path: Path, ref_path: Path,
+             tolerances: Tolerances = EXACT) -> Report:
     """Compare ``font_path`` against ``ref_path`` by behaviour.
 
     Args:
         font_path: The font under test.
         ref_path: The reference font.
-        coord_tolerance: Largest outline point difference, in font
-            units, that still counts as equal.
-        position_tolerance: Same, for advances, kerning and offsets.
-        shape_tolerance: For two static fonts: the thickest outline
-            mismatch, in font units, that still counts as the same
-            shape (see `DEFAULT_SHAPE_TOLERANCE`). The bounding box
-            fields of `head` and `hhea`, which follow from the
-            outlines, may differ by as much. Unused for variable fonts.
+        tolerances: `EXACT`, `OTHER_COMPILER` or values of one's own;
+            the shape tolerance is unused for variable fonts.
 
     Returns:
         The report; nothing is printed or written.
     """
 
     report = Report(font={}, reference={}, tolerances={
-        "coordinate_units": coord_tolerance,
-        "position_units": position_tolerance,
+        "coordinate_units": tolerances.coordinate,
+        "position_units": tolerances.position,
     })
     start = time.perf_counter()
 
@@ -93,11 +109,14 @@ def run_diff(
         font, ref = Font(font_path), Font(ref_path)
         report.font, report.reference = font.describe(), ref.describe()
 
+    # Static fonts with a shape tolerance match by shape, on a raster;
+    # all other outlines by points.
     static = not font.axes and not ref.axes
+    shapes = tolerances.shape if static and tolerances.shape else None
     if static:
-        report.tolerances["shape_units"] = shape_tolerance
+        report.tolerances["shape_units"] = tolerances.shape
+    if shapes is not None:
         report.tolerances["shape_grid_units"] = SHAPE_GRID_UNITS
-    shapes = shape_tolerance if static else None
 
     with _timed(report, "tables"):
         tables.check_names(font, ref, report)
@@ -136,7 +155,7 @@ def run_diff(
                       "max_delta_within_tolerance": 0.0}
     if shapes is not None:
         outline_stats_.update(same_shape=0, max_shape_mismatch_units=0.0)
-    shaping = ShapingComparison(font, ref, gmap.f2r, position_tolerance)
+    shaping = ShapingComparison(font, ref, gmap.f2r, tolerances.position)
     n_metrics = 0
 
     for loc in locations:
@@ -146,8 +165,8 @@ def run_diff(
 
         with _timed(report, "outlines"):
             _compare_glyphs(font, ref, gmap, loc.id, adv_f, adv_r,
-                            coord_tolerance, position_tolerance, shapes,
-                            outline_diffs, outline_stats_)
+                            tolerances.coordinate, tolerances.position,
+                            shapes, outline_diffs, outline_stats_)
 
         with _timed(report, "metrics"):
             n_metrics += tables.compare_metrics_at(font, ref, loc.id,
@@ -335,7 +354,7 @@ def _compare_glyphs(font, ref, gmap, loc_id, adv_f, adv_r, coord_tol,
             "max_point_delta": verdict.max_delta,
             **({} if mismatch is None else
                {"shape_mismatch_units": mismatch}),
-            "ink_difference_units2": ink_difference(font, f, ref, r),
+            "ink_difference_units2": ink_difference(ops_f, ops_r),
             "font": {**sf, "path": svg_path(ops_f)},
             "reference": {**sr, "path": svg_path(ops_r)},
         })

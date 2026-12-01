@@ -1,13 +1,14 @@
 """Compare glyph outlines and advances, as HarfBuzz draws them.
 
 Two outlines match when they have the same drawing operations and every
-point lies within the coordinate tolerance. Contour order and start
-points do not matter: a renderer fills the same area either way. When
-the structure differs, the difference is measured as ink: both glyphs
-are rasterized on one grid and the differing coverage is summed.
+point lies within the coordinate tolerance, 0 by default: a moved
+point, an added or dropped contour is a difference however small.
+Contour order and start points do not matter: a renderer fills the same
+area either way. What a difference does to the filled shape is measured
+exactly, as the area of the XOR of both (`ink_difference`).
 
-Static fonts may also match by shape (`shape_mismatch`): there only the
-filled area is behaviour, and two compilers that remove overlaps and
+With a shape tolerance, two static fonts may also match by shape
+(`shape_mismatch`): fonts of two compilers that remove overlaps and
 convert curves differently draw the same shape with other points. In a
 variable font the points are behaviour too, since they interpolate, so
 variable fonts are compared by points only.
@@ -17,12 +18,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import pathops
 import uharfbuzz as hb
 
 from .font import Font
-
-RASTER_UNITS_PER_PIXEL = 4
-"""Grid for the ink measure: one pixel is this many font units square."""
 
 Contour = list[tuple[str, tuple[tuple[float, float], ...]]]
 
@@ -150,43 +149,47 @@ def svg_path(ops) -> str:
     return " ".join(parts)
 
 
-def ink_difference(font: Font, gid_f: int, ref: Font, gid_r: int) -> float:
-    """Area inked by exactly one of the two glyphs, in font units².
+def ink_difference(ops_f, ops_r) -> float:
+    """Area inked by exactly one of two outlines, in font units².
 
-    Both glyphs are drawn at their font's current location onto one
-    shared grid of `RASTER_UNITS_PER_PIXEL` units per pixel; a pixel
-    counts as inked from half coverage.
+    Exact up to skia's floating point: the XOR of both filled shapes,
+    nonzero winding as TrueType fills. 0 means the same shape drawn
+    with other points, such as a split edge, a merged overlap or a
+    dropped contour without area.
     """
 
-    images = []
-    ext_f = font.hb_font.get_glyph_extents(gid_f)
-    ext_r = ref.hb_font.get_glyph_extents(gid_r)
-    boxes = [e for e in (ext_f, ext_r) if e and e.width and e.height]
-    if not boxes:
-        return 0.0
-    x0 = min(e.x_bearing for e in boxes)
-    y1 = max(e.y_bearing for e in boxes)
-    x1 = max(e.x_bearing + e.width for e in boxes)
-    y0 = min(e.y_bearing + e.height for e in boxes)
-    s = RASTER_UNITS_PER_PIXEL
-    width = (x1 - x0) // s + 2
-    height = (y1 - y0) // s + 2
-    extents = hb.RasterExtents(
-        x_origin=x0 // s, y_origin=y0 // s, width=width, height=height,
-        stride=width,
-    )
+    try:
+        xor = pathops.op(_skia_path(ops_f), _skia_path(ops_r),
+                         pathops.PathOp.XOR)
+    except pathops.PathOpsError:
+        # skia bug 11958, as in `swinter.overlaps`: rounding first
+        # works around it. Only the measure loses the half unit, the
+        # verdict is by points.
+        xor = pathops.op(_skia_path(ops_f, rounded=True),
+                         _skia_path(ops_r, rounded=True),
+                         pathops.PathOp.XOR)
+    return abs(xor.area)
 
-    for f, gid in ((font, gid_f), (ref, gid_r)):
-        raster = hb.RasterDraw()
-        raster.scale_factor = (s, s)
-        raster.extents = extents
-        raster.draw_glyph(f.hb_font, gid)
-        images.append(raster.render().buffer)
 
-    # Threshold each pixel at half coverage, then count the pixels set
-    # in exactly one image: XOR of the two as big integers.
-    a, b = (int.from_bytes(img.translate(_HALF)) for img in images)
-    return float((a ^ b).bit_count() * s * s)
+def _skia_path(ops, rounded: bool = False) -> pathops.Path:
+    """Return `OutlinePen` operations as a skia path."""
+
+    path = pathops.Path(fillType=pathops.FillType.WINDING)
+    pen = path.getPen()
+    for op, pts in ops:
+        if rounded:
+            pts = tuple((round(x), round(y)) for x, y in pts)
+        if op == "M":
+            pen.moveTo(pts[0])
+        elif op == "L":
+            pen.lineTo(pts[0])
+        elif op == "Q":
+            pen.qCurveTo(*pts)
+        elif op == "C":
+            pen.curveTo(*pts)
+        else:
+            pen.closePath()
+    return path
 
 
 # Byte map for `bytes.translate`: A8 coverage to 0 or 1.
@@ -211,6 +214,10 @@ SHAPE_LIMIT_PIXELS = 32
 
 def shape_mismatch(font: Font, gid_f: int, ref: Font, gid_r: int) -> float:
     """Thickness of the area inked by exactly one glyph, in font units.
+
+    The measure behind a shape tolerance, so only as fine as its grid:
+    a change thinner than a pixel may measure 0. Without a tolerance,
+    outlines are compared by points and measured by `ink_difference`.
 
     Both glyphs are rasterized at their font's current location onto one
     grid of `SHAPE_GRID_UNITS` units per pixel; a pixel is inked from

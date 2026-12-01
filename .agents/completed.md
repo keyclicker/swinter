@@ -2,6 +2,33 @@
 
 Finished issues, newest first. Moved here from `issues.md`.
 
+## SW-52 `swinter diff` does not see outline changes under 2 units
+
+Done 2026-12-01, #16.
+
+- Exact by default: outline points (contour order and start aside),
+  positions, and static outlines too. The raster shape check runs only
+  with a shape tolerance; `--other-compiler` (1, 1 and 4 units) is
+  for Inter's own build. A PR's list is the default diff.
+- The ink of an outline difference is skia's XOR area, exact (was a
+  raster at 4 units per pixel).
+- Variable fonts had the blind spot too: the default point and
+  position tolerance was 1 unit. One point of `H` moved by 1 unit in
+  the Black master: 0 differences before, 40 glyphs after (`H` and
+  its composites, 0.18 to 1.0 units).
+- #10 (static builds of `f3491fbc` and `381a040c`): 207 glyphs in 18
+  fonts, 52 own outlines and 155 composites; a decomposed point
+  comparison with fontTools finds the same. 187 change the filled
+  shape, 20 only points or contours (XOR 0, also on a 1/32-unit
+  raster). Largest move 3.0 units (`uni1DE7`, Black Italic). Before:
+  65 in 11 fonts at zero tolerance. #10's list said 198 in 21: its
+  table has 18 fonts and misses 9 composites of `s.sups`.
+- Two builds of one commit: no difference. Inter's statics with
+  `--other-compiler`: 36 of 36 pass, 523 accepted, as before; exact,
+  96,760 open differences.
+- Folder diff of 36 statics: 14.8 s, as before; against Inter's 35.8
+  s, as before. `pytest` 35.3 to 35.7 s.
+
 ## SW-44 Overlap removal leaves slivers and overlaps in static fonts
 
 Done 2026-11-30, #10.

@@ -1,8 +1,10 @@
 # Known differences between `swinter build` and Inter from its old
 # build at 4f5f496: the variable fonts (`make var`) and the 36 static
 # TTFs (`build/fonts/static/*.ttf`, unhinted). Read by
-# `swinter diff FONT REFERENCE --accept accepted-differences.toml`,
-# where FONT and REFERENCE may be folders.
+# `swinter diff FONT REFERENCE --other-compiler --accept
+# accepted-differences.toml`, where FONT and REFERENCE may be folders.
+# `--other-compiler` sets the tolerances that two compilers' rounding
+# needs; exact, the diff finds that rounding everywhere.
 #
 # Kinds:
 #   compiler      fontc 2.0.1 vs fontmake 3.9 + ufo2ft 3.2.3
@@ -163,7 +165,8 @@ cause = "ufo2ft set USE_MY_METRICS on composites, fontc sets none; hmtx is the s
 # Against `static-ttf/` of the reference build. Outlines differ in
 # point structure (overlaps removed after, not before, the conversion
 # to quadratic curves) and are compared by shape; none differs beyond
-# `--shape-tolerance`. The rules above without `font` hold here too.
+# the `--shape-tolerance` of `--other-compiler`. The rules above
+# without `font` hold here too.
 
 [[accept]]
 font = [

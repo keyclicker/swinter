@@ -13,9 +13,8 @@ Not a fork to send back: nothing here is meant to be PR'd to
 Ported to the stack in `.agents/general-plan.md`, merged into `master`
 and accepted by the maintainer (2026-12-01); the design is still Inter
 `353b61b9f` (family name `Inter Variable`). Next, in this order
-(D-28): SW-52, the blind spot of `swinter diff`; SW-13, Fontra;
-Stage 1, from the page of all alternates (D-15); Stage 2. The list is
-at the top of `.agents/issues.md`.
+(D-28): SW-13, Fontra; Stage 1, from the page of all alternates
+(D-15); Stage 2. The list is at the top of `.agents/issues.md`.
 
 - `sources/Inter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -50,7 +49,8 @@ it.
 - `swinter shape TEXT...` (0.2 s): see how a built font sets a text:
   glyphs, positions, gaps; two fonts on one text
 - `swinter diff FONT REFERENCE` (7 s): prove what a change did, and
-  did not do, to the font's behaviour
+  did not do, to the font's behaviour; exact, `--other-compiler`
+  against Inter's own build only
 - `swinter lint` (2 s): `fontspector` on the built fonts (`build
   --static` first) against its baseline, `accepted-lint.toml`
 - `swinter proof --before DIR` (<1 s): the page the maintainer judges
