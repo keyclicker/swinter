@@ -36,7 +36,7 @@ from swinter.accept import (
     load_accept_rules,
     rule_problems,
 )
-from swinter.paths import build_dir, repo_root
+from swinter.paths import build_dir, fonts_dir, repo_root
 
 from .findings import (
     FAMILY_PREFIX,
@@ -95,7 +95,7 @@ def run(args: argparse.Namespace) -> int:
     baseline = args.baseline or root / BASELINE
     out_dir = args.json or build_dir(root) / "lint"
     try:
-        fonts = find_fonts(args.fonts, build_dir(root) / "fonts")
+        fonts = find_fonts(args.fonts, fonts_dir(root))
         load_accept_rules(baseline, kinds=KINDS)
         exe = args.fontspector or ensure_fontspector()
         families = group_families(fonts)

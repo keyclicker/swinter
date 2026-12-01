@@ -37,8 +37,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from fontTools.ttLib import TTFont
+
 from swinter.diff.report import not_a_list
-from swinter.paths import build_dir, repo_root
+from swinter.paths import build_dir, fonts_dir, repo_root
 
 from .fontset import FontFile, FontSetError, find_fonts
 from .site import Proof, static_row, write_site
@@ -97,7 +99,7 @@ def run(args: argparse.Namespace) -> int:
         build = None if args.after and args.out else build_dir(repo_root())
         out = args.out or build / "proof"
         before = find_fonts(args.before)
-        after = find_fonts(args.after or [build / "fonts" / "var"])
+        after = find_fonts(args.after or [fonts_dir(repo_root()) / "var"])
         proof = Proof(before, after, title=args.title, labels={
             "before": args.before_label, "after": args.after_label,
         })
@@ -219,7 +221,8 @@ def load_static(paths: list[Path] | None,
     bytes it hashed: its font among the static fonts beside the after
     side's variable fonts (`fonts/static` next to `fonts/var`), its
     reference among those beside the before side's. Every static font
-    of the after side needs one.
+    of either side needs one; a font on one side only has a report of
+    its own from the folder diff (added or dropped).
 
     Args:
         paths: Reports or folders of them; None is `build/diff/static`
@@ -227,40 +230,50 @@ def load_static(paths: list[Path] | None,
         proof: The variable fonts, which say where the static ones are.
 
     Raises:
-        FontSetError: A static font has no report, or a report is
-            unreadable, no list of visual changes, or made for other
-            fonts.
+        FontSetError: A side's static fonts are of another build than
+            its variable fonts, a static font has no report, or a
+            report is unreadable, no list of visual changes, or made
+            for other fonts.
     """
 
     after, before = _static_fonts(proof.after), _static_fonts(proof.before)
-    if not after:
+    if not after and not before:
         raise FontSetError(
-            "no static fonts beside the after side's variable fonts: "
-            "build with --static, or pass --variable-only for a page "
-            "that is no PR's list"
+            "no static fonts beside the variable fonts: build with "
+            "--static, or pass --variable-only for a page that is no "
+            "PR's list"
         )
+    for side, fonts, static in (("after", proof.after, after),
+                                ("before", proof.before, before)):
+        _check_one_build(side, fonts, static)
 
     paths = paths or [Path("build", "diff", "static")]
     files = [f for path in paths
              for f in (sorted(path.glob("*.json")) if path.is_dir()
                        else [path] if path.is_file() else [])]
-    rows, reported = [], set()
+    rows, seen = [], {"after": set(), "before": set()}
     for path in files:
         try:
             report = json.loads(path.read_text(encoding="utf-8"))
+            sha_a = report["font"]["sha256"]
+            sha_b = report["reference"]["sha256"]
+            fits = (sha_a or sha_b) and (sha_a is None or sha_a in after) \
+                and (sha_b is None or sha_b in before)
             problem = not_a_list(report) or (
-                None if report["font"]["sha256"] in after
-                and report["reference"]["sha256"] in before
-                else "made for other fonts than the static fonts beside "
-                     "the two sides; run `swinter diff` again")
+                None if fits else "made for other fonts than the static "
+                "fonts beside the two sides; run `swinter diff` again")
         except (OSError, ValueError, KeyError) as error:
             raise FontSetError(f"{path}: {error}") from error
         if problem:
             raise FontSetError(f"{path}: {problem}")
-        reported.add(report["font"]["sha256"])
+        seen["after"].add(sha_a)
+        seen["before"].add(sha_b)
         rows.append(static_row(report, path))
 
-    missing = sorted(p.name for sha, p in after.items() if sha not in reported)
+    missing = sorted(f"{p.name} ({side})"
+                     for side, fonts in (("after", after),
+                                         ("before", before))
+                     for sha, p in fonts.items() if sha not in seen[side])
     if missing:
         raise FontSetError(
             f"no static report for {len(missing)} fonts ({missing[0]}, "
@@ -279,3 +292,29 @@ def _static_fonts(fonts: dict[str, FontFile]) -> dict[str, Path]:
     return {hashlib.sha256(p.read_bytes()).hexdigest(): p
             for folder in sorted(folders) if folder.is_dir()
             for p in sorted(folder.glob("*.ttf"))}
+
+
+def _check_one_build(side: str, fonts: dict[str, FontFile],
+                     static: dict[str, Path]) -> None:
+    """Refuse a side whose fonts carry more than one build stamp.
+
+    The stamp (name id 5: version, commit, ``-dirty``) tells builds of
+    two commits apart, such as static fonts left from before a change
+    next to the variable fonts after it. Two builds of one dirty
+    checkout carry the same stamp; that they never share a folder is
+    `swinter build`'s part: it empties `build/fonts` first.
+
+    Raises:
+        FontSetError: The stamps differ.
+    """
+
+    paths = [*(f.path for f in fonts.values()), *static.values()]
+    stamps = {p.name: TTFont(p, lazy=True)["name"].getDebugName(5)
+              for p in paths}
+    if len(set(stamps.values())) > 1:
+        first = next(iter(stamps.items()))
+        other = next((n, s) for n, s in stamps.items() if s != first[1])
+        raise FontSetError(
+            f"the {side} side mixes builds: {first[0]} is {first[1]!r}, "
+            f"{other[0]} is {other[1]!r}; build with --static again"
+        )

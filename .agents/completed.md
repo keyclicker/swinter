@@ -31,9 +31,17 @@ the built fonts, 0 differences before:
   the `exact` field: kerning -1 is 147 differences exact, 2 with
   `--other-compiler`.
 - Static fonts on the page: `swinter proof` needs a report for every
-  static font beside the after side's variable fonts (by hash) or
-  `--variable-only`, and states their open counts. #10 run as the
-  README says: "Static fonts: 207 unexplained in 18 fonts".
+  static font of both sides (by hash) or `--variable-only`, and states
+  their open counts. #10 run as the README says: "Static fonts: 207
+  unexplained in 18 fonts".
+- One build per side: `swinter build` empties `build/fonts` first
+  (`paths.fonts_dir`), and `swinter proof` refuses a side whose fonts
+  carry two build stamps (name id 5). #10's new variable fonts beside
+  its base's static fonts: "0 open" before, refused now. Two builds of
+  one dirty checkout share a stamp; the empty tree covers those.
+- A static font on one side only: a report of its own from the folder
+  diff (`font:only-in-font` or `-reference`), named on the page as
+  added or dropped.
 - One skia fallback (`swinter.skia.robust`) for overlaps and diff.
 - Tests: a 0.25-unit move fails if points or deltas are rounded; the
   real-font static mutations run exact.

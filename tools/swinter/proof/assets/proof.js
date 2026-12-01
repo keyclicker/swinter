@@ -453,9 +453,15 @@ function staticHeadline(statics) {
     return [`Static fonts: none unexplained in ${statics.length}.`, "good"];
   }
   const open = changed.reduce((n, r) => n + r.open, 0);
+  // A whole font gone or new: named in the headline, not just counted.
+  const named = (only) => changed.filter((r) => r.only === only)
+    .map((r) => r.font).join(", ");
+  const [dropped, added] = [named("before"), named("after")];
   return [`Static fonts: ${fmt(open)} unexplained in `
-    + `${plural(changed.length, "font")}, listed in their reports, `
-    + "not drawn here.", "bad"];
+    + `${plural(changed.length, "font")}`
+    + (dropped ? `, dropped: ${dropped}` : "")
+    + (added ? `, added: ${added}` : "")
+    + "; listed in their reports, not drawn here.", "bad"];
 }
 
 // The static fonts with open differences, one each, with the report.
@@ -464,7 +470,9 @@ function staticList(statics) {
   if (!changed.length) return null;
   const folder = changed[0].report.replace(/[^/\\]*$/, "");
   return h("p", { class: "same" }, h("b", null, "Static fonts: "),
-    changed.map((r) => `${r.font} ${fmt(r.open)} open`).join(", "),
+    changed.map((r) => r.only
+      ? `${r.font} ${r.only === "before" ? "dropped" : "added"}`
+      : `${r.font} ${fmt(r.open)} open`).join(", "),
     `. Reports in ${folder}.`);
 }
 

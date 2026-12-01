@@ -99,10 +99,8 @@ def run_diff(font_path: Path, ref_path: Path,
         The report; nothing is printed or written.
     """
 
-    report = Report(font={}, reference={}, tolerances={
-        "coordinate_units": tolerances.coordinate,
-        "position_units": tolerances.position,
-    })
+    report = Report(font={}, reference={},
+                    tolerances=_tolerance_record(tolerances))
     start = time.perf_counter()
 
     with _timed(report, "load"):
@@ -228,6 +226,43 @@ def run_diff(font_path: Path, ref_path: Path,
     )
     report.timings["total"] = time.perf_counter() - start
     return report
+
+
+def lonely_report(present: Path, missing: Path, side: str,
+                  tolerances: Tolerances = EXACT) -> Report:
+    """Report a font that one of two folders lacks: a whole font
+    added or dropped.
+
+    Args:
+        present: The font that exists.
+        missing: Where its partner would be.
+        side: ``font`` when only the font under test has it (added),
+            ``reference`` when only the reference does (dropped).
+        tolerances: Those of the folder's other reports.
+    """
+
+    report = Report(font={}, reference={},
+                    tolerances=_tolerance_record(tolerances))
+    here = Font(present).describe()
+    gone = {"path": str(missing), "sha256": None}
+    report.font, report.reference = ((here, gone) if side == "font"
+                                     else (gone, here))
+    change = "added" if side == "font" else "dropped"
+    report.add(Difference(
+        check="font", id=f"font:only-in-{side}",
+        message=f"{present.name} only in the {side}: the whole font "
+                f"{change}",
+        detail={"side": side, "font": present.name},
+    ))
+    return report
+
+
+def _tolerance_record(tolerances: Tolerances) -> dict[str, float]:
+    """The tolerances as a report records them; the shape one is added
+    for static fonts."""
+
+    return {"coordinate_units": tolerances.coordinate,
+            "position_units": tolerances.position}
 
 
 # ---------------------------------------------------------------------------

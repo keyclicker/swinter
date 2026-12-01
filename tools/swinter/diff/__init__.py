@@ -26,7 +26,8 @@ variable font the points interpolate, so they are behaviour too).
 Given two folders, it compares every TTF of the first with the file of
 the same name in the second, in parallel, and prints one line per font
 and the full summary of each that fails. A font of either folder
-without a partner fails the run.
+without a partner fails the run and gets a report of its own: a whole
+font added or dropped.
 
 Exit code: 0 when every difference is accepted (or there is none) and
 every accept rule accepted exactly its expected number, 1 otherwise, 2
@@ -46,7 +47,13 @@ from pathlib import Path
 
 from swinter.accept import load_accept_rules
 
-from .engine import EXACT, OTHER_COMPILER, Tolerances, run_diff
+from .engine import (
+    EXACT,
+    OTHER_COMPILER,
+    Tolerances,
+    lonely_report,
+    run_diff,
+)
 
 
 def add_parser(subparsers) -> None:
@@ -216,10 +223,18 @@ def run_folders(args: argparse.Namespace) -> int:
         print(results[name].summary, end="\n\n")
     for name, o in results.items():
         print(f"{'ok  ' if o.passed else 'FAIL'}  {name:<34} {o.line}")
+    # A font in one folder only is a whole font added or dropped: a
+    # report of its own, so every list names it.
     lonely = sorted(fonts.keys() ^ refs.keys())
+    tolerances = _tolerances(args)
     for name in lonely:
-        side = args.font if name in fonts else args.reference
-        print(f"FAIL  {name:<34} only in {side}")
+        side = "font" if name in fonts else "reference"
+        present = fonts.get(name) or refs[name]
+        missing = (args.reference if side == "font" else args.font) / name
+        lonely_report(present, missing, side, tolerances).write_json(
+            out_dir / f"{Path(name).stem}.json")
+        folder = args.font if side == "font" else args.reference
+        print(f"FAIL  {name:<34} only in {folder}")
 
     print(f"\n{len(pairs) - len(failed)} of {len(pairs) + len(lonely)} fonts "
           f"pass in {time.perf_counter() - start:.1f}s; json: {out_dir}/")

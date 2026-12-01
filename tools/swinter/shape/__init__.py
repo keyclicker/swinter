@@ -46,7 +46,7 @@ from pathlib import Path
 
 from swinter.axes import parse_location
 from swinter.build import TARGETS
-from swinter.paths import build_dir, repo_root
+from swinter.paths import build_dir, fonts_dir, repo_root
 
 from .draw import draw_lines
 from .shaper import (
@@ -220,7 +220,7 @@ def shape_rows(args: argparse.Namespace) -> list[list[Line]]:
              *(parse_unicodes(u) for u in args.unicodes)]
     if not any(texts):
         raise ShapeError("give a text, or code points with -u")
-    path = args.font or (build_dir(repo_root()) / "fonts" / "var"
+    path = args.font or (fonts_dir(repo_root()) / "var"
                          / DEFAULT_FONTS[args.italic])
     font = open_font(path)
     ref = open_font(args.ref) if args.ref else None

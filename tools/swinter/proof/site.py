@@ -166,13 +166,17 @@ def static_row(report: dict[str, Any], path: Path) -> dict[str, Any]:
     """Reduce a static font's report to what the page lists of it.
 
     The page draws no static glyph (SW-73): it says how many
-    differences each report holds and where they are listed.
+    differences each report holds and where they are listed, and names
+    a font one side lacks (``only``: the side that has it).
     """
 
     total, open_ = report["summary"]["differences"], report["summary"][
         "open"]
+    only = ("before" if report["font"]["sha256"] is None else
+            "after" if report["reference"]["sha256"] is None else None)
     return {"font": Path(report["font"]["path"]).name, "report": str(path),
-            "differences": total, "open": open_, "accepted": total - open_}
+            "differences": total, "open": open_, "accepted": total - open_,
+            "only": only}
 
 
 # ---------------------------------------------------------------------------
