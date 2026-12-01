@@ -28,17 +28,24 @@ Agents keep no memory between sessions. `.agents/` is the project's.
 | File              | Holds                                            |
 | ----------------- | ------------------------------------------------ |
 | `general-plan.md` | the manifest: goals, rules, stack, stages        |
-| `issues.md`       | open work: tasks, open decisions, found bugs     |
+| `issues.md`       | open work: tasks and found bugs                  |
 | `completed.md`    | finished issues, moved here from `issues.md`     |
+| `decisions.md`    | every decision: open ones first, then the made   |
 
-- Read `general-plan.md` and `issues.md` before you start.
+- Read `general-plan.md`, `issues.md` and `decisions.md` before you
+  start.
 - Change `general-plan.md` only when the maintainer changes direction.
 - Found a bug, a risk or an open question? Add an issue, even if you
   will not fix it now.
 - Finished an issue? Move it to `completed.md` in the same PR: date,
   PR, outcome in a few lines.
-- Issue ids (`SW-12`) are never reused or renumbered. Next id: the
-  highest in both files, plus one.
+- Need the maintainer's call? Add it under "Open" in `decisions.md`:
+  options, facts, a recommendation. Take the conservative path until
+  it is decided; when it is, move it to "Decided" with the date.
+- Issue ids (`SW-12`) and decision ids (`D-7`) are never reused or
+  renumbered. Next issue id: the highest in `issues.md` and
+  `completed.md`, plus one. `SW-7`, `SW-14`, `SW-15` and `SW-16` are
+  retired: they became `D-12` to `D-15`.
 - Write facts, with numbers and how they were measured. No session
   narration.
 

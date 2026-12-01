@@ -1,9 +1,10 @@
 # Issues
 
-Open work: tasks, open decisions, found bugs. Ordered by stage, see
-`general-plan.md`. Finished ones move to `completed.md`.
+Open work: tasks and found bugs. Ordered by stage, see
+`general-plan.md`. Finished ones move to `completed.md`. Decisions,
+open or made, live in `decisions.md`.
 
-Kinds: `task`, `decision` (the maintainer's call), `bug`.
+Kinds: `task`, `bug`.
 
 ## Stage 0: port and tools
 
@@ -87,14 +88,7 @@ static TTF and OTF for 9 weights x upright/italic x text/Display.
   `Inter.ttc` and `Inter.otc` collections; WOFF2.
 - New way to try: cut instances from the variable font with
   `fontTools.varLib.instancer`, then remove overlaps.
-- Depends on SW-7.
-
-### SW-7 Decide: hinting for static TTFs (decision)
-
-Inter hints its static TTFs with `ttfautohint` and its OTFs with
-`psautohint`. Hinting mostly matters on Windows at low resolution.
-Options: keep both, hint TTF only, ship unhinted. Check first whether
-the two tools are still maintained.
+- Depends on D-12 (hinting).
 
 ### SW-8 CI (task)
 
@@ -140,22 +134,6 @@ Fontra's PyPI package is stale (0.5.2, 2024-09): install from git or
 use Fontra Pak.
 
 ## Stage 1: make it Swinter
-
-### SW-14 Decide: drop the Display optical size? (decision)
-
-Dropping it halves the masters (12 to 6) and all later drawing work.
-The maintainer built static `InterDisplay` fonts in the fork, so it
-may be in use.
-
-### SW-15 Decide: drop Italic? (decision)
-
-It doubles the drawing work. Proposed: keep.
-
-### SW-16 Decide: which features stay (decision)
-
-Inter has `cv01`-`cv16` and `ss01`-`ss08`, plus `calt`, `case`,
-`dlig`, `frac`, `zero`, `tnum`, `sups`, `subs` and more. Prepare a
-page showing every alternate for the maintainer to tick.
 
 ### SW-17 Rename the family to Swinter (task)
 
@@ -213,7 +191,7 @@ glyphs that Stage 4 redraws or Stage 1 drops.
 References: Nimbus Sans, TeX Gyre Heros (both installed on the build
 machine), for looking only. Dependents to carry along: `Я`, `æ`,
 accented forms, `ª`, superscripts, small caps, the `cv11` and `cv16`
-forms of `a` if they survive SW-16.
+forms of `a` if they survive D-15.
 
 ### SW-23 Lower the dot of `i` (task)
 

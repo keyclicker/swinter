@@ -1,7 +1,7 @@
 # Swinter: general plan
 
 The manifest. What we build, by which rules, with which tools, in which
-order. Details and open questions live in `issues.md`.
+order. Tasks and bugs live in `issues.md`, decisions in `decisions.md`.
 
 ## What it is
 
