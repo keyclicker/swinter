@@ -10,10 +10,12 @@ Not a fork to send back: nothing here is meant to be PR'd to
 
 ## State
 
-Ported to the stack in `.agents/general-plan.md`; the design is still
-Inter `353b61b9f` (family name `Inter Variable`). The port waits for
-the maintainer's look at its preview. Stage 0 continues: static fonts
-(SW-6), safety net (SW-10).
+Ported to the stack in `.agents/general-plan.md`, merged into `master`
+and accepted by the maintainer (2026-12-01); the design is still Inter
+`353b61b9f` (family name `Inter Variable`). Next, in this order
+(D-28): SW-52, the blind spot of `swinter diff`; SW-13, Fontra;
+Stage 1, from the page of all alternates (D-15); Stage 2. The list is
+at the top of `.agents/issues.md`.
 
 - `sources/Inter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -25,8 +27,9 @@ the maintainer's look at its preview. Stage 0 continues: static fonts
 - `accepted-differences.toml`: known differences from Inter's build;
   `accepted-base-differences.toml`: those every PR has against its base
 - `accepted-lint.toml`: the `fontspector` findings known and triaged
-- `.github/workflows/ci.yml`: `Check` on Linux, macOS and Windows;
-  `Proof` against the base branch, which reports and never fails
+- `.github/workflows/ci.yml`: on demand only until the first release
+  (D-20); `Check` on Linux, macOS and Windows; `Proof` needs a PR, so
+  a manual run skips it
 - `notes/inter/`: what Inter knew and the build does not read: stems,
   scaler values, sample texts
 - `notes/reference-fonts.md`: the open reference fonts and what each
@@ -52,7 +55,9 @@ it.
   --static` first) against its baseline, `accepted-lint.toml`
 - `swinter proof --before DIR` (<1 s): the page the maintainer judges
   a change on
-- `pytest` (30 s) and `ruff check`: before every push
+- `pytest` (30 s) and `ruff check`: before every push. CI runs on
+  demand only until the first release (D-20), so these two are the
+  only gate
 
 ## Before you edit sources
 
@@ -70,8 +75,8 @@ it.
   overshoots (SW-21, D-22): do not snap to them before that is
   decided.
 - Kept in the UFOs for editing: notes, mark colours, guidelines,
-  background layers. Anchors, widths and GDEF categories are Inter's
-  (glyphsLib 6.7.1).
+  background layers (D-29). Anchors, widths and GDEF categories are
+  Inter's (glyphsLib 6.7.1).
 - The loop: edit, `swinter render GLYPH -m all --before HEAD`, then
   `swinter build` and `swinter shape` or `swinter diff`. Static fonts
   are cut from the variable ones, so they follow.
@@ -113,9 +118,18 @@ Agents keep no memory between sessions. `.agents/` is the project's.
   mark positions, substitutions, line metrics. The list is `swinter
   diff` against the base; the PR body states it and the proof page
   shows it. A PR meant to change nothing visual shows an empty list.
+- A PR is easy to parse (D-21): a short body that says what the change
+  does, then the complete list of visual changes; a few rendered
+  images only when the change is small. Nothing heavy in the PR. The
+  proof page stays local: the agent that finishes the PR sends it to
+  the maintainer.
 - Nothing visual merges without the maintainer's explicit approval of
   that list. An agent never approves a visual change, its own or
   another agent's, and never accepts one by adding an accept rule.
+- `master` is linear: one signed, squashed commit per PR, no merge
+  commits (D-25). To land a PR, rewrite its branch to one signed
+  commit on top of `master`, then fast-forward `master` to exactly
+  that commit; GitHub marks the PR merged and keeps the signature.
 - The repo holds text only. A binary file (font, image, archive)
   goes through Git LFS, by the patterns in `.gitattributes`; a test
   fails otherwise. Build output is not committed at all.

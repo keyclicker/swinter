@@ -10,34 +10,64 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
-### D-23 Raise the Windows line metrics to stop clipping? (SW-49)
+### D-29 Keep or drop the background layers?
 
-Needed before: the first release.
+Needed before: hand edits in Fontra (SW-13).
 
-`usWinAscent` 1984 and `usWinDescent` 494 equal `hhea`, as in Inter;
-the fonts reach 2314 and -706 (Display Black), so GDI clips stacked
-accents and deep marks. `fsSelection` has `USE_TYPO_METRICS`, so
-DirectWrite and browsers take line spacing from `sTypo*` (1984, -494,
-gap 0) either way.
+The maintainer asked what they are before he decides (2026-12-01).
+
+A background layer is a second drawing behind a glyph: an editor
+shows it under the outline, for tracing or comparing; the build never
+reads it. In the UFOs it is the layer `public.background`
+(`glyphs.public.background/`).
+
+Facts:
+
+- The conversion kept them (SW-4): 1,067 in Roman and 1,005 in Italic,
+  over 6 masters each; components in them were decomposed (609 / 541
+  layers). Glyphs' backup layers were dropped then.
+- What they hold, 2026-12-01: all 2,072 matched point by point against
+  today's outlines of the same master (`ufoLib2`, components
+  followed), each contour looked up among every glyph's contours:
+  - 47% another glyph of today's font laid under as a model (`e` over
+    `o`, `3` over `8`);
+  - 23% the same glyph in an earlier state (no contour matches, the
+    point structure is today's: inferred);
+  - 14% shapes no longer in the font;
+  - 11% a mix of these;
+  - 5% the glyph's own outline, 8 of them exact copies in place.
+- Cost: 2,072 of 37,910 files and 2.5 of 34.5 MB (`du -sb`) of
+  `sources/`. A build without them gives identical tables in both
+  variable fonts; `fontc` takes 0.36 s either way.
+- None of our tools reads them (`swinter render` does not draw them,
+  SW-42). Fontra's designspace backend loads them: read in its source,
+  not run.
 
 Options:
 
-1. Raise both to the extremes of all fonts (2314, 706). Nothing
-   clipped; software that ignores the bit spaces lines wider: 3020
-   instead of 2478 units, 1.47 instead of 1.21 em.
-2. Keep Inter's values: same line spacing everywhere, clipping stays.
-3. Raise them to cover the languages in scope only (e.g. Vietnamese
-   stacks) and accept clipping of rare stacks.
+1. Keep them, as now: models and earlier states at hand in the
+   editor.
+2. Drop them all: nothing stale under the outlines; git history keeps
+   them.
+3. Drop each one when its glyph is redrawn (Stages 3 to 6).
 
-Recommended: 1. It is what Google Fonts' vertical metrics guide asks
-for (win metrics at the family's extremes, typo metrics for spacing,
-`USE_TYPO_METRICS` on), and Swinter aims at every Latin, Cyrillic and
-Greek language, stacked accents included. It is a visual change (line metrics):
-shown in a PR and approved like any other.
+Recommended, two views on record:
+
+- Drop (2): leftovers of Inter that go stale as letters are redrawn,
+  and git keeps them (the agent that classified them, 2026-12-01).
+- Keep (1): editing aids, and dropping is one scripted commit at any
+  time (the earlier recommendation).
+
+Taken until decided: keep.
 
 ### D-22 Thin zones are shallower than the Thin overshoots
 
 Needed before: the zone class of SW-21 (Stage 3).
+
+2026-12-01: the maintainer asked for a more detailed explanation,
+with the visual implications of each option. Show them as pictures
+(the affected glyphs at text sizes, hinted and unhinted) before asking
+again.
 
 Each master declares alignment zones (`postscriptBlueValues`): 16
 units deep in Thin and Display Thin, 24 in the others (32 above the
@@ -55,8 +85,35 @@ point of round shapes, with how often it occurs.
 "Outside": bottoms up to 8 units below the zone. Above the cap
 height, Thin has 70 tops 4 above its zone, Display Thin 51. One glyph
 across its masters: the bowl of `a` ends at -24 / -26 / -18 in Thin /
-Regular / Black. Zones steer the hinting of static fonts (D-12) and
-are what a snapping script would aim at.
+Regular / Black. Zones are what a snapping script would aim at; they
+steer hinting only in a CFF OTF (below).
+
+What reads `postscriptBlueValues`, checked 2026-12-01:
+
+- `otfautohint` and the CFF Private dict of an OTF (D-12, option 2).
+- `swinter render`: it draws the zones, and its `near-line` check
+  uses them.
+- Not `fontc`: a copy with the Thin zone changed from 16 to 24 builds
+  every table identical but the `head` timestamp.
+- Not `ttfautohint`: it derives its blue zones from glyph outlines
+  (its documentation), and Inter's Makefile passes `--reference
+  Inter-Regular.ttf`.
+
+So with hinted TTF only (D-12, option 1), option 1 here changes no
+pixel in any font: it is housekeeping for our checks and an editor.
+
+Effects, rendered 2026-12-01 with FreeType 2.13 (grayscale, HarfBuzz
+shaping, whole-pixel positions):
+
+- In an OTF: Inter's Thin OTF, its hints dropped, given zone 16 or 24
+  (`BlueValues` only) and hinted again. With 16, `o` and `e` put ink
+  in the pixel row under the baseline at 12, 16 and 24 px while `n`
+  and `c` do not; with 24 they do not. Inter's shipped Thin OTF
+  renders like the zone-16 one.
+- Option 2, emulated on the Thin TTF (points between -27 and -16 moved
+  to -16, between 1506 and 1516 to 1506; unhinted): no pixel changes
+  by more than 7% at 16 px. Moving only the points outside the zone
+  thins the bottom stroke of a bowl from 46 to 38 units.
 
 Options:
 
@@ -71,56 +128,40 @@ Recommended: 1. It changes no outline, and the Thin overshoots look
 deliberate: the same -20 and -24 as Regular. Taken until decided: no
 snapping to the zones in the Thin masters.
 
-### D-20 Require CI before merging into `master`
-
-Needed before: merging the port.
-
-CI (`.github/workflows/ci.yml`, #5) runs `Check` on three OSes and
-`Proof` on every PR, but nothing stops a merge while it is red: the
-repo has no branch protection or ruleset.
-
-Options:
-
-1. A ruleset on `master`: the three `Check` jobs required, `Proof`
-   not (it only reports). Stacked PRs into `agents/*` stay free.
-2. Nothing; the maintainer looks at the checks by hand.
-
-Recommended: 1, once the stack of #1 to #5 is merged (the rule would
-block merges while `master` has no CI).
-
-### D-21 How a PR shows its proof page
-
-Needed before: Stage 1 (design PRs).
-
-CI uploads the page as the `proof` artifact: a zip to download and
-unpack, linked from the job summary. Opening it in one click needs a
-host, and every host needs a write permission CI has not got
-(`contents: read` only).
-
-Options:
-
-1. Keep the artifact. No permission; two clicks and an unzip.
-2. GitHub Pages, one folder per PR (`pages: write`, `id-token: write`
-   in a separate workflow on `workflow_run`, so PR code never runs
-   with write access). Pages has one site per repo: deploys of
-   parallel PRs replace each other unless a branch holds all of them
-   (`contents: write`).
-3. A PR comment with the verdict and the artifact link
-   (`pull-requests: write`, again via `workflow_run`).
-
-Since D-18 the list of visual changes must be in the PR itself, so
-the artifact alone no longer does.
-
-Recommended: 3 now; 2 only if unzipping proves a real cost.
-
 ### D-12 Hinting for static fonts (was SW-7)
 
 Needed before: the rest of SW-6.
 
+2026-12-01: the maintainer asked for a clearer, visual explanation
+first, with two points:
+
+- "What inter already have? TTF only? if yes, than fine." No: Inter
+  ships hinted TTFs and hinted OTFs (below, "What Inter ships").
+- "your hinted render looks very-very wrong." Find out why (the
+  render or the hinting) before showing hinted fonts again. The
+  picture he saw was a 1-bit render: see the note under the FreeType
+  figures below.
+
 Inter hints its static TTFs with `ttfautohint` and its static OTFs
 with `psautohint`; its variable and web fonts ship unhinted. Hinting
-mostly matters on Windows at low resolution. #6 builds the 36 static
-TTFs unhinted; everything below is one more step on them.
+mostly matters on Windows at low resolution. `ttfautohint` hints
+vertically only (its documentation). #6 builds the 36 static TTFs
+unhinted; everything below is one more step on them.
+
+What Inter ships, from its `makezip2.sh` and `help.txt` and the
+reference build, checked 2026-12-01:
+
+- Hinted: `Inter.ttc`, `extras/ttf`, `extras/otf` (CFF stem hints),
+  `extras/woff-hinted`.
+- Unhinted: `InterVariable*.ttf`, `web/*.woff2`.
+- Its install guide points at `Inter.ttc` and the variable TTFs.
+
+What hinting changes on screen, 2026-12-01: FreeType 2.13, v40
+interpreter, grayscale and horizontal-subpixel modes as a
+ClearType-like proxy, 9 to 16 px. Hinted and unhinted differ there:
+tops and bars land on whole pixel rows. With FreeType's light
+autohinter, and with no hinting at all, the bitmaps of hinted and
+unhinted fonts are identical. Real Windows rendering was not tested.
 
 Facts, from building `4f5f496` with Inter's pipeline (36 static fonts)
 and from the tools' release pages, 2026-11-30:
@@ -156,6 +197,14 @@ the 24-thread build machine:
   96.3% within 32/255 per pixel (31.5% identical, the unhinted fonts
   31.3%: sub-unit outline differences). Advances: identical in 742,134,
   although ours lack USE_MY_METRICS.
+
+  Note, 2026-12-01: these figures say how close our hinting is to
+  Inter's, not what a reader sees. The monochrome ones are 1-bit
+  renders, a mode the hinted fonts' own `gasp` table switches off at
+  every size. The "unhinted" renders were not unhinted: FreeType
+  autohints a TrueType font without bytecode (its default and its
+  forced-autohint renders came out identical, both unlike no
+  hinting).
 - OTF (CFF): `fontc` writes TrueType outlines only. Converting with
   fontTools alone works: quadratic to cubic (`qu2cu`, 1 unit) into
   CFF charstrings, 0.85 s for Inter Regular, 644 KB. `swinter diff`
@@ -189,25 +238,6 @@ Recommended: 1. Hinting reproduces Inter's closely and costs under a
 second; a CFF OTF adds nothing a TTF lacks for the software D-9 is
 for, and doubles the hinting toolchain.
 
-### D-13 Drop the Display optical size? (was SW-14)
-
-Needed before: Stage 1.
-
-Dropping it halves the masters (12 to 6) and all later drawing work.
-The maintainer built static `InterDisplay` fonts in the fork, so it
-may be in use.
-
-Recommended: none yet. Decide on a proof page that shows text and
-Display side by side at large sizes.
-
-### D-14 Drop Italic? (was SW-15)
-
-Needed before: Stage 1.
-
-It doubles the drawing work.
-
-Recommended: keep.
-
 ### D-15 Which features stay (was SW-16)
 
 Needed before: Stage 1.
@@ -216,37 +246,125 @@ Inter has `cv01`-`cv16` and `ss01`-`ss08`, plus `calt`, `case`,
 `dlig`, `frac`, `zero`, `tnum`, `sups`, `subs` and more. To prepare:
 a page showing every alternate for the maintainer to tick.
 
-### D-16 Where the reference fonts live for CI (was SW-28)
+2026-12-01, the maintainer: the page of all alternates is built when
+Stage 1 starts (D-28).
 
-Needed before: SW-8.
+## Decided
 
-`swinter diff` needs Inter's fonts from the old build (`make var` at
-`4f5f496`, about 0.9 MB per TTF) wherever it runs. They are on the
-build machine only, outside the repo. Inter's own v4.1 release files
-do not work: they are not `353b61b9f`.
+All by the maintainer, unless the entry says otherwise.
 
-Options:
+### D-28 Order of work after the port
 
-1. A GitHub release on this repo, e.g. tag `reference-4f5f496`, fonts
-   as assets; CI downloads them. Keeps git history small; publishes
-   Inter's fonts under our repo, which OFL allows.
-2. Commit them under `reference/`, as plain files. Ruled out by D-19.
-3. CI builds them from `4f5f496` with the old `Makefile` each run.
-   Minutes per run, and the old toolchain no longer installs on a
-   current Python.
-4. Commit them under `reference/` through Git LFS (D-19): 2 variable
-   and 36 static TTFs, 14 MB. Versioned with the code, nothing to
-   publish by hand. Every CI checkout that fetches them counts
-   against the account's LFS bandwidth quota (size not checked), so
-   only the job that compares should fetch.
+2026-12-01. After the port landed on `master`, in this order:
 
-Recommended: 4, since D-19 made LFS the home of binary files. Later
-gates compare against `master`'s build instead (SW-10), so the
-reference matters only until the port is accepted; then it can go.
+1. SW-52: close the blind spot of `swinter diff`, so the list of
+   visual changes is complete again.
+2. SW-13: Fontra for hand edits.
+3. Stage 1: the page of all alternates (D-15), then the rename
+   (SW-17), the default alternates (SW-18), the `ss07` fix (SW-19).
+4. Stage 2.
+
+Before the 1.0 release, also: a version scheme for the font (SW-56).
+
+### D-27 The tools stay in Python for now
+
+2026-12-01. Which language the tools are written in is not a question
+for now; it comes back in a later stage.
+
+### D-26 `master`'s root commit holds no binary files
+
+2026-12-01. The root commit was rewritten without Inter's 47 binary
+files (6,571,725 bytes: 40 WOFF2, 1 TTF, 5 PNG under `docs/` and
+`misc/readme/`, and the executable `misc/tools/fontsample/fontsample`).
+New root `2ae8af19`; the stack #1 to #11 was rebased onto it and
+`master` force-pushed. Asked again, the maintainer chose to remove the
+files rather than move them to Git LFS. A clone of `master` is about
+10.5 MiB.
+
+`4f5f496`, named in these files as the source of Inter's reference
+build, is the old root: the same tree plus those 47 files. It is no
+longer in `master`'s history.
+
+### D-25 Linear history, signed commits, one squashed commit per PR
+
+2026-12-01. Every PR lands on `master` as one signed commit; no merge
+commits. The way: rewrite the PR branch to a single signed commit on
+top of `master`, then fast-forward `master` to exactly that commit.
+GitHub then marks the PR merged and the signature is kept. Not used:
+GitHub's squash or rebase merge, which write a new commit.
+
+First applied to #1 to #11: `e8fbdc49` (#1) to `dcb17568` (#11).
+GitHub shows #3 to #11 as merged, #1 and #2 as closed: replacing the
+root commit (D-26) closed them; a comment on each names its commit.
+
+### D-24 Scope: Latin, Cyrillic and Greek, finished
+
+2026-12-01. Finish the coverage of the three scripts Inter has, and
+make all of it consistently good. Other scripts may come later, not
+now. What is missing, in numbers: SW-33 (marks), SW-53 (letters).
+
+Both halves are meant, the maintainer confirmed the same day: marks
+attach (SW-33) and the missing letters are added (SW-53).
+
+### D-23 Raise the Windows line metrics to the extremes (SW-49)
+
+2026-12-01, option 1: `usWinAscent` 2314 and `usWinDescent` 706, the
+extremes of all fonts. The maintainer's condition, "if that's
+industry standard and what best-practice-fonts do", holds: Google
+Fonts' vertical metrics guide asks for win metrics at the family's
+extremes, typo metrics for spacing, `USE_TYPO_METRICS` on.
+
+`usWinAscent` 1984 and `usWinDescent` 494 equal `hhea`, as in Inter;
+the fonts reach 2314 and -706 (Display Black), so GDI clips stacked
+accents and deep marks. `fsSelection` has `USE_TYPO_METRICS`, so
+DirectWrite and browsers take line spacing from `sTypo*` (1984, -494,
+gap 0) either way. Software that ignores the bit spaces lines wider:
+3020 instead of 2478 units, 1.47 instead of 1.21 em.
+
+Rejected: Inter's values (clipping stays); values for the languages in
+scope only (rare stacks clip). It is a visual change (line metrics):
+its own PR, approved like any other. The work: SW-58.
+
+### D-21 A PR is easy to parse; the proof page stays local
+
+2026-12-01. None of the three options prepared (the CI artifact,
+GitHub Pages, a PR comment). The maintainer:
+
+> agent that finishes pr sends the page. PR on github only should
+> have a rendered images of changes if changes are small and not a lot
+> of images needed. the idea: make prs easy to parse; maintainer
+> should understand what does the change do, not a wall of text of
+> explanations. don't put anything to heavy in the pr itself.
+> Generated confirmation page should be local only
+
+So:
+
+- The PR body is short and says what the change does. It still holds
+  the complete list of visual changes (D-18).
+- Rendered images only when the change is small and a few show it.
+  Where they are stored: SW-59.
+- Nothing heavy in the PR.
+- The proof page (`swinter proof`) is built locally and stays local;
+  the agent that finishes the PR sends it to the maintainer.
+
+### D-20 CI on demand only until the first release
+
+2026-12-01. No required checks on `master`, and no CI on every PR or
+push either. The maintainer: "Not now. i would even say stop ci for
+now. before release it's all unnesesery."
+
+`ci.yml` runs on `workflow_dispatch` only: one click in the Actions
+tab, or `gh workflow run CI --ref BRANCH`. `Proof` needs a pull
+request, so a manual run skips it. Until the first release, `pytest`
+and `ruff check` before every push are the only gate. The triggers on
+PRs and pushes come back before the first release (SW-26).
+
+Rejected: a ruleset on `master` with the three `Check` jobs required.
 
 ### D-17 Static fonts kern as the variable font, not as Inter's statics
 
-Needed before: the first release with static fonts (SW-26).
+2026-12-01, option 1: keep. Statics and the variable font agree, by
+construction.
 
 Inter's static fonts kern 2 to 44 pairs per font otherwise than
 Inter's own variable font at the same location: its static build
@@ -259,38 +377,52 @@ units: `Ƚ¬` 163 (Inter Black), `~Ж` 151 (Inter ExtraLight), `Ţũ` 149
 (Inter Display Black), `Ẏ…` 128 (Inter ExtraLight). Listed in
 `accepted-differences.toml`.
 
-Options:
+Rejected: reproducing Inter's static kerning, per-instance kerning
+from sparse masters, a second kerning path.
 
-1. Keep: statics and the variable font agree, by construction.
-2. Reproduce Inter's static kerning: per-instance kerning from sparse
-   masters, a second kerning path.
+### D-16 Inter's reference fonts go into the repo through Git LFS (was SW-28)
 
-Recommended: 1, taken until decided.
+2026-12-01, option 4: under `reference/`, through Git LFS (D-19): 2
+variable and 36 static TTFs, 14 MB, Inter's build of `4f5f496`.
+Versioned with the code, nothing to publish by hand. Every checkout
+that fetches them counts against the account's LFS bandwidth quota,
+so only a job that compares should fetch them. The work: SW-57.
 
-## Decided
+`swinter diff` needs them wherever it compares with Inter (about
+0.9 MB per variable TTF). Inter's own v4.1 release files do not work:
+they are not `353b61b9f`.
 
-All by the maintainer, unless the entry says otherwise.
+Rejected: a GitHub release with the fonts as assets; plain files
+(ruled out by D-19); building them in CI from the old `Makefile`
+(minutes per run, the old toolchain no longer installs on a current
+Python).
 
-### D-24 Scope: Latin, Cyrillic and Greek, finished
+### D-14 Keep Italic (was SW-15)
 
-2026-12-01. Finish the coverage of the three scripts Inter has, and
-make all of it consistently good. Other scripts may come later, not
-now. What is missing, in numbers: SW-33 (marks), SW-53 (letters).
+2026-12-01. Italic stays, with its six masters, although it doubles
+the drawing work. The maintainer: "Of course keep."
+
+### D-13 Keep the Display optical size (was SW-14)
+
+2026-12-01. Display stays, with its six masters, and every design
+change goes to it as to text. The maintainer: "Display version of this
+font is not only essential, it's almost primary." It is what makes the
+font look like the classic Swiss fonts.
 
 ### D-19 Binary files go through Git LFS
 
 2026-11-30. Never push a non-text file into the repo itself. Fonts,
 images and archives are stored with Git LFS (`.gitattributes`);
 `tests/test_repo.py` holds it. The tree had no binary file when this
-was set up. Inter's 46 from the snapshot (`docs/`, removed in #5) stay
-in the history of `master`'s root commit.
+was set up. Inter's 47 from the snapshot are gone from the root
+commit too (D-26): `master`'s history holds no binary file.
 
 ### D-18 Every visual change is shown and approved by a human
 
 2026-11-30. A PR contains all its visual changes, not a sample, and
 none of them merges without the maintainer's explicit approval.
 Agents do not approve visual changes. How the tools hold this: SW-10
-(the gate), D-21 (where the PR shows the list).
+(the gate), D-21 (how the PR shows the list).
 
 ### D-11 No trademarks of proprietary fonts
 
@@ -313,11 +445,17 @@ static fonts next to the variable ones.
 features, kerning and metrics. Minor compiler differences are accepted
 and listed, not fixed. The maintainer verifies on a preview page.
 
+2026-12-01: the maintainer looked at the preview: "looks right". The
+port is accepted and merged.
+
 ### D-7 Port everything, then drop
 
 2026-11-30. Roman and Italic, text and Display, variable and static
 all move to the new stack. What to drop is decided afterwards: D-13,
 D-14, D-15.
+
+Outcome, 2026-12-01: Display and Italic stay (D-13, D-14); the
+features are still open (D-15).
 
 ### D-6 Port first, then redo the fork's fixes from scratch
 
@@ -356,6 +494,7 @@ repo may be restructured freely.
 
 ### D-1 Start from a snapshot of official Inter, without its history
 
-2026-11-30. Base: `rsms/inter@353b61b9f`, one root commit. Not the
+2026-11-30. Base: `rsms/inter@353b61b9f`, one root commit, since
+2026-12-01 without its 47 binary files (D-26, root `2ae8af19`). Not the
 fork `keyclicker/inter`, and not Inter's 1,955 commits and 76 tags.
 Upstream fixes can still be cherry-picked from a temporary remote.

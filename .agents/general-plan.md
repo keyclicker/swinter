@@ -50,7 +50,8 @@ time.
   without the maintainer's explicit approval.
 - **Port everything, then drop.** Roman and Italic, text and Display,
   variable and static fonts all move to the new stack. What to drop is
-  decided afterwards.
+  decided afterwards. Decided 2026-12-01: Display and Italic stay;
+  Display is almost the primary design (D-13, D-14). Features: D-15.
 
 ## Stack
 
