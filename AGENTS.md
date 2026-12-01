@@ -13,8 +13,8 @@ Not a fork to send back: nothing here is meant to be PR'd to
 Ported to the stack in `.agents/general-plan.md`, merged into `master`
 and accepted by the maintainer (2026-12-01); the design is still Inter
 `353b61b9f` (family name `Inter Variable`). Next, in this order
-(D-28): SW-13, Fontra; Stage 1, from the page of all alternates
-(D-15); Stage 2. The list is at the top of `.agents/issues.md`.
+(D-28): Stage 1, from the page of all alternates (D-15); Stage 2. The
+list is at the top of `.agents/issues.md`.
 
 - `sources/Inter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic

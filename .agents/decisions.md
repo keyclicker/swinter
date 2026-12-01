@@ -70,14 +70,13 @@ them); dropping each one when its glyph is redrawn.
 
 ### D-28 Order of work after the port
 
-2026-12-01. After the port landed on `master`, in this order:
+2026-12-01. After the port landed on `master`, the blind spot of
+`swinter diff` (SW-52, #16) and Fontra for hand edits (SW-13, #17)
+came first, both done. Then, in this order:
 
-1. SW-52: close the blind spot of `swinter diff`, so the list of
-   visual changes is complete again.
-2. SW-13: Fontra for hand edits.
-3. Stage 1: the page of all alternates (D-15), then the rename
+1. Stage 1: the page of all alternates (D-15), then the rename
    (SW-17), the default alternates (SW-18), the `ss07` fix (SW-19).
-4. Stage 2.
+2. Stage 2.
 
 Before the 1.0 release, also: a version scheme for the font (SW-56).
 

@@ -11,10 +11,9 @@ Kinds: `task`, `bug`.
 The port is merged and accepted (2026-12-01). The order of work from
 here (D-28):
 
-1. SW-13: Fontra for hand edits.
-2. Stage 1: the page of all alternates (D-15), then SW-17, SW-18,
+1. Stage 1: the page of all alternates (D-15), then SW-17, SW-18,
    SW-19.
-3. Stage 2.
+2. Stage 2.
 
 Stage 0 leftovers, fitted in without moving that order: SW-6
 (hinted static TTFs, D-12), SW-60 (Thin zones), SW-61 and SW-62
