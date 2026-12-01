@@ -29,6 +29,8 @@ the maintainer's look at its preview. Stage 0 continues: static fonts
   `Proof` against the base branch, which reports and never fails
 - `notes/inter/`: what Inter knew and the build does not read: stems,
   scaler values, sample texts
+- `notes/reference-fonts.md`: the open reference fonts and what each
+  is for
 - `scripts/glyphs_to_ufo.py`: the one-off conversion, for the record
 
 ## Commands
@@ -119,7 +121,7 @@ Agents keep no memory between sessions. `.agents/` is the project's.
   fails otherwise. Build output is not committed at all.
 - Never use the trademarks of proprietary fonts: not in files, code,
   commits, branch names, PRs or comments. Name open fonts instead.
-- Reference fonts (Nimbus Sans, TeX Gyre Heros) are for looking and
-  measuring. Never copy outlines from a font whose licence is not
-  OFL-compatible.
+- Reference fonts (Nimbus Sans, TeX Gyre Heros and the others in
+  `notes/reference-fonts.md`) are for looking and measuring. Never
+  copy outlines from a font whose licence is not OFL-compatible.
 - Keep `LICENSE.txt` and Inter's copyright: the fonts stay OFL-1.1.
