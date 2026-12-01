@@ -7,7 +7,6 @@ glyph names in both fonts, feature tags, locations and magnitudes.
 
 from __future__ import annotations
 
-import fnmatch
 import json
 import tomllib
 from dataclasses import dataclass, field
@@ -76,40 +75,77 @@ class CheckStats:
 
 @dataclass
 class AcceptRule:
-    """A known difference: ids matching ``match`` are accepted.
+    """A known difference: the listed ids are accepted, no others.
+
+    A rule names exact difference ids, never a pattern, and says how
+    many differences it must accept. When the count is off, or a listed
+    id did not occur, the rule fails and so does the diff: a new
+    difference of a known kind is never accepted silently, and a fixed
+    one makes its rule stale.
 
     Attributes:
-        match: Glob over difference ids (``fnmatch`` syntax).
+        ids: Exact difference ids.
+        hits: How many differences the rule must accept.
         kind: Class of the difference, e.g. ``compiler``.
         cause: Why it differs, one line.
         detail: Optional values the difference's ``detail`` must have,
-            e.g. ``{kind = "trailing"}``.
-        hits: How many differences the rule accepted.
+            e.g. ``{font = 0, reference = 1517}``.
+        matched: Ids the rule accepted in this run.
     """
 
-    match: str
+    ids: tuple[str, ...]
+    hits: int
     kind: str
     cause: str
     detail: dict[str, Any] = field(default_factory=dict)
-    hits: int = 0
+    matched: list[str] = field(default_factory=list)
 
     def matches(self, diff: Difference) -> bool:
         """True if ``diff`` is one this rule accepts."""
 
-        return fnmatch.fnmatchcase(diff.id, self.match) and all(
+        return diff.id in self.ids and all(
             diff.detail.get(k) == v for k, v in self.detail.items()
         )
 
+    def problems(self) -> list[str]:
+        """What is wrong with this rule after a run; empty if nothing."""
+
+        out = []
+        if len(self.matched) != self.hits:
+            out.append(f"accepted {len(self.matched)} differences, "
+                       f"expected {self.hits}")
+        missing = [i for i in self.ids if i not in self.matched]
+        if missing:
+            out.append("no such difference: " + ", ".join(missing))
+        return out
+
+
+RULE_KEYS = {"ids", "hits", "kind", "cause", "detail"}
+
 
 def load_accept_rules(path: Path) -> list[AcceptRule]:
-    """Read accept rules from a TOML file with ``[[accept]]`` tables."""
+    """Read accept rules from a TOML file with ``[[accept]]`` tables.
+
+    Raises:
+        ValueError: A rule misses a key, has an unknown one, or lists no
+            ids.
+    """
 
     data = tomllib.loads(path.read_text(encoding="utf-8"))
-    return [
-        AcceptRule(match=r["match"], kind=r["kind"], cause=r["cause"],
-                   detail=r.get("detail", {}))
-        for r in data.get("accept", [])
-    ]
+    rules = []
+    for i, r in enumerate(data.get("accept", []), 1):
+        where = f"{path}: rule {i}"
+        if set(r) - RULE_KEYS or not {"ids", "hits", "kind",
+                                      "cause"} <= set(r):
+            raise ValueError(f"{where}: keys must be {sorted(RULE_KEYS)} "
+                             f"(detail optional), got {sorted(r)}")
+        if not r["ids"] or not all(isinstance(x, str) for x in r["ids"]):
+            raise ValueError(f"{where}: ids must be a non-empty list")
+        rules.append(AcceptRule(
+            ids=tuple(r["ids"]), hits=r["hits"], kind=r["kind"],
+            cause=r["cause"], detail=r.get("detail", {}),
+        ))
+    return rules
 
 
 # ---------------------------------------------------------------------------
@@ -149,7 +185,7 @@ class Report:
             for rule in rules:
                 if rule.matches(diff):
                     diff.accepted = {"kind": rule.kind, "cause": rule.cause}
-                    rule.hits += 1
+                    rule.matched.append(diff.id)
                     break
 
     @property
@@ -157,6 +193,20 @@ class Report:
         """Differences no accept rule explains."""
 
         return [d for d in self.differences if not d.accepted]
+
+    @property
+    def rule_problems(self) -> list[str]:
+        """One line per accept rule that accepted more or fewer."""
+
+        return [f"accept rule {i} ({rule.ids[0]}...): {problem}"
+                for i, rule in enumerate(self.rules, 1)
+                for problem in rule.problems()]
+
+    @property
+    def passed(self) -> bool:
+        """True if every difference is accepted and every rule holds."""
+
+        return not self.open_differences and not self.rule_problems
 
     # -- Rendering -----------------------------------------------------------
 
@@ -190,10 +240,12 @@ class Report:
                 "by_check": by_check,
             },
             "accepted": [
-                {"match": r.match, "detail": r.detail, "kind": r.kind,
-                 "cause": r.cause, "hits": r.hits}
+                {"ids": list(r.ids), "detail": r.detail, "kind": r.kind,
+                 "cause": r.cause, "expected_hits": r.hits,
+                 "hits": len(r.matched), "problems": r.problems()}
                 for r in self.rules
             ],
+            "rule_problems": self.rule_problems,
             "timings_s": {k: round(v, 3) for k, v in self.timings.items()},
             "differences": [d.to_json() for d in self.differences],
         }
@@ -236,10 +288,14 @@ class Report:
                 lines.append(f"      ... {len(open_ or group) - examples} more")
 
         if self.rules:
-            lines += ["", "accepted, by rule:"]
+            lines += ["", "accepted, by rule (hits/expected):"]
             for r in self.rules:
-                lines.append(f"  {r.hits:>5}  {r.kind:<13} {r.match}  "
-                             f"{r.cause}")
+                first = r.ids[0] + (f" +{len(r.ids) - 1}" if len(r.ids) > 1
+                                    else "")
+                lines.append(f"  {len(r.matched):>4}/{r.hits:<4} "
+                             f"{r.kind:<13} {first}  {r.cause}")
+        for problem in self.rule_problems:
+            lines.append(f"  ! {problem}")
 
         total = len(self.differences)
         lines += [

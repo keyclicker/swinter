@@ -11,6 +11,7 @@ from collections import Counter
 from typing import Any
 
 import uharfbuzz as hb
+from fontTools.ttLib.tables._g_l_y_f import USE_MY_METRICS
 
 from .font import Font
 from .glyphmap import GlyphMap
@@ -28,12 +29,20 @@ SKIP_FIELDS = {
 
 NOT_COMPARED = [
     "maxp, loca, glyf/gvar/hmtx/HVAR bytes: packing; outlines, advances "
-    "and shaping are compared instead",
+    "and shaping are compared instead, component depth and "
+    "USE_MY_METRICS by the glyf check",
     "glyph order and glyph names: compilers name glyphs differently; "
     "glyphs are paired by behaviour",
-    "GSUB/GPOS lookup structure: compared by shaping",
+    "GSUB/GPOS lookup structure: compared by shaping; every lookup must "
+    "be reached by a test",
     "head.created/modified/checkSumAdjustment: build moment",
 ]
+
+# FeatureParams fields that hold a name id; 0 and 0xFFFF both mean none.
+PARAM_NAME_FIELDS = ("UINameID", "FeatUILabelNameID",
+                     "FeatUITooltipTextNameID", "SampleTextNameID",
+                     "FirstParamUILabelNameID")
+NO_NAME = (0, 0xFFFF)
 
 
 def _name(font: Font, name_id: int | None) -> str | None:
@@ -266,7 +275,42 @@ def compare_metrics_at(font: Font, ref: Font, location_id: str,
 
 
 def check_layout_features(font: Font, ref: Font, report: Report) -> None:
-    """Compare which features each script and language system has."""
+    """Compare features per script and language system, and their params.
+
+    FeatureParams (`ssXX` names, `cvXX` labels and characters) compare
+    by meaning: name ids resolved to text, "no name" as None. How "no
+    name" is written (0 or 0xFFFF) is a separate record per table,
+    ``features:<table> params null name ids``, so accepting the encoding
+    never hides a changed label.
+    """
+
+    def params_of(f: Font, params) -> dict:
+        info: dict[str, Any] = {"type": type(params).__name__}
+        for conv in params.getConverters():
+            attr, value = conv.name, getattr(params, conv.name)
+            if attr == "CharCount":
+                continue
+            if attr in PARAM_NAME_FIELDS:
+                value = None if value in NO_NAME else _name(f, value)
+            elif attr == "Character":
+                value = [f"U+{c:04X}" for c in value]
+            info[attr] = value
+        return info
+
+    def nulls_of(f: Font) -> dict:
+        """``{"GSUB cv01 FeatUITooltipTextNameID": 0xFFFF, ...}``."""
+
+        out = {}
+        for tag in ("GSUB", "GPOS"):
+            if tag not in f.tt:
+                continue
+            for rec in f.tt[tag].table.FeatureList.FeatureRecord:
+                params = rec.Feature.FeatureParams
+                for attr in PARAM_NAME_FIELDS:
+                    value = getattr(params, attr, None)
+                    if value in NO_NAME:
+                        out[f"{tag} {rec.FeatureTag} {attr}"] = value
+        return out
 
     def registered(f: Font) -> dict:
         out = {}
@@ -288,24 +332,24 @@ def check_layout_features(font: Font, ref: Font, report: Report) -> None:
                     out[f"{tag} {s.ScriptTag}/{lang}"] = feats
             for rec in records:
                 params = rec.Feature.FeatureParams
-                if params is None:
-                    continue
-                info = {}
-                for attr in ("UINameID", "FeatUILabelNameID",
-                             "FeatUITooltipTextNameID", "SampleTextNameID",
-                             "FirstParamUILabelNameID"):
-                    nid = getattr(params, attr, None)
-                    # 0 and 0xFFFF both mean "no name"; compilers differ.
-                    if nid not in (None, 0, 0xFFFF):
-                        info[attr] = _name(f, nid)
-                chars = getattr(params, "Character", None)
-                if chars:
-                    info["characters"] = [f"U+{c:04X}" for c in chars]
-                out[f"{tag} {rec.FeatureTag} params"] = info
+                if params is not None:
+                    out[f"{tag} {rec.FeatureTag} params"] = params_of(
+                        f, params)
         return out
 
     n = _compare_maps(report, "features", registered(font), registered(ref),
                       "features of")
+
+    nf, nr = nulls_of(font), nulls_of(ref)
+    for table in ("GSUB", "GPOS"):
+        differ = sorted(k for k in nf.keys() | nr.keys()
+                        if k.startswith(table) and nf.get(k) != nr.get(k))
+        if differ:
+            _add(report, "features", f"{table} params null name ids",
+                 f"{table}: {len(differ)} FeatureParams name fields write "
+                 "'no name' differently", count=len(differ),
+                 fields={k: {"font": nf.get(k), "reference": nr.get(k)}
+                         for k in differ})
     report.cover("features", n, "script/language systems and params")
 
 
@@ -382,3 +426,73 @@ def check_gdef(font: Font, ref: Font, gmap: GlyphMap,
                  f"ligature carets of {nr} only in one font",
                  glyph={"font": nf, "reference": nr})
     report.cover("GDEF", len(pairs), "glyphs")
+
+
+# ---------------------------------------------------------------------------
+# glyf: composite structure
+
+
+def check_glyf(font: Font, ref: Font, gmap: GlyphMap,
+               report: Report) -> None:
+    """Compare component depth per glyph and the USE_MY_METRICS flags.
+
+    HarfBuzz draws composites already resolved, so outlines cannot show
+    either. Depth matters to rasterizers and hinting; USE_MY_METRICS to
+    software that takes advances from FreeType's glyph loader.
+    """
+
+    if "glyf" not in font.tt or "glyf" not in ref.tt:
+        return
+    df, dr = _component_depths(font), _component_depths(ref)
+    names_f, names_r = font.glyph_order, ref.glyph_order
+    pairs = [(names_f[f], names_r[r]) for f, r in gmap.f2r.items()]
+
+    for nf, nr in pairs:
+        if df[nf] != dr[nr]:
+            _add(report, "glyf", f"depth:{nr}",
+                 f"component depth of {nr}: {df[nf]} != reference "
+                 f"{dr[nr]}", glyph={"font": nf, "reference": nr},
+                 font=df[nf], reference=dr[nr])
+
+    uf, ur = _use_my_metrics(font), _use_my_metrics(ref)
+    only_f = sorted(nr for nf, nr in pairs if nf in uf and nr not in ur)
+    only_r = sorted(nr for nf, nr in pairs if nf not in uf and nr in ur)
+    if only_f or only_r:
+        _add(report, "glyf", "use_my_metrics",
+             f"USE_MY_METRICS on {len(uf)} composites, reference "
+             f"{len(ur)}", font=len(uf), reference=len(ur),
+             only_in_font=only_f, only_in_reference=only_r)
+    report.cover("glyf", len(pairs), "glyphs",
+                 max_component_depth={"font": max(df.values(), default=0),
+                                      "reference": max(dr.values(),
+                                                       default=0)})
+
+
+def _component_depths(font: Font) -> dict[str, int]:
+    """Glyph name -> component depth: 0 simple, 1 components of simple."""
+
+    glyf = font.tt["glyf"]
+    depth: dict[str, int] = {}
+
+    def of(name: str) -> int:
+        if name not in depth:
+            g = glyf[name]
+            depth[name] = 1 + max(
+                (of(c.glyphName) for c in g.components), default=0
+            ) if g.isComposite() else 0
+        return depth[name]
+
+    for name in font.glyph_order:
+        of(name)
+    return depth
+
+
+def _use_my_metrics(font: Font) -> set[str]:
+    """Glyphs with a component that sets USE_MY_METRICS."""
+
+    glyf = font.tt["glyf"]
+    return {
+        name for name in font.glyph_order
+        if glyf[name].isComposite()
+        and any(c.flags & USE_MY_METRICS for c in glyf[name].components)
+    }

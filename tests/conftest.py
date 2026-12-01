@@ -1,13 +1,15 @@
 """Shared fixtures: a tiny variable font built in memory.
 
 The test font has a `wght` axis (400-700), two masters, a `kern` pair,
-an `ss01` alternate and a mark with an anchor: enough to exercise every
-check of ``swinter diff`` without the real fonts.
+an `ss01` alternate, a `cv01` with a UI label, a `cpsp` single
+positioning, a mark with an anchor and an unencoded composite: enough
+to exercise every check of ``swinter diff`` without the real fonts.
 """
 
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
@@ -27,6 +29,31 @@ NAMES = {
     "A": "A", "V": "V", "a": "a", "a.ss01": "a.ss01",
     "acutecomb": "acutecomb",
 }
+COMPOSITES = ["acute.cmp", "aacute"]
+
+
+@dataclass(frozen=True)
+class Options:
+    """What a test font varies; the defaults build the base font.
+
+    Attributes:
+        kern: Kerning of ``AV``.
+        names: Glyph renames, e.g. ``{"a.ss01": "a.alt"}``.
+        wide_a: Extra width of the ``a`` box, an outline change.
+        cpsp: Advance that `cpsp` adds to ``A``.
+        cv01_label: The `cv01` UI label.
+        nested: Build ``aacute`` from ``acute.cmp``, itself a component
+            of ``acutecomb``: same outline, component depth 2.
+        dead_lookup: Add a GSUB lookup that no feature uses.
+    """
+
+    kern: int = -80
+    names: tuple[tuple[str, str], ...] = ()
+    wide_a: int = 0
+    cpsp: int = 10
+    cv01_label: str = "Alternate a"
+    nested: bool = False
+    dead_lookup: bool = False
 
 
 def _box(x0: int, y0: int, x1: int, y1: int):
@@ -39,14 +66,21 @@ def _box(x0: int, y0: int, x1: int, y1: int):
     return pen.glyph()
 
 
-def _master(weight: int, kern: int, names: dict[str, str],
-            wide_a: int) -> TTFont:
+def _composite(glyphs: dict, *parts: tuple[str, int, int]):
+    pen = TTGlyphPen(glyphs)
+    for name, dx, dy in parts:
+        pen.addComponent(name, (1, 0, 0, 1, dx, dy))
+    return pen.glyph()
+
+
+def _master(weight: int, opts: Options) -> TTFont:
     """One master: boxes whose stems grow with ``weight``."""
 
     stem = weight // 5
-    n = {k: names.get(k, k) for k in NAMES}
+    renames = dict(opts.names)
+    n = {k: renames.get(k, k) for k in NAMES}
     order = [".notdef", "space", n["A"], n["V"], n["a"], n["a.ss01"],
-             n["acutecomb"]]
+             n["acutecomb"], *COMPOSITES]
 
     fb = FontBuilder(UPEM, isTTF=True)
     fb.setupGlyphOrder(order)
@@ -57,14 +91,21 @@ def _master(weight: int, kern: int, names: dict[str, str],
         "space": TTGlyphPen(None).glyph(),
         n["A"]: _box(20, 0, 20 + stem * 3, 700),
         n["V"]: _box(30, 0, 30 + stem * 3, 700),
-        n["a"]: _box(40, 0, 40 + stem * 2 + wide_a, 500),
+        n["a"]: _box(40, 0, 40 + stem * 2 + opts.wide_a, 500),
         n["a.ss01"]: _box(40, 0, 60 + stem * 2, 500),
         n["acutecomb"]: _box(-150, 550, -50, 650),
     }
+    glyphs["acute.cmp"] = _composite(glyphs, (n["acutecomb"], 0, 0))
+    glyphs["aacute"] = _composite(
+        glyphs, (n["a"], 0, 0),
+        ("acute.cmp" if opts.nested else n["acutecomb"], 300, 0),
+    )
     fb.setupGlyf(glyphs)
     advances = {g: 600 for g in order}
     advances[n["acutecomb"]] = 0
     glyf = fb.font["glyf"]
+    for name in COMPOSITES:
+        glyf[name].recalcBounds(glyf)
     fb.setupHorizontalMetrics({
         g: (advances[g], getattr(glyf[g], "xMin", 0)) for g in order
     })
@@ -80,7 +121,16 @@ def _master(weight: int, kern: int, names: dict[str, str],
         @BASES = [{n["A"]} {n["V"]} {n["a"]} {n["a.ss01"]}];
         table GDEF {{ GlyphClassDef @BASES, , @MARKS, ; }} GDEF;
         feature ss01 {{ sub {n["a"]} by {n["a.ss01"]}; }} ss01;
-        feature kern {{ pos {n["A"]} {n["V"]} {kern}; }} kern;
+        feature cv01 {{
+            cvParameters {{
+                FeatUILabelNameID {{ name "{opts.cv01_label}"; }};
+            }};
+            sub {n["a"]} by {n["a.ss01"]};
+        }} cv01;
+        {"lookup dead { sub a by a.ss01; } dead;" if opts.dead_lookup
+         else ""}
+        feature kern {{ pos {n["A"]} {n["V"]} {opts.kern}; }} kern;
+        feature cpsp {{ pos {n["A"]} <0 0 {opts.cpsp} 0>; }} cpsp;
         markClass {n["acutecomb"]} <anchor -100 500> @TOP;
         feature mark {{
             pos base {n["a"]} <anchor {150 + stem} 500> mark @TOP;
@@ -89,20 +139,17 @@ def _master(weight: int, kern: int, names: dict[str, str],
     return fb.font
 
 
-def build_test_font(
-    path: Path,
-    kern: int = -80,
-    names: dict[str, str] | None = None,
-    wide_a: int = 0,
-) -> Path:
+def build_test_font(path: Path, **options) -> Path:
     """Build the test variable font into ``path``.
 
     Args:
         path: Output TTF.
-        kern: Kerning of ``AV``.
-        names: Glyph renames, e.g. ``{"a.ss01": "a.alt"}``.
-        wide_a: Extra width of the ``a`` box, an outline change.
+        options: Fields of `Options`; ``names`` may be a dict.
     """
+
+    if isinstance(options.get("names"), dict):
+        options["names"] = tuple(sorted(options["names"].items()))
+    opts = Options(**options)
 
     doc = DesignSpaceDocument()
     axis = AxisDescriptor()
@@ -111,7 +158,7 @@ def build_test_font(
     doc.addAxis(axis)
     for weight in (400, 700):
         src = SourceDescriptor()
-        src.font = _master(weight, kern, names or {}, wide_a)
+        src.font = _master(weight, opts)
         src.location = {"Weight": weight}
         src.name = f"w{weight}"
         doc.addSource(src)

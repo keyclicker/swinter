@@ -5,10 +5,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from swinter.cli import main
 from swinter.diff.engine import run_diff
 from swinter.diff.outlines import compare_outlines
-from swinter.diff.report import AcceptRule
+from swinter.diff.report import AcceptRule, Difference, load_accept_rules
 
 
 def _checks(report) -> dict[str, list[str]]:
@@ -25,6 +27,8 @@ def test_same_font_has_no_differences(make_font):
     assert report.differences == []
     assert report.coverage["kerning"].compared > 0
     assert report.coverage["marks"].compared > 0
+    lookups = report.coverage["lookups"].extra
+    assert lookups["font"]["reached"] == lookups["font"]["lookups"] > 0
     assert len(report.locations) == 2
 
 
@@ -51,7 +55,7 @@ def test_outline_change_is_found_with_glyph_info(make_font):
     report = run_diff(make_font("wide", wide_a=30), make_font("base"))
 
     ids = _checks(report)
-    assert ids["outline"] == ["outline:a"]
+    assert ids["outline"] == ["outline:a", "outline:aacute"]
     diff = next(d for d in report.differences if d.id == "outline:a")
     assert diff.detail["glyph"]["codepoints"] == ["U+0061"]
     assert diff.locations[0]["ink_difference_units2"] > 0
@@ -60,29 +64,96 @@ def test_outline_change_is_found_with_glyph_info(make_font):
     assert set(ids) == {"outline"}
 
 
-def test_accept_rules_mark_differences():
-    from swinter.diff.report import Difference, Report
+def _report_with(*diffs):
+    from swinter.diff.report import Report
 
     report = Report(font={}, reference={}, tolerances={})
-    report.add(Difference("name", "name:3/1/0x409/1", "x"))
-    report.add(Difference("kerning", "kerning:AV", "y"))
-    rule = AcceptRule("name:*", "old-pipeline", "renamed by bake-vf.py")
+    for d in diffs:
+        report.add(d)
+    return report
+
+
+def test_accept_rules_take_exact_ids():
+    report = _report_with(
+        Difference("name", "name:3/1/0x409/1", "x"),
+        Difference("name", "name:3/1/0x409/2", "y"),
+    )
+    rule = AcceptRule(("name:3/1/0x409/1",), 1, "old-pipeline", "test")
     report.apply_accept_rules([rule])
 
-    assert [d.id for d in report.open_differences] == ["kerning:AV"]
-    assert rule.hits == 1
+    assert [d.id for d in report.open_differences] == ["name:3/1/0x409/2"]
+    assert rule.matched == ["name:3/1/0x409/1"]
+    assert rule.problems() == []
+
+
+def test_accept_rules_fail_on_another_count():
+    report = _report_with(Difference("kerning", "kerning:AV", "x"))
+    stale = AcceptRule(("kerning:AV", "kerning:To"), 2, "compiler", "test")
+    report.apply_accept_rules([stale])
+
+    assert report.open_differences == []
+    assert not report.passed
+    assert any("expected 2" in p for p in report.rule_problems)
+    assert any("kerning:To" in p for p in report.rule_problems)
 
 
 def test_accept_rules_can_require_detail_values():
-    from swinter.diff.report import Difference, Report
-
-    report = Report(font={}, reference={}, tolerances={})
-    report.add(Difference("marks", "marks:a", "x", {"kind": "trailing"}))
-    report.add(Difference("marks", "marks:b", "y", {"kind": "positions"}))
-    rule = AcceptRule("marks:*", "compiler", "test", {"kind": "trailing"})
+    report = _report_with(
+        Difference("glyf", "glyf:use_my_metrics", "x",
+                   {"font": 0, "reference": 3}),
+    )
+    rule = AcceptRule(("glyf:use_my_metrics",), 1, "compiler", "test",
+                      {"font": 0, "reference": 2})
     report.apply_accept_rules([rule])
 
-    assert [d.id for d in report.open_differences] == ["marks:b"]
+    assert [d.id for d in report.open_differences] == ["glyf:use_my_metrics"]
+
+
+def test_accept_file_rejects_patterns(tmp_path: Path):
+    accept = tmp_path / "accept.toml"
+    accept.write_text('[[accept]]\nmatch = "name:*"\nkind = "x"\n'
+                      'cause = "y"\n')
+    with pytest.raises(ValueError, match="keys must be"):
+        load_accept_rules(accept)
+
+
+# ---------------------------------------------------------------------------
+# What each check sees
+
+
+def test_single_positioning_change_is_found(make_font):
+    report = run_diff(make_font("wide", cpsp=60), make_font("base"))
+
+    diff = next(d for d in report.differences
+                if d.id == "shaping:cpsp=on:A")
+    assert diff.detail["kind"] == "trailing"
+    assert diff.detail["max_delta"] == 50
+
+
+def test_feature_param_change_is_found(make_font):
+    report = run_diff(make_font("label", cv01_label="Other a"),
+                      make_font("base"))
+
+    assert _checks(report)["features"] == ["features:GSUB cv01 params"]
+
+
+def test_component_depth_is_found(make_font):
+    report = run_diff(make_font("nested", nested=True), make_font("base"))
+
+    # Same outline, one level deeper: only the glyf check can tell.
+    assert _checks(report) == {"glyf": ["glyf:depth:aacute"]}
+    assert report.coverage["glyf"].extra["max_component_depth"] == {
+        "font": 2, "reference": 1}
+
+
+def test_unreached_lookup_fails(make_font):
+    report = run_diff(make_font("dead", dead_lookup=True),
+                      make_font("base"))
+
+    coverage = [d for d in report.differences if d.check == "coverage"]
+    assert len(coverage) == 1
+    assert coverage[0].detail["dead"] is True
+    assert coverage[0].id.startswith("coverage:font:GSUB:")
 
 
 def test_contour_order_and_start_do_not_matter():
@@ -113,10 +184,11 @@ def test_cli_writes_json_and_sets_exit_code(make_font, tmp_path: Path):
     assert kern["detail"]["codepoints"] == ["U+0041", "U+0056"]
 
     accept = tmp_path / "accept.toml"
-    accept.write_text(
-        '[[accept]]\nmatch = "kerning:AV"\nkind = "compiler"\n'
-        'cause = "test"\n'
-    )
     args = ["diff", str(tight), str(base), "--json", str(out),
             "--accept", str(accept)]
+    rule = ('[[accept]]\nids = ["kerning:AV"]\nhits = {}\n'
+            'kind = "compiler"\ncause = "test"\n')
+    accept.write_text(rule.format(1))
     assert main(args) == 0
+    accept.write_text(rule.format(2))
+    assert main(args) == 1

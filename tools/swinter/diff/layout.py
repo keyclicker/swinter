@@ -7,11 +7,16 @@ glyphs. So the corpus is built in two steps:
    on, that makes HarfBuzz output that glyph. Code points come from
    `cmap`; other glyphs are reached through the `GSUB` lookups.
 2. *Examples*: per `GSUB` feature, the inputs its lookups act on; per
-   kerning rule, the pair it kerns; per mark attachment, base + mark.
+   single positioning (`cpsp`), each glyph it moves; per kerning rule,
+   the pair it kerns; per mark attachment, every base with every mark.
    Each is turned into text through the recipes.
 
 Both fonts are read and the union of their examples is shaped, so a
 rule that exists in only one font is still exercised in the other.
+
+Each example remembers the lookups it exercises (`Layout.reach`), so
+the diff can prove that every lookup of both fonts is reached by some
+test, and fail on one that is not.
 """
 
 from __future__ import annotations
@@ -25,6 +30,14 @@ from .font import Font
 
 Features = tuple[tuple[str, int], ...]
 """Sorted ``(tag, value)`` pairs; value 1 is on, 0 is off."""
+
+LookupRef = tuple[str, int]
+"""A lookup: table tag and index, ``("GPOS", 3)``."""
+
+ExampleKey = tuple
+"""Identifies one example across `Layout` and the corpus:
+``("feature", tag, recipe)``, ``("kerning", (left, right, tag))`` or
+``("marks", (recipes, tag))``."""
 
 DEFAULT_LANG = "dflt"
 
@@ -230,6 +243,24 @@ def _context_rules(lt: int, st, universe: list[str]
                                            for i, li in records(rule)]
 
 
+# Context lookup types, GSUB and GPOS, as `_context_rules` numbers them.
+CONTEXT_TYPES = {"GSUB": {5: 5, 6: 6}, "GPOS": {7: 5, 8: 6}}
+
+
+def _nested_lookups(tag: str, lookups, ext_type: int) -> set[int]:
+    """Indices of the lookups that some context rule calls."""
+
+    out = set()
+    for lookup in lookups:
+        for lt, st in _subtables(lookup, ext_type):
+            ctx = CONTEXT_TYPES[tag].get(lt)
+            if ctx is None:
+                continue
+            for _, records in _context_rules(ctx, st, []):
+                out.update(inner for _, inner in records)
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Font layout analysis
 
@@ -258,10 +289,42 @@ class Layout:
         self.feature_examples: dict[str, set[Recipe]] = defaultdict(set)
         self.pairs: set[tuple[Recipe, Recipe, str]] = set()
         self.mark_tests: set[tuple[tuple[Recipe, ...], str]] = set()
+        self.reach: dict[ExampleKey, set[LookupRef]] = defaultdict(set)
 
         self._seed_recipes()
         self._close_recipes()
-        self._collect_pairs_and_marks()
+        self._collect_gpos()
+
+    # -- Lookups -------------------------------------------------------------
+
+    @property
+    def lookups(self) -> dict[LookupRef, dict]:
+        """Every lookup of the font: type and the features that use it."""
+
+        out: dict[LookupRef, dict] = {}
+        for tag, table, by_feature, ext in (
+            ("GSUB", self.gsub, self.gsub_features, 7),
+            ("GPOS", self.gpos, self.gpos_features, 9),
+        ):
+            if table is None or table.LookupList is None:
+                continue
+            lookups = table.LookupList.Lookup
+            nested = _nested_lookups(tag, lookups, ext)
+            for li, lookup in enumerate(lookups):
+                types = {lt for lt, _ in _subtables(lookup, ext)}
+                features = sorted(f for f, lis in by_feature.items()
+                                  if li in lis)
+                out[(tag, li)] = {
+                    "type": min(types, default=lookup.LookupType),
+                    "features": features,
+                    "dead": not features and li not in nested,
+                }
+        return out
+
+    def _reach(self, key: ExampleKey, table: str, li: int) -> None:
+        """Record that example ``key`` exercises lookup ``li``."""
+
+        self.reach[key].add((table, li))
 
     # -- Recipes -------------------------------------------------------------
 
@@ -325,16 +388,27 @@ class Layout:
     def _apply_lookup(self, lookups, li: int, tag: str, lang: str,
                       record: bool, nested: bool,
                       context: Recipe | None = None,
-                      only: Iterable[str] | None = None) -> bool:
+                      only: Iterable[str] | None = None,
+                      example: Recipe | None = None) -> bool:
         """Derive recipes from one lookup; record examples if asked.
 
         ``context`` replaces the input recipe for nested lookups, which
         need the whole rule text. ``only`` limits the input glyphs.
+        ``example`` is the feature example of the calling context rule:
+        a nested lookup that acts on its glyph is reached by it.
         """
 
         changed = False
         examples = self.feature_examples[tag]
         only = set(only) if only is not None else None
+
+        def add_example(ex: Recipe) -> None:
+            examples.add(ex)
+            self._reach(("feature", tag, ex), "GSUB", li)
+
+        def reached_nested() -> None:
+            if record and nested and example is not None:
+                self._reach(("feature", tag, example), "GSUB", li)
 
         def recipe_for(g: str) -> Recipe | None:
             r = context if context is not None else self.recipes.get(g)
@@ -348,10 +422,7 @@ class Layout:
         def note_example(g: str) -> None:
             r = self.recipes.get(g)
             if record and not nested and r is not None:
-                ex = r.without_feature(tag)
-                if lang != DEFAULT_LANG:
-                    ex = Recipe(ex.text, ex.features, lang)
-                examples.add(ex)
+                add_example(self._localize(r.without_feature(tag), lang))
 
         for lt, st in _subtables(lookups[li], ext_type=7):
             if lt in (1, 2, 3):
@@ -363,6 +434,7 @@ class Layout:
                     base = recipe_for(g)
                     if base is None:
                         continue
+                    reached_nested()
                     outs = [out] if lt == 1 else list(out)
                     for i, o in enumerate(outs):
                         r = base
@@ -381,10 +453,9 @@ class Layout:
                             continue
                         joined = concat(rs)
                         if record and not nested:
-                            ex = joined.without_feature(tag)
-                            if lang != DEFAULT_LANG:
-                                ex = Recipe(ex.text, ex.features, lang)
-                            examples.add(ex)
+                            add_example(self._localize(
+                                joined.without_feature(tag), lang))
+                        reached_nested()
                         r = (context or joined).with_feature(tag)
                         if lang != DEFAULT_LANG:
                             r = Recipe(r.text, r.features, lang)
@@ -392,7 +463,7 @@ class Layout:
 
             elif lt in (5, 6):
                 changed |= self._apply_context(
-                    lookups, lt, st, tag, lang, record, nested
+                    lookups, li, lt, st, tag, lang, record, nested, example
                 )
 
             elif lt == 8:
@@ -406,7 +477,8 @@ class Layout:
                     if text is None:
                         continue
                     if record and not nested:
-                        examples.add(text.without_feature(tag))
+                        add_example(text.without_feature(tag))
+                    reached_nested()
                     changed |= self._offer(o, text.with_feature(tag))
         return changed
 
@@ -428,18 +500,37 @@ class Layout:
             parts.append(r)
         return concat(parts)
 
-    def _apply_context(self, lookups, lt: int, st, tag: str, lang: str,
-                       record: bool, nested: bool) -> bool:
+    def _apply_context(self, lookups, li: int, lt: int, st, tag: str,
+                       lang: str, record: bool, nested: bool,
+                       example: Recipe | None) -> bool:
+        """Derive recipes and examples from a (chain) context subtable.
+
+        Each rule's text is an example of lookup ``li``, and of every
+        nested lookup that acts on it. Inside a nested context, the
+        outer rule's ``example`` is the one that reaches them.
+        """
+
         changed = False
         universe = list(self.recipes)
+
+        def own_example(text: Recipe) -> Recipe | None:
+            if not record:
+                return None
+            if nested:
+                if example is not None:
+                    self._reach(("feature", tag, example), "GSUB", li)
+                return example
+            ex = text.without_feature(tag)
+            self.feature_examples[tag].add(ex)
+            self._reach(("feature", tag, ex), "GSUB", li)
+            return ex
+
         for positions, nested_lookups in _context_rules(lt, st, universe):
             reps = [self._best(c) for c in positions]
             if not nested_lookups:
                 text = self._rule_text(reps)
-                if text is not None and record and not nested:
-                    self.feature_examples[tag].add(
-                        self._localize(text.without_feature(tag), lang)
-                    )
+                if text is not None:
+                    own_example(self._localize(text, lang))
                 continue
 
             for pos, nested_li in nested_lookups:
@@ -450,13 +541,10 @@ class Layout:
                     if text is None:
                         continue
                     text = self._localize(text, lang)
-                    if record and not nested:
-                        self.feature_examples[tag].add(
-                            text.without_feature(tag)
-                        )
+                    ex = own_example(text)
                     changed |= self._apply_lookup(
                         lookups, nested_li, tag, lang, record,
-                        nested=True, context=text, only=[g],
+                        nested=True, context=text, only=[g], example=ex,
                     )
         return changed
 
@@ -482,32 +570,50 @@ class Layout:
             r = r.with_feature(tag)
         return self._localize(r, lang)
 
-    def _collect_pairs_and_marks(self) -> None:
+    def _collect_gpos(self) -> None:
+        """Examples for single positioning, kerning and mark attachment.
+
+        GPOS lookups of other types (cursive, contextual) get no
+        examples; the coverage check then reports them as unreached.
+        """
+
         if self.gpos is None:
             return
         owner = self._gpos_feature_of()
         lookups = self.gpos.LookupList.Lookup
         for li, (tag, lang) in sorted(owner.items()):
             for lt, st in _subtables(lookups[li], ext_type=9):
-                if lt == 2:
+                if lt == 1:
+                    for g in st.Coverage.glyphs:
+                        r = self.recipes.get(g)
+                        if r is None:
+                            continue
+                        ex = self._localize(r.without_feature(tag), lang)
+                        self.feature_examples[tag].add(ex)
+                        self._reach(("feature", tag, ex), "GPOS", li)
+                elif lt == 2:
                     for left, right in _pair_rules(st, self._best):
                         rl = self.recipes.get(left)
                         rr = self.recipes.get(right)
                         if rl and rr:
-                            self.pairs.add((
+                            pair = (
                                 self._with_gpos_feature(rl, tag, lang),
                                 self._with_gpos_feature(rr, tag, lang),
                                 tag,
-                            ))
+                            )
+                            self.pairs.add(pair)
+                            self._reach(("kerning", pair), "GPOS", li)
                 elif lt in (4, 5, 6):
-                    for seq in _mark_rules(lt, st, self._best):
+                    for seq in _mark_rules(lt, st):
                         rs = [self.recipes.get(g) for g in seq]
                         if lt == 6 and self.mark_base is not None:
                             rs = [Recipe((self.mark_base,)), *rs]
                         if all(rs):
                             rs = [self._with_gpos_feature(r, tag, lang)
                                   for r in rs]
-                            self.mark_tests.add((tuple(rs), tag))
+                            test = (tuple(rs), tag)
+                            self.mark_tests.add(test)
+                            self._reach(("marks", test), "GPOS", li)
 
 
 def _value_is_set(value) -> bool:
@@ -559,34 +665,22 @@ def _pair_rules(st, best) -> Iterator[tuple[str, str]]:
                 yield left_rep, g
 
 
-def _mark_rules(lt: int, st, best) -> Iterator[tuple[str, ...]]:
+def _mark_rules(lt: int, st) -> Iterator[tuple[str, ...]]:
     """Yield glyph sequences that exercise a mark attachment subtable.
 
-    Every base against the cheapest mark of each class, and every mark
-    against the cheapest base.
+    Every base (ligature, or first mark for mark-to-mark) against every
+    mark: an anchor that moved on one base, or a mark that joined
+    another class, shows on every base it affects. Inter has about 49k
+    such pairs per style.
     """
 
-    if lt == 6:
-        coverage, array = st.Mark1Coverage, st.Mark1Array
-    else:
-        coverage, array = st.MarkCoverage, st.MarkArray
-    marks: dict[int, list[str]] = defaultdict(list)
-    for g, rec in zip(coverage.glyphs, array.MarkRecord, strict=True):
-        marks[rec.Class].append(g)
-
     if lt == 4:
-        bases = st.BaseCoverage.glyphs
+        marks, bases = st.MarkCoverage.glyphs, st.BaseCoverage.glyphs
     elif lt == 5:
-        bases = st.LigatureCoverage.glyphs
+        marks, bases = st.MarkCoverage.glyphs, st.LigatureCoverage.glyphs
     else:
-        bases = st.Mark2Coverage.glyphs
+        marks, bases = st.Mark1Coverage.glyphs, st.Mark2Coverage.glyphs
 
-    reps = [m for m in (best(ms) for ms in marks.values()) if m]
     for base in bases:
-        for mark in reps:
+        for mark in marks:
             yield base, mark
-    base_rep = best(bases)
-    if base_rep is not None:
-        for ms in marks.values():
-            for mark in ms:
-                yield base_rep, mark

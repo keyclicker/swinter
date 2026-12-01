@@ -16,7 +16,14 @@ from functools import cache, cached_property
 import uharfbuzz as hb
 
 from .font import Font
-from .layout import DEFAULT_LANG, Features, Layout, Recipe
+from .layout import (
+    DEFAULT_LANG,
+    ExampleKey,
+    Features,
+    Layout,
+    LookupRef,
+    Recipe,
+)
 
 SEPARATOR = (0x20,)
 """Text put between feature units, so one test does not feed the next."""
@@ -96,10 +103,18 @@ class Run:
 
 @dataclass
 class Corpus:
-    """All runs, with the counts the report quotes."""
+    """All runs, with the counts the report quotes.
+
+    Attributes:
+        runs: The shaping buffers.
+        counts: Sizes the report quotes.
+        reached: Per layout (font, reference), the lookups that some
+            shaped example exercises.
+    """
 
     runs: list[Run]
     counts: dict[str, int]
+    reached: list[set[LookupRef]]
 
 
 class _ScriptOf:
@@ -129,6 +144,13 @@ def build_corpus(font: Font, ref: Font, layouts: list[Layout]) -> Corpus:
     scripts = _ScriptOf(ref)
     runs: list[Run] = []
     counts: dict[str, int] = {}
+    reached: list[set[LookupRef]] = [set() for _ in layouts]
+
+    def shaped(key: ExampleKey) -> None:
+        """Note that the example ``key`` is in the corpus."""
+
+        for layout, found in zip(layouts, reached, strict=True):
+            found |= layout.reach.get(key, set())
 
     # -- Every character alone, default features -----------------------------
     groups: dict[str | None, list[tuple[int, ...]]] = defaultdict(list)
@@ -149,6 +171,7 @@ def build_corpus(font: Font, ref: Font, layouts: list[Layout]) -> Corpus:
     for tag, exs in sorted(examples.items()):
         by_setting: dict[tuple, list[tuple[int, ...]]] = defaultdict(list)
         for ex in sorted(exs, key=Recipe.cost):
+            shaped(("feature", tag, ex))
             script = scripts.text(ex.text)
             if script is False:
                 script = None
@@ -173,11 +196,13 @@ def build_corpus(font: Font, ref: Font, layouts: list[Layout]) -> Corpus:
         lambda: defaultdict(list)
     )
     skipped = 0
-    for left, right, _tag in sorted(pairs, key=repr):
+    for pair in sorted(pairs, key=repr):
+        left, right, _tag = pair
         script = scripts.text(left.text + right.text)
         if script is False:
             skipped += 1
             continue
+        shaped(("kerning", pair))
         setting = (_merge(left.features, right.features), script,
                    _lang(left, right))
         chains[setting][left.text].append(right.text)
@@ -201,7 +226,9 @@ def build_corpus(font: Font, ref: Font, layouts: list[Layout]) -> Corpus:
         tests |= layout.mark_tests
     by_setting2: dict[tuple, list[tuple[tuple[int, ...], ...]]] = \
         defaultdict(list)
-    for seq, _tag in sorted(tests, key=repr):
+    for test in sorted(tests, key=repr):
+        shaped(("marks", test))
+        seq = test[0]
         text = tuple(cp for r in seq for cp in r.text)
         script = scripts.text(text)
         if script is False:
@@ -225,7 +252,7 @@ def build_corpus(font: Font, ref: Font, layouts: list[Layout]) -> Corpus:
         runs.append(run)
     counts["mark_sequences"] = n_marks
 
-    return Corpus(runs, counts)
+    return Corpus(runs, counts, reached)
 
 
 def _separated_run(kind, feature, state, features, script, language,

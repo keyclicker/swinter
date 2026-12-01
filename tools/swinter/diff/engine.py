@@ -8,7 +8,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from . import tables
-from .corpus import build_corpus
+from .corpus import Corpus, build_corpus
 from .font import Font
 from .glyphmap import GlyphMap, build_glyph_map
 from .layout import Layout
@@ -76,6 +76,7 @@ def run_diff(
     with _timed(report, "corpus"):
         layouts = [Layout(font), Layout(ref)]
         corpus = build_corpus(font, ref, layouts)
+        _check_lookup_coverage(layouts, corpus, report)
         locations = compare_locations(font, ref)
         report.locations = [loc.to_json() for loc in locations]
 
@@ -91,6 +92,7 @@ def run_diff(
         _check_glyph_set(font, ref, gmap, report)
         _check_cmap(font, ref, gmap, report)
         tables.check_gdef(font, ref, gmap, report)
+        tables.check_glyf(font, ref, gmap, report)
 
     # -- Per location: outlines, metrics, shaping ----------------------------
     outline_diffs: dict[str, Difference] = {}
@@ -187,6 +189,38 @@ def _aligned(runs, shaped):
 def _cluster_range(clusters: list[int], lo: int, hi: int):
     return (bisect.bisect_left(clusters, lo),
             bisect.bisect_left(clusters, hi))
+
+
+def _check_lookup_coverage(layouts: list[Layout], corpus: Corpus,
+                           report: Report) -> None:
+    """Report every lookup of either font that no shaped test reaches.
+
+    A lookup type the corpus cannot build tests for (cursive or
+    contextual positioning, today) fails here, loudly, instead of
+    passing unseen.
+    """
+
+    totals = {}
+    for side, layout, reached in zip(("font", "reference"), layouts,
+                                     corpus.reached, strict=True):
+        lookups = layout.lookups
+        for (table, li), info in sorted(lookups.items()):
+            if (table, li) in reached:
+                continue
+            feats = ", ".join(info["features"]) or "no feature"
+            why = ("used by no feature or rule, dead" if info["dead"]
+                   else "reached by no test")
+            report.add(Difference(
+                check="coverage", id=f"coverage:{side}:{table}:{li}",
+                message=f"{side} {table} lookup {li} (type {info['type']}, "
+                        f"{feats}): {why}",
+                detail={"side": side, "table": table, "lookup": li,
+                        **info},
+            ))
+        totals[side] = {"lookups": len(lookups),
+                        "reached": len(reached & lookups.keys())}
+    report.cover("lookups", sum(t["lookups"] for t in totals.values()),
+                 "lookups of both fonts", **totals)
 
 
 def _glyph_info(font: Font, ref: Font, gmap: GlyphMap, f: int,

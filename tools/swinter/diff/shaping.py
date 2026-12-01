@@ -7,10 +7,12 @@ the glyphs themselves are the outline check's job, so a wider glyph is
 reported once, not in every string that contains it.
 
 Positions are compared relative to the unit start, from kerning and
-offsets only. The last glyph's kerning moves only the next unit, whose
-test that is; mark units check it too ("trailing"), since a base kerns
-across its marks with the next base. HarfBuzz zeroes the advance of
-marks; for those only the zeroing itself is compared.
+offsets only. What the unit adds to the advance after its last glyph
+("trailing") moves the text that follows: a base kerned across its
+marks with the next base, or a single positioning (`cpsp`) that widens
+a glyph. It is compared for every unit except in kerning chains, where
+it is the next pair's own test. HarfBuzz zeroes the advance of marks;
+for those only the zeroing itself is compared.
 """
 
 from __future__ import annotations
@@ -120,7 +122,7 @@ class ShapingComparison:
             verdict = _compare_unit(_rows(sf, mapped, lo, hi),
                                     _rows(sr, sr.gids, lo, hi),
                                     self.tolerance,
-                                    trailing=run.kind == "marks")
+                                    trailing=run.kind != "kerning")
             if verdict is not None:
                 self._record(run, lo, hi, location_id, *verdict, sf, sr)
 
@@ -138,8 +140,8 @@ class ShapingComparison:
                 message=f"{label!r}: " + {
                     "glyphs": "glyphs differ",
                     "positions": f"positions differ by up to {delta}",
-                    "trailing": f"kerning with the next base differs by "
-                                f"{delta}",
+                    "trailing": f"advance after it (kerning, single "
+                                f"positioning) differs by {delta}",
                 }[kind],
                 detail={
                     "test": run.kind,

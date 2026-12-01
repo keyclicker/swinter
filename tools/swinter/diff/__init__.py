@@ -2,12 +2,16 @@
 
 What it compares, at every master location and named instance of both
 `opsz` ends: glyph set and `cmap`; outlines and advances; shaping of
-every character and of each `GSUB` feature on and off; kerning; mark
-attachment; `name`, `fvar`, `avar`, `STAT`, `MVAR`, `GDEF`, `head`,
-`hhea`, `OS/2`, `post`. See the modules for how each check works.
+every character and of each feature on and off (`GSUB`, and `GPOS`
+single positioning such as `cpsp`); kerning; every mark on every base;
+`name`, `fvar`, `avar`, `STAT`, `MVAR`, `GDEF`, FeatureParams, `head`,
+`hhea`, `OS/2`, `post`; component depth and USE_MY_METRICS. Every
+`GSUB` and `GPOS` lookup of both fonts must be reached by a test. See
+the modules for how each check works.
 
-Exit code: 0 when every difference is accepted (or there is none), 1
-when some are not, 2 on bad input.
+Exit code: 0 when every difference is accepted (or there is none) and
+every accept rule accepted exactly its expected number, 1 otherwise, 2
+on bad input.
 """
 
 from __future__ import annotations
@@ -42,7 +46,8 @@ def add_parser(subparsers) -> None:
     )
     p.add_argument(
         "--accept", type=Path, metavar="TOML",
-        help="known differences: [[accept]] tables with match, kind, cause",
+        help="known differences: [[accept]] tables with ids, hits, kind, "
+        "cause and optional detail",
     )
     p.add_argument(
         "--tolerance", type=float, default=DEFAULT_COORD_TOLERANCE,
@@ -69,16 +74,18 @@ def run(args: argparse.Namespace) -> int:
             print(f"not a file: {path}", file=sys.stderr)
             return 2
 
+    try:
+        rules = load_accept_rules(args.accept) if args.accept else []
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 2
+
     report = run_diff(args.font, args.reference, args.tolerance,
                       args.position_tolerance)
-    rules = load_accept_rules(args.accept) if args.accept else []
     report.apply_accept_rules(rules)
 
     out = args.json or Path("build", "diff", f"{args.font.stem}.json")
     report.write_json(out)
     print(report.summary_text(args.examples))
-    for rule in rules:
-        if rule.hits == 0:
-            print(f"accept rule matched nothing: {rule.match}")
     print(f"json: {out}")
-    return 1 if report.open_differences else 0
+    return 0 if report.passed else 1
