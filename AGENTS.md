@@ -71,11 +71,13 @@ it.
   suffixed glyph (`.tf`, `.case`) joins no feature by itself.
 - Sources use Glyphs' names (`yi-cy`), built fonts production names
   (`uni0457`). Name a glyph by its character and both tools find it.
-- The Thin masters' alignment zones are shallower than their
-  overshoots (SW-21, D-22): do not snap to them before that is
-  decided.
+- The Thin masters' alignment zones are 16 deep, shallower than their
+  overshoots; D-22 deepens them to 24 (SW-60). Snap to 24 there, never
+  to 16. Overshoot depths change only in the cleanup of SW-21, as a
+  visual change.
 - Kept in the UFOs for editing: notes, mark colours, guidelines,
-  background layers (D-29). Anchors, widths and GDEF categories are
+  background layers (D-29: about half show the glyph a shape was built
+  from, SW-62). Anchors, widths and GDEF categories are
   Inter's (glyphsLib 6.7.1).
 - The loop: edit, `swinter render GLYPH -m all --before HEAD`, then
   `swinter build` and `swinter shape` or `swinter diff`. Static fonts

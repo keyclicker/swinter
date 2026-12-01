@@ -10,16 +10,37 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
-### D-29 Keep or drop the background layers?
+### D-15 Which features stay (was SW-16)
 
-Needed before: hand edits in Fontra (SW-13).
+Needed before: Stage 1.
 
-The maintainer asked what they are before he decides (2026-12-01).
+Inter has `cv01`-`cv16` and `ss01`-`ss08`, plus `calt`, `case`,
+`dlig`, `frac`, `zero`, `tnum`, `sups`, `subs` and more. To prepare:
+a page showing every alternate for the maintainer to tick.
+
+2026-12-01, the maintainer: the page of all alternates is built when
+Stage 1 starts (D-28).
+
+## Decided
+
+All by the maintainer, unless the entry says otherwise.
+
+### D-29 Keep the background layers
+
+2026-12-01, option 1. The maintainer: "when editing we may understand
+how to redraw it in the right logic": about half the layers show which
+glyph a shape was built from.
 
 A background layer is a second drawing behind a glyph: an editor
 shows it under the outline, for tracing or comparing; the build never
 reads it. In the UFOs it is the layer `public.background`
 (`glyphs.public.background/`).
+
+A frozen copy goes stale once its model is redrawn. So, two tasks:
+SW-61, `swinter render` draws background layers; SW-62, the relations
+they encode are written down as a text list (glyph follows glyph:
+`e` follows `o`, `3` follows `8`), so a tool can lay the current model
+under a glyph.
 
 Facts:
 
@@ -39,219 +60,13 @@ Facts:
 - Cost: 2,072 of 37,910 files and 2.5 of 34.5 MB (`du -sb`) of
   `sources/`. A build without them gives identical tables in both
   variable fonts; `fontc` takes 0.36 s either way.
-- None of our tools reads them (`swinter render` does not draw them,
-  SW-42). Fontra's designspace backend loads them: read in its source,
-  not run.
+- None of our tools reads them (`swinter render` does not draw them
+  yet, SW-61). Fontra's designspace backend loads them: read in its
+  source, not run.
 
-Options:
-
-1. Keep them, as now: models and earlier states at hand in the
-   editor.
-2. Drop them all: nothing stale under the outlines; git history keeps
-   them.
-3. Drop each one when its glyph is redrawn (Stages 3 to 6).
-
-Recommended, two views on record:
-
-- Drop (2): leftovers of Inter that go stale as letters are redrawn,
-  and git keeps them (the agent that classified them, 2026-12-01).
-- Keep (1): editing aids, and dropping is one scripted commit at any
-  time (the earlier recommendation).
-
-Taken until decided: keep.
-
-### D-22 Thin zones are shallower than the Thin overshoots
-
-Needed before: the zone class of SW-21 (Stage 3).
-
-2026-12-01: the maintainer asked for a more detailed explanation,
-with the visual implications of each option. Show them as pictures
-(the affected glyphs at text sizes, hinted and unhinted) before asking
-again.
-
-Each master declares alignment zones (`postscriptBlueValues`): 16
-units deep in Thin and Display Thin, 24 in the others (32 above the
-cap height in Black). Round shapes should end inside them. Counted
-over every glyph of a master (#8, more in SW-21): the lowest smooth
-point of round shapes, with how often it occurs.
-
-| Master       | Zone | Depth of round bottoms       | Outside |
-| ------------ | ---- | ---------------------------- | ------- |
-| Thin         | -16  | -20 (53), -24 (34), -16 (12) | 108     |
-| Display Thin | -16  | -16 (47), -20 (39), -24 (12) | 74      |
-| Regular      | -24  | -20 (72), -24 (27)           | 12      |
-| Black        | -24  | -20 (82), -14 (12), -24 (11) | 18      |
-
-"Outside": bottoms up to 8 units below the zone. Above the cap
-height, Thin has 70 tops 4 above its zone, Display Thin 51. One glyph
-across its masters: the bowl of `a` ends at -24 / -26 / -18 in Thin /
-Regular / Black. Zones are what a snapping script would aim at; they
-steer hinting only in a CFF OTF (below).
-
-What reads `postscriptBlueValues`, checked 2026-12-01:
-
-- `otfautohint` and the CFF Private dict of an OTF (D-12, option 2).
-- `swinter render`: it draws the zones, and its `near-line` check
-  uses them.
-- Not `fontc`: a copy with the Thin zone changed from 16 to 24 builds
-  every table identical but the `head` timestamp.
-- Not `ttfautohint`: it derives its blue zones from glyph outlines
-  (its documentation), and Inter's Makefile passes `--reference
-  Inter-Regular.ttf`.
-
-So with hinted TTF only (D-12, option 1), option 1 here changes no
-pixel in any font: it is housekeeping for our checks and an editor.
-
-Effects, rendered 2026-12-01 with FreeType 2.13 (grayscale, HarfBuzz
-shaping, whole-pixel positions):
-
-- In an OTF: Inter's Thin OTF, its hints dropped, given zone 16 or 24
-  (`BlueValues` only) and hinted again. With 16, `o` and `e` put ink
-  in the pixel row under the baseline at 12, 16 and 24 px while `n`
-  and `c` do not; with 24 they do not. Inter's shipped Thin OTF
-  renders like the zone-16 one.
-- Option 2, emulated on the Thin TTF (points between -27 and -16 moved
-  to -16, between 1506 and 1516 to 1506; unhinted): no pixel changes
-  by more than 7% at 16 px. Moving only the points outside the zone
-  thins the bottom stroke of a bowl from 46 to 38 units.
-
-Options:
-
-1. Deepen the Thin zones to what the glyphs do (24). No outline
-   changes; hinting gets zones that hold the overshoots.
-2. Keep the zones, pull the Thin overshoots in to 16. About 300
-   points move by 4 or 8 units in two masters, each to be looked at:
-   a thin stroke may want the larger overshoot.
-3. Leave both: hinting flattens only part of the round glyphs.
-
-Recommended: 1. It changes no outline, and the Thin overshoots look
-deliberate: the same -20 and -24 as Regular. Taken until decided: no
-snapping to the zones in the Thin masters.
-
-### D-12 Hinting for static fonts (was SW-7)
-
-Needed before: the rest of SW-6.
-
-2026-12-01: the maintainer asked for a clearer, visual explanation
-first, with two points:
-
-- "What inter already have? TTF only? if yes, than fine." No: Inter
-  ships hinted TTFs and hinted OTFs (below, "What Inter ships").
-- "your hinted render looks very-very wrong." Find out why (the
-  render or the hinting) before showing hinted fonts again. The
-  picture he saw was a 1-bit render: see the note under the FreeType
-  figures below.
-
-Inter hints its static TTFs with `ttfautohint` and its static OTFs
-with `psautohint`; its variable and web fonts ship unhinted. Hinting
-mostly matters on Windows at low resolution. `ttfautohint` hints
-vertically only (its documentation). #6 builds the 36 static TTFs
-unhinted; everything below is one more step on them.
-
-What Inter ships, from its `makezip2.sh` and `help.txt` and the
-reference build, checked 2026-12-01:
-
-- Hinted: `Inter.ttc`, `extras/ttf`, `extras/otf` (CFF stem hints),
-  `extras/woff-hinted`.
-- Unhinted: `InterVariable*.ttf`, `web/*.woff2`.
-- Its install guide points at `Inter.ttc` and the variable TTFs.
-
-What hinting changes on screen, 2026-12-01: FreeType 2.13, v40
-interpreter, grayscale and horizontal-subpixel modes as a
-ClearType-like proxy, 9 to 16 px. Hinted and unhinted differ there:
-tops and bars land on whole pixel rows. With FreeType's light
-autohinter, and with no hinting at all, the bitmaps of hinted and
-unhinted fonts are identical. Real Windows rendering was not tested.
-
-Facts, from building `4f5f496` with Inter's pipeline (36 static fonts)
-and from the tools' release pages, 2026-11-30:
-
-| | `ttfautohint` (TTF)         | `psautohint` (OTF)            |
-| --------- | --------------------- | ----------------------------- |
-| State     | dormant: 1.8.4, 2021  | archived: 2.4.0, 2022         |
-| Successor | `tilvisan` (Rust)     | `otfautohint` in AFDKO        |
-| Time      | 0.16 s per font       | 1.5 s per font                |
-| Size      | +27%, +6% as WOFF2    | about double                  |
-
-- `ttfautohint-py` 0.6.1 (2026-07) has wheels for Linux x86_64, macOS
-  and Windows; none for Linux arm64. `uv lock` takes it with the
-  project's required environments: Linux arm64 gets the sdist, built
-  from source there.
-- AFDKO is active: 5.0.1, 2026-05.
-- `tilvisan` writes TrueType hints and takes `ttfautohint`'s options.
-  First released 2026; v0.2.2, 2026-11-20. Not tested here.
-- No Rust tool was found that writes PostScript hints.
-
-Facts on #6's static TTFs, tried outside the project, 2026-11-30, on
-the 24-thread build machine:
-
-- Hinted TTF: `ttfautohint-py` 0.6.1 with Inter's options
-  (`--stem-width-mode=qqq --no-info`, the family's hinted Regular or
-  Italic as `--reference`) runs on all 36: 0.11 s per font alone,
-  0.46 s wall for 36 in parallel; 15.7 MB (Inter's 15.2 MB).
-- Close to Inter's `static-ttf-hinted/`: every glyph of the 36 fonts
-  in FreeType 2.13.2 at 9, 11, 12, 13, 14, 16 and 20 px, 742,140
-  renders per mode. Monochrome, where hints place every pixel: 93.8%
-  identical bitmaps. For scale: unhinted ours against Inter's unhinted
-  87.9%, Inter's hinted against its own unhinted 11.3%. Grayscale:
-  96.3% within 32/255 per pixel (31.5% identical, the unhinted fonts
-  31.3%: sub-unit outline differences). Advances: identical in 742,134,
-  although ours lack USE_MY_METRICS.
-
-  Note, 2026-12-01: these figures say how close our hinting is to
-  Inter's, not what a reader sees. The monochrome ones are 1-bit
-  renders, a mode the hinted fonts' own `gasp` table switches off at
-  every size. The "unhinted" renders were not unhinted: FreeType
-  autohints a TrueType font without bytecode (its default and its
-  forced-autohint renders came out identical, both unlike no
-  hinting).
-- OTF (CFF): `fontc` writes TrueType outlines only. Converting with
-  fontTools alone works: quadratic to cubic (`qu2cu`, 1 unit) into
-  CFF charstrings, 0.85 s for Inter Regular, 644 KB. `swinter diff`
-  against Inter's `static-otf/Inter-Regular.otf` finds nothing beyond
-  the TTF's accepted differences (by shape, no outline differs).
-  Subroutinized with `cffsubr` 0.4.0 (wheels, bundles AFDKO's `tx`):
-  0.8 s, 338 KB. `otfautohint` (AFDKO 5.0.1): 1.8 s wall, 10.4 s CPU
-  per font, then subroutinized again: 369 KB (Inter's hinted OTF:
-  626 KB, not subroutinized after hinting). `otfautohint` needs
-  BlueValues and stems in the CFF Private dict; a TTF has none, so
-  they would come from each master's `postscriptBlueValues`,
-  `postscriptStemSnapH/V`, interpolated per instance. A second
-  compiler is not needed.
-- Collections and web fonts: `Inter.ttc` of 36 fonts with shared
-  tables (fontTools `TTCollection`) in 0.18 s, 10.8 MB unhinted,
-  13.8 MB hinted (Inter's, hinted: 13.3 MB). WOFF2 of the 36 statics:
-  2.5 s wall in parallel, 0.62 s per font alone, 4.4 MB (Inter's
-  `web/`: 4.2 MB). `Inter.otc` would follow from the OTFs the same way.
-
-Options:
-
-1. Hinted TTF only, no OTF: `ttfautohint-py`, a second of build time,
-   plus `.ttc` and WOFF2 if wanted. One hinting tool, dormant upstream.
-2. Both, as Inter: hinted TTF, and CFF OTF converted from it with
-   fontTools, `cffsubr` and `otfautohint`; two more dependencies
-   (AFDKO is large), blue zones per instance from the sources, about
-   3.5 s per OTF.
-3. Unhinted TTF only, as #6 builds now.
-
-Recommended: 1. Hinting reproduces Inter's closely and costs under a
-second; a CFF OTF adds nothing a TTF lacks for the software D-9 is
-for, and doubles the hinting toolchain.
-
-### D-15 Which features stay (was SW-16)
-
-Needed before: Stage 1.
-
-Inter has `cv01`-`cv16` and `ss01`-`ss08`, plus `calt`, `case`,
-`dlig`, `frac`, `zero`, `tnum`, `sups`, `subs` and more. To prepare:
-a page showing every alternate for the maintainer to tick.
-
-2026-12-01, the maintainer: the page of all alternates is built when
-Stage 1 starts (D-28).
-
-## Decided
-
-All by the maintainer, unless the entry says otherwise.
+Rejected: dropping them all (recommended by the agent that classified
+them: leftovers that go stale as letters are redrawn, and git keeps
+them); dropping each one when its glyph is redrawn.
 
 ### D-28 Order of work after the port
 
@@ -324,6 +139,83 @@ gap 0) either way. Software that ignores the bit spaces lines wider:
 Rejected: Inter's values (clipping stays); values for the languages in
 scope only (rare stacks clip). It is a visual change (line metrics):
 its own PR, approved like any other. The work: SW-58.
+
+### D-22 Deepen the Thin zones now, even out the overshoots later
+
+2026-12-01, in two steps. He first asked for the visual implications
+of each option, got the facts below, and accepted the recommendation.
+
+1. Now, option 1: deepen the zones of the four Thin and Display Thin
+   masters to 24, so the metadata describes the drawing. No outline
+   changes; with TTF-only hinting (D-12) no pixel changes. The work:
+   SW-60.
+2. Later, in the outline cleanup (SW-21): make the overshoot of round
+   shapes consistent within each master (Thin has bottoms at -16, -20
+   and -24). A visual change, with its own approval.
+
+Rejected: option 2, pulling the Thin outlines in to 16. It bends the
+drawing to a number that is probably the mistake: Regular and Black
+use 20 and 24 with a zone of 24 (an agent's reading of the table
+below).
+
+Replaces the hold "no snapping to the zones in the Thin masters":
+snap to the 24-unit zones once SW-60 has landed, never to 16; depths
+of overshoots change only in step 2.
+
+Each master declares alignment zones (`postscriptBlueValues`): 16
+units deep in Thin and Display Thin, 24 in the others (32 above the
+cap height in Black). Round shapes should end inside them. Counted
+over every glyph of a master (#8, more in SW-21): the lowest smooth
+point of round shapes, with how often it occurs.
+
+| Master       | Zone | Depth of round bottoms       | Outside |
+| ------------ | ---- | ---------------------------- | ------- |
+| Thin         | -16  | -20 (53), -24 (34), -16 (12) | 108     |
+| Display Thin | -16  | -16 (47), -20 (39), -24 (12) | 74      |
+| Regular      | -24  | -20 (72), -24 (27)           | 12      |
+| Black        | -24  | -20 (82), -14 (12), -24 (11) | 18      |
+
+"Outside": bottoms up to 8 units below the zone. Above the cap
+height, Thin has 70 tops 4 above its zone, Display Thin 51. One glyph
+across its masters: the bowl of `a` ends at -24 / -26 / -18 in Thin /
+Regular / Black. Zones are what a snapping script would aim at; they
+steer hinting only in a CFF OTF (below).
+
+What reads `postscriptBlueValues`, checked 2026-12-01:
+
+- `otfautohint` and the CFF Private dict of an OTF (D-12, option 2).
+- `swinter render`: it draws the zones, and its `near-line` check
+  uses them.
+- Not `fontc`: a copy with the Thin zone changed from 16 to 24 builds
+  every table identical but the `head` timestamp.
+- Not `ttfautohint`: it derives its blue zones from glyph outlines
+  (its documentation), and Inter's Makefile passes `--reference
+  Inter-Regular.ttf`.
+
+So with hinted TTF only (D-12, option 1), option 1 here changes no
+pixel in any font: it is housekeeping for our checks and an editor.
+
+Effects, rendered 2026-12-01 with FreeType 2.13 (grayscale, HarfBuzz
+shaping, whole-pixel positions):
+
+- In an OTF: Inter's Thin OTF, its hints dropped, given zone 16 or 24
+  (`BlueValues` only) and hinted again. With 16, `o` and `e` put ink
+  in the pixel row under the baseline at 12, 16 and 24 px while `n`
+  and `c` do not; with 24 they do not. Inter's shipped Thin OTF
+  renders like the zone-16 one.
+- Option 2, emulated on the Thin TTF (points between -27 and -16 moved
+  to -16, between 1506 and 1516 to 1506; unhinted): no pixel changes
+  by more than 7% at 16 px. Moving only the points outside the zone
+  thins the bottom stroke of a bowl from 46 to 38 units.
+
+Options:
+
+1. Deepen the Thin zones to what the glyphs do (24). No outline
+   changes; hinting gets zones that hold the overshoots.
+2. Keep the zones, pull the Thin overshoots in to 16. About 300
+   points move by 4 or 8 units in two masters, each to be looked at:
+   a thin stroke may want the larger overshoot.
+3. Leave both: hinting flattens only part of the round glyphs.
 
 ### D-21 A PR is easy to parse; the proof page stays local
 
@@ -408,6 +300,117 @@ the drawing work. The maintainer: "Of course keep."
 change goes to it as to text. The maintainer: "Display version of this
 font is not only essential, it's almost primary." It is what makes the
 font look like the classic Swiss fonts.
+
+### D-12 Hinted TTF first, OTF later (was SW-7)
+
+2026-12-01, option 1: the static TTFs are hinted with `ttfautohint`
+(`ttfautohint-py`). A CFF OTF may come later as one more output step;
+it is not ruled out. The maintainer: "ok ttf first, otf - later."
+Reasons on record: anything that opens an OTF opens a TTF; `fontc`
+writes TrueType only, so an OTF would be converted back from the TTF;
+it needs a second hinting toolchain and 36 more fonts to build,
+compare and show. Unblocks the rest of SW-6. Rejected: unhinted TTF
+only (option 3).
+
+Asked first, with a clearer, visual explanation wanted:
+
+- "What inter already have? TTF only? if yes, than fine." No: Inter
+  ships hinted TTFs and hinted OTFs (below, "What Inter ships").
+- "your hinted render looks very-very wrong." The picture he saw was
+  a 1-bit render: see the note under the FreeType figures below. Show
+  hinted fonts again only in the modes a reader sees.
+
+Inter hints its static TTFs with `ttfautohint` and its static OTFs
+with `psautohint`; its variable and web fonts ship unhinted. Hinting
+mostly matters on Windows at low resolution. `ttfautohint` hints
+vertically only (its documentation). #6 builds the 36 static TTFs
+unhinted; everything below is one more step on them.
+
+What Inter ships, from its `makezip2.sh` and `help.txt` and the
+reference build, checked 2026-12-01:
+
+- Hinted: `Inter.ttc`, `extras/ttf`, `extras/otf` (CFF stem hints),
+  `extras/woff-hinted`.
+- Unhinted: `InterVariable*.ttf`, `web/*.woff2`.
+- Its install guide points at `Inter.ttc` and the variable TTFs.
+
+What hinting changes on screen, 2026-12-01: FreeType 2.13, v40
+interpreter, grayscale and horizontal-subpixel modes as a
+ClearType-like proxy, 9 to 16 px. Hinted and unhinted differ there:
+tops and bars land on whole pixel rows. With FreeType's light
+autohinter, and with no hinting at all, the bitmaps of hinted and
+unhinted fonts are identical. Real Windows rendering was not tested.
+
+Facts, from building `4f5f496` with Inter's pipeline (36 static fonts)
+and from the tools' release pages, 2026-11-30:
+
+| | `ttfautohint` (TTF)         | `psautohint` (OTF)            |
+| --------- | --------------------- | ----------------------------- |
+| State     | dormant: 1.8.4, 2021  | archived: 2.4.0, 2022         |
+| Successor | `tilvisan` (Rust)     | `otfautohint` in AFDKO        |
+| Time      | 0.16 s per font       | 1.5 s per font                |
+| Size      | +27%, +6% as WOFF2    | about double                  |
+
+- `ttfautohint-py` 0.6.1 (2026-07) has wheels for Linux x86_64, macOS
+  and Windows; none for Linux arm64. `uv lock` takes it with the
+  project's required environments: Linux arm64 gets the sdist, built
+  from source there.
+- AFDKO is active: 5.0.1, 2026-05.
+- `tilvisan` writes TrueType hints and takes `ttfautohint`'s options.
+  First released 2026; v0.2.2, 2026-11-20. Not tested here.
+- No Rust tool was found that writes PostScript hints.
+
+Facts on #6's static TTFs, tried outside the project, 2026-11-30, on
+the 24-thread build machine:
+
+- Hinted TTF: `ttfautohint-py` 0.6.1 with Inter's options
+  (`--stem-width-mode=qqq --no-info`, the family's hinted Regular or
+  Italic as `--reference`) runs on all 36: 0.11 s per font alone,
+  0.46 s wall for 36 in parallel; 15.7 MB (Inter's 15.2 MB).
+- Close to Inter's `static-ttf-hinted/`: every glyph of the 36 fonts
+  in FreeType 2.13.2 at 9, 11, 12, 13, 14, 16 and 20 px, 742,140
+  renders per mode. Monochrome, where hints place every pixel: 93.8%
+  identical bitmaps. For scale: unhinted ours against Inter's unhinted
+  87.9%, Inter's hinted against its own unhinted 11.3%. Grayscale:
+  96.3% within 32/255 per pixel (31.5% identical, the unhinted fonts
+  31.3%: sub-unit outline differences). Advances: identical in 742,134,
+  although ours lack USE_MY_METRICS.
+
+  Note, 2026-12-01: these figures say how close our hinting is to
+  Inter's, not what a reader sees. The monochrome ones are 1-bit
+  renders, a mode the hinted fonts' own `gasp` table switches off at
+  every size. The "unhinted" renders were not unhinted: FreeType
+  autohints a TrueType font without bytecode (its default and its
+  forced-autohint renders came out identical, both unlike no
+  hinting).
+- OTF (CFF): `fontc` writes TrueType outlines only. Converting with
+  fontTools alone works: quadratic to cubic (`qu2cu`, 1 unit) into
+  CFF charstrings, 0.85 s for Inter Regular, 644 KB. `swinter diff`
+  against Inter's `static-otf/Inter-Regular.otf` finds nothing beyond
+  the TTF's accepted differences (by shape, no outline differs).
+  Subroutinized with `cffsubr` 0.4.0 (wheels, bundles AFDKO's `tx`):
+  0.8 s, 338 KB. `otfautohint` (AFDKO 5.0.1): 1.8 s wall, 10.4 s CPU
+  per font, then subroutinized again: 369 KB (Inter's hinted OTF:
+  626 KB, not subroutinized after hinting). `otfautohint` needs
+  BlueValues and stems in the CFF Private dict; a TTF has none, so
+  they would come from each master's `postscriptBlueValues`,
+  `postscriptStemSnapH/V`, interpolated per instance. A second
+  compiler is not needed.
+- Collections and web fonts: `Inter.ttc` of 36 fonts with shared
+  tables (fontTools `TTCollection`) in 0.18 s, 10.8 MB unhinted,
+  13.8 MB hinted (Inter's, hinted: 13.3 MB). WOFF2 of the 36 statics:
+  2.5 s wall in parallel, 0.62 s per font alone, 4.4 MB (Inter's
+  `web/`: 4.2 MB). `Inter.otc` would follow from the OTFs the same way.
+
+The options were:
+
+1. Hinted TTF only, no OTF: `ttfautohint-py`, a second of build time,
+   plus `.ttc` and WOFF2 if wanted. One hinting tool, dormant upstream.
+2. Both, as Inter: hinted TTF, and CFF OTF converted from it with
+   fontTools, `cffsubr` and `otfautohint`; two more dependencies
+   (AFDKO is large), blue zones per instance from the sources, about
+   3.5 s per OTF.
+3. Unhinted TTF only, as #6 builds now.
 
 ### D-19 Binary files go through Git LFS
 
