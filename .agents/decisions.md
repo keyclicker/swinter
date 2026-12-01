@@ -169,15 +169,19 @@ Options:
 1. A GitHub release on this repo, e.g. tag `reference-4f5f496`, fonts
    as assets; CI downloads them. Keeps git history small; publishes
    Inter's fonts under our repo, which OFL allows.
-2. Commit them under `reference/`. Simplest; every refresh adds about
-   2 MB to history.
+2. Commit them under `reference/`, as plain files. Ruled out by D-19.
 3. CI builds them from `4f5f496` with the old `Makefile` each run.
    Minutes per run, and the old toolchain no longer installs on a
    current Python.
-4. Git LFS. Bandwidth quotas, one more tool.
+4. Commit them under `reference/` through Git LFS (D-19): 2 variable
+   and 36 static TTFs, 14 MB. Versioned with the code, nothing to
+   publish by hand. Every CI checkout that fetches them counts
+   against the account's LFS bandwidth quota (size not checked), so
+   only the job that compares should fetch.
 
-Recommended: 1. Later gates compare against `master`'s build instead
-(SW-10), so the reference matters only until the port is accepted.
+Recommended: 4, since D-19 made LFS the home of binary files. Later
+gates compare against `master`'s build instead (SW-10), so the
+reference matters only until the port is accepted; then it can go.
 
 ### D-17 Static fonts kern as the variable font, not as Inter's statics
 
@@ -205,6 +209,14 @@ Recommended: 1, taken until decided.
 ## Decided
 
 All by the maintainer, unless the entry says otherwise.
+
+### D-19 Binary files go through Git LFS
+
+2026-11-30. Never push a non-text file into the repo itself. Fonts,
+images and archives are stored with Git LFS (`.gitattributes`);
+`tests/test_repo.py` holds it. The tree had no binary file when this
+was set up. Inter's 46 from the snapshot (`docs/`, removed in #5) stay
+in the history of `master`'s root commit.
 
 ### D-18 Every visual change is shown and approved by a human
 

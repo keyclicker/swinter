@@ -118,6 +118,9 @@ Agents keep no memory between sessions. `.agents/` is the project's.
 - Nothing visual merges without the maintainer's explicit approval of
   that list. An agent never approves a visual change, its own or
   another agent's, and never accepts one by adding an accept rule.
+- The repo holds text only. A binary file (font, image, archive)
+  goes through Git LFS, by the patterns in `.gitattributes`; a test
+  fails otherwise. Build output is not committed at all.
 - Never use the trademarks of proprietary fonts: not in files, code,
   commits, branch names, PRs or comments. Name open fonts instead.
 - Reference fonts (Nimbus Sans, TeX Gyre Heros) are for looking and

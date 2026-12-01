@@ -16,7 +16,9 @@ the [plan](.agents/general-plan.md) and the [issues](.agents/issues.md).
 
 ## Build and check
 
-Needs [uv](https://docs.astral.sh/uv/); Linux, macOS or Windows.
+Needs [uv](https://docs.astral.sh/uv/) and
+[Git LFS](https://git-lfs.com/) (`git lfs install`, once, before you
+clone); Linux, macOS or Windows.
 
 ```sh
 uv sync                     # once

@@ -32,6 +32,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          lfs: true
 
       - uses: astral-sh/setup-uv@v10.4.0  # no major tag upstream
         with:
@@ -66,11 +68,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: pr
+          lfs: true
 
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.base_ref }}
           path: base
+          lfs: true
 
       - uses: astral-sh/setup-uv@v10.4.0  # no major tag upstream
         with:
