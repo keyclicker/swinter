@@ -35,13 +35,14 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
+from swinter.accept import load_accept_rules
+
 from .engine import (
     DEFAULT_COORD_TOLERANCE,
     DEFAULT_POSITION_TOLERANCE,
     DEFAULT_SHAPE_TOLERANCE,
     run_diff,
 )
-from .report import load_accept_rules
 
 
 def add_parser(subparsers) -> None:

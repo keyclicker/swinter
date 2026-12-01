@@ -41,9 +41,18 @@ static TTF and OTF for 9 weights x upright/italic x text/Display.
 ### SW-10 Safety net (task)
 
 - Shaping tests: text in, expected glyphs and positions out.
-- `fontspector` lint with a baseline that may only go down. On the raw
-  `fontc` build of Roman: 83 pass, 7 fail, 11 warn, 25 skip. Not
-  triaged.
+- Done (#9): `swinter lint`, `fontspector` 1.9.2 (profile
+  `universal`) on the 2 variable and 36 static fonts, each family on
+  its own, 1.7 s. FAIL and WARN are findings, one per glyph or item;
+  `accepted-lint.toml` holds all 11,071 of today's, triaged, by exact
+  rules that fail on a new finding and on a gone one. Same rule code
+  as `swinter diff --accept` (`swinter.accept`). The binary is the
+  pinned release, SHA-256 checked, cached per user; CI runs the lint
+  on Linux, macOS and Windows.
+- The triage, against Inter's own build of 4f5f496: every finding
+  occurs there too, except 125 in static fonts (SW-44). Real defects:
+  SW-44 to SW-49. Rules by kind: 10,230 `defect`, 592 `inherited`,
+  239 `check`, 10 `naming`.
 - Merge gate: `swinter diff` against the base branch. CI runs it on
   every PR since #5 (job `Proof`) and writes the counts into the job
   summary, but only reports: open differences pass. Left, by D-18:
@@ -57,7 +66,6 @@ static TTF and OTF for 9 weights x upright/italic x text/Display.
     PR.
 - Comparison with Inter's own build (`accepted-differences.toml`) is
   not in CI: it needs the reference fonts, D-16.
-- Lint (`fontspector`) is not in CI yet.
 - Done in #3, `tests/test_sources.py`: master compatibility,
   agreement of family values across masters, dense kerning, ufoLib2
   round trip.
@@ -179,6 +187,40 @@ of `hb_raster_draw_t` (`hb_raster_draw_get_funcs`) are not exposed.
 font built in memory (`_scratch_font`, 10 ms of a 125 ms render). Feed
 the paths to the rasterizer directly once `uharfbuzz` allows it.
 
+### SW-44 Overlap removal leaves slivers and overlaps in static fonts (bug)
+
+Found by `swinter lint` (#9). `remove_overlaps` (`static.py`,
+skia-pathops on the quadratic outlines of the cut instance) leaves:
+
+- sliver contours: Inter Thin `iota` gets a second contour of 8 points
+  in a 2 x 1 unit box (425,46 to 427,47), so do `pi` and the 19 Greek
+  composites on them, in Thin and Thin Italic; 57 `contour_count`
+  findings in 7 fonts, also `s.sups` in the Bold Italics;
+- self-overlaps: 68 `overlaps_bit` findings in 6 fonts, e.g. Thin
+  Italic `s` (62 points, Inter's 41), Bold Italic `m.sc` (47 vs 32),
+  Regular `quoteleft.ss03` (23 vs 18), Display Medium Italic `И`.
+
+Inter's statics (fontmake removes overlaps on the cubic masters) have
+none of them. `swinter diff` passes them: the shapes match within
+`--shape-tolerance`. Invisible at text sizes; a speck or a seam at
+large sizes and under hinting (D-12). Fix before hinting: remove
+overlaps before the quadratic conversion, or clean the result
+(drop contours under 1 unit of area, retry tiny loops); the lint
+rules of SW-44 must then go.
+
+### SW-45 No overlap flags in the fonts (bug)
+
+Found by `swinter lint` (#9), inherited from Inter's build. No glyph
+sets the `glyf` overlap flags. The variable fonts have overlapping
+contours or components in 1,496 glyphs (Roman: 560 simple, 936
+composites) and 1,446 (Italic); each static font in 137 to 168
+composites (components overlap, e.g. `Ç`, `Ą`). FreeType and macOS
+need `OVERLAP_SIMPLE` / `OVERLAP_COMPOUND` to anti-alias an overlap
+right; without, the seam can render dark or light. Set the flags in
+the build (nothing sets them now: a step after `fontc` for every
+glyph with an overlap), then `swinter diff` must show no change and the rules of
+SW-45 go.
+
 ### SW-12 Proof pages (task)
 
 One HTML page per PR: before and after, reference overlays, a size
@@ -225,6 +267,12 @@ use Fontra Pak.
 In the sources, not as a build option. The licence declares no
 Reserved Font Name. The fork used `Swinter Variable` for the variable
 fonts, so they never replace a stock Inter installed beside them.
+
+`swinter lint` findings of kind `naming` are to go with it: no WWS
+bit nor name IDs 21/22 (Regular and Italic fonts), `opsz` named
+`Optical size` (the registry says `Optical Size`), and PostScript
+names over 27 characters: `InterDisplay-ExtraBoldItalic` has 28, and
+`SwinterDisplay-ExtraBoldItalic` would have 30.
 
 ### SW-18 Make the fork's default alternates the default glyphs (task)
 
@@ -516,6 +564,48 @@ the acute an offset of (0, 0), where Latin `a` + U+0301 composes or
 attaches. Same in Inter and the port. Check with `hb-shape`, fix the
 `languagesystem` lines of the feature code, test first. Related:
 `rsms/inter#871`.
+
+### SW-46 GDEF classes of marks (bug)
+
+Found by `swinter lint` (#9), inherited from Inter. 34 combining marks
+encoded in Inter's PUA (U+EEA9 to U+EEDD, `acutesubcomb` to
+`tildevertsupcomb`) are zero-width non-marks: 33 have no GDEF class,
+`commaturnsupcomb` is a base. The enclosing
+marks U+0488, U+0489, U+20DD, U+20DE are not in the mark class
+(U+0488 and U+0489 are zero-width bases); `dotbelow` (U+0323) is a
+mark with an advance (495 in Regular). A shaper that classes glyphs by
+GDEF treats them as bases: no mark positioning, no zeroed advance.
+Check each with `hb-shape` before and after; it is a visual change.
+
+### SW-47 Letters without their other case (bug)
+
+Found by `swinter lint` (#9), inherited from Inter. 15 letters have no
+case partner: U+01C6 `dž` (no U+01C4), U+0264, U+0265, U+0266,
+U+026A, U+026C, U+0277, U+029D (IPA letters, capitals added to
+Unicode later), U+019B, U+023A, U+023E, U+0376, U+03FA, U+052F, U+2132.
+Text-transform and case-insensitive matching fall back to another
+font. Coverage work for the "every Latin, Cyrillic and Greek
+language" goal; draw the missing partners.
+
+### SW-48 Glyphs nothing reaches (bug)
+
+Found by `swinter lint` (#9), inherited from Inter. In Roman,
+`uni0430.1` (single-storey `а`), `uni04D1.1` (`ӑ`) and `aturn.1`
+exist but no feature maps to them: `cv11` switches Latin `a` only.
+Both styles carry five `.cn` marks no lookup uses (`uni1DC4.cn`,
+`uni1DC6.cn`, `koronisaccentleft.cn`, `macrondieresiscomb.cn`,
+`tildemacroncomb.cn`). Decide per glyph: join the feature (Cyrillic
+`а` with `cv11` is likely what Inter meant) or drop it. Related:
+SW-32, D-15.
+
+### SW-49 Windows clips tall stacks (bug)
+
+Found by `swinter lint` (#9), inherited from Inter. `usWinAscent` is
+1984 and `usWinDescent` 494 (equal to `hhea`), but the highest point
+is 2314 (`Ǻ`, Display Black) and the lowest -706 (U+0347, Black). GDI
+clips what lies outside them. The fonts set `USE_TYPO_METRICS`, so
+raising the two changes line spacing only in software that ignores
+that bit, which is the call of D-23.
 
 ### SW-25 Triage the upstream issues (task)
 

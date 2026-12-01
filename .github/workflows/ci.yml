@@ -1,6 +1,7 @@
-# Check: lint, tests and a build on Linux, macOS and Windows, the proof
-# that the toolchain is cross-platform. Proof: on pull requests, compare
-# the PR's fonts with the base branch's and write the verdict.
+# Check: lint, tests, a build of all fonts and `swinter lint` on Linux,
+# macOS and Windows, the proof that the toolchain is cross-platform.
+# Proof: on pull requests, compare the PR's fonts with the base
+# branch's and write the verdict.
 
 name: CI
 
@@ -43,7 +44,9 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check
       - run: uv run pytest
-      - run: uv run swinter build
+      - run: uv run swinter build --static
+      # Downloads the pinned fontspector on each OS: proves that too.
+      - run: uv run swinter lint
 
       - name: Upload fonts
         if: runner.os == 'Linux'

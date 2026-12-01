@@ -1,0 +1,2972 @@
+# Accepted `fontspector` findings of `swinter lint`: the baseline. It
+# only goes down: a new finding fails the lint, and so does a rule
+# whose findings are gone until its ids leave this file.
+#
+# Same format as `accepted-differences.toml` (`swinter.accept`): exact
+# finding ids `<check>:<code>[:<glyph or item>]`, `hits` per font,
+# `font` by file stem or `family:<name>` for family checks.
+#
+# Kinds:
+#   defect     a real defect of the fonts; the cause names its issue
+#   inherited  Inter's, on purpose
+#   naming     changes with the rename (SW-17)
+#   check      the check is wrong here or does not apply
+#
+# Triaged 2026-11-30 with fontspector 1.9.2, profile `universal`,
+# against Inter's own build of 4f5f496: every finding but the `SW-44`
+# ones occurs there too.
+
+# -- base_has_width:zero-width-bases -------------------------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic", "Inter-Black",
+    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
+    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
+    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
+    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
+    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
+    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
+    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
+    "InterDisplay-MediumItalic", "InterDisplay-Regular",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+]
+ids = [
+    "base_has_width:zero-width-bases:bridgesubcomb",
+    "base_has_width:zero-width-bases:commasuprevcomb",
+    "base_has_width:zero-width-bases:hooksubretrocomb",
+    "base_has_width:zero-width-bases:ringlefthalfsubcomb",
+    "base_has_width:zero-width-bases:tackdownsubcomb",
+    "base_has_width:zero-width-bases:tackrightsubcomb",
+    "base_has_width:zero-width-bases:uni0488",
+    "base_has_width:zero-width-bases:uni0489",
+]
+hits = 8
+kind = "defect"
+cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
+
+[[accept]]
+font = [
+    "InterVariable", "Inter-ExtraLight", "Inter-Light", "Inter-Regular",
+    "Inter-Thin", "InterDisplay-ExtraLight", "InterDisplay-Light",
+    "InterDisplay-Regular", "InterDisplay-Thin",
+]
+ids = [
+    "base_has_width:zero-width-bases:acutesubcomb",
+    "base_has_width:zero-width-bases:anglesupcomb",
+    "base_has_width:zero-width-bases:archdblsubcomb",
+    "base_has_width:zero-width-bases:barmidlongcomb",
+    "base_has_width:zero-width-bases:brevesubcomb",
+    "base_has_width:zero-width-bases:bridgeinvsubcomb",
+    "base_has_width:zero-width-bases:candrabinducomb",
+    "base_has_width:zero-width-bases:circumflexsubcomb",
+    "base_has_width:zero-width-bases:commaturnsupcomb",
+    "base_has_width:zero-width-bases:gravesubcomb",
+    "base_has_width:zero-width-bases:hooksubpalatcomb",
+    "base_has_width:zero-width-bases:iotasubcomb",
+    "base_has_width:zero-width-bases:linevertcomb",
+    "base_has_width:zero-width-bases:linevertdblcomb",
+    "base_has_width:zero-width-bases:linevertsubcomb",
+    "base_has_width:zero-width-bases:overscorecomb",
+    "base_has_width:zero-width-bases:overscoredblcomb",
+    "base_has_width:zero-width-bases:ringsubcomb",
+    "base_has_width:zero-width-bases:seagullsubcomb",
+    "base_has_width:zero-width-bases:squaresubcomb",
+    "base_has_width:zero-width-bases:tackleftsubcomb",
+    "base_has_width:zero-width-bases:tackupsubcomb",
+    "base_has_width:zero-width-bases:tildemidcomb",
+    "base_has_width:zero-width-bases:tildesubcomb",
+    "base_has_width:zero-width-bases:tildevertsupcomb",
+    "base_has_width:zero-width-bases:underscorecomb",
+    "base_has_width:zero-width-bases:underscoredblcomb",
+    "base_has_width:zero-width-bases:xsupcomb",
+]
+hits = 28
+kind = "defect"
+cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
+
+[[accept]]
+font = [
+    "InterVariable-Italic", "Inter-Italic", "Inter-LightItalic",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-LightItalic",
+    "InterDisplay-ThinItalic",
+]
+ids = [
+    "base_has_width:zero-width-bases:acutedblcomb",
+    "base_has_width:zero-width-bases:acuterightcomb",
+    "base_has_width:zero-width-bases:anglesupcomb",
+    "base_has_width:zero-width-bases:archdblsubcomb",
+    "base_has_width:zero-width-bases:barmidlongcomb",
+    "base_has_width:zero-width-bases:brevesubcomb",
+    "base_has_width:zero-width-bases:bridgeinvsubcomb",
+    "base_has_width:zero-width-bases:candrabinducomb",
+    "base_has_width:zero-width-bases:commaturnsupcomb",
+    "base_has_width:zero-width-bases:graveleftcomb",
+    "base_has_width:zero-width-bases:gravesubcomb",
+    "base_has_width:zero-width-bases:hooksubpalatcomb",
+    "base_has_width:zero-width-bases:iotasubcomb",
+    "base_has_width:zero-width-bases:linevertcomb",
+    "base_has_width:zero-width-bases:linevertdblcomb",
+    "base_has_width:zero-width-bases:linevertsubcomb",
+    "base_has_width:zero-width-bases:overscorecomb",
+    "base_has_width:zero-width-bases:overscoredblcomb",
+    "base_has_width:zero-width-bases:ringsubcomb",
+    "base_has_width:zero-width-bases:seagullsubcomb",
+    "base_has_width:zero-width-bases:squaresubcomb",
+    "base_has_width:zero-width-bases:tackleftsubcomb",
+    "base_has_width:zero-width-bases:tackupsubcomb",
+    "base_has_width:zero-width-bases:tildemidcomb",
+    "base_has_width:zero-width-bases:tildesubcomb",
+    "base_has_width:zero-width-bases:tildevertsupcomb",
+    "base_has_width:zero-width-bases:underscorecomb",
+    "base_has_width:zero-width-bases:underscoredblcomb",
+    "base_has_width:zero-width-bases:xsupcomb",
+]
+hits = 29
+kind = "defect"
+cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
+
+[[accept]]
+font = [
+    "Inter-Black", "Inter-Bold", "Inter-ExtraBold", "Inter-Medium",
+    "Inter-SemiBold",
+]
+ids = [
+    "base_has_width:zero-width-bases:circumflexsubcomb",
+    "base_has_width:zero-width-bases:ringsubcomb",
+]
+hits = 2
+kind = "defect"
+cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
+
+[[accept]]
+font = [
+    "Inter-BlackItalic", "Inter-BoldItalic", "Inter-ExtraBoldItalic",
+]
+ids = [
+    "base_has_width:zero-width-bases:acutedblcomb",
+    "base_has_width:zero-width-bases:acuterightcomb",
+    "base_has_width:zero-width-bases:circumflexsubcomb",
+    "base_has_width:zero-width-bases:graveleftcomb",
+]
+hits = 4
+kind = "defect"
+cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
+
+[[accept]]
+font = [
+    "Inter-ExtraLightItalic", "Inter-ThinItalic",
+]
+ids = [
+    "base_has_width:zero-width-bases:acutedblcomb",
+    "base_has_width:zero-width-bases:acuterightcomb",
+    "base_has_width:zero-width-bases:anglesupcomb",
+    "base_has_width:zero-width-bases:archdblsubcomb",
+    "base_has_width:zero-width-bases:barmidlongcomb",
+    "base_has_width:zero-width-bases:brevesubcomb",
+    "base_has_width:zero-width-bases:bridgeinvsubcomb",
+    "base_has_width:zero-width-bases:candrabinducomb",
+    "base_has_width:zero-width-bases:circumflexsubcomb",
+    "base_has_width:zero-width-bases:commaturnsupcomb",
+    "base_has_width:zero-width-bases:graveleftcomb",
+    "base_has_width:zero-width-bases:gravesubcomb",
+    "base_has_width:zero-width-bases:hooksubpalatcomb",
+    "base_has_width:zero-width-bases:iotasubcomb",
+    "base_has_width:zero-width-bases:linevertcomb",
+    "base_has_width:zero-width-bases:linevertdblcomb",
+    "base_has_width:zero-width-bases:linevertsubcomb",
+    "base_has_width:zero-width-bases:overscorecomb",
+    "base_has_width:zero-width-bases:overscoredblcomb",
+    "base_has_width:zero-width-bases:ringsubcomb",
+    "base_has_width:zero-width-bases:seagullsubcomb",
+    "base_has_width:zero-width-bases:squaresubcomb",
+    "base_has_width:zero-width-bases:tackleftsubcomb",
+    "base_has_width:zero-width-bases:tackupsubcomb",
+    "base_has_width:zero-width-bases:tildemidcomb",
+    "base_has_width:zero-width-bases:tildesubcomb",
+    "base_has_width:zero-width-bases:tildevertsupcomb",
+    "base_has_width:zero-width-bases:underscorecomb",
+    "base_has_width:zero-width-bases:underscoredblcomb",
+    "base_has_width:zero-width-bases:xsupcomb",
+]
+hits = 30
+kind = "defect"
+cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
+
+[[accept]]
+font = "Inter-MediumItalic"
+ids = [
+    "base_has_width:zero-width-bases:acutedblcomb",
+    "base_has_width:zero-width-bases:acuterightcomb",
+    "base_has_width:zero-width-bases:graveleftcomb",
+    "base_has_width:zero-width-bases:gravesubcomb",
+]
+hits = 4
+kind = "defect"
+cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
+
+[[accept]]
+font = "Inter-SemiBoldItalic"
+ids = [
+    "base_has_width:zero-width-bases:acutedblcomb",
+    "base_has_width:zero-width-bases:acuterightcomb",
+    "base_has_width:zero-width-bases:graveleftcomb",
+]
+hits = 3
+kind = "defect"
+cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
+
+[[accept]]
+font = [
+    "InterDisplay-Black", "InterDisplay-Bold", "InterDisplay-ExtraBold",
+    "InterDisplay-Medium", "InterDisplay-SemiBold",
+]
+ids = [
+    "base_has_width:zero-width-bases:acutesubcomb",
+    "base_has_width:zero-width-bases:anglesupcomb",
+    "base_has_width:zero-width-bases:archdblsubcomb",
+    "base_has_width:zero-width-bases:barmidlongcomb",
+    "base_has_width:zero-width-bases:brevesubcomb",
+    "base_has_width:zero-width-bases:bridgeinvsubcomb",
+    "base_has_width:zero-width-bases:candrabinducomb",
+    "base_has_width:zero-width-bases:circumflexsubcomb",
+    "base_has_width:zero-width-bases:gravesubcomb",
+    "base_has_width:zero-width-bases:hooksubpalatcomb",
+    "base_has_width:zero-width-bases:overscorecomb",
+    "base_has_width:zero-width-bases:overscoredblcomb",
+    "base_has_width:zero-width-bases:ringsubcomb",
+    "base_has_width:zero-width-bases:seagullsubcomb",
+    "base_has_width:zero-width-bases:tildemidcomb",
+    "base_has_width:zero-width-bases:tildesubcomb",
+    "base_has_width:zero-width-bases:underscorecomb",
+    "base_has_width:zero-width-bases:underscoredblcomb",
+]
+hits = 18
+kind = "defect"
+cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
+
+[[accept]]
+font = [
+    "InterDisplay-BlackItalic", "InterDisplay-BoldItalic",
+    "InterDisplay-ExtraBoldItalic",
+]
+ids = [
+    "base_has_width:zero-width-bases:acutedblcomb",
+    "base_has_width:zero-width-bases:acuterightcomb",
+    "base_has_width:zero-width-bases:acutesubcomb",
+    "base_has_width:zero-width-bases:anglesupcomb",
+    "base_has_width:zero-width-bases:archdblsubcomb",
+    "base_has_width:zero-width-bases:barmidlongcomb",
+    "base_has_width:zero-width-bases:brevesubcomb",
+    "base_has_width:zero-width-bases:bridgeinvsubcomb",
+    "base_has_width:zero-width-bases:candrabinducomb",
+    "base_has_width:zero-width-bases:circumflexsubcomb",
+    "base_has_width:zero-width-bases:graveleftcomb",
+    "base_has_width:zero-width-bases:gravesubcomb",
+    "base_has_width:zero-width-bases:hooksubpalatcomb",
+    "base_has_width:zero-width-bases:linevertsubcomb",
+    "base_has_width:zero-width-bases:overscoredblcomb",
+    "base_has_width:zero-width-bases:ringsubcomb",
+    "base_has_width:zero-width-bases:seagullsubcomb",
+    "base_has_width:zero-width-bases:tackupsubcomb",
+    "base_has_width:zero-width-bases:tildemidcomb",
+    "base_has_width:zero-width-bases:tildesubcomb",
+    "base_has_width:zero-width-bases:underscorecomb",
+    "base_has_width:zero-width-bases:underscoredblcomb",
+]
+hits = 22
+kind = "defect"
+cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
+
+[[accept]]
+font = "InterDisplay-Italic"
+ids = [
+    "base_has_width:zero-width-bases:acutedblcomb",
+    "base_has_width:zero-width-bases:acuterightcomb",
+    "base_has_width:zero-width-bases:acutesubcomb",
+    "base_has_width:zero-width-bases:anglesupcomb",
+    "base_has_width:zero-width-bases:archdblsubcomb",
+    "base_has_width:zero-width-bases:barmidlongcomb",
+    "base_has_width:zero-width-bases:brevesubcomb",
+    "base_has_width:zero-width-bases:bridgeinvsubcomb",
+    "base_has_width:zero-width-bases:candrabinducomb",
+    "base_has_width:zero-width-bases:commaturnsupcomb",
+    "base_has_width:zero-width-bases:graveleftcomb",
+    "base_has_width:zero-width-bases:gravesubcomb",
+    "base_has_width:zero-width-bases:hooksubpalatcomb",
+    "base_has_width:zero-width-bases:iotasubcomb",
+    "base_has_width:zero-width-bases:linevertcomb",
+    "base_has_width:zero-width-bases:linevertdblcomb",
+    "base_has_width:zero-width-bases:linevertsubcomb",
+    "base_has_width:zero-width-bases:overscorecomb",
+    "base_has_width:zero-width-bases:overscoredblcomb",
+    "base_has_width:zero-width-bases:ringsubcomb",
+    "base_has_width:zero-width-bases:seagullsubcomb",
+    "base_has_width:zero-width-bases:squaresubcomb",
+    "base_has_width:zero-width-bases:tackleftsubcomb",
+    "base_has_width:zero-width-bases:tackupsubcomb",
+    "base_has_width:zero-width-bases:tildemidcomb",
+    "base_has_width:zero-width-bases:tildesubcomb",
+    "base_has_width:zero-width-bases:tildevertsupcomb",
+    "base_has_width:zero-width-bases:underscorecomb",
+    "base_has_width:zero-width-bases:underscoredblcomb",
+    "base_has_width:zero-width-bases:xsupcomb",
+]
+hits = 30
+kind = "defect"
+cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
+
+[[accept]]
+font = [
+    "InterDisplay-MediumItalic", "InterDisplay-SemiBoldItalic",
+]
+ids = [
+    "base_has_width:zero-width-bases:acutedblcomb",
+    "base_has_width:zero-width-bases:acuterightcomb",
+    "base_has_width:zero-width-bases:acutesubcomb",
+    "base_has_width:zero-width-bases:anglesupcomb",
+    "base_has_width:zero-width-bases:archdblsubcomb",
+    "base_has_width:zero-width-bases:barmidlongcomb",
+    "base_has_width:zero-width-bases:brevesubcomb",
+    "base_has_width:zero-width-bases:bridgeinvsubcomb",
+    "base_has_width:zero-width-bases:candrabinducomb",
+    "base_has_width:zero-width-bases:graveleftcomb",
+    "base_has_width:zero-width-bases:gravesubcomb",
+    "base_has_width:zero-width-bases:hooksubpalatcomb",
+    "base_has_width:zero-width-bases:linevertsubcomb",
+    "base_has_width:zero-width-bases:overscoredblcomb",
+    "base_has_width:zero-width-bases:ringsubcomb",
+    "base_has_width:zero-width-bases:seagullsubcomb",
+    "base_has_width:zero-width-bases:tackupsubcomb",
+    "base_has_width:zero-width-bases:tildemidcomb",
+    "base_has_width:zero-width-bases:tildesubcomb",
+    "base_has_width:zero-width-bases:underscorecomb",
+    "base_has_width:zero-width-bases:underscoredblcomb",
+]
+hits = 21
+kind = "defect"
+cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
+
+# -- case_mapping:missing-case-counterparts ------------------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic", "Inter-Black",
+    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
+    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
+    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
+    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
+    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
+    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
+    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
+    "InterDisplay-MediumItalic", "InterDisplay-Regular",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+]
+ids = [
+    "case_mapping:missing-case-counterparts:Fturn",
+    "case_mapping:missing-case-counterparts:babygamma",
+    "case_mapping:missing-case-counterparts:hturn",
+    "case_mapping:missing-case-counterparts:i.sc",
+    "case_mapping:missing-case-counterparts:jcrosstail",
+    "case_mapping:missing-case-counterparts:lambdabar",
+    "case_mapping:missing-case-counterparts:omegaclosed",
+    "case_mapping:missing-case-counterparts:uni01C6",
+    "case_mapping:missing-case-counterparts:uni023A",
+    "case_mapping:missing-case-counterparts:uni023E",
+    "case_mapping:missing-case-counterparts:uni0266",
+    "case_mapping:missing-case-counterparts:uni026C",
+    "case_mapping:missing-case-counterparts:uni0376",
+    "case_mapping:missing-case-counterparts:uni03FA",
+    "case_mapping:missing-case-counterparts:uni052F",
+]
+hits = 15
+kind = "defect"
+cause = "SW-47: 15 letters lack their other case, e.g. U+01C6 has no U+01C4, U+2132 no U+214E"
+
+# -- cmap/format_12:missing-format-4 -------------------------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic", "Inter-Black",
+    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
+    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
+    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
+    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
+    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
+    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
+    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
+    "InterDisplay-MediumItalic", "InterDisplay-Regular",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+]
+ids = ["cmap/format_12:missing-format-4:U+FFFF"]
+hits = 2
+kind = "check"
+cause = "fontspector reads the 0xFFFF end segment of cmap format 4 as a code point; no subtable maps U+FFFF"
+
+# -- contour_count:contour-count -----------------------------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic", "Inter-Black",
+    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
+    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
+    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
+    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
+    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
+    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
+    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
+    "InterDisplay-MediumItalic", "InterDisplay-Regular",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+]
+ids = ["contour_count:contour-count:uni03FC"]
+hits = 1
+kind = "check"
+cause = "counts are a heuristic from other fonts; these are Inter's drawings, flagged in its own build too"
+
+[[accept]]
+font = "InterVariable"
+ids = [
+    "contour_count:contour-count:braceleft",
+    "contour_count:contour-count:braceright",
+    "contour_count:contour-count:eshlooprev",
+    "contour_count:contour-count:glottalstopbar",
+    "contour_count:contour-count:glottalstopbarrev",
+    "contour_count:contour-count:glottalstopinv",
+    "contour_count:contour-count:hhooksuper",
+    "contour_count:contour-count:lrthook",
+    "contour_count:contour-count:musicalnote",
+    "contour_count:contour-count:nrthook", "contour_count:contour-count:oe.sc",
+    "contour_count:contour-count:radical", "contour_count:contour-count:rho1",
+    "contour_count:contour-count:summation",
+    "contour_count:contour-count:uni01BC",
+    "contour_count:contour-count:uni01BD",
+    "contour_count:contour-count:uni01E3",
+    "contour_count:contour-count:uni0224",
+    "contour_count:contour-count:uni0236",
+    "contour_count:contour-count:uni0240",
+    "contour_count:contour-count:uni0267",
+    "contour_count:contour-count:uni02A7",
+    "contour_count:contour-count:uni02AB",
+    "contour_count:contour-count:uni02AC",
+    "contour_count:contour-count:uni0467",
+    "contour_count:contour-count:uni0468",
+    "contour_count:contour-count:uni0469",
+    "contour_count:contour-count:uni05DD",
+    "contour_count:contour-count:uni2120", "contour_count:contour-count:y.sc",
+]
+hits = 30
+kind = "check"
+cause = "counts are a heuristic from other fonts; these are Inter's drawings, flagged in its own build too"
+
+[[accept]]
+font = "InterVariable-Italic"
+ids = [
+    "contour_count:contour-count:braceleft",
+    "contour_count:contour-count:braceright",
+    "contour_count:contour-count:epsilonclosed",
+    "contour_count:contour-count:eshlooprev",
+    "contour_count:contour-count:glottalstopbar",
+    "contour_count:contour-count:glottalstopbarrev",
+    "contour_count:contour-count:glottalstopinv",
+    "contour_count:contour-count:hhooksuper",
+    "contour_count:contour-count:lrthook",
+    "contour_count:contour-count:musicalnote",
+    "contour_count:contour-count:nrthook",
+    "contour_count:contour-count:radical", "contour_count:contour-count:rho1",
+    "contour_count:contour-count:summation",
+    "contour_count:contour-count:uni01BC",
+    "contour_count:contour-count:uni01BD",
+    "contour_count:contour-count:uni0224",
+    "contour_count:contour-count:uni0236",
+    "contour_count:contour-count:uni0240",
+    "contour_count:contour-count:uni0267",
+    "contour_count:contour-count:uni02A7",
+    "contour_count:contour-count:uni02AB",
+    "contour_count:contour-count:uni02AC",
+    "contour_count:contour-count:uni0467",
+    "contour_count:contour-count:uni0468",
+    "contour_count:contour-count:uni0469",
+    "contour_count:contour-count:uni05DD",
+    "contour_count:contour-count:uni2120",
+]
+hits = 28
+kind = "check"
+cause = "counts are a heuristic from other fonts; these are Inter's drawings, flagged in its own build too"
+
+[[accept]]
+font = [
+    "Inter-Black", "Inter-Bold", "Inter-ExtraBold", "InterDisplay-Black",
+    "InterDisplay-BlackItalic", "InterDisplay-Bold", "InterDisplay-BoldItalic",
+    "InterDisplay-ExtraBold", "InterDisplay-ExtraBoldItalic",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+]
+ids = ["contour_count:contour-count:uni023E"]
+hits = 1
+kind = "check"
+cause = "counts are a heuristic from other fonts; these are Inter's drawings, flagged in its own build too"
+
+[[accept]]
+font = [
+    "Inter-BlackItalic", "Inter-BoldItalic", "Inter-ExtraBoldItalic",
+    "Inter-SemiBoldItalic",
+]
+ids = [
+    "contour_count:contour-count:uni023E",
+    "contour_count:contour-count:uni0267",
+]
+hits = 2
+kind = "check"
+cause = "counts are a heuristic from other fonts; these are Inter's drawings, flagged in its own build too"
+
+[[accept]]
+font = [
+    "Inter-ExtraLight", "Inter-Italic", "Inter-LightItalic",
+    "Inter-MediumItalic",
+]
+ids = ["contour_count:contour-count:uni0267"]
+hits = 1
+kind = "check"
+cause = "counts are a heuristic from other fonts; these are Inter's drawings, flagged in its own build too"
+
+[[accept]]
+font = [
+    "InterDisplay-Italic", "InterDisplay-Regular",
+]
+ids = [
+    "contour_count:contour-count:Obar", "contour_count:contour-count:uni03F4",
+    "contour_count:contour-count:uni04EA",
+]
+hits = 3
+kind = "check"
+cause = "counts are a heuristic from other fonts; these are Inter's drawings, flagged in its own build too"
+
+[[accept]]
+font = [
+    "Inter-BoldItalic", "Inter-ExtraBoldItalic", "InterDisplay-BlackItalic",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBoldItalic",
+]
+ids = [
+    "contour_count:contour-count:s.subs", "contour_count:contour-count:s.sups",
+    "contour_count:contour-count:uni214D",
+]
+hits = 3
+kind = "defect"
+cause = "SW-44: overlap removal leaves sliver contours (Thin iota, pi: 2x1 units) and extra ones in static fonts"
+
+[[accept]]
+font = [
+    "Inter-Thin", "Inter-ThinItalic",
+]
+ids = [
+    "contour_count:contour-count:iota",
+    "contour_count:contour-count:iotadieresis",
+    "contour_count:contour-count:iotadieresistonos",
+    "contour_count:contour-count:iotatonos", "contour_count:contour-count:pi",
+    "contour_count:contour-count:uni1F30",
+    "contour_count:contour-count:uni1F31",
+    "contour_count:contour-count:uni1F32",
+    "contour_count:contour-count:uni1F33",
+    "contour_count:contour-count:uni1F34",
+    "contour_count:contour-count:uni1F35",
+    "contour_count:contour-count:uni1F36",
+    "contour_count:contour-count:uni1F37",
+    "contour_count:contour-count:uni1F76",
+    "contour_count:contour-count:uni1F77",
+    "contour_count:contour-count:uni1FD0",
+    "contour_count:contour-count:uni1FD1",
+    "contour_count:contour-count:uni1FD2",
+    "contour_count:contour-count:uni1FD3",
+    "contour_count:contour-count:uni1FD6",
+    "contour_count:contour-count:uni1FD7",
+]
+hits = 21
+kind = "defect"
+cause = "SW-44: overlap removal leaves sliver contours (Thin iota, pi: 2x1 units) and extra ones in static fonts"
+
+# -- ligature_carets:lacks-caret-pos -------------------------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic", "Inter-Black",
+    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
+    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
+    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
+    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
+    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
+    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
+    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
+    "InterDisplay-MediumItalic", "InterDisplay-Regular",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+]
+ids = ["ligature_carets:lacks-caret-pos"]
+hits = 1
+kind = "check"
+cause = "all 215 ligature substitutions are ccmp compositions (base + marks to a precomposed glyph); none needs a caret"
+
+# -- mandatory_glyphs:notdef-too-many-contours ---------------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic", "Inter-Black",
+    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
+    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
+    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
+    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
+    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
+    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
+    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
+    "InterDisplay-MediumItalic", "InterDisplay-Regular",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+]
+ids = ["mandatory_glyphs:notdef-too-many-contours"]
+hits = 1
+kind = "inherited"
+cause = "Inter's .notdef drawing, 10 contours"
+
+# -- unreachable_glyphs:unreachable-glyphs -------------------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic", "Inter-Black",
+    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
+    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
+    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
+    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
+    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
+    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
+    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
+    "InterDisplay-MediumItalic", "InterDisplay-Regular",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+]
+ids = [
+    "unreachable_glyphs:unreachable-glyphs:_part.t_base",
+    "unreachable_glyphs:unreachable-glyphs:_part.tcurl_base",
+]
+hits = 2
+kind = "inherited"
+cause = "component-only parts of Inter's t composites: no code point or feature, by design"
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic", "Inter-Black",
+    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
+    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
+    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
+    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
+    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
+    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
+    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
+    "InterDisplay-MediumItalic", "InterDisplay-Regular",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+]
+ids = [
+    "unreachable_glyphs:unreachable-glyphs:koronisaccentleft.cn",
+    "unreachable_glyphs:unreachable-glyphs:macrondieresiscomb.cn",
+    "unreachable_glyphs:unreachable-glyphs:tildemacroncomb.cn",
+    "unreachable_glyphs:unreachable-glyphs:uni1DC4.cn",
+    "unreachable_glyphs:unreachable-glyphs:uni1DC6.cn",
+]
+hits = 5
+kind = "defect"
+cause = "SW-48: glyphs nothing reaches: uni0430.1, uni04D1.1, aturn.1 (Roman), five .cn marks"
+
+[[accept]]
+font = [
+    "InterVariable", "Inter-Black", "Inter-Bold", "Inter-ExtraBold",
+    "Inter-ExtraLight", "Inter-Light", "Inter-Medium", "Inter-Regular",
+    "Inter-SemiBold", "Inter-Thin", "InterDisplay-Black", "InterDisplay-Bold",
+    "InterDisplay-ExtraBold", "InterDisplay-ExtraLight", "InterDisplay-Light",
+    "InterDisplay-Medium", "InterDisplay-Regular", "InterDisplay-SemiBold",
+    "InterDisplay-Thin",
+]
+ids = [
+    "unreachable_glyphs:unreachable-glyphs:aturn.1",
+    "unreachable_glyphs:unreachable-glyphs:uni0430.1",
+    "unreachable_glyphs:unreachable-glyphs:uni04D1.1",
+]
+hits = 3
+kind = "defect"
+cause = "SW-48: glyphs nothing reaches: uni0430.1, uni04D1.1, aturn.1 (Roman), five .cn marks"
+
+# -- overlaps_bit:no-overlaps-bit ----------------------------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic",
+]
+ids = [
+    "overlaps_bit:no-overlaps-bit:A", "overlaps_bit:no-overlaps-bit:A.squared",
+    "overlaps_bit:no-overlaps-bit:AE", "overlaps_bit:no-overlaps-bit:AEacute",
+    "overlaps_bit:no-overlaps-bit:Aacute",
+    "overlaps_bit:no-overlaps-bit:Abreve",
+    "overlaps_bit:no-overlaps-bit:Acircumflex",
+    "overlaps_bit:no-overlaps-bit:Adieresis",
+    "overlaps_bit:no-overlaps-bit:Adieresis.ss07",
+    "overlaps_bit:no-overlaps-bit:Agrave",
+    "overlaps_bit:no-overlaps-bit:Alpha",
+    "overlaps_bit:no-overlaps-bit:Alphatonos",
+    "overlaps_bit:no-overlaps-bit:Amacron",
+    "overlaps_bit:no-overlaps-bit:Aogonek",
+    "overlaps_bit:no-overlaps-bit:Aring",
+    "overlaps_bit:no-overlaps-bit:Aringacute",
+    "overlaps_bit:no-overlaps-bit:Aringogonek",
+    "overlaps_bit:no-overlaps-bit:Atilde",
+    "overlaps_bit:no-overlaps-bit:Ccedilla",
+    "overlaps_bit:no-overlaps-bit:Chi", "overlaps_bit:no-overlaps-bit:D",
+    "overlaps_bit:no-overlaps-bit:D.squared",
+    "overlaps_bit:no-overlaps-bit:Dbar1",
+    "overlaps_bit:no-overlaps-bit:Dcaron",
+    "overlaps_bit:no-overlaps-bit:Dcroat",
+    "overlaps_bit:no-overlaps-bit:Dzcaron_",
+    "overlaps_bit:no-overlaps-bit:Eng", "overlaps_bit:no-overlaps-bit:Eogonek",
+    "overlaps_bit:no-overlaps-bit:Eth", "overlaps_bit:no-overlaps-bit:Euro",
+    "overlaps_bit:no-overlaps-bit:G", "overlaps_bit:no-overlaps-bit:G.1",
+    "overlaps_bit:no-overlaps-bit:G.1.squared",
+    "overlaps_bit:no-overlaps-bit:G.squared",
+    "overlaps_bit:no-overlaps-bit:Gamma1", "overlaps_bit:no-overlaps-bit:Gbar",
+    "overlaps_bit:no-overlaps-bit:Gbar.1",
+    "overlaps_bit:no-overlaps-bit:Gbreve",
+    "overlaps_bit:no-overlaps-bit:Gbreve.1",
+    "overlaps_bit:no-overlaps-bit:Gcaron",
+    "overlaps_bit:no-overlaps-bit:Gcaron.1",
+    "overlaps_bit:no-overlaps-bit:Gcircumflex",
+    "overlaps_bit:no-overlaps-bit:Gcircumflex.1",
+    "overlaps_bit:no-overlaps-bit:Gdotaccent",
+    "overlaps_bit:no-overlaps-bit:Gdotaccent.1",
+    "overlaps_bit:no-overlaps-bit:Gdotaccent.1.ss07",
+    "overlaps_bit:no-overlaps-bit:Gdotaccent.ss07",
+    "overlaps_bit:no-overlaps-bit:Hbar",
+    "overlaps_bit:no-overlaps-bit:Iogonek",
+    "overlaps_bit:no-overlaps-bit:Iogonek.1", "overlaps_bit:no-overlaps-bit:K",
+    "overlaps_bit:no-overlaps-bit:K.squared",
+    "overlaps_bit:no-overlaps-bit:Kappa",
+    "overlaps_bit:no-overlaps-bit:Lambda",
+    "overlaps_bit:no-overlaps-bit:Lslash", "overlaps_bit:no-overlaps-bit:M",
+    "overlaps_bit:no-overlaps-bit:M.squared",
+    "overlaps_bit:no-overlaps-bit:Mu", "overlaps_bit:no-overlaps-bit:N",
+    "overlaps_bit:no-overlaps-bit:N.squared",
+    "overlaps_bit:no-overlaps-bit:Nacute",
+    "overlaps_bit:no-overlaps-bit:Ncaron",
+    "overlaps_bit:no-overlaps-bit:Nhook",
+    "overlaps_bit:no-overlaps-bit:Ntilde", "overlaps_bit:no-overlaps-bit:Nu",
+    "overlaps_bit:no-overlaps-bit:OE", "overlaps_bit:no-overlaps-bit:OI",
+    "overlaps_bit:no-overlaps-bit:Obar", "overlaps_bit:no-overlaps-bit:Ohorn",
+    "overlaps_bit:no-overlaps-bit:Oslash",
+    "overlaps_bit:no-overlaps-bit:Oslashacute",
+    "overlaps_bit:no-overlaps-bit:P", "overlaps_bit:no-overlaps-bit:P.squared",
+    "overlaps_bit:no-overlaps-bit:Phi", "overlaps_bit:no-overlaps-bit:Psi",
+    "overlaps_bit:no-overlaps-bit:Q", "overlaps_bit:no-overlaps-bit:Q.squared",
+    "overlaps_bit:no-overlaps-bit:R", "overlaps_bit:no-overlaps-bit:R.squared",
+    "overlaps_bit:no-overlaps-bit:Racute",
+    "overlaps_bit:no-overlaps-bit:Rcaron", "overlaps_bit:no-overlaps-bit:Rho",
+    "overlaps_bit:no-overlaps-bit:Rturnsuper",
+    "overlaps_bit:no-overlaps-bit:Rx", "overlaps_bit:no-overlaps-bit:Scedilla",
+    "overlaps_bit:no-overlaps-bit:Sigma", "overlaps_bit:no-overlaps-bit:Tbar",
+    "overlaps_bit:no-overlaps-bit:Thorn", "overlaps_bit:no-overlaps-bit:Uhorn",
+    "overlaps_bit:no-overlaps-bit:Uogonek",
+    "overlaps_bit:no-overlaps-bit:Upsilon",
+    "overlaps_bit:no-overlaps-bit:Upsilondieresis",
+    "overlaps_bit:no-overlaps-bit:Upsilontonos",
+    "overlaps_bit:no-overlaps-bit:V", "overlaps_bit:no-overlaps-bit:V.squared",
+    "overlaps_bit:no-overlaps-bit:W", "overlaps_bit:no-overlaps-bit:W.squared",
+    "overlaps_bit:no-overlaps-bit:Wacute",
+    "overlaps_bit:no-overlaps-bit:Wcircumflex",
+    "overlaps_bit:no-overlaps-bit:Wdieresis",
+    "overlaps_bit:no-overlaps-bit:Wdieresis.ss07",
+    "overlaps_bit:no-overlaps-bit:Wgrave", "overlaps_bit:no-overlaps-bit:X",
+    "overlaps_bit:no-overlaps-bit:X.squared", "overlaps_bit:no-overlaps-bit:Y",
+    "overlaps_bit:no-overlaps-bit:Y.squared",
+    "overlaps_bit:no-overlaps-bit:YR", "overlaps_bit:no-overlaps-bit:Yacute",
+    "overlaps_bit:no-overlaps-bit:Ycircumflex",
+    "overlaps_bit:no-overlaps-bit:Ydieresis",
+    "overlaps_bit:no-overlaps-bit:Ydieresis.ss07",
+    "overlaps_bit:no-overlaps-bit:Ygrave",
+    "overlaps_bit:no-overlaps-bit:Yogonek",
+    "overlaps_bit:no-overlaps-bit:Zbar",
+    "overlaps_bit:no-overlaps-bit:_part.A_frac",
+    "overlaps_bit:no-overlaps-bit:_part.tcurl_base",
+    "overlaps_bit:no-overlaps-bit:a.sc", "overlaps_bit:no-overlaps-bit:ae",
+    "overlaps_bit:no-overlaps-bit:aeacute",
+    "overlaps_bit:no-overlaps-bit:alpha",
+    "overlaps_bit:no-overlaps-bit:alphatonos",
+    "overlaps_bit:no-overlaps-bit:ampersand",
+    "overlaps_bit:no-overlaps-bit:anglesupcomb",
+    "overlaps_bit:no-overlaps-bit:aogonek",
+    "overlaps_bit:no-overlaps-bit:archdblsubcomb",
+    "overlaps_bit:no-overlaps-bit:aringogonek",
+    "overlaps_bit:no-overlaps-bit:arrowboth",
+    "overlaps_bit:no-overlaps-bit:arrowboth.case",
+    "overlaps_bit:no-overlaps-bit:arrowdblboth",
+    "overlaps_bit:no-overlaps-bit:arrowdblboth.case",
+    "overlaps_bit:no-overlaps-bit:arrowdblleft",
+    "overlaps_bit:no-overlaps-bit:arrowdblleft.case",
+    "overlaps_bit:no-overlaps-bit:arrowdblright",
+    "overlaps_bit:no-overlaps-bit:arrowdblright.case",
+    "overlaps_bit:no-overlaps-bit:arrowdown",
+    "overlaps_bit:no-overlaps-bit:arrowdown.circled",
+    "overlaps_bit:no-overlaps-bit:arrowdown.squared",
+    "overlaps_bit:no-overlaps-bit:arrowleft",
+    "overlaps_bit:no-overlaps-bit:arrowleft.case",
+    "overlaps_bit:no-overlaps-bit:arrowleft.circled",
+    "overlaps_bit:no-overlaps-bit:arrowleft.squared",
+    "overlaps_bit:no-overlaps-bit:arrowright",
+    "overlaps_bit:no-overlaps-bit:arrowright.case",
+    "overlaps_bit:no-overlaps-bit:arrowright.circled",
+    "overlaps_bit:no-overlaps-bit:arrowright.squared",
+    "overlaps_bit:no-overlaps-bit:arrowup",
+    "overlaps_bit:no-overlaps-bit:arrowup.circled",
+    "overlaps_bit:no-overlaps-bit:arrowup.squared",
+    "overlaps_bit:no-overlaps-bit:arrowupdn",
+    "overlaps_bit:no-overlaps-bit:asciicircum",
+    "overlaps_bit:no-overlaps-bit:ascript_uni02DE",
+    "overlaps_bit:no-overlaps-bit:asterisk.case",
+    "overlaps_bit:no-overlaps-bit:asterisk.case.tf",
+    "overlaps_bit:no-overlaps-bit:babygamma",
+    "overlaps_bit:no-overlaps-bit:bbar", "overlaps_bit:no-overlaps-bit:beta",
+    "overlaps_bit:no-overlaps-bit:beta1",
+    "overlaps_bit:no-overlaps-bit:braceleft",
+    "overlaps_bit:no-overlaps-bit:braceleft.case",
+    "overlaps_bit:no-overlaps-bit:braceleft.case.tf",
+    "overlaps_bit:no-overlaps-bit:braceleft.tf",
+    "overlaps_bit:no-overlaps-bit:braceright",
+    "overlaps_bit:no-overlaps-bit:braceright.case",
+    "overlaps_bit:no-overlaps-bit:braceright.case.tf",
+    "overlaps_bit:no-overlaps-bit:braceright.tf",
+    "overlaps_bit:no-overlaps-bit:bracketleft_quill",
+    "overlaps_bit:no-overlaps-bit:bracketright_quill",
+    "overlaps_bit:no-overlaps-bit:bridgeinvsubcomb",
+    "overlaps_bit:no-overlaps-bit:bridgesubcomb",
+    "overlaps_bit:no-overlaps-bit:carriagereturn",
+    "overlaps_bit:no-overlaps-bit:ccedilla",
+    "overlaps_bit:no-overlaps-bit:cent", "overlaps_bit:no-overlaps-bit:chi",
+    "overlaps_bit:no-overlaps-bit:circlemultiply",
+    "overlaps_bit:no-overlaps-bit:circleplus",
+    "overlaps_bit:no-overlaps-bit:coloncurrency",
+    "overlaps_bit:no-overlaps-bit:comma.dnom.ss03",
+    "overlaps_bit:no-overlaps-bit:comma.dnom.ss07",
+    "overlaps_bit:no-overlaps-bit:comma.numr.ss03",
+    "overlaps_bit:no-overlaps-bit:comma.numr.ss07",
+    "overlaps_bit:no-overlaps-bit:comma.ss03",
+    "overlaps_bit:no-overlaps-bit:comma.ss07",
+    "overlaps_bit:no-overlaps-bit:comma.tf.ss07",
+    "overlaps_bit:no-overlaps-bit:currency",
+    "overlaps_bit:no-overlaps-bit:dagger",
+    "overlaps_bit:no-overlaps-bit:daggerdbl",
+    "overlaps_bit:no-overlaps-bit:dcroat",
+    "overlaps_bit:no-overlaps-bit:degreekelvin",
+    "overlaps_bit:no-overlaps-bit:delta",
+    "overlaps_bit:no-overlaps-bit:dngb_ballotx",
+    "overlaps_bit:no-overlaps-bit:dngb_ballotx.circled",
+    "overlaps_bit:no-overlaps-bit:dngb_ballotx.squared",
+    "overlaps_bit:no-overlaps-bit:dollar", "overlaps_bit:no-overlaps-bit:dong",
+    "overlaps_bit:no-overlaps-bit:drthook",
+    "overlaps_bit:no-overlaps-bit:dyogh", "overlaps_bit:no-overlaps-bit:e",
+    "overlaps_bit:no-overlaps-bit:e.subs",
+    "overlaps_bit:no-overlaps-bit:e.sups",
+    "overlaps_bit:no-overlaps-bit:eacute",
+    "overlaps_bit:no-overlaps-bit:ebreve",
+    "overlaps_bit:no-overlaps-bit:ecaron",
+    "overlaps_bit:no-overlaps-bit:ecircumflex",
+    "overlaps_bit:no-overlaps-bit:edieresis",
+    "overlaps_bit:no-overlaps-bit:edieresis.ss07",
+    "overlaps_bit:no-overlaps-bit:edotaccent",
+    "overlaps_bit:no-overlaps-bit:edotaccent.ss07",
+    "overlaps_bit:no-overlaps-bit:egrave",
+    "overlaps_bit:no-overlaps-bit:eight",
+    "overlaps_bit:no-overlaps-bit:eight.squared",
+    "overlaps_bit:no-overlaps-bit:eight.subs",
+    "overlaps_bit:no-overlaps-bit:eight.sups",
+    "overlaps_bit:no-overlaps-bit:eight.tf",
+    "overlaps_bit:no-overlaps-bit:emacron",
+    "overlaps_bit:no-overlaps-bit:emptyset",
+    "overlaps_bit:no-overlaps-bit:eng", "overlaps_bit:no-overlaps-bit:eogonek",
+    "overlaps_bit:no-overlaps-bit:epsilon",
+    "overlaps_bit:no-overlaps-bit:epsilon1",
+    "overlaps_bit:no-overlaps-bit:epsilon1rev",
+    "overlaps_bit:no-overlaps-bit:epsilon1revclosed",
+    "overlaps_bit:no-overlaps-bit:epsilon1revhook",
+    "overlaps_bit:no-overlaps-bit:epsilonclosed",
+    "overlaps_bit:no-overlaps-bit:epsilontonos",
+    "overlaps_bit:no-overlaps-bit:erev",
+    "overlaps_bit:no-overlaps-bit:eshlooprev",
+    "overlaps_bit:no-overlaps-bit:eta",
+    "overlaps_bit:no-overlaps-bit:etatonos",
+    "overlaps_bit:no-overlaps-bit:eth", "overlaps_bit:no-overlaps-bit:eturn",
+    "overlaps_bit:no-overlaps-bit:f", "overlaps_bit:no-overlaps-bit:f.1",
+    "overlaps_bit:no-overlaps-bit:f.i", "overlaps_bit:no-overlaps-bit:f.i.1",
+    "overlaps_bit:no-overlaps-bit:f.subs",
+    "overlaps_bit:no-overlaps-bit:f.sups", "overlaps_bit:no-overlaps-bit:feng",
+    "overlaps_bit:no-overlaps-bit:feng.1", "overlaps_bit:no-overlaps-bit:four",
+    "overlaps_bit:no-overlaps-bit:four.dnom",
+    "overlaps_bit:no-overlaps-bit:four.dnom.ss01",
+    "overlaps_bit:no-overlaps-bit:four.numr",
+    "overlaps_bit:no-overlaps-bit:four.numr.ss01",
+    "overlaps_bit:no-overlaps-bit:four.squared",
+    "overlaps_bit:no-overlaps-bit:four.ss01",
+    "overlaps_bit:no-overlaps-bit:four.ss01.circled",
+    "overlaps_bit:no-overlaps-bit:four.ss01.squared",
+    "overlaps_bit:no-overlaps-bit:four.subs",
+    "overlaps_bit:no-overlaps-bit:four.subs.ss01",
+    "overlaps_bit:no-overlaps-bit:four.sups",
+    "overlaps_bit:no-overlaps-bit:four.sups.ss01",
+    "overlaps_bit:no-overlaps-bit:four.tf",
+    "overlaps_bit:no-overlaps-bit:four.tf.ss01",
+    "overlaps_bit:no-overlaps-bit:franc", "overlaps_bit:no-overlaps-bit:g.sc",
+    "overlaps_bit:no-overlaps-bit:gamma",
+    "overlaps_bit:no-overlaps-bit:gamma1",
+    "overlaps_bit:no-overlaps-bit:gammasuper",
+    "overlaps_bit:no-overlaps-bit:gbar",
+    "overlaps_bit:no-overlaps-bit:glottalstopbar",
+    "overlaps_bit:no-overlaps-bit:glottalstopbarinv",
+    "overlaps_bit:no-overlaps-bit:glottalstopbarrev",
+    "overlaps_bit:no-overlaps-bit:glottalstopinv",
+    "overlaps_bit:no-overlaps-bit:glottalstoprevinv",
+    "overlaps_bit:no-overlaps-bit:greater",
+    "overlaps_bit:no-overlaps-bit:greater.case",
+    "overlaps_bit:no-overlaps-bit:greater.case.tf",
+    "overlaps_bit:no-overlaps-bit:greater.circled",
+    "overlaps_bit:no-overlaps-bit:greater.squared",
+    "overlaps_bit:no-overlaps-bit:greater.tf",
+    "overlaps_bit:no-overlaps-bit:greaterequal",
+    "overlaps_bit:no-overlaps-bit:greaterequal.case",
+    "overlaps_bit:no-overlaps-bit:greaterequal.case.tf",
+    "overlaps_bit:no-overlaps-bit:greaterequal.tf",
+    "overlaps_bit:no-overlaps-bit:h", "overlaps_bit:no-overlaps-bit:h.sc",
+    "overlaps_bit:no-overlaps-bit:h.subs",
+    "overlaps_bit:no-overlaps-bit:h.sups", "overlaps_bit:no-overlaps-bit:hbar",
+    "overlaps_bit:no-overlaps-bit:hcircumflex",
+    "overlaps_bit:no-overlaps-bit:hhooksuper",
+    "overlaps_bit:no-overlaps-bit:hturn",
+    "overlaps_bit:no-overlaps-bit:hturnhook2",
+    "overlaps_bit:no-overlaps-bit:hturnlthook",
+    "overlaps_bit:no-overlaps-bit:ibar",
+    "overlaps_bit:no-overlaps-bit:iogonek",
+    "overlaps_bit:no-overlaps-bit:iogonek.ss07",
+    "overlaps_bit:no-overlaps-bit:jcrosstail",
+    "overlaps_bit:no-overlaps-bit:jcrosstail.ccmp",
+    "overlaps_bit:no-overlaps-bit:jcrosstail.ss07",
+    "overlaps_bit:no-overlaps-bit:jdotlessbar",
+    "overlaps_bit:no-overlaps-bit:jhookdblbar",
+    "overlaps_bit:no-overlaps-bit:k", "overlaps_bit:no-overlaps-bit:k.base",
+    "overlaps_bit:no-overlaps-bit:k.subs",
+    "overlaps_bit:no-overlaps-bit:k.sups",
+    "overlaps_bit:no-overlaps-bit:kappa",
+    "overlaps_bit:no-overlaps-bit:kappa1",
+    "overlaps_bit:no-overlaps-bit:kgreenlandic",
+    "overlaps_bit:no-overlaps-bit:kturn",
+    "overlaps_bit:no-overlaps-bit:lambda",
+    "overlaps_bit:no-overlaps-bit:lambdabar",
+    "overlaps_bit:no-overlaps-bit:less",
+    "overlaps_bit:no-overlaps-bit:less.case",
+    "overlaps_bit:no-overlaps-bit:less.case.tf",
+    "overlaps_bit:no-overlaps-bit:less.circled",
+    "overlaps_bit:no-overlaps-bit:less.squared",
+    "overlaps_bit:no-overlaps-bit:less.tf",
+    "overlaps_bit:no-overlaps-bit:lessequal",
+    "overlaps_bit:no-overlaps-bit:lessequal.case",
+    "overlaps_bit:no-overlaps-bit:lessequal.case.tf",
+    "overlaps_bit:no-overlaps-bit:lessequal.tf",
+    "overlaps_bit:no-overlaps-bit:lira",
+    "overlaps_bit:no-overlaps-bit:lmidtilde",
+    "overlaps_bit:no-overlaps-bit:lmidtilde.ss02",
+    "overlaps_bit:no-overlaps-bit:lozenge",
+    "overlaps_bit:no-overlaps-bit:lslash",
+    "overlaps_bit:no-overlaps-bit:lslash.ss02",
+    "overlaps_bit:no-overlaps-bit:lyogh", "overlaps_bit:no-overlaps-bit:m",
+    "overlaps_bit:no-overlaps-bit:m.sc", "overlaps_bit:no-overlaps-bit:m.subs",
+    "overlaps_bit:no-overlaps-bit:m.sups",
+    "overlaps_bit:no-overlaps-bit:mcapturn",
+    "overlaps_bit:no-overlaps-bit:mturn",
+    "overlaps_bit:no-overlaps-bit:mturndescend",
+    "overlaps_bit:no-overlaps-bit:multiply",
+    "overlaps_bit:no-overlaps-bit:multiply.case",
+    "overlaps_bit:no-overlaps-bit:multiply.case.tf",
+    "overlaps_bit:no-overlaps-bit:multiply.squared",
+    "overlaps_bit:no-overlaps-bit:multiply.tf",
+    "overlaps_bit:no-overlaps-bit:musicalnote",
+    "overlaps_bit:no-overlaps-bit:musicalnotedbl",
+    "overlaps_bit:no-overlaps-bit:n", "overlaps_bit:no-overlaps-bit:n.sc",
+    "overlaps_bit:no-overlaps-bit:n.subs",
+    "overlaps_bit:no-overlaps-bit:n.sups",
+    "overlaps_bit:no-overlaps-bit:nacute",
+    "overlaps_bit:no-overlaps-bit:ncaron",
+    "overlaps_bit:no-overlaps-bit:nine.dnom.ss01",
+    "overlaps_bit:no-overlaps-bit:nine.numr.ss01",
+    "overlaps_bit:no-overlaps-bit:nine.ss01",
+    "overlaps_bit:no-overlaps-bit:nine.ss01.circled",
+    "overlaps_bit:no-overlaps-bit:nine.ss01.squared",
+    "overlaps_bit:no-overlaps-bit:nine.subs.ss01",
+    "overlaps_bit:no-overlaps-bit:nine.sups.ss01",
+    "overlaps_bit:no-overlaps-bit:nine.tf.ss01",
+    "overlaps_bit:no-overlaps-bit:nlfthook",
+    "overlaps_bit:no-overlaps-bit:notequal",
+    "overlaps_bit:no-overlaps-bit:notequal.case",
+    "overlaps_bit:no-overlaps-bit:notequal.case.tf",
+    "overlaps_bit:no-overlaps-bit:notequal.tf",
+    "overlaps_bit:no-overlaps-bit:nrthook",
+    "overlaps_bit:no-overlaps-bit:ntilde", "overlaps_bit:no-overlaps-bit:nu",
+    "overlaps_bit:no-overlaps-bit:numbersign",
+    "overlaps_bit:no-overlaps-bit:numbersign.circled",
+    "overlaps_bit:no-overlaps-bit:numbersign.squared",
+    "overlaps_bit:no-overlaps-bit:obar", "overlaps_bit:no-overlaps-bit:oe",
+    "overlaps_bit:no-overlaps-bit:oe.sc", "overlaps_bit:no-overlaps-bit:ohorn",
+    "overlaps_bit:no-overlaps-bit:omega",
+    "overlaps_bit:no-overlaps-bit:omegaclosed",
+    "overlaps_bit:no-overlaps-bit:omegatonos",
+    "overlaps_bit:no-overlaps-bit:one.dnom.ss01",
+    "overlaps_bit:no-overlaps-bit:one.numr.ss01",
+    "overlaps_bit:no-overlaps-bit:one.ss01",
+    "overlaps_bit:no-overlaps-bit:one.ss01.circled",
+    "overlaps_bit:no-overlaps-bit:one.ss01.squared",
+    "overlaps_bit:no-overlaps-bit:one.subs.ss01",
+    "overlaps_bit:no-overlaps-bit:one.sups.ss01",
+    "overlaps_bit:no-overlaps-bit:one.tf",
+    "overlaps_bit:no-overlaps-bit:one.tf.2.ss01",
+    "overlaps_bit:no-overlaps-bit:one.tf.ss01",
+    "overlaps_bit:no-overlaps-bit:onequarter",
+    "overlaps_bit:no-overlaps-bit:oslash",
+    "overlaps_bit:no-overlaps-bit:oslashacute",
+    "overlaps_bit:no-overlaps-bit:paragraph",
+    "overlaps_bit:no-overlaps-bit:peseta", "overlaps_bit:no-overlaps-bit:phi",
+    "overlaps_bit:no-overlaps-bit:phigreek",
+    "overlaps_bit:no-overlaps-bit:philatin", "overlaps_bit:no-overlaps-bit:pi",
+    "overlaps_bit:no-overlaps-bit:pipedblbar",
+    "overlaps_bit:no-overlaps-bit:plus",
+    "overlaps_bit:no-overlaps-bit:plus.case",
+    "overlaps_bit:no-overlaps-bit:plus.case.tf",
+    "overlaps_bit:no-overlaps-bit:plus.dnom",
+    "overlaps_bit:no-overlaps-bit:plus.numr",
+    "overlaps_bit:no-overlaps-bit:plus.squared",
+    "overlaps_bit:no-overlaps-bit:plus.subs",
+    "overlaps_bit:no-overlaps-bit:plus.sups",
+    "overlaps_bit:no-overlaps-bit:plus.tf",
+    "overlaps_bit:no-overlaps-bit:plusminus",
+    "overlaps_bit:no-overlaps-bit:plusminus.case",
+    "overlaps_bit:no-overlaps-bit:plusminus.case.tf",
+    "overlaps_bit:no-overlaps-bit:plusminus.tf",
+    "overlaps_bit:no-overlaps-bit:psi", "overlaps_bit:no-overlaps-bit:qrthook",
+    "overlaps_bit:no-overlaps-bit:quotedblbase.ss03",
+    "overlaps_bit:no-overlaps-bit:quotedblbase.ss08",
+    "overlaps_bit:no-overlaps-bit:quotedblleft.ss03",
+    "overlaps_bit:no-overlaps-bit:quotedblleft.ss08",
+    "overlaps_bit:no-overlaps-bit:quotedblreversed.ss03",
+    "overlaps_bit:no-overlaps-bit:quotedblreversed.ss08",
+    "overlaps_bit:no-overlaps-bit:quotedblright.ss03",
+    "overlaps_bit:no-overlaps-bit:quotedblright.ss08",
+    "overlaps_bit:no-overlaps-bit:quoteleft.ss03",
+    "overlaps_bit:no-overlaps-bit:quoteleft.ss08",
+    "overlaps_bit:no-overlaps-bit:quotereversed.ss03",
+    "overlaps_bit:no-overlaps-bit:quotereversed.ss08",
+    "overlaps_bit:no-overlaps-bit:quoteright.ss03",
+    "overlaps_bit:no-overlaps-bit:quoteright.ss08",
+    "overlaps_bit:no-overlaps-bit:quotesinglbase.ss03",
+    "overlaps_bit:no-overlaps-bit:quotesinglbase.ss08",
+    "overlaps_bit:no-overlaps-bit:r.sc",
+    "overlaps_bit:no-overlaps-bit:radical",
+    "overlaps_bit:no-overlaps-bit:registered",
+    "overlaps_bit:no-overlaps-bit:rho1",
+    "overlaps_bit:no-overlaps-bit:rinv.sc",
+    "overlaps_bit:no-overlaps-bit:romaneight",
+    "overlaps_bit:no-overlaps-bit:romaneleven",
+    "overlaps_bit:no-overlaps-bit:romanfive",
+    "overlaps_bit:no-overlaps-bit:romanfivehundred",
+    "overlaps_bit:no-overlaps-bit:romanfour",
+    "overlaps_bit:no-overlaps-bit:romannine",
+    "overlaps_bit:no-overlaps-bit:romanseven",
+    "overlaps_bit:no-overlaps-bit:romansix",
+    "overlaps_bit:no-overlaps-bit:romanten",
+    "overlaps_bit:no-overlaps-bit:romanthousand",
+    "overlaps_bit:no-overlaps-bit:romantwelve",
+    "overlaps_bit:no-overlaps-bit:rturnascend",
+    "overlaps_bit:no-overlaps-bit:rturnsuper",
+    "overlaps_bit:no-overlaps-bit:scedilla",
+    "overlaps_bit:no-overlaps-bit:seagullsubcomb",
+    "overlaps_bit:no-overlaps-bit:semicolon.ss03",
+    "overlaps_bit:no-overlaps-bit:semicolon.ss07",
+    "overlaps_bit:no-overlaps-bit:semicolon.tf.ss07",
+    "overlaps_bit:no-overlaps-bit:sigma",
+    "overlaps_bit:no-overlaps-bit:six.dnom.ss01",
+    "overlaps_bit:no-overlaps-bit:six.numr.ss01",
+    "overlaps_bit:no-overlaps-bit:six.ss01",
+    "overlaps_bit:no-overlaps-bit:six.ss01.circled",
+    "overlaps_bit:no-overlaps-bit:six.ss01.squared",
+    "overlaps_bit:no-overlaps-bit:six.subs.ss01",
+    "overlaps_bit:no-overlaps-bit:six.sups.ss01",
+    "overlaps_bit:no-overlaps-bit:six.tf.ss01",
+    "overlaps_bit:no-overlaps-bit:slongstroke",
+    "overlaps_bit:no-overlaps-bit:srthook",
+    "overlaps_bit:no-overlaps-bit:sterling",
+    "overlaps_bit:no-overlaps-bit:summation", "overlaps_bit:no-overlaps-bit:t",
+    "overlaps_bit:no-overlaps-bit:t.1", "overlaps_bit:no-overlaps-bit:t.subs",
+    "overlaps_bit:no-overlaps-bit:t.sups",
+    "overlaps_bit:no-overlaps-bit:tackdownsubcomb",
+    "overlaps_bit:no-overlaps-bit:tackleftsubcomb",
+    "overlaps_bit:no-overlaps-bit:tackrightsubcomb",
+    "overlaps_bit:no-overlaps-bit:tackupsubcomb",
+    "overlaps_bit:no-overlaps-bit:tbar", "overlaps_bit:no-overlaps-bit:tcaron",
+    "overlaps_bit:no-overlaps-bit:tcaron.1",
+    "overlaps_bit:no-overlaps-bit:tel", "overlaps_bit:no-overlaps-bit:theta",
+    "overlaps_bit:no-overlaps-bit:three.1",
+    "overlaps_bit:no-overlaps-bit:three.1.circled",
+    "overlaps_bit:no-overlaps-bit:three.1.squared",
+    "overlaps_bit:no-overlaps-bit:three.1.tf",
+    "overlaps_bit:no-overlaps-bit:three.dnom.ss01",
+    "overlaps_bit:no-overlaps-bit:three.numr.ss01",
+    "overlaps_bit:no-overlaps-bit:three.subs.ss01",
+    "overlaps_bit:no-overlaps-bit:three.sups.ss01",
+    "overlaps_bit:no-overlaps-bit:threequarters",
+    "overlaps_bit:no-overlaps-bit:trademark",
+    "overlaps_bit:no-overlaps-bit:trthook",
+    "overlaps_bit:no-overlaps-bit:tturn", "overlaps_bit:no-overlaps-bit:u",
+    "overlaps_bit:no-overlaps-bit:u.subs",
+    "overlaps_bit:no-overlaps-bit:u.sups",
+    "overlaps_bit:no-overlaps-bit:uacute",
+    "overlaps_bit:no-overlaps-bit:ubreve",
+    "overlaps_bit:no-overlaps-bit:ucircumflex",
+    "overlaps_bit:no-overlaps-bit:udieresis",
+    "overlaps_bit:no-overlaps-bit:udieresis.ss07",
+    "overlaps_bit:no-overlaps-bit:ugrave",
+    "overlaps_bit:no-overlaps-bit:uhorn",
+    "overlaps_bit:no-overlaps-bit:uhorn.1",
+    "overlaps_bit:no-overlaps-bit:uhungarumlaut",
+    "overlaps_bit:no-overlaps-bit:umacron",
+    "overlaps_bit:no-overlaps-bit:uni00B5",
+    "overlaps_bit:no-overlaps-bit:uni0122",
+    "overlaps_bit:no-overlaps-bit:uni0122.1",
+    "overlaps_bit:no-overlaps-bit:uni0122.1.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0122.1.ss07",
+    "overlaps_bit:no-overlaps-bit:uni0122.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0122.ss07",
+    "overlaps_bit:no-overlaps-bit:uni012F.ccmp",
+    "overlaps_bit:no-overlaps-bit:uni0136",
+    "overlaps_bit:no-overlaps-bit:uni0136.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0136.ss07",
+    "overlaps_bit:no-overlaps-bit:uni0137",
+    "overlaps_bit:no-overlaps-bit:uni0137.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0137.ss07",
+    "overlaps_bit:no-overlaps-bit:uni013B.ss03",
+    "overlaps_bit:no-overlaps-bit:uni013B.ss07",
+    "overlaps_bit:no-overlaps-bit:uni013C.ss02.ss03",
+    "overlaps_bit:no-overlaps-bit:uni013C.ss02.ss07",
+    "overlaps_bit:no-overlaps-bit:uni013C.ss03",
+    "overlaps_bit:no-overlaps-bit:uni013C.ss07",
+    "overlaps_bit:no-overlaps-bit:uni0145",
+    "overlaps_bit:no-overlaps-bit:uni0145.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0145.ss07",
+    "overlaps_bit:no-overlaps-bit:uni0146",
+    "overlaps_bit:no-overlaps-bit:uni0146.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0146.ss07",
+    "overlaps_bit:no-overlaps-bit:uni0156",
+    "overlaps_bit:no-overlaps-bit:uni0156.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0156.ss07",
+    "overlaps_bit:no-overlaps-bit:uni0157.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0157.ss07",
+    "overlaps_bit:no-overlaps-bit:uni0163",
+    "overlaps_bit:no-overlaps-bit:uni0163.1",
+    "overlaps_bit:no-overlaps-bit:uni0183",
+    "overlaps_bit:no-overlaps-bit:uni0184",
+    "overlaps_bit:no-overlaps-bit:uni0185",
+    "overlaps_bit:no-overlaps-bit:uni0187",
+    "overlaps_bit:no-overlaps-bit:uni0188",
+    "overlaps_bit:no-overlaps-bit:uni018A",
+    "overlaps_bit:no-overlaps-bit:uni018C",
+    "overlaps_bit:no-overlaps-bit:uni018F",
+    "overlaps_bit:no-overlaps-bit:uni0191",
+    "overlaps_bit:no-overlaps-bit:uni0193",
+    "overlaps_bit:no-overlaps-bit:uni0193.1",
+    "overlaps_bit:no-overlaps-bit:uni0197",
+    "overlaps_bit:no-overlaps-bit:uni0197.1",
+    "overlaps_bit:no-overlaps-bit:uni0199",
+    "overlaps_bit:no-overlaps-bit:uni019A",
+    "overlaps_bit:no-overlaps-bit:uni019A.ss02",
+    "overlaps_bit:no-overlaps-bit:uni019E",
+    "overlaps_bit:no-overlaps-bit:uni01A3",
+    "overlaps_bit:no-overlaps-bit:uni01A4",
+    "overlaps_bit:no-overlaps-bit:uni01A5",
+    "overlaps_bit:no-overlaps-bit:uni01A9",
+    "overlaps_bit:no-overlaps-bit:uni01AB",
+    "overlaps_bit:no-overlaps-bit:uni01AB.1",
+    "overlaps_bit:no-overlaps-bit:uni01AD",
+    "overlaps_bit:no-overlaps-bit:uni01B3",
+    "overlaps_bit:no-overlaps-bit:uni01B4",
+    "overlaps_bit:no-overlaps-bit:uni01B7",
+    "overlaps_bit:no-overlaps-bit:uni01B8",
+    "overlaps_bit:no-overlaps-bit:uni01BA",
+    "overlaps_bit:no-overlaps-bit:uni01BB",
+    "overlaps_bit:no-overlaps-bit:uni01BC",
+    "overlaps_bit:no-overlaps-bit:uni01BD",
+    "overlaps_bit:no-overlaps-bit:uni01BF",
+    "overlaps_bit:no-overlaps-bit:uni01CA",
+    "overlaps_bit:no-overlaps-bit:uni01CB",
+    "overlaps_bit:no-overlaps-bit:uni01CC",
+    "overlaps_bit:no-overlaps-bit:uni01CD",
+    "overlaps_bit:no-overlaps-bit:uni01D4",
+    "overlaps_bit:no-overlaps-bit:uni01D6",
+    "overlaps_bit:no-overlaps-bit:uni01D6.ss07",
+    "overlaps_bit:no-overlaps-bit:uni01D8",
+    "overlaps_bit:no-overlaps-bit:uni01D8.ss07",
+    "overlaps_bit:no-overlaps-bit:uni01DA",
+    "overlaps_bit:no-overlaps-bit:uni01DA.ss07",
+    "overlaps_bit:no-overlaps-bit:uni01DC",
+    "overlaps_bit:no-overlaps-bit:uni01DC.ss07",
+    "overlaps_bit:no-overlaps-bit:uni01DE",
+    "overlaps_bit:no-overlaps-bit:uni01DE.ss07",
+    "overlaps_bit:no-overlaps-bit:uni01E0",
+    "overlaps_bit:no-overlaps-bit:uni01E2",
+    "overlaps_bit:no-overlaps-bit:uni01E3",
+    "overlaps_bit:no-overlaps-bit:uni01E8",
+    "overlaps_bit:no-overlaps-bit:uni01E9",
+    "overlaps_bit:no-overlaps-bit:uni01EA",
+    "overlaps_bit:no-overlaps-bit:uni01EB",
+    "overlaps_bit:no-overlaps-bit:uni01EC",
+    "overlaps_bit:no-overlaps-bit:uni01ED",
+    "overlaps_bit:no-overlaps-bit:uni01EE",
+    "overlaps_bit:no-overlaps-bit:uni01EF",
+    "overlaps_bit:no-overlaps-bit:uni01F1",
+    "overlaps_bit:no-overlaps-bit:uni01F2",
+    "overlaps_bit:no-overlaps-bit:uni01F4",
+    "overlaps_bit:no-overlaps-bit:uni01F4.1",
+    "overlaps_bit:no-overlaps-bit:uni01F7",
+    "overlaps_bit:no-overlaps-bit:uni01F8",
+    "overlaps_bit:no-overlaps-bit:uni01F9",
+    "overlaps_bit:no-overlaps-bit:uni0200",
+    "overlaps_bit:no-overlaps-bit:uni0202",
+    "overlaps_bit:no-overlaps-bit:uni0205",
+    "overlaps_bit:no-overlaps-bit:uni0207",
+    "overlaps_bit:no-overlaps-bit:uni0210",
+    "overlaps_bit:no-overlaps-bit:uni0212",
+    "overlaps_bit:no-overlaps-bit:uni0215",
+    "overlaps_bit:no-overlaps-bit:uni0217",
+    "overlaps_bit:no-overlaps-bit:uni0218.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0218.ss07",
+    "overlaps_bit:no-overlaps-bit:uni0219.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0219.ss07",
+    "overlaps_bit:no-overlaps-bit:uni021A",
+    "overlaps_bit:no-overlaps-bit:uni021B",
+    "overlaps_bit:no-overlaps-bit:uni021B.1",
+    "overlaps_bit:no-overlaps-bit:uni021B.1.ss03",
+    "overlaps_bit:no-overlaps-bit:uni021B.1.ss07",
+    "overlaps_bit:no-overlaps-bit:uni021B.ss03",
+    "overlaps_bit:no-overlaps-bit:uni021B.ss07",
+    "overlaps_bit:no-overlaps-bit:uni021C",
+    "overlaps_bit:no-overlaps-bit:uni021D",
+    "overlaps_bit:no-overlaps-bit:uni021F",
+    "overlaps_bit:no-overlaps-bit:uni0220",
+    "overlaps_bit:no-overlaps-bit:uni0221",
+    "overlaps_bit:no-overlaps-bit:uni0222",
+    "overlaps_bit:no-overlaps-bit:uni0223",
+    "overlaps_bit:no-overlaps-bit:uni0226",
+    "overlaps_bit:no-overlaps-bit:uni0226.ss07",
+    "overlaps_bit:no-overlaps-bit:uni0228",
+    "overlaps_bit:no-overlaps-bit:uni0229",
+    "overlaps_bit:no-overlaps-bit:uni0232",
+    "overlaps_bit:no-overlaps-bit:uni0233",
+    "overlaps_bit:no-overlaps-bit:uni0234",
+    "overlaps_bit:no-overlaps-bit:uni0235",
+    "overlaps_bit:no-overlaps-bit:uni0236",
+    "overlaps_bit:no-overlaps-bit:uni0238",
+    "overlaps_bit:no-overlaps-bit:uni0239",
+    "overlaps_bit:no-overlaps-bit:uni023A",
+    "overlaps_bit:no-overlaps-bit:uni023B",
+    "overlaps_bit:no-overlaps-bit:uni023C",
+    "overlaps_bit:no-overlaps-bit:uni023D",
+    "overlaps_bit:no-overlaps-bit:uni023E",
+    "overlaps_bit:no-overlaps-bit:uni023F",
+    "overlaps_bit:no-overlaps-bit:uni0240",
+    "overlaps_bit:no-overlaps-bit:uni0241",
+    "overlaps_bit:no-overlaps-bit:uni0242",
+    "overlaps_bit:no-overlaps-bit:uni0243",
+    "overlaps_bit:no-overlaps-bit:uni0244",
+    "overlaps_bit:no-overlaps-bit:uni0245",
+    "overlaps_bit:no-overlaps-bit:uni0246",
+    "overlaps_bit:no-overlaps-bit:uni0247",
+    "overlaps_bit:no-overlaps-bit:uni0248",
+    "overlaps_bit:no-overlaps-bit:uni0249",
+    "overlaps_bit:no-overlaps-bit:uni0249.ccmp",
+    "overlaps_bit:no-overlaps-bit:uni0249.ss07",
+    "overlaps_bit:no-overlaps-bit:uni024C",
+    "overlaps_bit:no-overlaps-bit:uni024D",
+    "overlaps_bit:no-overlaps-bit:uni024E",
+    "overlaps_bit:no-overlaps-bit:uni024F",
+    "overlaps_bit:no-overlaps-bit:uni0253",
+    "overlaps_bit:no-overlaps-bit:uni0257",
+    "overlaps_bit:no-overlaps-bit:uni0259",
+    "overlaps_bit:no-overlaps-bit:uni025A",
+    "overlaps_bit:no-overlaps-bit:uni0260",
+    "overlaps_bit:no-overlaps-bit:uni0260.sc",
+    "overlaps_bit:no-overlaps-bit:uni0266",
+    "overlaps_bit:no-overlaps-bit:uni0267",
+    "overlaps_bit:no-overlaps-bit:uni0268.ccmp",
+    "overlaps_bit:no-overlaps-bit:uni026C",
+    "overlaps_bit:no-overlaps-bit:uni026C.ss02",
+    "overlaps_bit:no-overlaps-bit:uni0271",
+    "overlaps_bit:no-overlaps-bit:uni0286",
+    "overlaps_bit:no-overlaps-bit:uni0289",
+    "overlaps_bit:no-overlaps-bit:uni0289.1",
+    "overlaps_bit:no-overlaps-bit:uni0292",
+    "overlaps_bit:no-overlaps-bit:uni0293",
+    "overlaps_bit:no-overlaps-bit:uni0294",
+    "overlaps_bit:no-overlaps-bit:uni0295.numr",
+    "overlaps_bit:no-overlaps-bit:uni02A0",
+    "overlaps_bit:no-overlaps-bit:uni02A3",
+    "overlaps_bit:no-overlaps-bit:uni02A6",
+    "overlaps_bit:no-overlaps-bit:uni02A7",
+    "overlaps_bit:no-overlaps-bit:uni02A8",
+    "overlaps_bit:no-overlaps-bit:uni02AB",
+    "overlaps_bit:no-overlaps-bit:uni02AC",
+    "overlaps_bit:no-overlaps-bit:uni02C0",
+    "overlaps_bit:no-overlaps-bit:uni02C1",
+    "overlaps_bit:no-overlaps-bit:uni02C2",
+    "overlaps_bit:no-overlaps-bit:uni02C3",
+    "overlaps_bit:no-overlaps-bit:uni02C4",
+    "overlaps_bit:no-overlaps-bit:uni02C5",
+    "overlaps_bit:no-overlaps-bit:uni02D4",
+    "overlaps_bit:no-overlaps-bit:uni02D5",
+    "overlaps_bit:no-overlaps-bit:uni02D6",
+    "overlaps_bit:no-overlaps-bit:uni02E5.cn",
+    "overlaps_bit:no-overlaps-bit:uni02E6.cn",
+    "overlaps_bit:no-overlaps-bit:uni02E7.cn",
+    "overlaps_bit:no-overlaps-bit:uni02E8.cn",
+    "overlaps_bit:no-overlaps-bit:uni02E9.cn",
+    "overlaps_bit:no-overlaps-bit:uni02EA",
+    "overlaps_bit:no-overlaps-bit:uni02EB",
+    "overlaps_bit:no-overlaps-bit:uni02EF",
+    "overlaps_bit:no-overlaps-bit:uni02F0",
+    "overlaps_bit:no-overlaps-bit:uni02F1",
+    "overlaps_bit:no-overlaps-bit:uni02F2",
+    "overlaps_bit:no-overlaps-bit:uni02F9",
+    "overlaps_bit:no-overlaps-bit:uni02FA",
+    "overlaps_bit:no-overlaps-bit:uni02FB",
+    "overlaps_bit:no-overlaps-bit:uni02FC",
+    "overlaps_bit:no-overlaps-bit:uni02FD",
+    "overlaps_bit:no-overlaps-bit:uni02FE",
+    "overlaps_bit:no-overlaps-bit:uni02FF",
+    "overlaps_bit:no-overlaps-bit:uni0326.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0326.ss07",
+    "overlaps_bit:no-overlaps-bit:uni0346",
+    "overlaps_bit:no-overlaps-bit:uni0349",
+    "overlaps_bit:no-overlaps-bit:uni034A",
+    "overlaps_bit:no-overlaps-bit:uni034D",
+    "overlaps_bit:no-overlaps-bit:uni034E",
+    "overlaps_bit:no-overlaps-bit:uni0350",
+    "overlaps_bit:no-overlaps-bit:uni0353",
+    "overlaps_bit:no-overlaps-bit:uni0354",
+    "overlaps_bit:no-overlaps-bit:uni0355",
+    "overlaps_bit:no-overlaps-bit:uni0356",
+    "overlaps_bit:no-overlaps-bit:uni035A",
+    "overlaps_bit:no-overlaps-bit:uni0362",
+    "overlaps_bit:no-overlaps-bit:uni0363",
+    "overlaps_bit:no-overlaps-bit:uni0364",
+    "overlaps_bit:no-overlaps-bit:uni0367",
+    "overlaps_bit:no-overlaps-bit:uni0369",
+    "overlaps_bit:no-overlaps-bit:uni036A",
+    "overlaps_bit:no-overlaps-bit:uni036B",
+    "overlaps_bit:no-overlaps-bit:uni036C",
+    "overlaps_bit:no-overlaps-bit:uni036D",
+    "overlaps_bit:no-overlaps-bit:uni036E",
+    "overlaps_bit:no-overlaps-bit:uni0376",
+    "overlaps_bit:no-overlaps-bit:uni03BC",
+    "overlaps_bit:no-overlaps-bit:uni03CF",
+    "overlaps_bit:no-overlaps-bit:uni03D1",
+    "overlaps_bit:no-overlaps-bit:uni03D6",
+    "overlaps_bit:no-overlaps-bit:uni03D7",
+    "overlaps_bit:no-overlaps-bit:uni03F4",
+    "overlaps_bit:no-overlaps-bit:uni03F5",
+    "overlaps_bit:no-overlaps-bit:uni03F6",
+    "overlaps_bit:no-overlaps-bit:uni03FA",
+    "overlaps_bit:no-overlaps-bit:uni03FC",
+    "overlaps_bit:no-overlaps-bit:uni0402",
+    "overlaps_bit:no-overlaps-bit:uni0404",
+    "overlaps_bit:no-overlaps-bit:uni0409",
+    "overlaps_bit:no-overlaps-bit:uni040A",
+    "overlaps_bit:no-overlaps-bit:uni040B",
+    "overlaps_bit:no-overlaps-bit:uni040D",
+    "overlaps_bit:no-overlaps-bit:uni040E",
+    "overlaps_bit:no-overlaps-bit:uni040F",
+    "overlaps_bit:no-overlaps-bit:uni0410",
+    "overlaps_bit:no-overlaps-bit:uni0416",
+    "overlaps_bit:no-overlaps-bit:uni0418",
+    "overlaps_bit:no-overlaps-bit:uni0419",
+    "overlaps_bit:no-overlaps-bit:uni041C",
+    "overlaps_bit:no-overlaps-bit:uni0420",
+    "overlaps_bit:no-overlaps-bit:uni0423",
+    "overlaps_bit:no-overlaps-bit:uni0424",
+    "overlaps_bit:no-overlaps-bit:uni0425",
+    "overlaps_bit:no-overlaps-bit:uni0426",
+    "overlaps_bit:no-overlaps-bit:uni0427",
+    "overlaps_bit:no-overlaps-bit:uni0429",
+    "overlaps_bit:no-overlaps-bit:uni042A",
+    "overlaps_bit:no-overlaps-bit:uni042B",
+    "overlaps_bit:no-overlaps-bit:uni042C",
+    "overlaps_bit:no-overlaps-bit:uni042D",
+    "overlaps_bit:no-overlaps-bit:uni042E",
+    "overlaps_bit:no-overlaps-bit:uni042F",
+    "overlaps_bit:no-overlaps-bit:uni0435",
+    "overlaps_bit:no-overlaps-bit:uni043C",
+    "overlaps_bit:no-overlaps-bit:uni043D",
+    "overlaps_bit:no-overlaps-bit:uni0443",
+    "overlaps_bit:no-overlaps-bit:uni0444",
+    "overlaps_bit:no-overlaps-bit:uni0445",
+    "overlaps_bit:no-overlaps-bit:uni0446",
+    "overlaps_bit:no-overlaps-bit:uni0447",
+    "overlaps_bit:no-overlaps-bit:uni0449",
+    "overlaps_bit:no-overlaps-bit:uni044A",
+    "overlaps_bit:no-overlaps-bit:uni044B",
+    "overlaps_bit:no-overlaps-bit:uni044C",
+    "overlaps_bit:no-overlaps-bit:uni044D",
+    "overlaps_bit:no-overlaps-bit:uni044E",
+    "overlaps_bit:no-overlaps-bit:uni044F",
+    "overlaps_bit:no-overlaps-bit:uni0450",
+    "overlaps_bit:no-overlaps-bit:uni0451",
+    "overlaps_bit:no-overlaps-bit:uni0452",
+    "overlaps_bit:no-overlaps-bit:uni0454",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni045A",
+    "overlaps_bit:no-overlaps-bit:uni045B",
+    "overlaps_bit:no-overlaps-bit:uni045E",
+    "overlaps_bit:no-overlaps-bit:uni045F",
+    "overlaps_bit:no-overlaps-bit:uni0461",
+    "overlaps_bit:no-overlaps-bit:uni0462",
+    "overlaps_bit:no-overlaps-bit:uni0463",
+    "overlaps_bit:no-overlaps-bit:uni0464",
+    "overlaps_bit:no-overlaps-bit:uni0465",
+    "overlaps_bit:no-overlaps-bit:uni0466",
+    "overlaps_bit:no-overlaps-bit:uni0467",
+    "overlaps_bit:no-overlaps-bit:uni0468",
+    "overlaps_bit:no-overlaps-bit:uni0469",
+    "overlaps_bit:no-overlaps-bit:uni046A",
+    "overlaps_bit:no-overlaps-bit:uni046B",
+    "overlaps_bit:no-overlaps-bit:uni046C",
+    "overlaps_bit:no-overlaps-bit:uni046D",
+    "overlaps_bit:no-overlaps-bit:uni046E",
+    "overlaps_bit:no-overlaps-bit:uni046F",
+    "overlaps_bit:no-overlaps-bit:uni0470",
+    "overlaps_bit:no-overlaps-bit:uni0471",
+    "overlaps_bit:no-overlaps-bit:uni0472",
+    "overlaps_bit:no-overlaps-bit:uni0473",
+    "overlaps_bit:no-overlaps-bit:uni0474",
+    "overlaps_bit:no-overlaps-bit:uni0476",
+    "overlaps_bit:no-overlaps-bit:uni0478",
+    "overlaps_bit:no-overlaps-bit:uni0479",
+    "overlaps_bit:no-overlaps-bit:uni0480",
+    "overlaps_bit:no-overlaps-bit:uni0481",
+    "overlaps_bit:no-overlaps-bit:uni048A",
+    "overlaps_bit:no-overlaps-bit:uni048B",
+    "overlaps_bit:no-overlaps-bit:uni048C",
+    "overlaps_bit:no-overlaps-bit:uni048D",
+    "overlaps_bit:no-overlaps-bit:uni048E",
+    "overlaps_bit:no-overlaps-bit:uni048F",
+    "overlaps_bit:no-overlaps-bit:uni0492",
+    "overlaps_bit:no-overlaps-bit:uni0493",
+    "overlaps_bit:no-overlaps-bit:uni0494",
+    "overlaps_bit:no-overlaps-bit:uni0495",
+    "overlaps_bit:no-overlaps-bit:uni0496",
+    "overlaps_bit:no-overlaps-bit:uni0497",
+    "overlaps_bit:no-overlaps-bit:uni0498",
+    "overlaps_bit:no-overlaps-bit:uni0499",
+    "overlaps_bit:no-overlaps-bit:uni049A",
+    "overlaps_bit:no-overlaps-bit:uni049B",
+    "overlaps_bit:no-overlaps-bit:uni049C",
+    "overlaps_bit:no-overlaps-bit:uni049D",
+    "overlaps_bit:no-overlaps-bit:uni04A0",
+    "overlaps_bit:no-overlaps-bit:uni04A1",
+    "overlaps_bit:no-overlaps-bit:uni04A2",
+    "overlaps_bit:no-overlaps-bit:uni04A3",
+    "overlaps_bit:no-overlaps-bit:uni04A4",
+    "overlaps_bit:no-overlaps-bit:uni04A5",
+    "overlaps_bit:no-overlaps-bit:uni04A6",
+    "overlaps_bit:no-overlaps-bit:uni04A7",
+    "overlaps_bit:no-overlaps-bit:uni04A8",
+    "overlaps_bit:no-overlaps-bit:uni04A9",
+    "overlaps_bit:no-overlaps-bit:uni04AA",
+    "overlaps_bit:no-overlaps-bit:uni04AB",
+    "overlaps_bit:no-overlaps-bit:uni04AC",
+    "overlaps_bit:no-overlaps-bit:uni04AD",
+    "overlaps_bit:no-overlaps-bit:uni04AE",
+    "overlaps_bit:no-overlaps-bit:uni04AF",
+    "overlaps_bit:no-overlaps-bit:uni04B0",
+    "overlaps_bit:no-overlaps-bit:uni04B1",
+    "overlaps_bit:no-overlaps-bit:uni04B2",
+    "overlaps_bit:no-overlaps-bit:uni04B3",
+    "overlaps_bit:no-overlaps-bit:uni04B4",
+    "overlaps_bit:no-overlaps-bit:uni04B5",
+    "overlaps_bit:no-overlaps-bit:uni04B6",
+    "overlaps_bit:no-overlaps-bit:uni04B7",
+    "overlaps_bit:no-overlaps-bit:uni04B8",
+    "overlaps_bit:no-overlaps-bit:uni04B9",
+    "overlaps_bit:no-overlaps-bit:uni04BA",
+    "overlaps_bit:no-overlaps-bit:uni04BB",
+    "overlaps_bit:no-overlaps-bit:uni04BC",
+    "overlaps_bit:no-overlaps-bit:uni04BD",
+    "overlaps_bit:no-overlaps-bit:uni04BE",
+    "overlaps_bit:no-overlaps-bit:uni04BF",
+    "overlaps_bit:no-overlaps-bit:uni04C1",
+    "overlaps_bit:no-overlaps-bit:uni04C3",
+    "overlaps_bit:no-overlaps-bit:uni04C4",
+    "overlaps_bit:no-overlaps-bit:uni04C5",
+    "overlaps_bit:no-overlaps-bit:uni04C6",
+    "overlaps_bit:no-overlaps-bit:uni04C7",
+    "overlaps_bit:no-overlaps-bit:uni04C8",
+    "overlaps_bit:no-overlaps-bit:uni04C9",
+    "overlaps_bit:no-overlaps-bit:uni04CA",
+    "overlaps_bit:no-overlaps-bit:uni04CB",
+    "overlaps_bit:no-overlaps-bit:uni04CC",
+    "overlaps_bit:no-overlaps-bit:uni04CD",
+    "overlaps_bit:no-overlaps-bit:uni04CE",
+    "overlaps_bit:no-overlaps-bit:uni04D0",
+    "overlaps_bit:no-overlaps-bit:uni04D2",
+    "overlaps_bit:no-overlaps-bit:uni04D4",
+    "overlaps_bit:no-overlaps-bit:uni04D5",
+    "overlaps_bit:no-overlaps-bit:uni04D7",
+    "overlaps_bit:no-overlaps-bit:uni04D8",
+    "overlaps_bit:no-overlaps-bit:uni04D9",
+    "overlaps_bit:no-overlaps-bit:uni04DA",
+    "overlaps_bit:no-overlaps-bit:uni04DA.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04DB",
+    "overlaps_bit:no-overlaps-bit:uni04DB.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04DC",
+    "overlaps_bit:no-overlaps-bit:uni04DC.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04E0",
+    "overlaps_bit:no-overlaps-bit:uni04E1",
+    "overlaps_bit:no-overlaps-bit:uni04E2",
+    "overlaps_bit:no-overlaps-bit:uni04E4",
+    "overlaps_bit:no-overlaps-bit:uni04E4.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04E8",
+    "overlaps_bit:no-overlaps-bit:uni04E9",
+    "overlaps_bit:no-overlaps-bit:uni04EA",
+    "overlaps_bit:no-overlaps-bit:uni04EA.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04EB",
+    "overlaps_bit:no-overlaps-bit:uni04EB.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04EC",
+    "overlaps_bit:no-overlaps-bit:uni04EC.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04ED",
+    "overlaps_bit:no-overlaps-bit:uni04ED.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04EE",
+    "overlaps_bit:no-overlaps-bit:uni04EF",
+    "overlaps_bit:no-overlaps-bit:uni04F0",
+    "overlaps_bit:no-overlaps-bit:uni04F0.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04F1",
+    "overlaps_bit:no-overlaps-bit:uni04F2",
+    "overlaps_bit:no-overlaps-bit:uni04F3",
+    "overlaps_bit:no-overlaps-bit:uni04F4",
+    "overlaps_bit:no-overlaps-bit:uni04F4.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04F5",
+    "overlaps_bit:no-overlaps-bit:uni04F5.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04F6",
+    "overlaps_bit:no-overlaps-bit:uni04F7",
+    "overlaps_bit:no-overlaps-bit:uni04F8",
+    "overlaps_bit:no-overlaps-bit:uni04F8.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04F9",
+    "overlaps_bit:no-overlaps-bit:uni04F9.ss07",
+    "overlaps_bit:no-overlaps-bit:uni04FA",
+    "overlaps_bit:no-overlaps-bit:uni04FB",
+    "overlaps_bit:no-overlaps-bit:uni04FC",
+    "overlaps_bit:no-overlaps-bit:uni04FE",
+    "overlaps_bit:no-overlaps-bit:uni04FF",
+    "overlaps_bit:no-overlaps-bit:uni052F",
+    "overlaps_bit:no-overlaps-bit:uni05DD",
+    "overlaps_bit:no-overlaps-bit:uni05E5",
+    "overlaps_bit:no-overlaps-bit:uni0E3F",
+    "overlaps_bit:no-overlaps-bit:uni1DBF",
+    "overlaps_bit:no-overlaps-bit:uni1DC3",
+    "overlaps_bit:no-overlaps-bit:uni1DCA",
+    "overlaps_bit:no-overlaps-bit:uni1DCF",
+    "overlaps_bit:no-overlaps-bit:uni1DD3",
+    "overlaps_bit:no-overlaps-bit:uni1DD4",
+    "overlaps_bit:no-overlaps-bit:uni1DD5",
+    "overlaps_bit:no-overlaps-bit:uni1DD6",
+    "overlaps_bit:no-overlaps-bit:uni1DD7",
+    "overlaps_bit:no-overlaps-bit:uni1DD8",
+    "overlaps_bit:no-overlaps-bit:uni1DD9",
+    "overlaps_bit:no-overlaps-bit:uni1DDA",
+    "overlaps_bit:no-overlaps-bit:uni1DDC",
+    "overlaps_bit:no-overlaps-bit:uni1DDE",
+    "overlaps_bit:no-overlaps-bit:uni1DDF",
+    "overlaps_bit:no-overlaps-bit:uni1DE0",
+    "overlaps_bit:no-overlaps-bit:uni1DE1",
+    "overlaps_bit:no-overlaps-bit:uni1DE2",
+    "overlaps_bit:no-overlaps-bit:uni1DE3",
+    "overlaps_bit:no-overlaps-bit:uni1DE6",
+    "overlaps_bit:no-overlaps-bit:uni1DE7",
+    "overlaps_bit:no-overlaps-bit:uni1DE8",
+    "overlaps_bit:no-overlaps-bit:uni1DE9",
+    "overlaps_bit:no-overlaps-bit:uni1DEA",
+    "overlaps_bit:no-overlaps-bit:uni1DEB",
+    "overlaps_bit:no-overlaps-bit:uni1DEC",
+    "overlaps_bit:no-overlaps-bit:uni1DED",
+    "overlaps_bit:no-overlaps-bit:uni1DEE",
+    "overlaps_bit:no-overlaps-bit:uni1DEF",
+    "overlaps_bit:no-overlaps-bit:uni1DF0",
+    "overlaps_bit:no-overlaps-bit:uni1DF1",
+    "overlaps_bit:no-overlaps-bit:uni1DF2",
+    "overlaps_bit:no-overlaps-bit:uni1DF4",
+    "overlaps_bit:no-overlaps-bit:uni1DF5",
+    "overlaps_bit:no-overlaps-bit:uni1DFE",
+    "overlaps_bit:no-overlaps-bit:uni1DFF",
+    "overlaps_bit:no-overlaps-bit:uni1E00",
+    "overlaps_bit:no-overlaps-bit:uni1E08",
+    "overlaps_bit:no-overlaps-bit:uni1E09",
+    "overlaps_bit:no-overlaps-bit:uni1E0A",
+    "overlaps_bit:no-overlaps-bit:uni1E0A.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E0C",
+    "overlaps_bit:no-overlaps-bit:uni1E0C.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E0E",
+    "overlaps_bit:no-overlaps-bit:uni1E10",
+    "overlaps_bit:no-overlaps-bit:uni1E12",
+    "overlaps_bit:no-overlaps-bit:uni1E15",
+    "overlaps_bit:no-overlaps-bit:uni1E17",
+    "overlaps_bit:no-overlaps-bit:uni1E19",
+    "overlaps_bit:no-overlaps-bit:uni1E1B",
+    "overlaps_bit:no-overlaps-bit:uni1E1C",
+    "overlaps_bit:no-overlaps-bit:uni1E1D",
+    "overlaps_bit:no-overlaps-bit:uni1E1F",
+    "overlaps_bit:no-overlaps-bit:uni1E1F.1",
+    "overlaps_bit:no-overlaps-bit:uni1E1F.1.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E1F.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E20",
+    "overlaps_bit:no-overlaps-bit:uni1E20.1",
+    "overlaps_bit:no-overlaps-bit:uni1E23",
+    "overlaps_bit:no-overlaps-bit:uni1E23.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E25",
+    "overlaps_bit:no-overlaps-bit:uni1E25.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E27",
+    "overlaps_bit:no-overlaps-bit:uni1E27.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E28",
+    "overlaps_bit:no-overlaps-bit:uni1E29",
+    "overlaps_bit:no-overlaps-bit:uni1E2B",
+    "overlaps_bit:no-overlaps-bit:uni1E30",
+    "overlaps_bit:no-overlaps-bit:uni1E31",
+    "overlaps_bit:no-overlaps-bit:uni1E32",
+    "overlaps_bit:no-overlaps-bit:uni1E32.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E33",
+    "overlaps_bit:no-overlaps-bit:uni1E33.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E34",
+    "overlaps_bit:no-overlaps-bit:uni1E35",
+    "overlaps_bit:no-overlaps-bit:uni1E3E",
+    "overlaps_bit:no-overlaps-bit:uni1E3F",
+    "overlaps_bit:no-overlaps-bit:uni1E40",
+    "overlaps_bit:no-overlaps-bit:uni1E40.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E41",
+    "overlaps_bit:no-overlaps-bit:uni1E41.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E42",
+    "overlaps_bit:no-overlaps-bit:uni1E42.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E43",
+    "overlaps_bit:no-overlaps-bit:uni1E43.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E44",
+    "overlaps_bit:no-overlaps-bit:uni1E44.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E45",
+    "overlaps_bit:no-overlaps-bit:uni1E45.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E46",
+    "overlaps_bit:no-overlaps-bit:uni1E46.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E47",
+    "overlaps_bit:no-overlaps-bit:uni1E47.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E48",
+    "overlaps_bit:no-overlaps-bit:uni1E49",
+    "overlaps_bit:no-overlaps-bit:uni1E4A",
+    "overlaps_bit:no-overlaps-bit:uni1E4B",
+    "overlaps_bit:no-overlaps-bit:uni1E54",
+    "overlaps_bit:no-overlaps-bit:uni1E56",
+    "overlaps_bit:no-overlaps-bit:uni1E56.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E58",
+    "overlaps_bit:no-overlaps-bit:uni1E58.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E5A",
+    "overlaps_bit:no-overlaps-bit:uni1E5A.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E5C",
+    "overlaps_bit:no-overlaps-bit:uni1E5C.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E5E",
+    "overlaps_bit:no-overlaps-bit:uni1E6B",
+    "overlaps_bit:no-overlaps-bit:uni1E6B.1",
+    "overlaps_bit:no-overlaps-bit:uni1E6B.1.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E6B.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E6D",
+    "overlaps_bit:no-overlaps-bit:uni1E6D.1",
+    "overlaps_bit:no-overlaps-bit:uni1E6D.1.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E6D.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E6F",
+    "overlaps_bit:no-overlaps-bit:uni1E6F.1",
+    "overlaps_bit:no-overlaps-bit:uni1E71",
+    "overlaps_bit:no-overlaps-bit:uni1E71.1",
+    "overlaps_bit:no-overlaps-bit:uni1E73",
+    "overlaps_bit:no-overlaps-bit:uni1E73.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E75",
+    "overlaps_bit:no-overlaps-bit:uni1E77",
+    "overlaps_bit:no-overlaps-bit:uni1E79",
+    "overlaps_bit:no-overlaps-bit:uni1E7B",
+    "overlaps_bit:no-overlaps-bit:uni1E7B.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E7C",
+    "overlaps_bit:no-overlaps-bit:uni1E7D",
+    "overlaps_bit:no-overlaps-bit:uni1E7E",
+    "overlaps_bit:no-overlaps-bit:uni1E7E.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E7F",
+    "overlaps_bit:no-overlaps-bit:uni1E7F.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E86",
+    "overlaps_bit:no-overlaps-bit:uni1E86.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E87",
+    "overlaps_bit:no-overlaps-bit:uni1E87.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E88",
+    "overlaps_bit:no-overlaps-bit:uni1E88.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E89",
+    "overlaps_bit:no-overlaps-bit:uni1E89.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E8A",
+    "overlaps_bit:no-overlaps-bit:uni1E8A.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E8B",
+    "overlaps_bit:no-overlaps-bit:uni1E8B.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E8C",
+    "overlaps_bit:no-overlaps-bit:uni1E8C.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E8D",
+    "overlaps_bit:no-overlaps-bit:uni1E8D.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E8E",
+    "overlaps_bit:no-overlaps-bit:uni1E8E.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E8F",
+    "overlaps_bit:no-overlaps-bit:uni1E8F.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E96",
+    "overlaps_bit:no-overlaps-bit:uni1E97",
+    "overlaps_bit:no-overlaps-bit:uni1E97.1",
+    "overlaps_bit:no-overlaps-bit:uni1E97.1.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E97.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E98",
+    "overlaps_bit:no-overlaps-bit:uni1E99",
+    "overlaps_bit:no-overlaps-bit:uni1E9D",
+    "overlaps_bit:no-overlaps-bit:uni1E9E",
+    "overlaps_bit:no-overlaps-bit:uni1E9F",
+    "overlaps_bit:no-overlaps-bit:uni1EA0",
+    "overlaps_bit:no-overlaps-bit:uni1EA0.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EA2",
+    "overlaps_bit:no-overlaps-bit:uni1EA4",
+    "overlaps_bit:no-overlaps-bit:uni1EA6",
+    "overlaps_bit:no-overlaps-bit:uni1EA8",
+    "overlaps_bit:no-overlaps-bit:uni1EAA",
+    "overlaps_bit:no-overlaps-bit:uni1EAC",
+    "overlaps_bit:no-overlaps-bit:uni1EAC.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EAE",
+    "overlaps_bit:no-overlaps-bit:uni1EB0",
+    "overlaps_bit:no-overlaps-bit:uni1EB2",
+    "overlaps_bit:no-overlaps-bit:uni1EB4",
+    "overlaps_bit:no-overlaps-bit:uni1EB6",
+    "overlaps_bit:no-overlaps-bit:uni1EB6.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EB9",
+    "overlaps_bit:no-overlaps-bit:uni1EB9.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EBB",
+    "overlaps_bit:no-overlaps-bit:uni1EBD",
+    "overlaps_bit:no-overlaps-bit:uni1EBF",
+    "overlaps_bit:no-overlaps-bit:uni1EC1",
+    "overlaps_bit:no-overlaps-bit:uni1EC3",
+    "overlaps_bit:no-overlaps-bit:uni1EC5",
+    "overlaps_bit:no-overlaps-bit:uni1EC7",
+    "overlaps_bit:no-overlaps-bit:uni1EC7.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EDA",
+    "overlaps_bit:no-overlaps-bit:uni1EDB",
+    "overlaps_bit:no-overlaps-bit:uni1EDC",
+    "overlaps_bit:no-overlaps-bit:uni1EDD",
+    "overlaps_bit:no-overlaps-bit:uni1EDE",
+    "overlaps_bit:no-overlaps-bit:uni1EDF",
+    "overlaps_bit:no-overlaps-bit:uni1EE0",
+    "overlaps_bit:no-overlaps-bit:uni1EE1",
+    "overlaps_bit:no-overlaps-bit:uni1EE2",
+    "overlaps_bit:no-overlaps-bit:uni1EE2.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EE3",
+    "overlaps_bit:no-overlaps-bit:uni1EE3.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EE5",
+    "overlaps_bit:no-overlaps-bit:uni1EE5.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EE7",
+    "overlaps_bit:no-overlaps-bit:uni1EE8",
+    "overlaps_bit:no-overlaps-bit:uni1EE9",
+    "overlaps_bit:no-overlaps-bit:uni1EE9.1",
+    "overlaps_bit:no-overlaps-bit:uni1EEA",
+    "overlaps_bit:no-overlaps-bit:uni1EEB",
+    "overlaps_bit:no-overlaps-bit:uni1EEB.1",
+    "overlaps_bit:no-overlaps-bit:uni1EEC",
+    "overlaps_bit:no-overlaps-bit:uni1EED",
+    "overlaps_bit:no-overlaps-bit:uni1EED.1",
+    "overlaps_bit:no-overlaps-bit:uni1EEE",
+    "overlaps_bit:no-overlaps-bit:uni1EEF",
+    "overlaps_bit:no-overlaps-bit:uni1EEF.1",
+    "overlaps_bit:no-overlaps-bit:uni1EF0",
+    "overlaps_bit:no-overlaps-bit:uni1EF0.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EF1",
+    "overlaps_bit:no-overlaps-bit:uni1EF1.1",
+    "overlaps_bit:no-overlaps-bit:uni1EF1.1.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EF1.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EF4",
+    "overlaps_bit:no-overlaps-bit:uni1EF4.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EF5",
+    "overlaps_bit:no-overlaps-bit:uni1EF5.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EF6",
+    "overlaps_bit:no-overlaps-bit:uni1EF7",
+    "overlaps_bit:no-overlaps-bit:uni1EF8",
+    "overlaps_bit:no-overlaps-bit:uni1EF9",
+    "overlaps_bit:no-overlaps-bit:uni1EFA",
+    "overlaps_bit:no-overlaps-bit:uni1EFB",
+    "overlaps_bit:no-overlaps-bit:uni1EFE",
+    "overlaps_bit:no-overlaps-bit:uni1EFF",
+    "overlaps_bit:no-overlaps-bit:uni1F00",
+    "overlaps_bit:no-overlaps-bit:uni1F01",
+    "overlaps_bit:no-overlaps-bit:uni1F02",
+    "overlaps_bit:no-overlaps-bit:uni1F03",
+    "overlaps_bit:no-overlaps-bit:uni1F04",
+    "overlaps_bit:no-overlaps-bit:uni1F05",
+    "overlaps_bit:no-overlaps-bit:uni1F06",
+    "overlaps_bit:no-overlaps-bit:uni1F07",
+    "overlaps_bit:no-overlaps-bit:uni1F08",
+    "overlaps_bit:no-overlaps-bit:uni1F09",
+    "overlaps_bit:no-overlaps-bit:uni1F0A",
+    "overlaps_bit:no-overlaps-bit:uni1F0B",
+    "overlaps_bit:no-overlaps-bit:uni1F0C",
+    "overlaps_bit:no-overlaps-bit:uni1F0D",
+    "overlaps_bit:no-overlaps-bit:uni1F0E",
+    "overlaps_bit:no-overlaps-bit:uni1F0F",
+    "overlaps_bit:no-overlaps-bit:uni1F10",
+    "overlaps_bit:no-overlaps-bit:uni1F11",
+    "overlaps_bit:no-overlaps-bit:uni1F12",
+    "overlaps_bit:no-overlaps-bit:uni1F13",
+    "overlaps_bit:no-overlaps-bit:uni1F14",
+    "overlaps_bit:no-overlaps-bit:uni1F15",
+    "overlaps_bit:no-overlaps-bit:uni1F16A",
+    "overlaps_bit:no-overlaps-bit:uni1F16B",
+    "overlaps_bit:no-overlaps-bit:uni1F20",
+    "overlaps_bit:no-overlaps-bit:uni1F21",
+    "overlaps_bit:no-overlaps-bit:uni1F22",
+    "overlaps_bit:no-overlaps-bit:uni1F23",
+    "overlaps_bit:no-overlaps-bit:uni1F24",
+    "overlaps_bit:no-overlaps-bit:uni1F25",
+    "overlaps_bit:no-overlaps-bit:uni1F26",
+    "overlaps_bit:no-overlaps-bit:uni1F27",
+    "overlaps_bit:no-overlaps-bit:uni1F59",
+    "overlaps_bit:no-overlaps-bit:uni1F5B",
+    "overlaps_bit:no-overlaps-bit:uni1F5D",
+    "overlaps_bit:no-overlaps-bit:uni1F5F",
+    "overlaps_bit:no-overlaps-bit:uni1F60",
+    "overlaps_bit:no-overlaps-bit:uni1F61",
+    "overlaps_bit:no-overlaps-bit:uni1F62",
+    "overlaps_bit:no-overlaps-bit:uni1F63",
+    "overlaps_bit:no-overlaps-bit:uni1F64",
+    "overlaps_bit:no-overlaps-bit:uni1F65",
+    "overlaps_bit:no-overlaps-bit:uni1F66",
+    "overlaps_bit:no-overlaps-bit:uni1F67",
+    "overlaps_bit:no-overlaps-bit:uni1F70",
+    "overlaps_bit:no-overlaps-bit:uni1F71",
+    "overlaps_bit:no-overlaps-bit:uni1F72",
+    "overlaps_bit:no-overlaps-bit:uni1F73",
+    "overlaps_bit:no-overlaps-bit:uni1F74",
+    "overlaps_bit:no-overlaps-bit:uni1F75",
+    "overlaps_bit:no-overlaps-bit:uni1F7C",
+    "overlaps_bit:no-overlaps-bit:uni1F7D",
+    "overlaps_bit:no-overlaps-bit:uni1F80",
+    "overlaps_bit:no-overlaps-bit:uni1F81",
+    "overlaps_bit:no-overlaps-bit:uni1F82",
+    "overlaps_bit:no-overlaps-bit:uni1F83",
+    "overlaps_bit:no-overlaps-bit:uni1F84",
+    "overlaps_bit:no-overlaps-bit:uni1F85",
+    "overlaps_bit:no-overlaps-bit:uni1F86",
+    "overlaps_bit:no-overlaps-bit:uni1F87",
+    "overlaps_bit:no-overlaps-bit:uni1F88",
+    "overlaps_bit:no-overlaps-bit:uni1F89",
+    "overlaps_bit:no-overlaps-bit:uni1F8A",
+    "overlaps_bit:no-overlaps-bit:uni1F8B",
+    "overlaps_bit:no-overlaps-bit:uni1F8C",
+    "overlaps_bit:no-overlaps-bit:uni1F8D",
+    "overlaps_bit:no-overlaps-bit:uni1F8E",
+    "overlaps_bit:no-overlaps-bit:uni1F8F",
+    "overlaps_bit:no-overlaps-bit:uni1F90",
+    "overlaps_bit:no-overlaps-bit:uni1F91",
+    "overlaps_bit:no-overlaps-bit:uni1F92",
+    "overlaps_bit:no-overlaps-bit:uni1F93",
+    "overlaps_bit:no-overlaps-bit:uni1F94",
+    "overlaps_bit:no-overlaps-bit:uni1F95",
+    "overlaps_bit:no-overlaps-bit:uni1F96",
+    "overlaps_bit:no-overlaps-bit:uni1F97",
+    "overlaps_bit:no-overlaps-bit:uni1FA0",
+    "overlaps_bit:no-overlaps-bit:uni1FA1",
+    "overlaps_bit:no-overlaps-bit:uni1FA2",
+    "overlaps_bit:no-overlaps-bit:uni1FA3",
+    "overlaps_bit:no-overlaps-bit:uni1FA4",
+    "overlaps_bit:no-overlaps-bit:uni1FA5",
+    "overlaps_bit:no-overlaps-bit:uni1FA6",
+    "overlaps_bit:no-overlaps-bit:uni1FA7",
+    "overlaps_bit:no-overlaps-bit:uni1FB0",
+    "overlaps_bit:no-overlaps-bit:uni1FB1",
+    "overlaps_bit:no-overlaps-bit:uni1FB2",
+    "overlaps_bit:no-overlaps-bit:uni1FB3",
+    "overlaps_bit:no-overlaps-bit:uni1FB4",
+    "overlaps_bit:no-overlaps-bit:uni1FB6",
+    "overlaps_bit:no-overlaps-bit:uni1FB7",
+    "overlaps_bit:no-overlaps-bit:uni1FB8",
+    "overlaps_bit:no-overlaps-bit:uni1FB9",
+    "overlaps_bit:no-overlaps-bit:uni1FBA",
+    "overlaps_bit:no-overlaps-bit:uni1FBB",
+    "overlaps_bit:no-overlaps-bit:uni1FBC",
+    "overlaps_bit:no-overlaps-bit:uni1FC2",
+    "overlaps_bit:no-overlaps-bit:uni1FC3",
+    "overlaps_bit:no-overlaps-bit:uni1FC4",
+    "overlaps_bit:no-overlaps-bit:uni1FC6",
+    "overlaps_bit:no-overlaps-bit:uni1FC7",
+    "overlaps_bit:no-overlaps-bit:uni1FE8",
+    "overlaps_bit:no-overlaps-bit:uni1FE9",
+    "overlaps_bit:no-overlaps-bit:uni1FEA",
+    "overlaps_bit:no-overlaps-bit:uni1FEB",
+    "overlaps_bit:no-overlaps-bit:uni1FEC",
+    "overlaps_bit:no-overlaps-bit:uni1FF2",
+    "overlaps_bit:no-overlaps-bit:uni1FF3",
+    "overlaps_bit:no-overlaps-bit:uni1FF4",
+    "overlaps_bit:no-overlaps-bit:uni1FF6",
+    "overlaps_bit:no-overlaps-bit:uni1FF7",
+    "overlaps_bit:no-overlaps-bit:uni2038",
+    "overlaps_bit:no-overlaps-bit:uni203B",
+    "overlaps_bit:no-overlaps-bit:uni203D",
+    "overlaps_bit:no-overlaps-bit:uni2041",
+    "overlaps_bit:no-overlaps-bit:uni2042",
+    "overlaps_bit:no-overlaps-bit:uni204B",
+    "overlaps_bit:no-overlaps-bit:uni204C",
+    "overlaps_bit:no-overlaps-bit:uni204C.case",
+    "overlaps_bit:no-overlaps-bit:uni204D",
+    "overlaps_bit:no-overlaps-bit:uni204D.case",
+    "overlaps_bit:no-overlaps-bit:uni204F.ss03",
+    "overlaps_bit:no-overlaps-bit:uni204F.ss07",
+    "overlaps_bit:no-overlaps-bit:uni2055",
+    "overlaps_bit:no-overlaps-bit:uni2094",
+    "overlaps_bit:no-overlaps-bit:uni20A0",
+    "overlaps_bit:no-overlaps-bit:uni20A2",
+    "overlaps_bit:no-overlaps-bit:uni20A5",
+    "overlaps_bit:no-overlaps-bit:uni20A6",
+    "overlaps_bit:no-overlaps-bit:uni20A8",
+    "overlaps_bit:no-overlaps-bit:uni20A9",
+    "overlaps_bit:no-overlaps-bit:uni20AD",
+    "overlaps_bit:no-overlaps-bit:uni20AE",
+    "overlaps_bit:no-overlaps-bit:uni20AF",
+    "overlaps_bit:no-overlaps-bit:uni20B1",
+    "overlaps_bit:no-overlaps-bit:uni20B2",
+    "overlaps_bit:no-overlaps-bit:uni20B3",
+    "overlaps_bit:no-overlaps-bit:uni20B4",
+    "overlaps_bit:no-overlaps-bit:uni20B5",
+    "overlaps_bit:no-overlaps-bit:uni20B8",
+    "overlaps_bit:no-overlaps-bit:uni20B9",
+    "overlaps_bit:no-overlaps-bit:uni20BA",
+    "overlaps_bit:no-overlaps-bit:uni20BC",
+    "overlaps_bit:no-overlaps-bit:uni20BD",
+    "overlaps_bit:no-overlaps-bit:uni20BE",
+    "overlaps_bit:no-overlaps-bit:uni20BF",
+    "overlaps_bit:no-overlaps-bit:uni2106",
+    "overlaps_bit:no-overlaps-bit:uni2113",
+    "overlaps_bit:no-overlaps-bit:uni2117",
+    "overlaps_bit:no-overlaps-bit:uni211F",
+    "overlaps_bit:no-overlaps-bit:uni2120",
+    "overlaps_bit:no-overlaps-bit:uni212B",
+    "overlaps_bit:no-overlaps-bit:uni213B",
+    "overlaps_bit:no-overlaps-bit:uni214D",
+    "overlaps_bit:no-overlaps-bit:uni2158",
+    "overlaps_bit:no-overlaps-bit:uni2173",
+    "overlaps_bit:no-overlaps-bit:uni2174",
+    "overlaps_bit:no-overlaps-bit:uni2175",
+    "overlaps_bit:no-overlaps-bit:uni2176",
+    "overlaps_bit:no-overlaps-bit:uni2177",
+    "overlaps_bit:no-overlaps-bit:uni2178",
+    "overlaps_bit:no-overlaps-bit:uni2179",
+    "overlaps_bit:no-overlaps-bit:uni217A",
+    "overlaps_bit:no-overlaps-bit:uni217B",
+    "overlaps_bit:no-overlaps-bit:uni217F",
+    "overlaps_bit:no-overlaps-bit:uni2185",
+    "overlaps_bit:no-overlaps-bit:uni2186",
+    "overlaps_bit:no-overlaps-bit:uni2196",
+    "overlaps_bit:no-overlaps-bit:uni2196.case",
+    "overlaps_bit:no-overlaps-bit:uni2197",
+    "overlaps_bit:no-overlaps-bit:uni2197.case",
+    "overlaps_bit:no-overlaps-bit:uni2198",
+    "overlaps_bit:no-overlaps-bit:uni2198.case",
+    "overlaps_bit:no-overlaps-bit:uni2199",
+    "overlaps_bit:no-overlaps-bit:uni2199.case",
+    "overlaps_bit:no-overlaps-bit:uni21A9",
+    "overlaps_bit:no-overlaps-bit:uni21AA",
+    "overlaps_bit:no-overlaps-bit:uni21B0",
+    "overlaps_bit:no-overlaps-bit:uni21B1",
+    "overlaps_bit:no-overlaps-bit:uni21B3",
+    "overlaps_bit:no-overlaps-bit:uni21B4",
+    "overlaps_bit:no-overlaps-bit:uni21BA",
+    "overlaps_bit:no-overlaps-bit:uni21BB",
+    "overlaps_bit:no-overlaps-bit:uni21DE",
+    "overlaps_bit:no-overlaps-bit:uni21DF",
+    "overlaps_bit:no-overlaps-bit:uni21E4",
+    "overlaps_bit:no-overlaps-bit:uni21E5",
+    "overlaps_bit:no-overlaps-bit:uni2326",
+    "overlaps_bit:no-overlaps-bit:uni2327",
+    "overlaps_bit:no-overlaps-bit:uni232B",
+    "overlaps_bit:no-overlaps-bit:uni238B",
+    "overlaps_bit:no-overlaps-bit:uni23CE",
+    "overlaps_bit:no-overlaps-bit:uni2463",
+    "overlaps_bit:no-overlaps-bit:uni2467",
+    "overlaps_bit:no-overlaps-bit:uni24B6",
+    "overlaps_bit:no-overlaps-bit:uni24B9",
+    "overlaps_bit:no-overlaps-bit:uni24BC",
+    "overlaps_bit:no-overlaps-bit:uni24C0",
+    "overlaps_bit:no-overlaps-bit:uni24C2",
+    "overlaps_bit:no-overlaps-bit:uni24C3",
+    "overlaps_bit:no-overlaps-bit:uni24C5",
+    "overlaps_bit:no-overlaps-bit:uni24C6",
+    "overlaps_bit:no-overlaps-bit:uni24C7",
+    "overlaps_bit:no-overlaps-bit:uni24CB",
+    "overlaps_bit:no-overlaps-bit:uni24CC",
+    "overlaps_bit:no-overlaps-bit:uni24CD",
+    "overlaps_bit:no-overlaps-bit:uni24CE",
+    "overlaps_bit:no-overlaps-bit:uni27F5",
+    "overlaps_bit:no-overlaps-bit:uni27F5.case",
+    "overlaps_bit:no-overlaps-bit:uni27F6",
+    "overlaps_bit:no-overlaps-bit:uni27F6.case",
+    "overlaps_bit:no-overlaps-bit:uni27F7",
+    "overlaps_bit:no-overlaps-bit:uni27F7.case",
+    "overlaps_bit:no-overlaps-bit:uni27F8",
+    "overlaps_bit:no-overlaps-bit:uni27F8.case",
+    "overlaps_bit:no-overlaps-bit:uni27F9",
+    "overlaps_bit:no-overlaps-bit:uni27F9.case",
+    "overlaps_bit:no-overlaps-bit:uni27FA",
+    "overlaps_bit:no-overlaps-bit:uni27FA.case",
+    "overlaps_bit:no-overlaps-bit:uni2913",
+    "overlaps_bit:no-overlaps-bit:uni2913.circled",
+    "overlaps_bit:no-overlaps-bit:uni2913.squared",
+    "overlaps_bit:no-overlaps-bit:uni2B12",
+    "overlaps_bit:no-overlaps-bit:uni2B13",
+    "overlaps_bit:no-overlaps-bit:uni2DFF",
+    "overlaps_bit:no-overlaps-bit:uni2E18",
+    "overlaps_bit:no-overlaps-bit:uniA69F",
+    "overlaps_bit:no-overlaps-bit:uniA7FF",
+    "overlaps_bit:no-overlaps-bit:uniFB47",
+    "overlaps_bit:no-overlaps-bit:uogonek",
+    "overlaps_bit:no-overlaps-bit:uogonek.1",
+    "overlaps_bit:no-overlaps-bit:uring",
+    "overlaps_bit:no-overlaps-bit:utilde", "overlaps_bit:no-overlaps-bit:v",
+    "overlaps_bit:no-overlaps-bit:v.subs",
+    "overlaps_bit:no-overlaps-bit:v.sups",
+    "overlaps_bit:no-overlaps-bit:vscript",
+    "overlaps_bit:no-overlaps-bit:vturn", "overlaps_bit:no-overlaps-bit:w",
+    "overlaps_bit:no-overlaps-bit:w.subs",
+    "overlaps_bit:no-overlaps-bit:w.sups",
+    "overlaps_bit:no-overlaps-bit:wacute",
+    "overlaps_bit:no-overlaps-bit:wcircumflex",
+    "overlaps_bit:no-overlaps-bit:wdieresis",
+    "overlaps_bit:no-overlaps-bit:wdieresis.ss07",
+    "overlaps_bit:no-overlaps-bit:wgrave",
+    "overlaps_bit:no-overlaps-bit:wturn", "overlaps_bit:no-overlaps-bit:x",
+    "overlaps_bit:no-overlaps-bit:x.subs",
+    "overlaps_bit:no-overlaps-bit:x.sups", "overlaps_bit:no-overlaps-bit:xi",
+    "overlaps_bit:no-overlaps-bit:xsupcomb", "overlaps_bit:no-overlaps-bit:y",
+    "overlaps_bit:no-overlaps-bit:y.sc", "overlaps_bit:no-overlaps-bit:y.subs",
+    "overlaps_bit:no-overlaps-bit:y.sups",
+    "overlaps_bit:no-overlaps-bit:yacute",
+    "overlaps_bit:no-overlaps-bit:ycircumflex",
+    "overlaps_bit:no-overlaps-bit:ydieresis",
+    "overlaps_bit:no-overlaps-bit:ydieresis.ss07",
+    "overlaps_bit:no-overlaps-bit:yen", "overlaps_bit:no-overlaps-bit:ygrave",
+    "overlaps_bit:no-overlaps-bit:yogonek",
+    "overlaps_bit:no-overlaps-bit:yturn", "overlaps_bit:no-overlaps-bit:zbar",
+    "overlaps_bit:no-overlaps-bit:zero.dnom.slash",
+    "overlaps_bit:no-overlaps-bit:zero.numr.slash",
+    "overlaps_bit:no-overlaps-bit:zero.slash",
+    "overlaps_bit:no-overlaps-bit:zero.slash.circled",
+    "overlaps_bit:no-overlaps-bit:zero.slash.squared",
+    "overlaps_bit:no-overlaps-bit:zero.subs.slash",
+    "overlaps_bit:no-overlaps-bit:zero.sups.slash",
+    "overlaps_bit:no-overlaps-bit:zero.tf.slash",
+    "overlaps_bit:no-overlaps-bit:zeta",
+]
+hits = 1433
+kind = "defect"
+cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
+
+[[accept]]
+font = "InterVariable"
+ids = [
+    "overlaps_bit:no-overlaps-bit:Trthook", "overlaps_bit:no-overlaps-bit:Z",
+    "overlaps_bit:no-overlaps-bit:Z.squared",
+    "overlaps_bit:no-overlaps-bit:Zacute",
+    "overlaps_bit:no-overlaps-bit:Zcaron",
+    "overlaps_bit:no-overlaps-bit:Zdotaccent",
+    "overlaps_bit:no-overlaps-bit:Zdotaccent.ss07",
+    "overlaps_bit:no-overlaps-bit:Zeta", "overlaps_bit:no-overlaps-bit:a.2",
+    "overlaps_bit:no-overlaps-bit:a.2.subs",
+    "overlaps_bit:no-overlaps-bit:a.2.sups",
+    "overlaps_bit:no-overlaps-bit:aacute.2",
+    "overlaps_bit:no-overlaps-bit:abreve.2",
+    "overlaps_bit:no-overlaps-bit:acircumflex.2",
+    "overlaps_bit:no-overlaps-bit:adieresis.2",
+    "overlaps_bit:no-overlaps-bit:adieresis.2.ss07",
+    "overlaps_bit:no-overlaps-bit:agrave.2",
+    "overlaps_bit:no-overlaps-bit:amacron.2",
+    "overlaps_bit:no-overlaps-bit:aogonek.1",
+    "overlaps_bit:no-overlaps-bit:aogonek.2",
+    "overlaps_bit:no-overlaps-bit:aring.2",
+    "overlaps_bit:no-overlaps-bit:aringacute.2",
+    "overlaps_bit:no-overlaps-bit:atilde.2",
+    "overlaps_bit:no-overlaps-bit:aturn.2",
+    "overlaps_bit:no-overlaps-bit:eight.dnom",
+    "overlaps_bit:no-overlaps-bit:eight.numr",
+    "overlaps_bit:no-overlaps-bit:fiveeighths",
+    "overlaps_bit:no-overlaps-bit:oneeighth",
+    "overlaps_bit:no-overlaps-bit:seveneighths",
+    "overlaps_bit:no-overlaps-bit:threeeighths",
+    "overlaps_bit:no-overlaps-bit:uni01CE.2",
+    "overlaps_bit:no-overlaps-bit:uni01DF.2",
+    "overlaps_bit:no-overlaps-bit:uni01DF.2.ss07",
+    "overlaps_bit:no-overlaps-bit:uni01E1.2",
+    "overlaps_bit:no-overlaps-bit:uni0201.2",
+    "overlaps_bit:no-overlaps-bit:uni0203.2",
+    "overlaps_bit:no-overlaps-bit:uni0224",
+    "overlaps_bit:no-overlaps-bit:uni0227.2",
+    "overlaps_bit:no-overlaps-bit:uni0227.2.ss07",
+    "overlaps_bit:no-overlaps-bit:uni0430.2",
+    "overlaps_bit:no-overlaps-bit:uni04D1.2",
+    "overlaps_bit:no-overlaps-bit:uni1E01.2",
+    "overlaps_bit:no-overlaps-bit:uni1E90",
+    "overlaps_bit:no-overlaps-bit:uni1E92",
+    "overlaps_bit:no-overlaps-bit:uni1E92.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E94",
+    "overlaps_bit:no-overlaps-bit:uni1E9A.2",
+    "overlaps_bit:no-overlaps-bit:uni1EA1.2",
+    "overlaps_bit:no-overlaps-bit:uni1EA1.2.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EA3.2",
+    "overlaps_bit:no-overlaps-bit:uni1EA5.2",
+    "overlaps_bit:no-overlaps-bit:uni1EA7.2",
+    "overlaps_bit:no-overlaps-bit:uni1EA9.2",
+    "overlaps_bit:no-overlaps-bit:uni1EAB.2",
+    "overlaps_bit:no-overlaps-bit:uni1EAD.2",
+    "overlaps_bit:no-overlaps-bit:uni1EAD.2.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EAF.2",
+    "overlaps_bit:no-overlaps-bit:uni1EB1.2",
+    "overlaps_bit:no-overlaps-bit:uni1EB3.2",
+    "overlaps_bit:no-overlaps-bit:uni1EB5.2",
+    "overlaps_bit:no-overlaps-bit:uni1EB7.2",
+    "overlaps_bit:no-overlaps-bit:uni1EB7.2.ss07",
+    "overlaps_bit:no-overlaps-bit:uni24CF",
+]
+hits = 63
+kind = "defect"
+cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
+
+[[accept]]
+font = "InterVariable-Italic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:addresssubject",
+    "overlaps_bit:no-overlaps-bit:five",
+    "overlaps_bit:no-overlaps-bit:five.squared",
+    "overlaps_bit:no-overlaps-bit:five.tf",
+    "overlaps_bit:no-overlaps-bit:nine.dnom",
+    "overlaps_bit:no-overlaps-bit:nine.numr",
+    "overlaps_bit:no-overlaps-bit:ringacute.lc",
+    "overlaps_bit:no-overlaps-bit:s.subs",
+    "overlaps_bit:no-overlaps-bit:s.sups",
+    "overlaps_bit:no-overlaps-bit:uni0181",
+    "overlaps_bit:no-overlaps-bit:uni0195",
+    "overlaps_bit:no-overlaps-bit:uni2151",
+    "overlaps_bit:no-overlaps-bit:uni2464",
+]
+hits = 13
+kind = "defect"
+cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
+
+[[accept]]
+font = [
+    "Inter-Black", "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic",
+    "Inter-ExtraBold", "Inter-ExtraBoldItalic", "Inter-ExtraLight",
+    "Inter-ExtraLightItalic", "Inter-Italic", "Inter-Light",
+    "Inter-LightItalic", "Inter-Medium", "Inter-MediumItalic", "Inter-Regular",
+    "Inter-SemiBold", "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
+    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
+    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
+    "InterDisplay-MediumItalic", "InterDisplay-Regular",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+]
+ids = [
+    "overlaps_bit:no-overlaps-bit:Aogonek",
+    "overlaps_bit:no-overlaps-bit:Aringogonek",
+    "overlaps_bit:no-overlaps-bit:Ccedilla",
+    "overlaps_bit:no-overlaps-bit:Dbar1",
+    "overlaps_bit:no-overlaps-bit:Dcroat",
+    "overlaps_bit:no-overlaps-bit:Eogonek", "overlaps_bit:no-overlaps-bit:Eth",
+    "overlaps_bit:no-overlaps-bit:Gbar", "overlaps_bit:no-overlaps-bit:Gbar.1",
+    "overlaps_bit:no-overlaps-bit:Iogonek",
+    "overlaps_bit:no-overlaps-bit:Iogonek.1",
+    "overlaps_bit:no-overlaps-bit:Lslash",
+    "overlaps_bit:no-overlaps-bit:Oslash",
+    "overlaps_bit:no-overlaps-bit:Oslashacute",
+    "overlaps_bit:no-overlaps-bit:Scedilla",
+    "overlaps_bit:no-overlaps-bit:Tbar",
+    "overlaps_bit:no-overlaps-bit:Uogonek",
+    "overlaps_bit:no-overlaps-bit:Yogonek",
+    "overlaps_bit:no-overlaps-bit:Zbar",
+    "overlaps_bit:no-overlaps-bit:aogonek",
+    "overlaps_bit:no-overlaps-bit:aringogonek",
+    "overlaps_bit:no-overlaps-bit:ascript_uni02DE",
+    "overlaps_bit:no-overlaps-bit:bbar",
+    "overlaps_bit:no-overlaps-bit:ccedilla",
+    "overlaps_bit:no-overlaps-bit:dcroat", "overlaps_bit:no-overlaps-bit:dong",
+    "overlaps_bit:no-overlaps-bit:eogonek",
+    "overlaps_bit:no-overlaps-bit:feng", "overlaps_bit:no-overlaps-bit:feng.1",
+    "overlaps_bit:no-overlaps-bit:franc", "overlaps_bit:no-overlaps-bit:gbar",
+    "overlaps_bit:no-overlaps-bit:glottalstopbarrev",
+    "overlaps_bit:no-overlaps-bit:hbar", "overlaps_bit:no-overlaps-bit:ibar",
+    "overlaps_bit:no-overlaps-bit:iogonek",
+    "overlaps_bit:no-overlaps-bit:iogonek.ss07",
+    "overlaps_bit:no-overlaps-bit:jdotlessbar",
+    "overlaps_bit:no-overlaps-bit:jhookdblbar",
+    "overlaps_bit:no-overlaps-bit:lmidtilde",
+    "overlaps_bit:no-overlaps-bit:lmidtilde.ss02",
+    "overlaps_bit:no-overlaps-bit:lslash",
+    "overlaps_bit:no-overlaps-bit:lslash.ss02",
+    "overlaps_bit:no-overlaps-bit:oe", "overlaps_bit:no-overlaps-bit:oslash",
+    "overlaps_bit:no-overlaps-bit:oslashacute",
+    "overlaps_bit:no-overlaps-bit:pipedblbar",
+    "overlaps_bit:no-overlaps-bit:scedilla",
+    "overlaps_bit:no-overlaps-bit:slongstroke",
+    "overlaps_bit:no-overlaps-bit:uni012F.ccmp",
+    "overlaps_bit:no-overlaps-bit:uni0163",
+    "overlaps_bit:no-overlaps-bit:uni0163.1",
+    "overlaps_bit:no-overlaps-bit:uni0197",
+    "overlaps_bit:no-overlaps-bit:uni0197.1",
+    "overlaps_bit:no-overlaps-bit:uni019A",
+    "overlaps_bit:no-overlaps-bit:uni019A.ss02",
+    "overlaps_bit:no-overlaps-bit:uni01BB",
+    "overlaps_bit:no-overlaps-bit:uni01EA",
+    "overlaps_bit:no-overlaps-bit:uni01EB",
+    "overlaps_bit:no-overlaps-bit:uni01EC",
+    "overlaps_bit:no-overlaps-bit:uni01ED",
+    "overlaps_bit:no-overlaps-bit:uni021A",
+    "overlaps_bit:no-overlaps-bit:uni0228",
+    "overlaps_bit:no-overlaps-bit:uni0229",
+    "overlaps_bit:no-overlaps-bit:uni023D",
+    "overlaps_bit:no-overlaps-bit:uni0243",
+    "overlaps_bit:no-overlaps-bit:uni0248",
+    "overlaps_bit:no-overlaps-bit:uni0249",
+    "overlaps_bit:no-overlaps-bit:uni0249.ccmp",
+    "overlaps_bit:no-overlaps-bit:uni0249.ss07",
+    "overlaps_bit:no-overlaps-bit:uni024D",
+    "overlaps_bit:no-overlaps-bit:uni0268.ccmp",
+    "overlaps_bit:no-overlaps-bit:uni03FC",
+    "overlaps_bit:no-overlaps-bit:uni0402",
+    "overlaps_bit:no-overlaps-bit:uni040F",
+    "overlaps_bit:no-overlaps-bit:uni0426",
+    "overlaps_bit:no-overlaps-bit:uni0429",
+    "overlaps_bit:no-overlaps-bit:uni0446",
+    "overlaps_bit:no-overlaps-bit:uni0449",
+    "overlaps_bit:no-overlaps-bit:uni045B",
+    "overlaps_bit:no-overlaps-bit:uni045F",
+    "overlaps_bit:no-overlaps-bit:uni0462",
+    "overlaps_bit:no-overlaps-bit:uni0473",
+    "overlaps_bit:no-overlaps-bit:uni048A",
+    "overlaps_bit:no-overlaps-bit:uni048B",
+    "overlaps_bit:no-overlaps-bit:uni048C",
+    "overlaps_bit:no-overlaps-bit:uni0492",
+    "overlaps_bit:no-overlaps-bit:uni0493",
+    "overlaps_bit:no-overlaps-bit:uni0494",
+    "overlaps_bit:no-overlaps-bit:uni0496",
+    "overlaps_bit:no-overlaps-bit:uni0497",
+    "overlaps_bit:no-overlaps-bit:uni0498",
+    "overlaps_bit:no-overlaps-bit:uni0499",
+    "overlaps_bit:no-overlaps-bit:uni049A",
+    "overlaps_bit:no-overlaps-bit:uni049B",
+    "overlaps_bit:no-overlaps-bit:uni04A2",
+    "overlaps_bit:no-overlaps-bit:uni04A3",
+    "overlaps_bit:no-overlaps-bit:uni04A6",
+    "overlaps_bit:no-overlaps-bit:uni04AA",
+    "overlaps_bit:no-overlaps-bit:uni04AB",
+    "overlaps_bit:no-overlaps-bit:uni04AC",
+    "overlaps_bit:no-overlaps-bit:uni04AD",
+    "overlaps_bit:no-overlaps-bit:uni04B0",
+    "overlaps_bit:no-overlaps-bit:uni04B1",
+    "overlaps_bit:no-overlaps-bit:uni04B2",
+    "overlaps_bit:no-overlaps-bit:uni04B3",
+    "overlaps_bit:no-overlaps-bit:uni04B6",
+    "overlaps_bit:no-overlaps-bit:uni04B7",
+    "overlaps_bit:no-overlaps-bit:uni04B8",
+    "overlaps_bit:no-overlaps-bit:uni04B9",
+    "overlaps_bit:no-overlaps-bit:uni04BE",
+    "overlaps_bit:no-overlaps-bit:uni04BF",
+    "overlaps_bit:no-overlaps-bit:uni04C5",
+    "overlaps_bit:no-overlaps-bit:uni04C6",
+    "overlaps_bit:no-overlaps-bit:uni04C9",
+    "overlaps_bit:no-overlaps-bit:uni04CA",
+    "overlaps_bit:no-overlaps-bit:uni04CB",
+    "overlaps_bit:no-overlaps-bit:uni04CC",
+    "overlaps_bit:no-overlaps-bit:uni04CD",
+    "overlaps_bit:no-overlaps-bit:uni04CE",
+    "overlaps_bit:no-overlaps-bit:uni04F6",
+    "overlaps_bit:no-overlaps-bit:uni04F7",
+    "overlaps_bit:no-overlaps-bit:uni04FA",
+    "overlaps_bit:no-overlaps-bit:uni04FB",
+    "overlaps_bit:no-overlaps-bit:uni04FC",
+    "overlaps_bit:no-overlaps-bit:uni052F",
+    "overlaps_bit:no-overlaps-bit:uni1E08",
+    "overlaps_bit:no-overlaps-bit:uni1E09",
+    "overlaps_bit:no-overlaps-bit:uni1E1C",
+    "overlaps_bit:no-overlaps-bit:uni1E1D",
+    "overlaps_bit:no-overlaps-bit:uni1E28",
+    "overlaps_bit:no-overlaps-bit:uni1E29",
+    "overlaps_bit:no-overlaps-bit:uni1EFA",
+    "overlaps_bit:no-overlaps-bit:uogonek",
+    "overlaps_bit:no-overlaps-bit:uogonek.1",
+    "overlaps_bit:no-overlaps-bit:yogonek",
+    "overlaps_bit:no-overlaps-bit:zbar",
+]
+hits = 136
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = [
+    "Inter-Black", "Inter-Bold", "Inter-ExtraBold", "Inter-Medium",
+    "Inter-SemiBold",
+]
+ids = [
+    "overlaps_bit:no-overlaps-bit:aogonek.1",
+    "overlaps_bit:no-overlaps-bit:aogonek.2",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni24CC",
+]
+hits = 4
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "Inter-BlackItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni1FEA",
+    "overlaps_bit:no-overlaps-bit:uni24C2",
+    "overlaps_bit:no-overlaps-bit:uni24CC",
+]
+hits = 4
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "Inter-BoldItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni1DD6",
+    "overlaps_bit:no-overlaps-bit:uni24CC",
+]
+hits = 3
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "Inter-ExtraBoldItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni1FEA",
+    "overlaps_bit:no-overlaps-bit:uni24CC",
+]
+hits = 3
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "Inter-ExtraLight"
+ids = [
+    "overlaps_bit:no-overlaps-bit:aogonek.1",
+    "overlaps_bit:no-overlaps-bit:aogonek.2",
+    "overlaps_bit:no-overlaps-bit:tcaron",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+]
+hits = 4
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "Inter-ExtraLightItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:tcaron",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+]
+hits = 2
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = [
+    "Inter-Italic", "Inter-MediumItalic", "Inter-SemiBoldItalic",
+    "InterDisplay-BoldItalic", "InterDisplay-MediumItalic",
+]
+ids = [
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni24CC",
+]
+hits = 2
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = [
+    "Inter-Light", "Inter-Regular",
+]
+ids = [
+    "overlaps_bit:no-overlaps-bit:aogonek.1",
+    "overlaps_bit:no-overlaps-bit:aogonek.2",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+]
+hits = 3
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "Inter-LightItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:uni018A",
+    "overlaps_bit:no-overlaps-bit:uni01A4",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+]
+hits = 3
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "Inter-Thin"
+ids = [
+    "overlaps_bit:no-overlaps-bit:aogonek.1",
+    "overlaps_bit:no-overlaps-bit:aogonek.2",
+]
+hits = 2
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "InterDisplay-Black"
+ids = [
+    "overlaps_bit:no-overlaps-bit:aogonek.1",
+    "overlaps_bit:no-overlaps-bit:aogonek.2",
+    "overlaps_bit:no-overlaps-bit:peseta",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni24B6",
+    "overlaps_bit:no-overlaps-bit:uni24C0",
+    "overlaps_bit:no-overlaps-bit:uni24C2",
+    "overlaps_bit:no-overlaps-bit:uni24C6",
+    "overlaps_bit:no-overlaps-bit:uni24CB",
+    "overlaps_bit:no-overlaps-bit:uni24CC",
+    "overlaps_bit:no-overlaps-bit:uni24CD",
+    "overlaps_bit:no-overlaps-bit:uni24CE",
+]
+hits = 12
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "InterDisplay-BlackItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni1FEA",
+    "overlaps_bit:no-overlaps-bit:uni24B6",
+    "overlaps_bit:no-overlaps-bit:uni24C0",
+    "overlaps_bit:no-overlaps-bit:uni24C2",
+    "overlaps_bit:no-overlaps-bit:uni24C6",
+    "overlaps_bit:no-overlaps-bit:uni24CB",
+    "overlaps_bit:no-overlaps-bit:uni24CC",
+    "overlaps_bit:no-overlaps-bit:uni24CD",
+    "overlaps_bit:no-overlaps-bit:uni24CE",
+    "overlaps_bit:no-overlaps-bit:y.subs",
+    "overlaps_bit:no-overlaps-bit:y.sups",
+]
+hits = 12
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = [
+    "InterDisplay-Bold", "InterDisplay-Medium", "InterDisplay-SemiBold",
+]
+ids = [
+    "overlaps_bit:no-overlaps-bit:aogonek.1",
+    "overlaps_bit:no-overlaps-bit:aogonek.2",
+    "overlaps_bit:no-overlaps-bit:peseta",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni24CC",
+]
+hits = 5
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "InterDisplay-ExtraBold"
+ids = [
+    "overlaps_bit:no-overlaps-bit:aogonek.1",
+    "overlaps_bit:no-overlaps-bit:aogonek.2",
+    "overlaps_bit:no-overlaps-bit:peseta",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni24C2",
+    "overlaps_bit:no-overlaps-bit:uni24C6",
+    "overlaps_bit:no-overlaps-bit:uni24CC",
+]
+hits = 7
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "InterDisplay-ExtraBoldItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:uni0181",
+    "overlaps_bit:no-overlaps-bit:uni018A",
+    "overlaps_bit:no-overlaps-bit:uni01AC",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni1FEA",
+    "overlaps_bit:no-overlaps-bit:uni24C2",
+    "overlaps_bit:no-overlaps-bit:uni24CC",
+]
+hits = 7
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = [
+    "InterDisplay-ExtraLight", "InterDisplay-Light", "InterDisplay-Regular",
+    "InterDisplay-Thin",
+]
+ids = [
+    "overlaps_bit:no-overlaps-bit:aogonek.1",
+    "overlaps_bit:no-overlaps-bit:aogonek.2",
+    "overlaps_bit:no-overlaps-bit:peseta",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+]
+hits = 4
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "InterDisplay-ExtraLightItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:nine.dnom",
+    "overlaps_bit:no-overlaps-bit:nine.numr",
+    "overlaps_bit:no-overlaps-bit:uni01BC",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni2151",
+]
+hits = 5
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = [
+    "InterDisplay-Italic", "InterDisplay-LightItalic",
+    "InterDisplay-ThinItalic",
+]
+ids = ["overlaps_bit:no-overlaps-bit:uni0459"]
+hits = 1
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "InterDisplay-SemiBoldItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:uni01AC",
+    "overlaps_bit:no-overlaps-bit:uni0459",
+    "overlaps_bit:no-overlaps-bit:uni24CC",
+]
+hits = 3
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = "Inter-BoldItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:m.sc",
+    "overlaps_bit:no-overlaps-bit:uni043C",
+]
+hits = 2
+kind = "defect"
+cause = "SW-44: overlap removal leaves self-overlaps in simple glyphs of static fonts; Inter's have none here"
+
+[[accept]]
+font = "Inter-Italic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:comma.dnom.ss03",
+    "overlaps_bit:no-overlaps-bit:comma.numr.ss03",
+    "overlaps_bit:no-overlaps-bit:comma.ss03",
+    "overlaps_bit:no-overlaps-bit:quotedblbase.ss03",
+    "overlaps_bit:no-overlaps-bit:quotedblright.ss03",
+    "overlaps_bit:no-overlaps-bit:quoteright.ss03",
+    "overlaps_bit:no-overlaps-bit:quotesinglbase.ss03",
+    "overlaps_bit:no-overlaps-bit:semicolon.ss03",
+]
+hits = 8
+kind = "defect"
+cause = "SW-44: overlap removal leaves self-overlaps in simple glyphs of static fonts; Inter's have none here"
+
+[[accept]]
+font = "Inter-Regular"
+ids = [
+    "overlaps_bit:no-overlaps-bit:comma.dnom.ss03",
+    "overlaps_bit:no-overlaps-bit:comma.numr.ss03",
+    "overlaps_bit:no-overlaps-bit:comma.ss03",
+    "overlaps_bit:no-overlaps-bit:quotedblbase.ss03",
+    "overlaps_bit:no-overlaps-bit:quotedblleft.ss03",
+    "overlaps_bit:no-overlaps-bit:quotedblreversed.ss03",
+    "overlaps_bit:no-overlaps-bit:quotedblright.ss03",
+    "overlaps_bit:no-overlaps-bit:quoteleft.ss03",
+    "overlaps_bit:no-overlaps-bit:quotereversed.ss03",
+    "overlaps_bit:no-overlaps-bit:quoteright.ss03",
+    "overlaps_bit:no-overlaps-bit:quotesinglbase.ss03",
+    "overlaps_bit:no-overlaps-bit:semicolon.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0122.1.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0122.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0136.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0137.ss03",
+    "overlaps_bit:no-overlaps-bit:uni013B.ss03",
+    "overlaps_bit:no-overlaps-bit:uni013C.ss02.ss03",
+    "overlaps_bit:no-overlaps-bit:uni013C.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0145.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0146.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0156.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0157.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0218.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0219.ss03",
+    "overlaps_bit:no-overlaps-bit:uni021B.1.ss03",
+    "overlaps_bit:no-overlaps-bit:uni021B.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0326.ss03",
+    "overlaps_bit:no-overlaps-bit:uni204F.ss03",
+]
+hits = 29
+kind = "defect"
+cause = "SW-44: overlap removal leaves self-overlaps in simple glyphs of static fonts; Inter's have none here"
+
+[[accept]]
+font = "Inter-ThinItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:s", "overlaps_bit:no-overlaps-bit:sacute",
+    "overlaps_bit:no-overlaps-bit:scaron",
+    "overlaps_bit:no-overlaps-bit:scircumflex",
+    "overlaps_bit:no-overlaps-bit:uni0219",
+    "overlaps_bit:no-overlaps-bit:uni0219.ss03",
+    "overlaps_bit:no-overlaps-bit:uni0219.ss07",
+    "overlaps_bit:no-overlaps-bit:uni023F",
+    "overlaps_bit:no-overlaps-bit:uni0455",
+    "overlaps_bit:no-overlaps-bit:uni1E61",
+    "overlaps_bit:no-overlaps-bit:uni1E61.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E63",
+    "overlaps_bit:no-overlaps-bit:uni1E63.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E65",
+    "overlaps_bit:no-overlaps-bit:uni1E65.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E67",
+    "overlaps_bit:no-overlaps-bit:uni1E67.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E69",
+    "overlaps_bit:no-overlaps-bit:uni1E69.ss07",
+    "overlaps_bit:no-overlaps-bit:uni20A8",
+]
+hits = 20
+kind = "defect"
+cause = "SW-44: overlap removal leaves self-overlaps in simple glyphs of static fonts; Inter's have none here"
+
+[[accept]]
+font = "InterDisplay-MediumItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:uni0376",
+    "overlaps_bit:no-overlaps-bit:uni040D",
+    "overlaps_bit:no-overlaps-bit:uni0418",
+    "overlaps_bit:no-overlaps-bit:uni0419",
+    "overlaps_bit:no-overlaps-bit:uni04E2",
+    "overlaps_bit:no-overlaps-bit:uni04E4",
+    "overlaps_bit:no-overlaps-bit:uni04E4.ss07",
+]
+hits = 7
+kind = "defect"
+cause = "SW-44: overlap removal leaves self-overlaps in simple glyphs of static fonts; Inter's have none here"
+
+[[accept]]
+font = "InterDisplay-ThinItalic"
+ids = [
+    "overlaps_bit:no-overlaps-bit:six.subs.ss01",
+    "overlaps_bit:no-overlaps-bit:six.sups.ss01",
+]
+hits = 2
+kind = "defect"
+cause = "SW-44: overlap removal leaves self-overlaps in simple glyphs of static fonts; Inter's have none here"
+
+# -- opentype/GDEF_mark_chars:mark-chars ---------------------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic", "Inter-Black",
+    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
+    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
+    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
+    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
+    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
+    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
+    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
+    "InterDisplay-MediumItalic", "InterDisplay-Regular",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+]
+ids = [
+    "opentype/GDEF_mark_chars:mark-chars:U+0488",
+    "opentype/GDEF_mark_chars:mark-chars:U+0489",
+    "opentype/GDEF_mark_chars:mark-chars:U+20DD",
+    "opentype/GDEF_mark_chars:mark-chars:U+20DE",
+]
+hits = 4
+kind = "defect"
+cause = "SW-46: enclosing marks U+0488, U+0489, U+20DD, U+20DE are not in the GDEF mark class"
+
+# -- opentype/GDEF_non_mark_chars:non-mark-chars -------------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic", "Inter-Black",
+    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
+    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
+    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
+    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
+    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
+    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
+    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
+    "InterDisplay-MediumItalic", "InterDisplay-Regular",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+]
+ids = [
+    "opentype/GDEF_non_mark_chars:non-mark-chars:uni03060309",
+    "opentype/GDEF_non_mark_chars:non-mark-chars:uni0307.ss07",
+    "opentype/GDEF_non_mark_chars:non-mark-chars:uni0308.ss07",
+    "opentype/GDEF_non_mark_chars:non-mark-chars:uni030A.uc",
+    "opentype/GDEF_non_mark_chars:non-mark-chars:uni0326",
+    "opentype/GDEF_non_mark_chars:non-mark-chars:uni0326.ss03",
+    "opentype/GDEF_non_mark_chars:non-mark-chars:uni0358.ss07",
+    "opentype/GDEF_non_mark_chars:non-mark-chars:uni1DC6.lc",
+    "opentype/GDEF_non_mark_chars:non-mark-chars:uni20DB.ss07",
+    "opentype/GDEF_non_mark_chars:non-mark-chars:uni20DC.ss07",
+    "opentype/GDEF_non_mark_chars:non-mark-chars:uni20E8.ss07",
+]
+hits = 11
+kind = "inherited"
+cause = "mark glyphs Inter also maps to PUA code points (U+F6C3, ss07 marks); the check reads the PUA code"
+
+# -- opentype/GDEF_spacing_marks:spacing-mark-glyphs ---------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic", "Inter-Black",
+    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
+    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
+    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
+    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
+    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
+    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
+    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
+    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
+    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
+    "InterDisplay-MediumItalic", "InterDisplay-Regular",
+    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+]
+ids = ["opentype/GDEF_spacing_marks:spacing-mark-glyphs:dotbelow"]
+hits = 1
+kind = "defect"
+cause = "SW-46: dotbelow (U+0323) is a GDEF mark with a non-zero advance"
+
+# -- opentype/fsselection_wws:no-wws-without-wws-names -------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic", "Inter-Bold", "Inter-BoldItalic",
+    "Inter-Italic", "Inter-Regular",
+]
+ids = ["opentype/fsselection_wws:no-wws-without-wws-names"]
+hits = 1
+kind = "naming"
+cause = "WWS bit unset and no name IDs 21/22; naming is redone with the rename, SW-17"
+
+# -- name/family_and_style_max_length:nameid6-too-long -------------------------
+
+[[accept]]
+font = [
+    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLightItalic",
+]
+ids = ["name/family_and_style_max_length:nameid6-too-long"]
+hits = 1
+kind = "naming"
+cause = "PostScript name of 28 characters, 27 recommended; the rename (SW-17) makes it longer"
+
+# -- family/win_ascent_and_descent:ascent --------------------------------------
+
+[[accept]]
+font = [
+    "family:Inter", "family:Inter Display",
+]
+ids = ["family/win_ascent_and_descent:ascent"]
+hits = 18
+kind = "defect"
+cause = "SW-49, D-23: usWinAscent 1984 below the highest point, 2314 (Aringacute, Display Black): GDI clips"
+
+[[accept]]
+font = "family:Inter Variable"
+ids = ["family/win_ascent_and_descent:ascent"]
+hits = 2
+kind = "defect"
+cause = "SW-49, D-23: usWinAscent 1984 below the highest point, 2314 (Aringacute, Display Black): GDI clips"
+
+# -- family/win_ascent_and_descent:descent -------------------------------------
+
+[[accept]]
+font = [
+    "family:Inter", "family:Inter Display",
+]
+ids = ["family/win_ascent_and_descent:descent"]
+hits = 18
+kind = "defect"
+cause = "SW-49, D-23: usWinDescent 494 below the lowest point, 706 (uni0347, Black): GDI clips"
+
+[[accept]]
+font = "family:Inter Variable"
+ids = ["family/win_ascent_and_descent:descent"]
+hits = 2
+kind = "defect"
+cause = "SW-49, D-23: usWinDescent 494 below the lowest point, 706 (uni0347, Black): GDI clips"
+
+# -- opentype/STAT/ital_axis:no-stat-table -------------------------------------
+
+[[accept]]
+font = [
+    "family:Inter", "family:Inter Display",
+]
+ids = ["opentype/STAT/ital_axis:no-stat-table"]
+hits = 1
+kind = "inherited"
+cause = "static fonts carry no STAT table, as Inter's statics"
+
+# -- opentype/family/underline_thickness:inconsistent-underline-thickness ------
+
+[[accept]]
+font = "family:Inter"
+ids = [
+
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Black",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-BlackItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Bold",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-BoldItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-ExtraBold",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-ExtraBoldItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-ExtraLight",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-ExtraLightItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Italic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Light",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-LightItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Medium",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-MediumItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Regular",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-SemiBold",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-SemiBoldItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Thin",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-ThinItalic",
+]
+hits = 18
+kind = "inherited"
+cause = "underline thickness follows the weight, as in Inter"
+
+[[accept]]
+font = "family:Inter Display"
+ids = [
+
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Black",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-BlackItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Bold",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-BoldItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-ExtraBold",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-ExtraBoldItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-ExtraLight",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-ExtraLightItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Italic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Light",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-LightItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Medium",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-MediumItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Regular",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-SemiBold",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-SemiBoldItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Thin",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-ThinItalic",
+]
+hits = 18
+kind = "inherited"
+cause = "underline thickness follows the weight, as in Inter"
+
+# -- opentype/fvar/registered_axis_tags:invalid-registered-axis-name -----------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic",
+]
+ids = ["opentype/fvar/registered_axis_tags:invalid-registered-axis-name"]
+hits = 1
+kind = "naming"
+cause = "fvar calls opsz 'Optical size', the registry 'Optical Size'; axis names are redone with SW-17"
+
+# -- suspicious_sidebearings:large-rsb-variation -------------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic",
+]
+ids = [
+    "suspicious_sidebearings:large-rsb-variation:.null",
+    "suspicious_sidebearings:large-rsb-variation:uni0313",
+    "suspicious_sidebearings:large-rsb-variation:uni0315",
+    "suspicious_sidebearings:large-rsb-variation:uni20DB",
+    "suspicious_sidebearings:large-rsb-variation:uni20DB.ss07",
+    "suspicious_sidebearings:large-rsb-variation:uni20DC",
+    "suspicious_sidebearings:large-rsb-variation:uni20DC.ss07",
+    "suspicious_sidebearings:large-rsb-variation:uni20E8",
+    "suspicious_sidebearings:large-rsb-variation:uni20E8.ss07",
+]
+hits = 9
+kind = "inherited"
+cause = "Inter's marks U+0313, U+0315, U+20DB, U+20DC, U+20E8 and .null vary this much across masters"
+
+# -- suspicious_sidebearings:large-aw-variation --------------------------------
+
+[[accept]]
+font = [
+    "InterVariable", "InterVariable-Italic",
+]
+ids = [
+    "suspicious_sidebearings:large-aw-variation:.null",
+    "suspicious_sidebearings:large-aw-variation:uni2057",
+]
+hits = 2
+kind = "inherited"
+cause = "Inter's U+2057 and .null advances vary this much across masters"

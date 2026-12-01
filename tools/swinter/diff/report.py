@@ -8,10 +8,11 @@ glyph names in both fonts, feature tags, locations and magnitudes.
 from __future__ import annotations
 
 import json
-import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+from swinter.accept import AcceptRule, apply_rules, rule_problems
 
 SCHEMA = "swinter-diff/1"
 
@@ -70,101 +71,6 @@ class CheckStats:
 
 
 # ---------------------------------------------------------------------------
-# Accept rules
-
-
-@dataclass
-class AcceptRule:
-    """A known difference: the listed ids are accepted, no others.
-
-    A rule names exact difference ids, never a pattern, and says how
-    many differences it must accept. When the count is off, or a listed
-    id did not occur, the rule fails and so does the diff: a new
-    difference of a known kind is never accepted silently, and a fixed
-    one makes its rule stale.
-
-    Attributes:
-        ids: Exact difference ids.
-        hits: How many differences the rule must accept.
-        kind: Class of the difference, e.g. ``compiler``.
-        cause: Why it differs, one line.
-        detail: Optional values the difference's ``detail`` must have,
-            e.g. ``{font = 0, reference = 1517}``.
-        fonts: File stems of the fonts the rule is for, e.g.
-            ``("InterVariable-Italic",)``; empty, the rule is for all.
-            In TOML, ``font``: one stem or a list of them.
-        matched: Ids the rule accepted in this run.
-    """
-
-    ids: tuple[str, ...]
-    hits: int
-    kind: str
-    cause: str
-    detail: dict[str, Any] = field(default_factory=dict)
-    fonts: tuple[str, ...] = ()
-    matched: list[str] = field(default_factory=list)
-
-    def matches(self, diff: Difference) -> bool:
-        """True if ``diff`` is one this rule accepts."""
-
-        return diff.id in self.ids and all(
-            diff.detail.get(k) == v for k, v in self.detail.items()
-        )
-
-    def problems(self) -> list[str]:
-        """What is wrong with this rule after a run; empty if nothing."""
-
-        out = []
-        if len(self.matched) != self.hits:
-            out.append(f"accepted {len(self.matched)} differences, "
-                       f"expected {self.hits}")
-        missing = [i for i in self.ids if i not in self.matched]
-        if missing:
-            out.append("no such difference: " + ", ".join(missing))
-        return out
-
-
-RULE_KEYS = {"ids", "hits", "kind", "cause", "detail", "font"}
-
-
-def load_accept_rules(path: Path, font: str | None = None
-                      ) -> list[AcceptRule]:
-    """Read accept rules from a TOML file with ``[[accept]]`` tables.
-
-    Args:
-        path: The TOML file.
-        font: File stem of the font under test. Rules for other fonts
-            are left out; rules without ``font`` are always kept.
-
-    Raises:
-        ValueError: A rule misses a key, has an unknown one, or lists no
-            ids.
-    """
-
-    data = tomllib.loads(path.read_text(encoding="utf-8"))
-    rules = []
-    for i, r in enumerate(data.get("accept", []), 1):
-        where = f"{path}: rule {i}"
-        if set(r) - RULE_KEYS or not {"ids", "hits", "kind",
-                                      "cause"} <= set(r):
-            raise ValueError(f"{where}: keys must be {sorted(RULE_KEYS)} "
-                             f"(detail, font optional), got {sorted(r)}")
-        if not r["ids"] or not all(isinstance(x, str) for x in r["ids"]):
-            raise ValueError(f"{where}: ids must be a non-empty list")
-        fonts = r.get("font", [])
-        fonts = (fonts,) if isinstance(fonts, str) else tuple(fonts)
-        if not all(isinstance(x, str) for x in fonts):
-            raise ValueError(f"{where}: font must be a stem or a list")
-        if fonts and font not in fonts:
-            continue
-        rules.append(AcceptRule(
-            ids=tuple(r["ids"]), hits=r["hits"], kind=r["kind"],
-            cause=r["cause"], detail=r.get("detail", {}), fonts=fonts,
-        ))
-    return rules
-
-
-# ---------------------------------------------------------------------------
 # Report
 
 
@@ -197,12 +103,7 @@ class Report:
         """Mark differences matched by a rule as accepted."""
 
         self.rules = rules
-        for diff in self.differences:
-            for rule in rules:
-                if rule.matches(diff):
-                    diff.accepted = {"kind": rule.kind, "cause": rule.cause}
-                    rule.matched.append(diff.id)
-                    break
+        apply_rules(self.differences, rules)
 
     @property
     def open_differences(self) -> list[Difference]:
@@ -214,9 +115,7 @@ class Report:
     def rule_problems(self) -> list[str]:
         """One line per accept rule that accepted more or fewer."""
 
-        return [f"accept rule {i} ({rule.ids[0]}...): {problem}"
-                for i, rule in enumerate(self.rules, 1)
-                for problem in rule.problems()]
+        return rule_problems(self.rules)
 
     @property
     def passed(self) -> bool:

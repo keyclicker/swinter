@@ -7,10 +7,11 @@ from pathlib import Path
 
 import pytest
 
+from swinter.accept import AcceptRule, load_accept_rules
 from swinter.cli import main
 from swinter.diff.engine import run_diff
 from swinter.diff.outlines import compare_outlines
-from swinter.diff.report import AcceptRule, Difference, load_accept_rules
+from swinter.diff.report import Difference
 
 
 def _checks(report) -> dict[str, list[str]]:

@@ -10,6 +10,31 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
+### D-23 Raise the Windows line metrics to stop clipping? (SW-49)
+
+Needed before: the first release.
+
+`usWinAscent` 1984 and `usWinDescent` 494 equal `hhea`, as in Inter;
+the fonts reach 2314 and -706 (Display Black), so GDI clips stacked
+accents and deep marks. `fsSelection` has `USE_TYPO_METRICS`, so
+DirectWrite and browsers take line spacing from `sTypo*` (1984, -494,
+gap 0) either way.
+
+Options:
+
+1. Raise both to the extremes of all fonts (2314, 706). Nothing
+   clipped; software that ignores the bit spaces lines wider: 3020
+   instead of 2478 units, 1.47 instead of 1.21 em.
+2. Keep Inter's values: same line spacing everywhere, clipping stays.
+3. Raise them to cover the languages in scope only (e.g. Vietnamese
+   stacks) and accept clipping of rare stacks.
+
+Recommended: 1. It is what Google Fonts' vertical metrics guide asks
+for (win metrics at the family's extremes, typo metrics for spacing,
+`USE_TYPO_METRICS` on), and Swinter aims at every Latin, Cyrillic and
+Greek language, stacked accents included. It is a visual change (line metrics):
+shown in a PR and approved like any other.
+
 ### D-22 Thin zones are shallower than the Thin overshoots
 
 Needed before: the zone class of SW-21 (Stage 3).

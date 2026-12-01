@@ -24,6 +24,7 @@ the maintainer's look at its preview. Stage 0 continues: static fonts
 - `tools/swinter/`: the CLI; `tests/`: pytest
 - `accepted-differences.toml`: known differences from Inter's build;
   `accepted-base-differences.toml`: those every PR has against its base
+- `accepted-lint.toml`: the `fontspector` findings known and triaged
 - `.github/workflows/ci.yml`: `Check` on Linux, macOS and Windows;
   `Proof` against the base branch, which reports and never fails
 - `notes/inter/`: what Inter knew and the build does not read: stems,
@@ -45,6 +46,8 @@ it.
   glyphs, positions, gaps; two fonts on one text
 - `swinter diff FONT REFERENCE` (7 s): prove what a change did, and
   did not do, to the font's behaviour
+- `swinter lint` (2 s): `fontspector` on the built fonts (`build
+  --static` first) against its baseline, `accepted-lint.toml`
 - `swinter proof --before DIR` (<1 s): the page the maintainer judges
   a change on
 - `pytest` (30 s) and `ruff check`: before every push
