@@ -143,6 +143,18 @@ def clean_ufo(ufo: ufoLib2.Font) -> None:
         clean_lib(layer.lib)
         for glyph in layer:
             clean_lib(glyph.lib)
+            if glyph.note:
+                glyph.note = normal_note(glyph.note)
+
+
+def normal_note(note: str) -> str:
+    """A glyph note as `ufoLib` reads it back: lines stripped, no blanks.
+
+    Stored this way, loading and saving a UFO changes no byte.
+    """
+
+    return "\n".join(line.strip() for line in note.splitlines()
+                     if line.strip())
 
 
 # ---------------------------------------------------------------------------
