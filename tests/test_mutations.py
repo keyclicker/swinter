@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 from fontTools.ttLib import TTFont
 
-from swinter.diff.engine import run_diff
+from swinter.diff.engine import OTHER_COMPILER, run_diff
 from swinter.diff.report import Report
 
 # ---------------------------------------------------------------------------
@@ -249,14 +249,18 @@ STATIC_MUTATIONS = (fill_counter_of_o, raise_crossbar_of_H, split_stem_of_l,
 
 @pytest.fixture(scope="module")
 def static_report(inter_bold: Path) -> Report:
-    """The diff of a mutated Inter Bold against the static build."""
+    """The diff of a mutated Inter Bold against the static build.
+
+    With the tolerances of another compiler: these tests are about the
+    shape check, which only a shape tolerance turns on.
+    """
 
     font = TTFont(inter_bold, recalcBBoxes=False)
     for mutate in STATIC_MUTATIONS:
         mutate(font)
     mutated = inter_bold.with_name("mutated.ttf")
     font.save(mutated)
-    return run_diff(mutated, inter_bold)
+    return run_diff(mutated, inter_bold, OTHER_COMPILER)
 
 
 def _users_of(font: Path, *bases: str) -> set[str]:

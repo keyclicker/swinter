@@ -9,7 +9,7 @@ import pytest
 
 from swinter.accept import AcceptRule, load_accept_rules
 from swinter.cli import main
-from swinter.diff.engine import run_diff
+from swinter.diff.engine import OTHER_COMPILER, run_diff
 from swinter.diff.outlines import compare_outlines
 from swinter.diff.report import Difference
 
@@ -253,17 +253,56 @@ A_BOX = [(20, 0), (20, 700), (440, 700), (440, 0)]
 A_COUNTER = [(100, 100), (300, 100), (300, 600), (100, 600)]
 
 
+def _outline_diffs(report) -> dict:
+    return {d.id: d for d in report.differences if d.check == "outline"}
+
+
+def test_exact_diff_finds_sub_unit_and_one_unit_changes(make_font,
+                                                        tmp_path):
+    base = _static(make_font, "base")
+    # A speck of 0.5 unit² beside the box, as overlap removal leaves
+    # or drops them.
+    speck = _redraw(base, "A", [A_BOX, [(500, 300), (500, 301),
+                                        (501, 300)]],
+                    tmp_path / "speck.ttf")
+    moved = _redraw(base, "A", [[(20, 0), (20, 700), (441, 700),
+                                 (440, 0)]], tmp_path / "moved.ttf")
+
+    for font, ink in ((speck, 0.5), (moved, 350.0)):
+        report = run_diff(font, base)
+        outline = _outline_diffs(report)
+        assert list(outline) == ["outline:A"]
+        assert outline["outline:A"].locations[0][
+            "ink_difference_units2"] == pytest.approx(ink)
+        assert report.tolerances["shape_units"] == 0
+
+
+def test_exact_diff_finds_a_unit_in_a_variable_font(make_font):
+    report = run_diff(make_font("one", wide_a=1, kern=-81),
+                      make_font("base"))
+
+    outline = _outline_diffs(report)
+    assert set(outline) == {"outline:a", "outline:aacute"}
+    assert {loc["max_point_delta"]
+            for loc in outline["outline:a"].locations} == {1.0}
+    assert "kerning:AV" in {d.id for d in report.differences}
+
+
 def test_static_outline_of_other_points_matches_by_shape(make_font,
                                                          tmp_path):
     base = _static(make_font, "base")
     split = [(20, 0), (20, 350), (20, 700), (440, 700), (440, 0)]
     other = _redraw(base, "A", [split], tmp_path / "split.ttf")
 
-    report = run_diff(other, base)
+    exact = run_diff(other, base)
+    loose = run_diff(other, base, OTHER_COMPILER)
 
-    assert report.differences == []
-    assert report.coverage["outlines"].extra["same_shape"] == 1
-    assert report.tolerances["shape_units"] == 4
+    # Exact: a point more is a difference, though the ink is the same.
+    (where,) = _outline_diffs(exact)["outline:A"].locations
+    assert where["ink_difference_units2"] == 0
+    assert loose.differences == []
+    assert loose.coverage["outlines"].extra["same_shape"] == 1
+    assert loose.tolerances["shape_units"] == 4
 
 
 def test_static_shape_change_is_found(make_font, tmp_path):
@@ -275,21 +314,23 @@ def test_static_shape_change_is_found(make_font, tmp_path):
     nudged = _redraw(base, "A", [[(20, 0), (20, 700), (450, 700),
                                   (440, 0)]], tmp_path / "nudged.ttf")
 
-    hole = run_diff(holed, filled)
-    nudge = run_diff(nudged, base)
+    hole = run_diff(holed, filled, OTHER_COMPILER)
+    nudge = run_diff(nudged, base, OTHER_COMPILER)
 
-    (diff,) = [d for d in hole.differences if d.check == "outline"]
+    (diff,) = _outline_diffs(hole).values()
     assert diff.id == "outline:A"
     assert diff.locations[0]["shape_mismatch_units"] >= 64
-    (diff,) = [d for d in nudge.differences if d.check == "outline"]
+    assert diff.locations[0]["ink_difference_units2"] == 200 * 500
+    (diff,) = _outline_diffs(nudge).values()
     assert 4 < diff.locations[0]["shape_mismatch_units"] <= 10
 
 
 def test_shape_tolerance_is_for_static_fonts_only(make_font):
     # 3 units wider `a`: other points, within the shape tolerance.
     static = run_diff(_static(make_font, "s3", wide_a=3),
-                      _static(make_font, "s0"))
-    variable = run_diff(make_font("v3", wide_a=3), make_font("v0"))
+                      _static(make_font, "s0"), OTHER_COMPILER)
+    variable = run_diff(make_font("v3", wide_a=3), make_font("v0"),
+                        OTHER_COMPILER)
 
     assert static.differences == []
     assert static.coverage["outlines"].extra["same_shape"] == 2  # a, aacute
@@ -310,13 +351,36 @@ def test_static_bounding_box_may_differ_as_much_as_shapes(make_font,
         font.save(out)
         return out
 
-    near = run_diff(with_xmax(4), base)
-    far = run_diff(with_xmax(5), base)
+    near = run_diff(with_xmax(4), base, OTHER_COMPILER)
+    far = run_diff(with_xmax(5), base, OTHER_COMPILER)
+    exact = run_diff(with_xmax(1), base)
 
     assert near.differences == []
     assert near.coverage["tables"].extra[
         "bbox_fields_within_shape_tolerance"] == 1
     assert [d.id for d in far.differences] == ["head:xMax"]
+    assert [d.id for d in exact.differences] == ["head:xMax"]
+
+
+def test_cli_tolerances_are_exact_unless_asked(make_font, tmp_path):
+    base = _static(make_font, "base")
+    moved = _redraw(base, "A", [[(20, 0), (20, 700), (441, 700),
+                                 (440, 0)]], tmp_path / "moved.ttf")
+    out = tmp_path / "diff.json"
+
+    def diff(*flags: str) -> dict:
+        args = ["diff", str(moved), str(base), "--json", str(out), *flags]
+        return main(args), json.loads(out.read_text())["tolerances"]
+
+    assert diff() == (1, {"coordinate_units": 0, "position_units": 0,
+                          "shape_units": 0})
+    code, tolerances = diff("--other-compiler")
+    assert code == 0
+    assert tolerances["shape_units"] == 4
+    code, tolerances = diff("--other-compiler", "--tolerance", "0",
+                            "--shape-tolerance", "0")
+    assert code == 1
+    assert tolerances["position_units"] == 1
 
 
 def test_accept_rule_may_name_several_fonts(tmp_path: Path):

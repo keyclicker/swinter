@@ -11,11 +11,10 @@ Kinds: `task`, `bug`.
 The port is merged and accepted (2026-12-01). The order of work from
 here (D-28):
 
-1. SW-52: the blind spot of `swinter diff`.
-2. SW-13: Fontra for hand edits.
-3. Stage 1: the page of all alternates (D-15), then SW-17, SW-18,
+1. SW-13: Fontra for hand edits.
+2. Stage 1: the page of all alternates (D-15), then SW-17, SW-18,
    SW-19.
-4. Stage 2.
+3. Stage 2.
 
 Stage 0 leftovers, fitted in without moving that order: SW-6
 (hinted static TTFs, D-12), SW-60 (Thin zones), SW-61 and SW-62
@@ -179,6 +178,26 @@ every font (2.4 to 6.7 s of each run's 9 to 25 s) and rasterizes
 68,963 glyphs of other structure for the shape check (2 units per
 pixel). Corpus per style once, shared by its 18 fonts, would save
 most. Fine while statics are checked now and then, not in a loop.
+Since SW-52 only `--other-compiler` rasterizes: our own statics against
+each other take 14.8 s, against Inter's 35.8 s (24 threads).
+
+### SW-70 Outline differences of other structure have no distance (task)
+
+Found in SW-52. `swinter diff` gives an outline difference its exact
+ink (`ink_difference_units2`, skia XOR area) and, when both outlines
+have the same points, `max_point_delta`. A dropped contour or a merged
+seam has no distance, so the proof page shows 0 for it. #10 measured
+"moved by" with a script of its own: the Hausdorff distance of the
+filled outlines (3.0 units at most). Add it to the diff for outlines
+of other structure.
+
+### SW-71 CI's base diff covers the variable fonts only (bug)
+
+Found in SW-52. The `Proof` job diffs `build/fonts/var/*.ttf` against
+the base; static fonts are not built there. A change of the static
+step alone, as in #10 (207 glyphs in 18 fonts, variable fonts
+unchanged), reaches no list unless the agent diffs the statics by
+hand. Build `--static` on both sides and diff the folders (15 s).
 
 ### SW-42 What `render` and `shape` cannot do yet (task)
 
@@ -222,21 +241,6 @@ right; without, the seam can render dark or light. Set the flags in
 the build (nothing sets them now: a step after `fontc` for every
 glyph with an overlap), then `swinter diff` must show no change and the rules of
 SW-45 go.
-
-### SW-52 `swinter diff` does not see outline changes under 2 units (bug)
-
-Found in #10. Against its base, the static fonts of #10 change 198
-glyphs in 21 fonts by up to 3 units (a contour of 0.7 unit² removed,
-points moved by one unit).
-`swinter diff --tolerance 0 --shape-tolerance 0` reports 65 of them, and nothing in 10 of the 21 fonts, Thin (43
-glyphs) and Thin Italic (66) among them. Two static fonts compare
-outlines of other points by shape only, rasterized at 2 units per pixel
-(`swinter.diff`), so a change smaller than a pixel is no change. The PR
-rule "every visual change, all of them" rests on this list. #10 listed
-its changes with a glyph-by-glyph comparison instead (points, contours,
-Hausdorff distance of the filled outline). Fix: compare static outlines
-exactly first (points, then filled shape by skia XOR), and fall back to
-raster only for the tolerance.
 
 ### SW-54 The reference fonts are not fetched by the tools (task)
 

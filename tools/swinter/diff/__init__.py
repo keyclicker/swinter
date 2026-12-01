@@ -9,10 +9,16 @@ single positioning such as `cpsp`); kerning; every mark on every base;
 `GSUB` and `GPOS` lookup of both fonts must be reached by a test. See
 the modules for how each check works.
 
-Two static fonts are compared at their one location; an outline of
-other points still matches when its shape is the same within
---shape-tolerance (static fonts only: in a variable font the points
-interpolate, so they are behaviour too).
+Exact by default: a moved point, a dropped contour, a unit of kerning
+is a difference, however small. A PR's list of visual changes is this
+default diff against the base.
+
+--other-compiler is for a reference built by another compiler, Inter's
+own build: points, positions and the shapes of two static fonts may
+differ by what the compilers' own rounding explains
+(`engine.OTHER_COMPILER`). An outline of other points then matches when
+its shape does, within --shape-tolerance (static fonts only: in a
+variable font the points interpolate, so they are behaviour too).
 
 Given two folders, it compares every TTF of the first with the file of
 the same name in the second, in parallel, and prints one line per font
@@ -32,17 +38,12 @@ import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from swinter.accept import load_accept_rules
 
-from .engine import (
-    DEFAULT_COORD_TOLERANCE,
-    DEFAULT_POSITION_TOLERANCE,
-    DEFAULT_SHAPE_TOLERANCE,
-    run_diff,
-)
+from .engine import EXACT, OTHER_COMPILER, Tolerances, run_diff
 
 
 def add_parser(subparsers) -> None:
@@ -69,23 +70,25 @@ def add_parser(subparsers) -> None:
         "cause, and optional detail and font (file stem, or a list)",
     )
     p.add_argument(
-        "--tolerance", type=float, default=DEFAULT_COORD_TOLERANCE,
-        metavar="UNITS",
-        help="outline point tolerance in font units "
-        f"(default {DEFAULT_COORD_TOLERANCE:g})",
+        "--other-compiler", action="store_true",
+        help="the reference comes from another compiler (Inter's own "
+        "build): default to its tolerances, "
+        f"{_flags(OTHER_COMPILER)}; never for a PR's own list",
     )
     p.add_argument(
-        "--position-tolerance", type=float,
-        default=DEFAULT_POSITION_TOLERANCE, metavar="UNITS",
+        "--tolerance", type=float, metavar="UNITS",
+        help="outline point tolerance in font units (default 0)",
+    )
+    p.add_argument(
+        "--position-tolerance", type=float, metavar="UNITS",
         help="advance, kerning and offset tolerance in font units "
-        f"(default {DEFAULT_POSITION_TOLERANCE:g})",
+        "(default 0)",
     )
     p.add_argument(
-        "--shape-tolerance", type=float, default=DEFAULT_SHAPE_TOLERANCE,
-        metavar="UNITS",
-        help="static fonts: thickest outline mismatch in font units "
-        f"that is still the same shape (default "
-        f"{DEFAULT_SHAPE_TOLERANCE:g})",
+        "--shape-tolerance", type=float, metavar="UNITS",
+        help="static fonts: thickest outline mismatch in font units that "
+        "is still the same shape, on a raster; 0 compares by points "
+        "(default 0)",
     )
     p.add_argument("--examples", type=int, default=5, metavar="N",
                    help="examples per check in the summary (default 5)")
@@ -117,8 +120,24 @@ def run(args: argparse.Namespace) -> int:
     return 0 if outcome.passed else 1
 
 
-def _tolerances(args: argparse.Namespace) -> tuple[float, float, float]:
-    return args.tolerance, args.position_tolerance, args.shape_tolerance
+def _tolerances(args: argparse.Namespace) -> Tolerances:
+    """The preset of ``--other-compiler`` or `EXACT`, flags on top."""
+
+    preset = OTHER_COMPILER if args.other_compiler else EXACT
+    given = {
+        "coordinate": args.tolerance,
+        "position": args.position_tolerance,
+        "shape": args.shape_tolerance,
+    }
+    return replace(preset, **{k: v for k, v in given.items()
+                              if v is not None})
+
+
+def _flags(t: Tolerances) -> str:
+    """``t`` as the flags that would set it, for ``--help``."""
+
+    return (f"--tolerance {t.coordinate:g}, --position-tolerance "
+            f"{t.position:g}, --shape-tolerance {t.shape:g}")
 
 
 @dataclass(frozen=True)
@@ -137,8 +156,7 @@ class Outcome:
 
 
 def diff_one(font: Path, reference: Path, accept: Path | None, out: Path,
-             tolerances: tuple[float, float, float], examples: int
-             ) -> Outcome:
+             tolerances: Tolerances, examples: int) -> Outcome:
     """Compare one pair and write its JSON.
 
     Raises:
@@ -146,7 +164,7 @@ def diff_one(font: Path, reference: Path, accept: Path | None, out: Path,
     """
 
     rules = load_accept_rules(accept, font.stem) if accept else []
-    report = run_diff(font, reference, *tolerances)
+    report = run_diff(font, reference, tolerances)
     report.apply_accept_rules(rules)
     report.write_json(out)
     total, open_ = len(report.differences), len(report.open_differences)
