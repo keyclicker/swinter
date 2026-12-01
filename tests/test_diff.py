@@ -117,6 +117,16 @@ def test_accept_file_rejects_patterns(tmp_path: Path):
         load_accept_rules(accept)
 
 
+def test_accept_file_keeps_rules_of_this_font(tmp_path: Path):
+    accept = tmp_path / "accept.toml"
+    rule = ('[[accept]]\nids = ["a"]\nhits = 1\nkind = "x"\n'
+            'cause = "y"\n')
+    accept.write_text(rule + 'font = "Roman"\n' + rule)
+
+    assert len(load_accept_rules(accept, "Roman")) == 2
+    assert len(load_accept_rules(accept, "Italic")) == 1
+
+
 # ---------------------------------------------------------------------------
 # What each check sees
 

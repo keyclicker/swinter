@@ -47,7 +47,7 @@ def add_parser(subparsers) -> None:
     p.add_argument(
         "--accept", type=Path, metavar="TOML",
         help="known differences: [[accept]] tables with ids, hits, kind, "
-        "cause and optional detail",
+        "cause, and optional detail and font (file stem)",
     )
     p.add_argument(
         "--tolerance", type=float, default=DEFAULT_COORD_TOLERANCE,
@@ -75,7 +75,8 @@ def run(args: argparse.Namespace) -> int:
             return 2
 
     try:
-        rules = load_accept_rules(args.accept) if args.accept else []
+        rules = (load_accept_rules(args.accept, args.font.stem)
+                 if args.accept else [])
     except ValueError as e:
         print(e, file=sys.stderr)
         return 2

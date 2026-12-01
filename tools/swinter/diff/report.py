@@ -90,6 +90,8 @@ class AcceptRule:
         cause: Why it differs, one line.
         detail: Optional values the difference's ``detail`` must have,
             e.g. ``{font = 0, reference = 1517}``.
+        font: Optional file stem of the font the rule is for, e.g.
+            ``InterVariable-Italic``; without it, the rule is for all.
         matched: Ids the rule accepted in this run.
     """
 
@@ -98,6 +100,7 @@ class AcceptRule:
     kind: str
     cause: str
     detail: dict[str, Any] = field(default_factory=dict)
+    font: str | None = None
     matched: list[str] = field(default_factory=list)
 
     def matches(self, diff: Difference) -> bool:
@@ -120,11 +123,17 @@ class AcceptRule:
         return out
 
 
-RULE_KEYS = {"ids", "hits", "kind", "cause", "detail"}
+RULE_KEYS = {"ids", "hits", "kind", "cause", "detail", "font"}
 
 
-def load_accept_rules(path: Path) -> list[AcceptRule]:
+def load_accept_rules(path: Path, font: str | None = None
+                      ) -> list[AcceptRule]:
     """Read accept rules from a TOML file with ``[[accept]]`` tables.
+
+    Args:
+        path: The TOML file.
+        font: File stem of the font under test. Rules for another font
+            are left out; rules without ``font`` are always kept.
 
     Raises:
         ValueError: A rule misses a key, has an unknown one, or lists no
@@ -138,12 +147,15 @@ def load_accept_rules(path: Path) -> list[AcceptRule]:
         if set(r) - RULE_KEYS or not {"ids", "hits", "kind",
                                       "cause"} <= set(r):
             raise ValueError(f"{where}: keys must be {sorted(RULE_KEYS)} "
-                             f"(detail optional), got {sorted(r)}")
+                             f"(detail, font optional), got {sorted(r)}")
         if not r["ids"] or not all(isinstance(x, str) for x in r["ids"]):
             raise ValueError(f"{where}: ids must be a non-empty list")
+        if r.get("font", font) != font:
+            continue
         rules.append(AcceptRule(
             ids=tuple(r["ids"]), hits=r["hits"], kind=r["kind"],
             cause=r["cause"], detail=r.get("detail", {}),
+            font=r.get("font"),
         ))
     return rules
 
