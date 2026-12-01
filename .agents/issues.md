@@ -11,10 +11,9 @@ Kinds: `task`, `bug`.
 The port is merged and accepted (2026-12-01). The order of work from
 here (D-28):
 
-1. SW-13: Fontra for hand edits.
-2. Stage 1: the page of all alternates (D-15), then SW-17, SW-18,
+1. Stage 1: the page of all alternates (D-15), then SW-17, SW-18,
    SW-19.
-3. Stage 2.
+2. Stage 2.
 
 Stage 0 leftovers, fitted in without moving that order: SW-6
 (hinted static TTFs, D-12), SW-60 (Thin zones), SW-61 and SW-62
@@ -358,11 +357,34 @@ the agent that finishes the PR sends it to the maintainer (D-21).
   shows only next to a digit or punctuation; browsers put a letter
   into another script run. The page says so on the sample.
 
-### SW-13 Fontra for hand edits (task)
+### SW-63 What Fontra writes, not measured yet (task)
 
-Set it up for the maintainer on the UFO sources. Not tried yet.
-Fontra's PyPI package is stale (0.5.2, 2024-09): install from git or
-use Fontra Pak.
+SW-13 measured glyph, kerning, Font Info, source and feature edits.
+Not yet, each to measure the same way (what the files say after a
+save) before the maintainer relies on it:
+
+- editing a background layer or a guideline;
+- adding, deleting or renaming a glyph (`contents.plist`,
+  `public.glyphOrder`, `public.postscriptNames`, groups, kerning,
+  features that name it);
+- how `public.markColor` is shown.
+
+Until then, `AGENTS.md` keeps these out of hand edits.
+
+### SW-64 Fontra writes `<unicode>` into background glifs (bug)
+
+Fontra 2026.10.2 gives a saved glyph's `public.background` glif the
+code points of the default layer (SW-13); the sources have none there.
+No font changes, but every hand edit then carries noise into its diff,
+and `scripts/clear_background_unicodes.py` is one more step to forget.
+Ways out, none tried:
+
+- upstream: report it, so Fontra writes non-default layers without
+  code points; the script goes once a fixed release is installed;
+- our tooling: one step that takes a hand-edit session to a branch
+  (check, normalize, carry over) instead of the manual path in
+  `AGENTS.md`, plus a test in `tests/test_sources.py` that fails on a
+  code point outside the default layer.
 
 ## Stage 1: make it Swinter
 

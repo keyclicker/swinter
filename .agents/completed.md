@@ -2,6 +2,48 @@
 
 Finished issues, newest first. Moved here from `issues.md`.
 
+## SW-13 Fontra for hand edits
+
+Done 2026-12-01, #17. Measured on Roman and Italic through Fontra's
+server protocol (`editFinal`) and a headless browser.
+
+- Setup: Fontra 2026.10.2, from its git tag (PyPI stops at 0.5.2,
+  Fontra Pak is desktop-only), `uv tool install` with its
+  `requirements.txt` as constraints, built with Node 26. A user
+  service on the build machine, serving a sandbox checkout only
+  (branch `agents/hand-edits`, never pushed, kept at `origin/master`):
+  the maintainer's debug view, and his manual edits for an agent to
+  stage. How they are used: `AGENTS.md`.
+- Opening changes no file. A glyph edit rewrites every layer of the
+  glyph, byte-identical but the edited lines and a `<unicode>` added
+  to its `public.background` glif (0 of 2,072 have one in the
+  sources): `scripts/clear_background_unicodes.py` undoes it (SW-64).
+  Kept: notes, guidelines, `public.markColor`, anchors, point names,
+  `contents.plist`, `layercontents.plist`, the designspace.
+- A kerning value edit changes 1 line; `groups.plist` and
+  `kerning.plist` are otherwise rewritten byte-identical.
+- Point edits in `R` and `asterisk.case`: `test_sources.py` 30 of 30,
+  build OK, `swinter diff` shows the 2 glyphs and their 21 composites
+  only.
+- Multi-source editing (the pencil column of the Glyph sources panel)
+  applies one edit to all 6 masters of a style.
+- An incompatible edit (a point deleted in one master) is saved
+  silently, flagged by an icon in the sources panel only;
+  `test_sources.py` and `fontc` fail on it.
+- Font Info edits copy the default master's `openTypeOS2WeightClass`
+  and `openTypeOS2Panose` into every master (Black 900 to 400). No
+  test saw it; `test_masters_declare_their_own_weight` does now.
+- Source edits (one source's x-height) rewrite 6 `fontinfo.plist`,
+  add `xyz.fontra.lineMetricsHorizontalLayout.zones` to every
+  `lib.plist` (caught by `test_lib_holds_shared_keys_only` now) and
+  drop the designspace's `copy` elements (caught by
+  `test_static_designspace_shares_axes_masters_and_lib`).
+- Features: Fontra inlines the `include` and writes the same code into
+  every UFO (it warns so).
+- A whole-UFO rewrite from outside (`ufoLib2` `save(overwrite=True)`)
+  while Fontra runs leaves it with stale glyphs: stop it first.
+- Not measured: SW-63.
+
 ## SW-52 `swinter diff` does not see outline changes under 2 units
 
 Done 2026-12-01, #16.

@@ -13,8 +13,8 @@ Not a fork to send back: nothing here is meant to be PR'd to
 Ported to the stack in `.agents/general-plan.md`, merged into `master`
 and accepted by the maintainer (2026-12-01); the design is still Inter
 `353b61b9f` (family name `Inter Variable`). Next, in this order
-(D-28): SW-13, Fontra; Stage 1, from the page of all alternates
-(D-15); Stage 2. The list is at the top of `.agents/issues.md`.
+(D-28): Stage 1, from the page of all alternates (D-15); Stage 2. The
+list is at the top of `.agents/issues.md`.
 
 - `sources/Inter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -33,7 +33,8 @@ and accepted by the maintainer (2026-12-01); the design is still Inter
   scaler values, sample texts
 - `notes/reference-fonts.md`: the open reference fonts and what each
   is for
-- `scripts/glyphs_to_ufo.py`: the one-off conversion, for the record
+- `scripts/glyphs_to_ufo.py`: the one-off conversion, for the record;
+  `clear_background_unicodes.py`: after Fontra (SW-64)
 
 ## Commands
 
@@ -82,6 +83,33 @@ it.
 - The loop: edit, `swinter render GLYPH -m all --before HEAD`, then
   `swinter build` and `swinter shape` or `swinter diff`. Static fonts
   are cut from the variable ones, so they follow.
+
+## Fontra
+
+The maintainer's debug view of the sources first, then a way for him
+to make manual edits that an agent stages. Agents do not edit with
+it. What it writes: SW-13.
+
+- It serves a sandbox checkout only (branch `agents/hand-edits`, never
+  pushed), never a worktree an agent works in. Keep the sandbox at
+  `origin/master`, so he sees the real sources.
+- A change there means nothing unless he says he made edits to stage;
+  anything else is accidental: discard it.
+- His edits: outlines, anchors, components, widths, kerning values.
+  Not Font Info, sources or axes, features: those it writes wrong,
+  partly unseen (SW-13). Not measured yet: SW-63. The pencil column of
+  the Glyph sources panel edits all 6 masters at once; an edit in one
+  master only may break compatibility, saved without a warning.
+- Only `glyphs*/*.glif` and `kerning.plist` may come out of the
+  sandbox.
+- On his word only: stop Fontra; `git status` in the sandbox: stage
+  the glyphs he names, ask about any other changed glyph, revert
+  anything else and tell him; run `scripts/clear_background_unicodes.py`
+  (SW-64); carry the change to a new branch from `origin/master` and
+  reset the sandbox; `pytest`, `ruff check`, `swinter render GLYPH -m
+  all --before origin/master`, `build`, `diff` against the base,
+  `proof`; open the PR with the full list of visual changes for his
+  approval; start Fontra again.
 
 ## Memory
 
