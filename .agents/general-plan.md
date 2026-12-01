@@ -24,6 +24,9 @@ time.
 7. Clean up badly snapped outlines.
 8. Fix the issues we find, and the ones people reported on
    `rsms/inter`.
+9. Finish the coverage of Latin, Cyrillic and Greek: every living
+   language written in them has its letters and shapes right. Other
+   scripts: maybe later, not now.
 
 ## Rules
 
@@ -100,11 +103,12 @@ Not used:
 | - | ----------------------------------------------------- | ----- |
 | 0 | Port to the new stack, matching Inter; build the tools |       |
 | 1 | Make it Swinter: prune, rename, redo the fork's fixes | 1, 2  |
-| 2 | Fix `зʼї`, test first                                  | 5     |
+| 2 | Shaping: `зʼї`, marks on Cyrillic and Greek; test first | 5, 9  |
 | 3 | Outline cleanup                                       | 7     |
 | 4 | Latin: `R`, `a`, `Q`, the `i` dot                     | 3, 4  |
 | 5 | Cyrillic: research report, then redraw in batches     | 6     |
-| 6 | Upstream issues, then the first release               | 8     |
+| 6 | Coverage: the missing letters of the three scripts    | 9     |
+| 7 | Upstream issues, then the first release               | 8     |
 
 Design stages (4, 5) work the same way: a reference study, two or
 three variants in one master on a proof page, the maintainer picks,

@@ -271,6 +271,12 @@ Recommended: 1, taken until decided.
 
 All by the maintainer, unless the entry says otherwise.
 
+### D-24 Scope: Latin, Cyrillic and Greek, finished
+
+2026-12-01. Finish the coverage of the three scripts Inter has, and
+make all of it consistently good. Other scripts may come later, not
+now. What is missing, in numbers: SW-33 (marks), SW-53 (letters).
+
 ### D-19 Binary files go through Git LFS
 
 2026-11-30. Never push a non-text file into the repo itself. Fonts,

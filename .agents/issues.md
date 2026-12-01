@@ -290,7 +290,7 @@ Still without a twin in the fork: composites of several parts (`ij`,
 `‼`, `Ldot`, roman numerals). Moot for every glyph whose `ss07` form
 becomes the default in SW-18.
 
-## Stage 2: `зʼї`
+## Stage 2: shaping
 
 ### SW-20 `зʼї` renders wrong (bug)
 
@@ -335,6 +335,32 @@ pair `public.kern1.quotedblright` + `public.kern2.iotadieresisgreek`
 is -128 in Regular (advance 406 instead of 534), and the ink overlaps
 by 51 / 114 / 132 units at `wght` 100 / 400 / 900. Same in Inter.
 Check the other quote groups before the dieresis letters, test first.
+
+### SW-33 Marks do not attach on Cyrillic and Greek (bug)
+
+Inter registers `mark` and `mkmk` (and `cpsp`) for `DFLT` and `latn`
+only; its `cyrl` and `grek` script records hold `kern` alone. HarfBuzz
+picks the `cyrl` record for Cyrillic text, so combining marks stay at
+their default place: `а` + U+0301 (the Ukrainian stress mark) gives
+the acute an offset of (0, 0), where Latin `a` + U+0301 composes or
+attaches. Same in Inter and the port. Check with `hb-shape`, fix the
+`languagesystem` lines of the feature code, test first. Related:
+`rsms/inter#871`.
+
+Measured 2026-12-01 with Hyperglot 0.8.2 on Inter's fonts (living
+languages, primary orthography, base characters): of 605 languages
+that have all their letters, 29 fail its mark attachment check, the
+same in Roman and Italic.
+
+- Greek, both: Modern Greek (13.4 million speakers), Pontic Greek.
+  By this check Inter supports no Greek language.
+- Cyrillic, about 10: Evenki, Dido, Bezhta, Nanai, Khinalugh, Archi,
+  Gilyak, Itelmen. Ukrainian, Russian, Bulgarian and the other large
+  ones pass: they need no unencoded letter + mark.
+- Latin, 20: Zapotec, Buamu, Kom, Ifè, Navajo, Southern Nuni, Lyele,
+  Kako, Marshallese and others. `latn` has `mark`, so these have
+  another cause, not looked at: probably base letters without the
+  anchor.
 
 ## Stage 3: outlines
 
@@ -536,7 +562,48 @@ review), `#696`, `#221`, `#233`, `#369`, `#136` (`ц`, `К`), `#562`
 (Bulgarian, Macedonian, Serbian forms), `#879` (Serbian `љ`), `#844`
 (`Гд` kerning), `#871` (accent marks on Cyrillic).
 
-## Stage 6: upstream issues and release
+## Stage 6: coverage
+
+### SW-53 Missing letters of Latin, Cyrillic and Greek (task)
+
+Goal 9, D-24. Measured 2026-12-01 with Hyperglot 0.8.2 on Inter's
+fonts (the reference build of `4f5f496`; `hyperglot --status living
+--no-shaping`: living languages, primary orthography, base
+characters). Roman and Italic give the same counts.
+
+| Script   | Languages with all letters | Of about |
+| -------- | -------------------------- | -------- |
+| Latin    | 527                        | 554      |
+| Cyrillic | 83                         | 92       |
+| Greek    | 2                          | 3        |
+
+"Of about" is a count over the database's records, not the tool's
+own figure. What is missing, largest languages first:
+
+- Cyrillic, 9 languages: Kurdish in Cyrillic `Ԛ Ԝ`; Abkhazian `Ҟ Ԥ`;
+  Yagnobi and Northern Yukaghir `Ԝ`; Khanty and Chukchi `Ԓ`; Orok
+  `Ԩ`; Tundra and Forest Enets `Ԑ`. Each with its lowercase.
+- Latin: Sukuma `Ɪ`; Teso `ᵋ ᵓ ᶤ ᶶ`; Lobi and Phuie `Ⱳ ⱳ`; Masana,
+  Ndrulo and Nawdm `Ɦ`; Medumba, Fe'Fe' and Tigon Mbembe `Ɑ`; Central
+  Mazahua `ⱥ`; Tikar, Ngomba, Tojolabal, Karo and Awetí `Ꞌ ꞌ`; Comox
+  `Ɬ`; letters with U+0331 below for Nuer, Tlingit and Squamish, with
+  U+0320 for Chickasaw.
+- Greek: Arvanitika Albanian, `ε` with U+0331 and with U+0330.
+- A plain check of the characters finds 21 Latin languages short,
+  the tool 27. The 6 others are not explained.
+
+Languages that have their letters but do not shape right: SW-33.
+
+To do, in this order:
+
+- A coverage check in the tools (a command or a test), with these
+  numbers as a baseline that only goes up.
+- A second source before a script is called finished: Hyperglot is
+  one database (CLDR exemplar characters, `gflanguages`).
+- Draw the letters after Stages 4 and 5, so they are born in the
+  final design, in all 12 masters, each on a proof page.
+
+## Stage 7: upstream issues and release
 
 ### SW-27 Mark attachment that newer glyphsLib propagates (task)
 
@@ -572,17 +639,6 @@ U+1DCE (ogonek above) got `_ogonek`. It also zeroed `dotbelow`'s width.
 Related, a design call: kerning across U+0323. Inter kerns `dotbelow`
 like a base (ufo2ft's mark filtering set); 6.17 + `fontc` let the
 bases kern across it. Inter's behaviour is kept.
-
-### SW-33 Marks do not attach on Cyrillic and Greek (bug)
-
-Inter registers `mark` and `mkmk` (and `cpsp`) for `DFLT` and `latn`
-only; its `cyrl` and `grek` script records hold `kern` alone. HarfBuzz
-picks the `cyrl` record for Cyrillic text, so combining marks stay at
-their default place: `а` + U+0301 (the Ukrainian stress mark) gives
-the acute an offset of (0, 0), where Latin `a` + U+0301 composes or
-attaches. Same in Inter and the port. Check with `hb-shape`, fix the
-`languagesystem` lines of the feature code, test first. Related:
-`rsms/inter#871`.
 
 ### SW-46 GDEF classes of marks (bug)
 
