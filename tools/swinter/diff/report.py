@@ -82,12 +82,23 @@ class AcceptRule:
         match: Glob over difference ids (``fnmatch`` syntax).
         kind: Class of the difference, e.g. ``compiler``.
         cause: Why it differs, one line.
+        detail: Optional values the difference's ``detail`` must have,
+            e.g. ``{kind = "trailing"}``.
+        hits: How many differences the rule accepted.
     """
 
     match: str
     kind: str
     cause: str
+    detail: dict[str, Any] = field(default_factory=dict)
     hits: int = 0
+
+    def matches(self, diff: Difference) -> bool:
+        """True if ``diff`` is one this rule accepts."""
+
+        return fnmatch.fnmatchcase(diff.id, self.match) and all(
+            diff.detail.get(k) == v for k, v in self.detail.items()
+        )
 
 
 def load_accept_rules(path: Path) -> list[AcceptRule]:
@@ -95,7 +106,8 @@ def load_accept_rules(path: Path) -> list[AcceptRule]:
 
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     return [
-        AcceptRule(match=r["match"], kind=r["kind"], cause=r["cause"])
+        AcceptRule(match=r["match"], kind=r["kind"], cause=r["cause"],
+                   detail=r.get("detail", {}))
         for r in data.get("accept", [])
     ]
 
@@ -115,6 +127,7 @@ class Report:
     coverage: dict[str, CheckStats] = field(default_factory=dict)
     differences: list[Difference] = field(default_factory=list)
     timings: dict[str, float] = field(default_factory=dict)
+    rules: list[AcceptRule] = field(default_factory=list)
 
     def add(self, diff: Difference) -> None:
         """Record one difference."""
@@ -131,9 +144,10 @@ class Report:
     def apply_accept_rules(self, rules: list[AcceptRule]) -> None:
         """Mark differences matched by a rule as accepted."""
 
+        self.rules = rules
         for diff in self.differences:
             for rule in rules:
-                if fnmatch.fnmatchcase(diff.id, rule.match):
+                if rule.matches(diff):
                     diff.accepted = {"kind": rule.kind, "cause": rule.cause}
                     rule.hits += 1
                     break
@@ -175,6 +189,11 @@ class Report:
                 "open": len(self.open_differences),
                 "by_check": by_check,
             },
+            "accepted": [
+                {"match": r.match, "detail": r.detail, "kind": r.kind,
+                 "cause": r.cause, "hits": r.hits}
+                for r in self.rules
+            ],
             "timings_s": {k: round(v, 3) for k, v in self.timings.items()},
             "differences": [d.to_json() for d in self.differences],
         }
@@ -215,6 +234,12 @@ class Report:
                 lines.append(f"    {mark} {d.message}")
             if len(open_ or group) > examples:
                 lines.append(f"      ... {len(open_ or group) - examples} more")
+
+        if self.rules:
+            lines += ["", "accepted, by rule:"]
+            for r in self.rules:
+                lines.append(f"  {r.hits:>5}  {r.kind:<13} {r.match}  "
+                             f"{r.cause}")
 
         total = len(self.differences)
         lines += [

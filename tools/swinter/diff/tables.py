@@ -77,22 +77,24 @@ def check_names(font: Font, ref: Font, report: Report) -> None:
 
     n = _compare_maps(report, "name", low(font), low(ref), "name")
 
-    def high(f: Font) -> Counter:
-        return Counter(
+    # As sets: one compiler shares a record between users, another
+    # writes it twice.
+    def high(f: Font) -> set[tuple[str, str]]:
+        return {
             (f"{r.platformID}/{r.platEncID}/{r.langID:#x}", r.toUnicode())
             for r in f.tt["name"].names if r.nameID >= 256
-        )
+        }
 
     hf, hr = high(font), high(ref)
-    for (plat, text), _ in sorted((hf - hr).items()):
+    for plat, text in sorted(hf - hr):
         _add(report, "name", f"{plat}/>=256/{text}",
              f"name {plat} {text!r} only in font", platform=plat,
              text=text, side="font")
-    for (plat, text), _ in sorted((hr - hf).items()):
+    for plat, text in sorted(hr - hf):
         _add(report, "name", f"{plat}/>=256/{text}",
              f"name {plat} {text!r} only in reference", platform=plat,
              text=text, side="reference")
-    report.cover("name", n + sum((hf | hr).values()), "records")
+    report.cover("name", n + len(hf | hr), "records")
 
 
 # ---------------------------------------------------------------------------

@@ -73,6 +73,18 @@ def test_accept_rules_mark_differences():
     assert rule.hits == 1
 
 
+def test_accept_rules_can_require_detail_values():
+    from swinter.diff.report import Difference, Report
+
+    report = Report(font={}, reference={}, tolerances={})
+    report.add(Difference("marks", "marks:a", "x", {"kind": "trailing"}))
+    report.add(Difference("marks", "marks:b", "y", {"kind": "positions"}))
+    rule = AcceptRule("marks:*", "compiler", "test", {"kind": "trailing"})
+    report.apply_accept_rules([rule])
+
+    assert [d.id for d in report.open_differences] == ["marks:b"]
+
+
 def test_contour_order_and_start_do_not_matter():
     square = [("M", ((0, 0),)), ("L", ((0, 10),)), ("L", ((10, 10),)),
               ("L", ((10, 0),)), ("Z", ())]
