@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="plus.circled" format="2">
+  <advance width="2846"/>
+  <unicode hex="2295"/>
+  <outline>
+    <contour>
+      <point x="1342" y="73" type="line"/>
+      <point x="1504" y="73" type="line"/>
+      <point x="1504" y="1417" type="line"/>
+      <point x="1342" y="1417" type="line"/>
+    </contour>
+    <contour>
+      <point x="751" y="669" type="line"/>
+      <point x="2095" y="669" type="line"/>
+      <point x="2095" y="821" type="line"/>
+      <point x="751" y="821" type="line"/>
+    </contour>
+    <component base="largeCircle"/>
+  </outline>
+</glyph>

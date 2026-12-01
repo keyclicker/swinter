@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Kabashkircyrillic" format="2">
+  <advance width="1616"/>
+  <unicode hex="04A0"/>
+  <note>
+!post:RemoveOverlap
+</note>
+  <anchor x="1428" y="0" name="cyrtic"/>
+  <anchor x="1145" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="759" y="1490" type="line"/>
+      <point x="283" y="1490" type="line"/>
+      <point x="275" y="1444" type="line"/>
+      <point x="751" y="1444" type="line"/>
+    </contour>
+    <component base="Kacyr" xOffset="345"/>
+  </outline>
+</glyph>

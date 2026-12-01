@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tildemacroncomb.lc" format="2">
+  <advance width="896"/>
+  <unicode hex="EED2"/>
+  <guideline y="1328"/>
+  <guideline y="1584"/>
+  <anchor x="448" y="1056" name="_top"/>
+  <outline>
+    <component base="tildecomb" yOffset="-50"/>
+    <component base="macroncomb" xOffset="64" yOffset="206"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+    </dict>
+  </lib>
+</glyph>

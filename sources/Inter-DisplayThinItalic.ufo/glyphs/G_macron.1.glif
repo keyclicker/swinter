@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Gmacron.1" format="2">
+  <advance width="1383"/>
+  <unicode hex="E00B"/>
+  <anchor x="604" y="0" name="bottom"/>
+  <anchor x="967" y="354" name="cross"/>
+  <anchor x="917" y="1835" name="top"/>
+  <anchor x="1353" y="1024" name="topr"/>
+  <outline>
+    <component base="G.1"/>
+    <component base="macroncomb" xOffset="388" yOffset="434"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

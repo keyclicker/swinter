@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Phook" format="2">
+  <advance width="1401"/>
+  <unicode hex="01A4"/>
+  <note>
+!post:RemoveOverlap
+</note>
+  <anchor x="504" y="1490" name="tonos"/>
+  <anchor x="952" y="1490" name="top"/>
+  <anchor x="546" y="1490" name="topl"/>
+  <outline>
+    <component base="P" xOffset="160"/>
+    <component base="_part.top_left_hook" xOffset="21"/>
+  </outline>
+</glyph>

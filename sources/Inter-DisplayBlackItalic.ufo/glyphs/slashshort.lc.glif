@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="slashshort.lc" format="2">
+  <advance width="652"/>
+  <unicode hex="EEE0"/>
+  <guideline x="0" y="688" angle="30"/>
+  <anchor x="366" y="768" name="_cross"/>
+  <outline>
+    <contour>
+      <point x="-20.78" y="400" type="line"/>
+      <point x="693.466" y="776" type="line"/>
+      <point x="741.144" y="1064" type="line"/>
+      <point x="26.898" y="688" type="line"/>
+    </contour>
+  </outline>
+</glyph>

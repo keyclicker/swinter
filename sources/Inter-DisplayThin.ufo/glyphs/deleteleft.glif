@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="deleteleft" format="2">
+  <advance width="2362"/>
+  <unicode hex="232B"/>
+  <note>
+stroke:
+L: 32
+R outer: 108,110,100%
+R x: 104,104,50%
+B outer: 208,200,100%
+B x: 200,200,50%
+</note>
+  <outline>
+    <contour>
+      <point x="850" y="0" type="line"/>
+      <point x="2240" y="0" type="line"/>
+      <point x="2240" y="1490" type="line"/>
+      <point x="850" y="1490" type="line"/>
+      <point x="110" y="744" type="line"/>
+    </contour>
+    <contour>
+      <point x="870" y="46" type="line"/>
+      <point x="174" y="744" type="line"/>
+      <point x="870" y="1442" type="line"/>
+      <point x="2194" y="1442" type="line"/>
+      <point x="2194" y="46" type="line"/>
+    </contour>
+    <contour>
+      <point x="1804" y="378" type="line"/>
+      <point x="1038" y="1144" type="line"/>
+      <point x="1004" y="1110" type="line"/>
+      <point x="1770" y="346" type="line"/>
+    </contour>
+    <contour>
+      <point x="1038" y="346" type="line"/>
+      <point x="1804" y="1110" type="line"/>
+      <point x="1770" y="1144" type="line"/>
+      <point x="1004" y="378" type="line"/>
+    </contour>
+  </outline>
+</glyph>

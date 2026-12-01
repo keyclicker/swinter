@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="i.sc" format="2">
+  <advance width="398"/>
+  <unicode hex="026A"/>
+  <anchor x="112" y="0" name="bottom"/>
+  <anchor x="201" y="545" name="cross"/>
+  <anchor x="257" y="0" name="ogonek"/>
+  <anchor x="265" y="0" name="right"/>
+  <anchor x="174" y="1056" name="tonos"/>
+  <anchor x="287" y="1056" name="top"/>
+  <outline>
+    <contour>
+      <point x="-34" y="0" type="line"/>
+      <point x="257" y="0" type="line"/>
+      <point x="265" y="44" type="line"/>
+      <point x="142" y="44" type="line"/>
+      <point x="302" y="1012" type="line"/>
+      <point x="425" y="1012" type="line"/>
+      <point x="432" y="1056" type="line"/>
+      <point x="141" y="1056" type="line"/>
+      <point x="133" y="1012" type="line"/>
+      <point x="255" y="1012" type="line"/>
+      <point x="95" y="44" type="line"/>
+      <point x="-26" y="44" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Letter</string>
+      <key>com.schriftgestaltung.Glyphs.subCategory</key>
+      <string>Small</string>
+    </dict>
+  </lib>
+</glyph>

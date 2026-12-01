@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="rightDoubleArrow" format="2">
+  <outline>
+    <contour>
+      <point x="1007" y="0" type="line"/>
+      <point x="1767" y="652" type="line"/>
+      <point x="1223" y="1304" type="line"/>
+      <point x="1103" y="1202" type="line"/>
+      <point x="1495" y="732" type="line"/>
+      <point x="1433" y="572" type="line"/>
+      <point x="903" y="120" type="line"/>
+    </contour>
+  </outline>
+</glyph>

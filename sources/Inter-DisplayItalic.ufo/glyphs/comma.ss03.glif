@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="comma.ss03" format="2">
+  <advance width="450"/>
+  <unicode hex="EE88"/>
+  <outline>
+    <component base="quoteright.ss03" xOffset="-221" yOffset="-1278"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="notequal" format="2">
+  <advance width="1176"/>
+  <unicode hex="2260"/>
+  <guideline x="140" y="800" angle="350.6"/>
+  <outline>
+    <contour>
+      <point x="883.674" y="1118" type="line"/>
+      <point x="264.205" y="46" type="line"/>
+      <point x="312.205" y="46" type="line"/>
+      <point x="931.674" y="1118" type="line"/>
+    </contour>
+    <component base="equal"/>
+  </outline>
+</glyph>

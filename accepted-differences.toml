@@ -1,0 +1,156 @@
+# Known differences between `swinter build` and Inter from its old
+# build (`make var` at 4f5f496). Read by
+# `swinter diff FONT REFERENCE --accept accepted-differences.toml`.
+#
+# Kinds:
+#   compiler      fontc 2.0.1 vs fontmake 3.9 + ufo2ft 3.2.3
+#   old-pipeline  post-processing scripts of the old build
+#   build-time    differs by when or from which commit it was built
+#   source        in Inter's sources, so in both fonts
+#
+# Each rule lists exact difference ids (no patterns) and `hits`, how
+# many it must accept; any other count fails the diff. `detail`
+# (optional) pins values of the difference, `font` (optional) limits
+# the rule to one font, by file stem.
+
+# -- name, STAT -------------------------------------------------------------
+
+[[accept]]
+font = "InterVariable"
+ids = [
+    "name:1/0/0x0/25",
+    "name:1/0/0x0/4",
+    "name:1/0/0x0/6",
+    "name:1/0/0x0/>=256/Black",
+    "name:1/0/0x0/>=256/Bold",
+    "name:1/0/0x0/>=256/Display",
+    "name:1/0/0x0/>=256/ExtraBold",
+    "name:1/0/0x0/>=256/ExtraLight",
+    "name:1/0/0x0/>=256/InterVariable",
+    "name:1/0/0x0/>=256/InterVariable-Black",
+    "name:1/0/0x0/>=256/InterVariable-Bold",
+    "name:1/0/0x0/>=256/InterVariable-ExtraBold",
+    "name:1/0/0x0/>=256/InterVariable-ExtraLight",
+    "name:1/0/0x0/>=256/InterVariable-Light",
+    "name:1/0/0x0/>=256/InterVariable-Medium",
+    "name:1/0/0x0/>=256/InterVariable-SemiBold",
+    "name:1/0/0x0/>=256/InterVariable-Thin",
+    "name:1/0/0x0/>=256/Italic",
+    "name:1/0/0x0/>=256/Light",
+    "name:1/0/0x0/>=256/Medium",
+    "name:1/0/0x0/>=256/Optical Size",
+    "name:1/0/0x0/>=256/Optical size",
+    "name:1/0/0x0/>=256/Regular",
+    "name:1/0/0x0/>=256/Roman",
+    "name:1/0/0x0/>=256/SemiBold",
+    "name:1/0/0x0/>=256/Text",
+    "name:1/0/0x0/>=256/Thin",
+    "name:1/0/0x0/>=256/Weight",
+]
+hits = 28
+kind = "old-pipeline"
+cause = "bake-vf.py added Mac Roman name records; fontc writes Windows ones only"
+
+[[accept]]
+font = "InterVariable-Italic"
+ids = [
+    "name:1/0/0x0/25",
+    "name:1/0/0x0/4",
+    "name:1/0/0x0/6",
+    "name:1/0/0x0/>=256/Black",
+    "name:1/0/0x0/>=256/Black Italic",
+    "name:1/0/0x0/>=256/Bold",
+    "name:1/0/0x0/>=256/Bold Italic",
+    "name:1/0/0x0/>=256/Display",
+    "name:1/0/0x0/>=256/ExtraBold",
+    "name:1/0/0x0/>=256/ExtraBold Italic",
+    "name:1/0/0x0/>=256/ExtraLight",
+    "name:1/0/0x0/>=256/ExtraLight Italic",
+    "name:1/0/0x0/>=256/InterVariableItalic",
+    "name:1/0/0x0/>=256/InterVariableItalic-Black",
+    "name:1/0/0x0/>=256/InterVariableItalic-Bold",
+    "name:1/0/0x0/>=256/InterVariableItalic-ExtraBold",
+    "name:1/0/0x0/>=256/InterVariableItalic-ExtraLight",
+    "name:1/0/0x0/>=256/InterVariableItalic-Light",
+    "name:1/0/0x0/>=256/InterVariableItalic-Medium",
+    "name:1/0/0x0/>=256/InterVariableItalic-SemiBold",
+    "name:1/0/0x0/>=256/InterVariableItalic-Thin",
+    "name:1/0/0x0/>=256/Italic",
+    "name:1/0/0x0/>=256/Light",
+    "name:1/0/0x0/>=256/Light Italic",
+    "name:1/0/0x0/>=256/Medium",
+    "name:1/0/0x0/>=256/Medium Italic",
+    "name:1/0/0x0/>=256/Optical Size",
+    "name:1/0/0x0/>=256/Optical size",
+    "name:1/0/0x0/>=256/Regular",
+    "name:1/0/0x0/>=256/SemiBold",
+    "name:1/0/0x0/>=256/SemiBold Italic",
+    "name:1/0/0x0/>=256/Text",
+    "name:1/0/0x0/>=256/Thin",
+    "name:1/0/0x0/>=256/Thin Italic",
+    "name:1/0/0x0/>=256/Weight",
+]
+hits = 35
+kind = "old-pipeline"
+cause = "bake-vf.py added Mac Roman name records; fontc writes Windows ones only"
+
+[[accept]]
+ids = ["name:3/1/0x409/3", "name:3/1/0x409/5"]
+hits = 2
+kind = "build-time"
+cause = "name ids 3 and 5 carry the git commit; the reference is from 4f5f496"
+
+[[accept]]
+ids = ["STAT:axis opsz", "name:3/1/0x409/>=256/Optical Size"]
+hits = 2
+kind = "old-pipeline"
+cause = "bake-vf.py named the STAT axis 'Optical Size'; fvar and the sources say 'Optical size', one name serves both"
+
+[[accept]]
+font = "InterVariable"
+ids = ["name:3/1/0x409/>=256/Regular"]
+hits = 1
+kind = "compiler"
+cause = "fontc names the Regular fvar instance with name id 2; the old build wrote a copy at 256+"
+
+# -- Layout -------------------------------------------------------------------
+
+[[accept]]
+font = "InterVariable"
+ids = ["features:GSUB params null name ids"]
+hits = 1
+detail = { count = 48 }
+kind = "compiler"
+cause = "cvXX FeatureParams without a tooltip, sample or parameter label: fontc writes name id 0xFFFF, feaLib wrote 0; both mean none"
+
+[[accept]]
+font = "InterVariable-Italic"
+ids = ["features:GSUB params null name ids"]
+hits = 1
+detail = { count = 42 }
+kind = "compiler"
+cause = "cvXX FeatureParams without a tooltip, sample or parameter label: fontc writes name id 0xFFFF, feaLib wrote 0; both mean none"
+
+[[accept]]
+ids = ["coverage:font:GSUB:2", "coverage:reference:GSUB:2"]
+hits = 2
+kind = "source"
+cause = "lookup sub_tt2 ('used by ss05') in Inter's feature code: no feature or rule uses it, so no text can reach it"
+
+# -- glyf -----------------------------------------------------------------------
+
+[[accept]]
+font = "InterVariable"
+ids = ["glyf:use_my_metrics"]
+hits = 1
+detail = { font = 0, reference = 1517 }
+kind = "compiler"
+cause = "ufo2ft set USE_MY_METRICS on composites, fontc sets none; hmtx is the same, only FreeType's glyph loader advances differ (Inter: Thin Italic Lcaron 1152 vs hmtx 1142). See SW-6"
+
+[[accept]]
+font = "InterVariable-Italic"
+ids = ["glyf:use_my_metrics"]
+hits = 1
+detail = { font = 0, reference = 1279 }
+kind = "compiler"
+cause = "ufo2ft set USE_MY_METRICS on composites, fontc sets none; hmtx is the same, only FreeType's glyph loader advances differ (Inter: Thin Italic Lcaron 1152 vs hmtx 1142). See SW-6"

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="romannine" format="2">
+  <advance width="1947"/>
+  <unicode hex="2168"/>
+  <anchor x="182" y="0" name="bottom_1"/>
+  <anchor x="1155" y="0" name="bottom_2"/>
+  <anchor x="309" y="769" name="cross_1"/>
+  <anchor x="1282" y="764" name="cross_2"/>
+  <anchor x="1725" y="0" name="cyrtic"/>
+  <anchor x="277" y="0" name="ogonek"/>
+  <anchor x="293" y="0" name="right"/>
+  <anchor x="334" y="1490" name="tonos"/>
+  <anchor x="429" y="1490" name="top_1"/>
+  <anchor x="1402" y="1490" name="top_2"/>
+  <outline>
+    <component base="I"/>
+    <component base="X" xOffset="550"/>
+  </outline>
+</glyph>

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="t.1" format="2">
+  <advance width="442"/>
+  <unicode hex="EE06"/>
+  <anchor x="322" y="1490" name="raccent"/>
+  <anchor x="278" y="0" name="bottom"/>
+  <anchor x="271" y="0" name="cedilla"/>
+  <anchor x="412" y="0" name="lfthook"/>
+  <anchor x="157" y="1344" name="top"/>
+  <outline>
+    <contour>
+      <point x="412" y="1056" type="line"/>
+      <point x="156" y="1056" type="line"/>
+      <point x="156" y="1010" type="line"/>
+      <point x="412" y="1010" type="line"/>
+    </contour>
+    <component base="_part.t_base" xOffset="-70"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

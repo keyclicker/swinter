@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="grave_compact" format="2">
+  <advance width="698"/>
+  <unicode hex="EE9D"/>
+  <note>
+mirrored version of acute
+</note>
+  <guideline x="480" y="1107" angle="90"/>
+  <guideline y="1181"/>
+  <guideline y="1507"/>
+  <anchor x="480" y="1056" name="_top"/>
+  <anchor x="480" y="1507" name="top"/>
+  <outline>
+    <contour>
+      <point x="370" y="1181" type="line"/>
+      <point x="634" y="1181" type="line"/>
+      <point x="432" y="1507" type="line"/>
+      <point x="64" y="1507" type="line"/>
+    </contour>
+  </outline>
+</glyph>

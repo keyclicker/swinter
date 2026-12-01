@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="anoteleia.ss07" format="2">
+  <advance width="400"/>
+  <unicode hex="E2A9"/>
+  <note>
+the Greek semicolon aka "upper stop"
+</note>
+  <outline>
+    <component base="period.ss07" yOffset="976"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="circumflextildecomb.cn" format="2">
+  <advance width="864"/>
+  <guideline y="1704"/>
+  <anchor x="432" y="1056" name="_top"/>
+  <outline>
+    <component base="circumflexcomb"/>
+    <component base="tildecomb" yScale="0.9" xOffset="-80" yOffset="494"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+    </dict>
+  </lib>
+</glyph>

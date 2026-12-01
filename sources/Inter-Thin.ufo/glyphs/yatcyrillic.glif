@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="yatcyrillic" format="2">
+  <advance width="1102"/>
+  <unicode hex="0463"/>
+  <outline>
+    <contour>
+      <point x="10" y="1072" type="line"/>
+      <point x="712" y="1072" type="line"/>
+      <point x="712" y="1118" type="line"/>
+      <point x="10" y="1118" type="line"/>
+    </contour>
+    <contour>
+      <point x="234" y="1118" type="line"/>
+      <point x="280" y="1118" type="line"/>
+      <point x="280" y="1490" type="line"/>
+      <point x="234" y="1490" type="line"/>
+    </contour>
+    <component base="softsigncyrillic" xOffset="36"/>
+  </outline>
+</glyph>

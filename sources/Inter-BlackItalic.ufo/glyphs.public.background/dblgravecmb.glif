@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dblgravecmb" format="2">
+  <outline>
+    <contour>
+      <point x="983" y="1256" type="line"/>
+      <point x="1247" y="1256" type="line"/>
+      <point x="1163" y="1582" type="line"/>
+      <point x="819" y="1582" type="line"/>
+    </contour>
+    <contour>
+      <point x="595" y="1256" type="line"/>
+      <point x="859" y="1256" type="line"/>
+      <point x="775" y="1582" type="line"/>
+      <point x="431" y="1582" type="line"/>
+    </contour>
+  </outline>
+</glyph>

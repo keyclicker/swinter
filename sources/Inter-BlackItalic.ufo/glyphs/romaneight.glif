@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="romaneight" format="2">
+  <advance width="3416"/>
+  <unicode hex="2167"/>
+  <anchor x="721" y="0" name="bottom_1"/>
+  <anchor x="1831" y="0" name="bottom_2"/>
+  <anchor x="2427" y="0" name="bottom_3"/>
+  <anchor x="3023" y="0" name="bottom_4"/>
+  <anchor x="1961" y="788" name="cross_1"/>
+  <anchor x="2557" y="788" name="cross_2"/>
+  <anchor x="3153" y="788" name="cross_3"/>
+  <anchor x="2035" y="0" name="ogonek_1"/>
+  <anchor x="2631" y="0" name="ogonek_2"/>
+  <anchor x="3227" y="0" name="ogonek_3"/>
+  <anchor x="2061" y="0" name="right_1"/>
+  <anchor x="2657" y="0" name="right_2"/>
+  <anchor x="3253" y="0" name="right_3"/>
+  <anchor x="1878" y="1490" name="tonos_1"/>
+  <anchor x="2474" y="1490" name="tonos_2"/>
+  <anchor x="3070" y="1490" name="tonos_3"/>
+  <anchor x="968" y="1490" name="top_1"/>
+  <anchor x="2082" y="1490" name="top_2"/>
+  <anchor x="2678" y="1490" name="top_3"/>
+  <anchor x="3274" y="1490" name="top_4"/>
+  <outline>
+    <component base="V"/>
+    <component base="I" xOffset="1628"/>
+    <component base="I" xOffset="2224"/>
+    <component base="I" xOffset="2820"/>
+  </outline>
+</glyph>

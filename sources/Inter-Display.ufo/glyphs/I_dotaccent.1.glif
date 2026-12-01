@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Idotaccent.1" format="2">
+  <advance width="694"/>
+  <unicode hex="E018"/>
+  <anchor x="347" y="0" name="bottom"/>
+  <anchor x="347" y="768" name="cross"/>
+  <anchor x="614" y="0" name="ogonek"/>
+  <anchor x="630" y="0" name="right"/>
+  <anchor x="96" y="1490" name="tonos"/>
+  <anchor x="347" y="1928" name="top"/>
+  <outline>
+    <component base="I.1"/>
+    <component base="dotaccentcomb" xOffset="135" yOffset="434"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

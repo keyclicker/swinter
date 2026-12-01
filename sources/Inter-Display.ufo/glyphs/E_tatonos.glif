@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Etatonos" format="2">
+  <advance width="1668"/>
+  <unicode hex="0389"/>
+  <anchor x="943" y="0" name="bottom"/>
+  <anchor x="455" y="0" name="cedilla"/>
+  <anchor x="1520" y="0" name="cyrtic"/>
+  <anchor x="1340" y="0" name="lfthook"/>
+  <anchor x="1522" y="0" name="right"/>
+  <anchor x="366" y="1490" name="tonos"/>
+  <anchor x="943" y="1490" name="top"/>
+  <outline>
+    <component base="H" xOffset="218"/>
+    <component base="tonos" xOffset="-80"/>
+  </outline>
+</glyph>

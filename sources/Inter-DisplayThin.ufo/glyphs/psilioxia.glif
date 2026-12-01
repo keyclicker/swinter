@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="psilioxia" format="2">
+  <advance width="552"/>
+  <unicode hex="1FCE"/>
+  <anchor x="292" y="1056" name="_top"/>
+  <outline>
+    <component base="psili"/>
+    <component base="oxia" xOffset="370"/>
+  </outline>
+</glyph>

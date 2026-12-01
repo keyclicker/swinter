@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Delta" format="2">
+  <advance width="1536"/>
+  <unicode hex="0394"/>
+  <unicode hex="2206"/>
+  <guideline x="-5039" y="1240" angle="80.6"/>
+  <guideline x="-222" y="764" angle="350.6"/>
+  <outline>
+    <contour>
+      <point x="-87.41" y="0" type="line"/>
+      <point x="1448.59" y="0" type="line"/>
+      <point x="1203.258" y="1490" type="line"/>
+      <point x="651.258" y="1490" type="line"/>
+    </contour>
+    <contour>
+      <point x="502.559" y="326" type="line"/>
+      <point x="853.383" y="1080" type="line"/>
+      <point x="865.383" y="1080" type="line"/>
+      <point x="968.559" y="326" type="line"/>
+    </contour>
+  </outline>
+</glyph>

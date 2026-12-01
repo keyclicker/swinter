@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.obar" format="2">
+  <advance width="1281"/>
+  <anchor x="641" y="559" name="_center"/>
+  <outline>
+    <contour>
+      <point x="996" y="638" type="line"/>
+      <point x="312" y="638" type="line"/>
+      <point x="285" y="480" type="line"/>
+      <point x="969" y="480" type="line"/>
+    </contour>
+  </outline>
+</glyph>

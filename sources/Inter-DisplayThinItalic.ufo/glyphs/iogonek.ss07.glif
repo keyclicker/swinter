@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="iogonek.ss07" format="2">
+  <advance width="315"/>
+  <unicode hex="E243"/>
+  <anchor x="56" y="-472" name="bottom"/>
+  <anchor x="166" y="582" name="cross"/>
+  <anchor x="93" y="0" name="ogonek"/>
+  <anchor x="296" y="1362" name="top"/>
+  <outline>
+    <component base="uni012F.ccmp"/>
+    <component base="dotaccentcomb.ss07" xOffset="34"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

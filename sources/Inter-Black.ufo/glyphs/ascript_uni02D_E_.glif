@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ascript_uni02DE" format="2">
+  <advance width="1722"/>
+  <unicode hex="E10A"/>
+  <anchor x="656" y="0" name="bottom"/>
+  <anchor x="1220" y="0" name="bottomr"/>
+  <anchor x="1220" y="0" name="ogonek"/>
+  <anchor x="1050" y="564" name="rhotichook"/>
+  <anchor x="670" y="1118" name="top"/>
+  <anchor x="1220" y="1118" name="topr"/>
+  <outline>
+    <component base="ascript"/>
+    <component base="rhotichookmod" xOffset="1100" yOffset="-88"/>
+  </outline>
+</glyph>

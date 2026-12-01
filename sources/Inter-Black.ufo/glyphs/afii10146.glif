@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="afii10146" format="2">
+  <advance width="1494"/>
+  <unicode hex="0462"/>
+  <note>
+effectiv LSB should be the LSB of /t
+</note>
+  <anchor x="480" y="1237" name="cross"/>
+  <outline>
+    <component base="Softsign-cy" xOffset="114"/>
+    <component base="crossbar.uc" xOffset="-30" yOffset="492"/>
+  </outline>
+</glyph>

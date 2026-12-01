@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_tildecross.cn" format="2">
+  <advance width="968"/>
+  <anchor x="520" y="768" name="_cross"/>
+  <outline>
+    <component base="tildecomb" xScale="1.25" xOffset="-276" yOffset="-628"/>
+  </outline>
+</glyph>

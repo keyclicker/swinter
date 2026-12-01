@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="vturn" format="2">
+  <advance width="1294"/>
+  <unicode hex="028C"/>
+  <anchor x="566" y="0" name="bottom"/>
+  <anchor x="754" y="1118" name="top"/>
+  <outline>
+    <component base="v" xScale="-1.0" yScale="-1.0" xOffset="1294" yOffset="1118"/>
+  </outline>
+</glyph>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="bracketright" format="2">
+  <advance width="518"/>
+  <unicode hex="005D"/>
+  <guideline x="-174" y="2144" angle="0"/>
+  <guideline x="-174" y="-416" angle="0"/>
+  <anchor x="303" y="636" name="cross"/>
+  <outline>
+    <contour>
+      <point x="94" y="-295" type="line"/>
+      <point x="326" y="-295" type="line"/>
+      <point x="326" y="1567" type="line"/>
+      <point x="94" y="1567" type="line"/>
+      <point x="94" y="1521" type="line"/>
+      <point x="280" y="1521" type="line"/>
+      <point x="280" y="-249" type="line"/>
+      <point x="94" y="-249" type="line"/>
+    </contour>
+  </outline>
+</glyph>

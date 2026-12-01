@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="acute" format="2">
+  <outline>
+    <contour>
+      <point x="106" y="1192" type="line"/>
+      <point x="151" y="1192" type="line"/>
+      <point x="283" y="1490" type="line"/>
+      <point x="225" y="1490" type="line"/>
+    </contour>
+  </outline>
+</glyph>

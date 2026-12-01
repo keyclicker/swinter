@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ghook" format="2">
+  <advance width="1545"/>
+  <unicode hex="0193"/>
+  <guideline x="1872" y="996" angle="90"/>
+  <anchor x="782" y="0" name="bottom"/>
+  <anchor x="1201" y="434" name="cross"/>
+  <anchor x="786" y="1490" name="top"/>
+  <anchor x="1452" y="998" name="topr"/>
+  <outline>
+    <component base="G"/>
+    <component base="_part.top_r_hook_G" xOffset="926"/>
+  </outline>
+</glyph>

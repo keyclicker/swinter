@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="m" format="2">
+  <advance width="1932"/>
+  <unicode hex="006D"/>
+  <guideline x="1380" y="32" angle="90"/>
+  <anchor x="966" y="0" name="bottom"/>
+  <anchor x="1428" y="0" name="lfthook"/>
+  <anchor x="966" y="1118" name="top"/>
+  <outline>
+    <contour>
+      <point x="102" y="0" type="line"/>
+      <point x="504" y="0" type="line"/>
+      <point x="504" y="652" type="line" smooth="yes"/>
+      <point x="504" y="749"/>
+      <point x="554" y="808"/>
+      <point x="638" y="808" type="curve" smooth="yes"/>
+      <point x="720" y="808"/>
+      <point x="774" y="749"/>
+      <point x="774" y="652" type="curve" smooth="yes"/>
+      <point x="774" y="0" type="line"/>
+      <point x="1158" y="0" type="line"/>
+      <point x="1158" y="652" type="line" smooth="yes"/>
+      <point x="1158" y="749"/>
+      <point x="1209" y="808"/>
+      <point x="1292" y="808" type="curve" smooth="yes"/>
+      <point x="1375" y="808"/>
+      <point x="1428" y="749"/>
+      <point x="1428" y="652" type="curve" smooth="yes"/>
+      <point x="1428" y="0" type="line"/>
+      <point x="1830" y="0" type="line"/>
+      <point x="1830" y="754" type="line" smooth="yes"/>
+      <point x="1830" y="983"/>
+      <point x="1683" y="1132"/>
+      <point x="1470" y="1132" type="curve" smooth="yes"/>
+      <point x="1303" y="1132"/>
+      <point x="1139" y="1040"/>
+      <point x="1081" y="784" type="curve"/>
+      <point x="1125" y="784" type="line"/>
+      <point x="1064" y="1040"/>
+      <point x="972" y="1132"/>
+      <point x="814" y="1132" type="curve" smooth="yes"/>
+      <point x="660" y="1132"/>
+      <point x="520" y="1044"/>
+      <point x="467" y="816" type="curve"/>
+      <point x="495" y="816" type="line"/>
+      <point x="469" y="1118" type="line"/>
+      <point x="102" y="1118" type="line"/>
+    </contour>
+  </outline>
+</glyph>

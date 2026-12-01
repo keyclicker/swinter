@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0244" format="2">
+  <advance width="1352"/>
+  <unicode hex="0244"/>
+  <anchor x="551" y="0" name="bottom"/>
+  <anchor x="1171" y="508" name="ogonek"/>
+  <anchor x="613" y="0" name="right"/>
+  <anchor x="1285" y="1490" name="rtophorn"/>
+  <anchor x="797" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="1477.611" y="876" type="line"/>
+      <point x="-8.389" y="876" type="line"/>
+      <point x="-16.004" y="830" type="line"/>
+      <point x="1469.996" y="830" type="line"/>
+    </contour>
+    <component base="U" xOffset="-38"/>
+  </outline>
+</glyph>

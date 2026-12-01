@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="less" format="2">
+  <guideline x="408" y="832" angle="0"/>
+  <outline>
+    <contour>
+      <point x="646" y="1094" type="line"/>
+      <point x="646" y="24" type="line"/>
+      <point x="972" y="24" type="line"/>
+      <point x="972" y="1094" type="line"/>
+    </contour>
+  </outline>
+</glyph>

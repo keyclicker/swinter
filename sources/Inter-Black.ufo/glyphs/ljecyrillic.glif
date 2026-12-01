@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ljecyrillic" format="2">
+  <advance width="1967"/>
+  <unicode hex="0459"/>
+  <anchor x="621" y="0" name="bottom"/>
+  <anchor x="1197" y="0" name="cyrtic"/>
+  <anchor x="709" y="1118" name="top"/>
+  <outline>
+    <component base="elcyrillic" xOffset="12"/>
+    <component base="softsigncyrillic" xOffset="705"/>
+  </outline>
+</glyph>

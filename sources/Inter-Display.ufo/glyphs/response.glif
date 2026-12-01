@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="response" format="2">
+  <advance width="1246"/>
+  <unicode hex="211F"/>
+  <anchor x="651" y="0" name="bottom"/>
+  <anchor x="642" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="958" y="1684" type="line"/>
+      <point x="544" y="1816" type="line"/>
+      <point x="504" y="1708" type="line"/>
+      <point x="820" y="1614" type="line"/>
+      <point x="268" y="-328" type="line"/>
+      <point x="382" y="-352" type="line"/>
+    </contour>
+    <component base="R"/>
+  </outline>
+</glyph>

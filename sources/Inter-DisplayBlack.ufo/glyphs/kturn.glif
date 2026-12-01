@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="kturn" format="2">
+  <advance width="1202"/>
+  <unicode hex="029E"/>
+  <guideline y="-572"/>
+  <anchor x="942" y="-372" name="bottom"/>
+  <anchor x="616" y="1056" name="top"/>
+  <outline>
+    <component base="k" xScale="-1.0" yScale="-1.0" xOffset="1202" yOffset="1056"/>
+  </outline>
+</glyph>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="cedi" format="2">
+  <advance width="1509"/>
+  <unicode hex="20B5"/>
+  <anchor x="665" y="6" name="cedilla"/>
+  <anchor x="794" y="745" name="center"/>
+  <anchor x="918" y="1490" name="top"/>
+  <anchor x="1523" y="928" name="topr"/>
+  <outline>
+    <contour>
+      <point x="537" y="-218" type="line"/>
+      <point x="751" y="-218" type="line"/>
+      <point x="1070" y="1708" type="line"/>
+      <point x="856" y="1708" type="line"/>
+    </contour>
+    <component base="C"/>
+  </outline>
+</glyph>

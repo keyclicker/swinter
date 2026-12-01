@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="trianglebullet" format="2">
+  <outline>
+    <contour>
+      <point x="465.977" y="250.0" type="curve" smooth="yes"/>
+      <point x="642.977" y="250.0"/>
+      <point x="809.651" y="393.0"/>
+      <point x="838.953" y="570.0" type="curve" smooth="yes"/>
+      <point x="868.255" y="747.0"/>
+      <point x="748.929" y="890.0"/>
+      <point x="571.929" y="890.0" type="curve" smooth="yes"/>
+      <point x="394.929" y="890.0"/>
+      <point x="228.255" y="747.0"/>
+      <point x="198.953" y="570.0" type="curve" smooth="yes"/>
+      <point x="169.651" y="393.0"/>
+      <point x="288.977" y="250.0"/>
+    </contour>
+  </outline>
+</glyph>

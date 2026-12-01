@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="D" format="2">
+  <advance width="1460"/>
+  <unicode hex="0044"/>
+  <note>
+!post:RemoveOverlap
+</note>
+  <anchor x="497" y="0" name="bottom"/>
+  <anchor x="403" y="745" name="cross"/>
+  <anchor x="786" y="1490" name="top"/>
+  <anchor x="386" y="1490" name="topl"/>
+  <outline>
+    <contour>
+      <point x="529" y="0" type="line" smooth="yes"/>
+      <point x="967" y="0"/>
+      <point x="1267" y="275"/>
+      <point x="1345" y="750" type="curve" smooth="yes"/>
+      <point x="1422" y="1214"/>
+      <point x="1225" y="1490"/>
+      <point x="814" y="1490" type="curve" smooth="yes"/>
+      <point x="410" y="1490" type="line"/>
+      <point x="402" y="1444" type="line"/>
+      <point x="814" y="1444" type="line" smooth="yes"/>
+      <point x="1201" y="1444"/>
+      <point x="1371" y="1185"/>
+      <point x="1299" y="750" type="curve" smooth="yes"/>
+      <point x="1226" y="309"/>
+      <point x="943" y="46"/>
+      <point x="529" y="46" type="curve" smooth="yes"/>
+      <point x="171" y="46" type="line"/>
+      <point x="163" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="432" y="1490" type="line"/>
+      <point x="386" y="1490" type="line"/>
+      <point x="139" y="0" type="line"/>
+      <point x="185" y="0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

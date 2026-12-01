@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gheupturncyrillic" format="2">
+  <advance width="779"/>
+  <unicode hex="0491"/>
+  <anchor x="283" y="558" name="cross"/>
+  <anchor x="93" y="0" name="cyrtic"/>
+  <anchor x="518" y="1056" name="top"/>
+  <outline>
+    <contour>
+      <point x="790" y="1056" type="line"/>
+      <point x="836" y="1056" type="line"/>
+      <point x="878" y="1312" type="line"/>
+      <point x="832" y="1312" type="line"/>
+    </contour>
+    <component base="ge-cy"/>
+  </outline>
+</glyph>

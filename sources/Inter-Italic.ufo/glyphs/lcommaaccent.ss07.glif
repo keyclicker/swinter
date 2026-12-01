@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="lcommaaccent.ss07" format="2">
+  <advance width="496"/>
+  <anchor x="154" y="0" name="bottom"/>
+  <anchor x="245" y="0" name="bottomr"/>
+  <anchor x="368" y="745" name="centerr"/>
+  <anchor x="281" y="768" name="cross"/>
+  <anchor x="635" y="1490" name="raccent"/>
+  <anchor x="402" y="1490" name="top"/>
+  <outline>
+    <component base="l"/>
+    <component base="commaaccent.ss07" xOffset="-29"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="austral" format="2">
+  <advance width="1338"/>
+  <unicode hex="20B3"/>
+  <guideline x="652" y="2196" angle="90"/>
+  <anchor x="672" y="0" name="bottom"/>
+  <anchor x="672" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="55" y="734" type="line"/>
+      <point x="1283" y="734" type="line"/>
+      <point x="1283" y="878" type="line"/>
+      <point x="55" y="878" type="line"/>
+    </contour>
+    <contour>
+      <point x="55" y="398" type="line"/>
+      <point x="1283" y="398" type="line"/>
+      <point x="1283" y="544" type="line"/>
+      <point x="55" y="544" type="line"/>
+    </contour>
+    <component base="Lambda"/>
+  </outline>
+</glyph>

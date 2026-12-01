@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="feng.1" format="2">
+  <advance width="1641"/>
+  <unicode hex="EE11"/>
+  <anchor x="152" y="0" name="bottom_1"/>
+  <anchor x="942" y="0" name="bottom_2"/>
+  <anchor x="1390" y="0" name="bottomr"/>
+  <anchor x="283" y="768" name="cross"/>
+  <anchor x="495" y="0" name="lfthook"/>
+  <anchor x="547" y="1549" name="top_1"/>
+  <anchor x="1128" y="1118" name="top_2"/>
+  <anchor x="861" y="1118" name="topr"/>
+  <outline>
+    <component base="f.1"/>
+    <component base="eng" xOffset="430"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

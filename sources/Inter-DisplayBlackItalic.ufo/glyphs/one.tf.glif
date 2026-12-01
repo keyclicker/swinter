@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="one.tf" format="2">
+  <advance width="1320"/>
+  <unicode hex="E072"/>
+  <outline>
+    <contour>
+      <point x="82" y="0" type="line"/>
+      <point x="1113" y="0" type="line"/>
+      <point x="1166" y="322" type="line"/>
+      <point x="135" y="322" type="line"/>
+    </contour>
+    <component base="one" xOffset="152"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.5,0.09,0.79,1</string>
+    </dict>
+  </lib>
+</glyph>

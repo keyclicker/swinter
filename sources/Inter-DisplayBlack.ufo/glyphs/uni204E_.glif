@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni204E" format="2">
+  <advance width="1214"/>
+  <unicode hex="204E"/>
+  <guideline x="-96" y="396" angle="0"/>
+  <guideline x="648"/>
+  <outline>
+    <component base="asterisk" yOffset="-780"/>
+  </outline>
+</glyph>

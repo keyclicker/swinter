@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="two.tf" format="2">
+  <advance width="1320"/>
+  <unicode hex="E073"/>
+  <anchor x="724" y="580" name="cross"/>
+  <anchor x="693" y="1490" name="top"/>
+  <outline>
+    <component base="two" xOffset="111"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.5,0.09,0.79,1</string>
+    </dict>
+  </lib>
+</glyph>

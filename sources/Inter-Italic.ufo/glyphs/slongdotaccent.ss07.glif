@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="slongdotaccent.ss07" format="2">
+  <advance width="641"/>
+  <unicode hex="E2DA"/>
+  <anchor x="283" y="768" name="cross"/>
+  <anchor x="609" y="1921" name="top"/>
+  <outline>
+    <component base="longs"/>
+    <component base="dotaccentcomb.ss07" xOffset="206" yOffset="431"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

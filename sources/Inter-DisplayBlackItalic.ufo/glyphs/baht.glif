@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="baht" format="2">
+  <advance width="1331"/>
+  <unicode hex="0E3F"/>
+  <anchor x="561" y="0" name="bottom"/>
+  <anchor x="301" y="459" name="cross"/>
+  <anchor x="809" y="1490" name="top"/>
+  <anchor x="239" y="1490" name="topl"/>
+  <outline>
+    <contour>
+      <point x="437" y="-218" type="line"/>
+      <point x="619" y="-218" type="line"/>
+      <point x="938" y="1708" type="line"/>
+      <point x="756" y="1708" type="line"/>
+    </contour>
+    <component base="B"/>
+  </outline>
+</glyph>

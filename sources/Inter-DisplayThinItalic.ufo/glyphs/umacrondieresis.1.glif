@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="umacrondieresis.1" format="2">
+  <advance width="1069"/>
+  <unicode hex="EE40"/>
+  <anchor x="449" y="0" name="bottom"/>
+  <anchor x="908" y="368" name="ogonek"/>
+  <anchor x="622" y="1056" name="top"/>
+  <outline>
+    <component base="u.1"/>
+    <component base="macrondieresiscomb.lc" xOffset="151"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="acutedblcomb" format="2">
+  <unicode hex="EEA7"/>
+  <note>
+match dblgravecmb
+</note>
+  <anchor x="-775" y="1262" name="_top"/>
+  <anchor x="-707" y="1676" name="top"/>
+  <outline>
+    <component base="acute" xOffset="-1184"/>
+    <component base="acute" xOffset="-1481"/>
+  </outline>
+</glyph>

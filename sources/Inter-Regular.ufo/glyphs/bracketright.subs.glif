@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="bracketright.subs" format="2">
+  <advance width="551"/>
+  <unicode hex="E0B3"/>
+  <anchor x="312" y="57" name="cross"/>
+  <outline>
+    <component base="bracketright.sups" yOffset="-1200"/>
+  </outline>
+</glyph>

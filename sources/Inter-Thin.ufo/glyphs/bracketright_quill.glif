@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="bracketright_quill" format="2">
+  <advance width="646"/>
+  <unicode hex="2046"/>
+  <guideline x="76" y="2144" angle="0"/>
+  <guideline x="76" y="-416" angle="0"/>
+  <anchor x="367" y="651" name="cross"/>
+  <outline>
+    <component base="bracketright"/>
+    <component base="_part.brackquill_right" xOffset="30"/>
+  </outline>
+</glyph>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni1F28" format="2">
+  <advance width="1879"/>
+  <unicode hex="1F28"/>
+  <anchor x="1135" y="0" name="bottom"/>
+  <anchor x="679" y="0" name="cedilla"/>
+  <anchor x="1799" y="0" name="cyrtic"/>
+  <anchor x="1383" y="0" name="lfthook"/>
+  <anchor x="1799" y="0" name="right"/>
+  <anchor x="471" y="1490" name="tonos"/>
+  <anchor x="1135" y="1490" name="top"/>
+  <outline>
+    <component base="H" xOffset="391"/>
+    <component base="koronisaccentleft.cn" xOffset="-40" yOffset="-34"/>
+  </outline>
+</glyph>

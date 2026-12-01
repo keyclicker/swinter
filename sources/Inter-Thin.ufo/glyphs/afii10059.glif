@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="afii10059" format="2">
+  <advance width="2218"/>
+  <unicode hex="040A"/>
+  <anchor x="1279" y="1176" name="cross"/>
+  <outline>
+    <contour>
+      <point x="232" y="0" type="line"/>
+      <point x="278" y="0" type="line"/>
+      <point x="278" y="794" type="line"/>
+      <point x="1190" y="794" type="line"/>
+      <point x="1190" y="840" type="line"/>
+      <point x="278" y="840" type="line"/>
+      <point x="278" y="1490" type="line"/>
+      <point x="232" y="1490" type="line"/>
+    </contour>
+    <component base="Softsign-cy" xOffset="936"/>
+  </outline>
+</glyph>

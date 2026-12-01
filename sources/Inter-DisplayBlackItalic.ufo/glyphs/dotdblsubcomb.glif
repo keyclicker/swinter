@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotdblsubcomb" format="2">
+  <advance width="1266"/>
+  <unicode hex="EEB5"/>
+  <anchor x="545" y="0" name="_bottom"/>
+  <outline>
+    <component base="dieresiscomb" xOffset="-269" yOffset="-1624"/>
+  </outline>
+</glyph>

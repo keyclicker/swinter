@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni037D" format="2">
+  <advance width="1018"/>
+  <unicode hex="037D"/>
+  <anchor x="488" y="0" name="bottom"/>
+  <anchor x="488" y="0" name="cedilla"/>
+  <anchor x="488" y="528" name="center"/>
+  <anchor x="488" y="1056" name="top"/>
+  <anchor x="66" y="712" name="topr"/>
+  <outline>
+    <contour>
+      <point x="485" y="480" type="curve" smooth="yes"/>
+      <point x="512" y="480"/>
+      <point x="533" y="501"/>
+      <point x="533" y="528" type="curve" smooth="yes"/>
+      <point x="533" y="555"/>
+      <point x="512" y="576"/>
+      <point x="485" y="576" type="curve" smooth="yes"/>
+      <point x="458" y="576"/>
+      <point x="437" y="555"/>
+      <point x="437" y="528" type="curve" smooth="yes"/>
+      <point x="437" y="501"/>
+      <point x="458" y="480"/>
+    </contour>
+    <component base="uni037B"/>
+  </outline>
+</glyph>

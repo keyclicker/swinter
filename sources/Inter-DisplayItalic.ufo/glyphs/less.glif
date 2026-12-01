@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="less" format="2">
+  <advance width="1287"/>
+  <unicode hex="003C"/>
+  <note>
+Recipe: Make rect and rotate 63deg (regular) or 69deg (black)
+</note>
+  <guideline x="1004" y="1616" angle="350.6"/>
+  <guideline x="-24" y="800" angle="350.6"/>
+  <outline>
+    <contour>
+      <point x="149.338" y="524" type="line"/>
+      <point x="1008.205" y="46" type="line"/>
+      <point x="1038.998" y="232" type="line"/>
+      <point x="376.277" y="578" type="line"/>
+      <point x="380.622" y="568" type="line"/>
+      <point x="385.257" y="596" type="line"/>
+      <point x="377.271" y="584" type="line"/>
+      <point x="1154.551" y="930" type="line"/>
+      <point x="1185.674" y="1118" type="line"/>
+      <point x="168.541" y="640" type="line"/>
+    </contour>
+  </outline>
+</glyph>

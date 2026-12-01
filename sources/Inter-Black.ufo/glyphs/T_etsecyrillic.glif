@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Tetsecyrillic" format="2">
+  <advance width="2009"/>
+  <unicode hex="04B4"/>
+  <note>
+Top copied from /T (shortened for black weights)
+</note>
+  <anchor x="1807" y="0" name="cyrtic"/>
+  <anchor x="1154" y="0" name="cyrtic_center"/>
+  <anchor x="1154" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="56" y="1164" type="line"/>
+      <point x="1262" y="1164" type="line"/>
+      <point x="1262" y="1490" type="line"/>
+      <point x="56" y="1490" type="line"/>
+    </contour>
+    <component base="afii10040" xOffset="405"/>
+  </outline>
+</glyph>

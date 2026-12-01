@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zerothird" format="2">
+  <advance width="2158"/>
+  <unicode hex="2189"/>
+  <anchor x="512" y="1069" name="center"/>
+  <anchor x="582" y="1490" name="top_1"/>
+  <anchor x="1797" y="842" name="top_2"/>
+  <outline>
+    <component base="zero.numr"/>
+    <component base="fraction" xOffset="860"/>
+    <component base="three.dnom" xOffset="1354"/>
+  </outline>
+</glyph>

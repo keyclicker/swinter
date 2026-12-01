@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Khook" format="2">
+  <outline>
+    <contour>
+      <point x="415" y="261" type="line"/>
+      <point x="832" y="739" type="line"/>
+      <point x="870" y="723" type="line"/>
+      <point x="1493" y="1490" type="line"/>
+      <point x="1014" y="1490" type="line"/>
+      <point x="718" y="1107" type="line" smooth="yes"/>
+      <point x="559" y="901"/>
+      <point x="497" y="791"/>
+      <point x="415" y="603" type="curve"/>
+    </contour>
+    <contour>
+      <point x="108" y="0" type="line"/>
+      <point x="512" y="0" type="line"/>
+      <point x="512" y="544" type="line"/>
+      <point x="504" y="741" type="line"/>
+      <point x="512" y="1170" type="line"/>
+      <point x="512" y="1490" type="line"/>
+      <point x="108" y="1490" type="line"/>
+    </contour>
+    <contour>
+      <point x="1045" y="0" type="line"/>
+      <point x="1521" y="0" type="line"/>
+      <point x="942" y="895" type="line"/>
+      <point x="686" y="599" type="line"/>
+    </contour>
+  </outline>
+</glyph>

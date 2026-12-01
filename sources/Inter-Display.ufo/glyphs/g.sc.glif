@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="g.sc" format="2">
+  <advance width="1072"/>
+  <unicode hex="0262"/>
+  <note>
+C + hook segments
+</note>
+  <guideline x="775" y="1592" angle="90"/>
+  <anchor x="540" y="0" name="bottom"/>
+  <anchor x="826" y="285" name="cross"/>
+  <anchor x="541" y="1056" name="top"/>
+  <anchor x="1003" y="709" name="topr"/>
+  <outline>
+    <contour>
+      <point x="551" y="-17" type="curve" smooth="yes"/>
+      <point x="814" y="-17"/>
+      <point x="1010" y="166"/>
+      <point x="1010" y="420" type="curve" smooth="yes"/>
+      <point x="1010" y="544" type="line"/>
+      <point x="586" y="544" type="line"/>
+      <point x="586" y="406" type="line"/>
+      <point x="889" y="406" type="line"/>
+      <point x="843" y="409" type="line"/>
+      <point x="843" y="247"/>
+      <point x="718" y="136"/>
+      <point x="553" y="136" type="curve" smooth="yes"/>
+      <point x="355" y="136"/>
+      <point x="226" y="293"/>
+      <point x="226" y="527" type="curve" smooth="yes"/>
+      <point x="226" y="764"/>
+      <point x="355" y="920"/>
+      <point x="552" y="920" type="curve" smooth="yes"/>
+      <point x="696" y="920"/>
+      <point x="803" y="834"/>
+      <point x="831" y="709" type="curve"/>
+      <point x="1003" y="709" type="line"/>
+      <point x="970" y="926"/>
+      <point x="781" y="1073"/>
+      <point x="549" y="1073" type="curve" smooth="yes"/>
+      <point x="264" y="1073"/>
+      <point x="56" y="855"/>
+      <point x="56" y="527" type="curve" smooth="yes"/>
+      <point x="56" y="206"/>
+      <point x="260" y="-17"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Letter</string>
+      <key>com.schriftgestaltung.Glyphs.subCategory</key>
+      <string>Small</string>
+    </dict>
+  </lib>
+</glyph>

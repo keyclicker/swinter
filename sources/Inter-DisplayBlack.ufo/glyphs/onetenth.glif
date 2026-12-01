@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="onetenth" format="2">
+  <advance width="2367"/>
+  <unicode hex="2152"/>
+  <anchor x="1957" y="421" name="center"/>
+  <anchor x="1957" y="842" name="top"/>
+  <outline>
+    <component base="one.numr"/>
+    <component base="fraction" xOffset="554"/>
+    <component base="one.dnom" xOffset="1034"/>
+    <component base="zero.dnom" xOffset="1548"/>
+  </outline>
+</glyph>

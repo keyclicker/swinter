@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Kacyr" format="2">
+  <outline>
+    <contour>
+      <point x="336" y="213" type="line"/>
+      <point x="838" y="723" type="line"/>
+      <point x="876" y="723" type="line"/>
+      <point x="1626" y="1490" type="line"/>
+      <point x="1129" y="1490" type="line"/>
+      <point x="769" y="1107" type="line" smooth="yes"/>
+      <point x="647" y="977"/>
+      <point x="526" y="848"/>
+      <point x="404" y="718" type="curve"/>
+    </contour>
+    <contour>
+      <point x="-6" y="0" type="line"/>
+      <point x="410" y="0" type="line"/>
+      <point x="500" y="544" type="line"/>
+      <point x="533" y="741" type="line"/>
+      <point x="604" y="1170" type="line"/>
+      <point x="657" y="1490" type="line"/>
+      <point x="241" y="1490" type="line"/>
+    </contour>
+    <contour>
+      <point x="955" y="0" type="line"/>
+      <point x="1407" y="0" type="line"/>
+      <point x="971" y="911" type="line"/>
+      <point x="695" y="599" type="line"/>
+    </contour>
+  </outline>
+</glyph>

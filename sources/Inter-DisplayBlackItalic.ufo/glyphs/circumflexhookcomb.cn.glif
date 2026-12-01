@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="circumflexhookcomb.cn" format="2">
+  <advance width="864"/>
+  <guideline y="1536"/>
+  <anchor x="519" y="1056" name="_top"/>
+  <outline>
+    <component base="circumflexcomb"/>
+    <component base="hookabove_compact" xScale="0.8" yScale="0.9" xOffset="484" yOffset="473"/>
+  </outline>
+</glyph>

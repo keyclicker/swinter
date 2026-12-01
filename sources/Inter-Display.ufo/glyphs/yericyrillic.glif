@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="yericyrillic" format="2">
+  <advance width="1396"/>
+  <unicode hex="044B"/>
+  <anchor x="699" y="1056" name="top"/>
+  <anchor x="1185" y="0" name="bottom"/>
+  <anchor x="1186" y="594" name="cross"/>
+  <anchor x="1270" y="0" name="ogonek"/>
+  <outline>
+    <component base="softsigncyrillic"/>
+    <component base="idotless" xOffset="974"/>
+  </outline>
+</glyph>

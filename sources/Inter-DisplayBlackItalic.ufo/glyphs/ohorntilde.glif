@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ohorntilde" format="2">
+  <advance width="1244"/>
+  <unicode hex="1EE1"/>
+  <anchor x="535" y="0" name="bottom"/>
+  <anchor x="622" y="528" name="center"/>
+  <anchor x="1198" y="528" name="ogonek"/>
+  <anchor x="792.13" y="1467.2622000000001" name="top"/>
+  <anchor x="713" y="1080" name="tophorn"/>
+  <outline>
+    <component base="ohorn"/>
+    <component base="tildecomb" xScale="0.7276" yScale="0.7939" xOffset="301" yOffset="278"/>
+  </outline>
+</glyph>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.crossbar_vert" format="2">
+  <advance width="416"/>
+  <guideline x="-3993" y="1168" angle="80.6"/>
+  <guideline x="-4325" y="992" angle="0"/>
+  <anchor x="244" y="745" name="_cross"/>
+  <outline>
+    <contour>
+      <point x="111" y="425" type="line"/>
+      <point x="271" y="425" type="line"/>
+      <point x="377" y="1065" type="line"/>
+      <point x="217" y="1065" type="line"/>
+    </contour>
+  </outline>
+</glyph>

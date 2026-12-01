@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Thook.base" format="2">
+  <advance width="1235"/>
+  <unicode hex="EE0C"/>
+  <guideline x="-5415" y="176" angle="80.6"/>
+  <anchor x="592" y="1490" name="topl"/>
+  <outline>
+    <contour>
+      <point x="565" y="1330" type="line"/>
+      <point x="669" y="1330" type="line"/>
+      <point x="449" y="0" type="line"/>
+      <point x="629" y="0" type="line"/>
+      <point x="849" y="1330" type="line"/>
+      <point x="1317" y="1330" type="line"/>
+      <point x="1344" y="1490" type="line"/>
+      <point x="592" y="1490" type="line"/>
+    </contour>
+  </outline>
+</glyph>

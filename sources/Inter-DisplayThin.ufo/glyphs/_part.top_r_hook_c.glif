@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.top_r_hook_c" format="2">
+  <advance width="384"/>
+  <anchor x="110" y="792" name="_topr"/>
+  <outline>
+    <contour>
+      <point x="64" y="792" type="line"/>
+      <point x="110" y="792" type="line"/>
+      <point x="110" y="1064" type="line" smooth="yes"/>
+      <point x="110" y="1173"/>
+      <point x="152" y="1216"/>
+      <point x="248" y="1216" type="curve" smooth="yes"/>
+      <point x="265" y="1216"/>
+      <point x="295" y="1216"/>
+      <point x="320" y="1216" type="curve"/>
+      <point x="320" y="1262" type="line"/>
+      <point x="297" y="1262"/>
+      <point x="266" y="1262"/>
+      <point x="248" y="1262" type="curve" smooth="yes"/>
+      <point x="125" y="1262"/>
+      <point x="64" y="1200"/>
+      <point x="64" y="1064" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

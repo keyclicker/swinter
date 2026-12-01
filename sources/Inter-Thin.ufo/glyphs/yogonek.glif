@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="yogonek" format="2">
+  <advance width="1114"/>
+  <unicode hex="EE05"/>
+  <note>
+Elfdalian. Black weight has custom-drawn ogonek. Other masters use a verbatim decomposed "ogonek" component.
+See https://github.com/rsms/inter/issues/285
+</note>
+  <anchor x="758" y="0" name="bottom"/>
+  <anchor x="586" y="0" name="ogonek"/>
+  <anchor x="556" y="1118" name="top"/>
+  <outline>
+    <component base="y"/>
+    <component base="ogonek.y" xOffset="395"/>
+  </outline>
+</glyph>

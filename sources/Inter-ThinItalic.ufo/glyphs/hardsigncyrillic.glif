@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="hardsigncyrillic" format="2">
+  <advance width="1157"/>
+  <unicode hex="044A"/>
+  <outline>
+    <contour>
+      <point x="95" y="1072" type="line"/>
+      <point x="397" y="1072" type="line"/>
+      <point x="405" y="1118" type="line"/>
+      <point x="103" y="1118" type="line"/>
+    </contour>
+    <component base="softsigncyrillic" xOffset="91"/>
+  </outline>
+</glyph>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uacute.1" format="2">
+  <advance width="1197"/>
+  <unicode hex="EE27"/>
+  <anchor x="508" y="0" name="bottom"/>
+  <anchor x="967" y="368" name="ogonek"/>
+  <anchor x="768" y="1557" name="top"/>
+  <outline>
+    <component base="u.1"/>
+    <component base="acutecomb" xOffset="526"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="leftHookArrow" format="2">
+  <outline>
+    <contour>
+      <point x="1685" y="652" type="curve" smooth="yes"/>
+      <point x="1888" y="652"/>
+      <point x="2052" y="816"/>
+      <point x="2051" y="1018" type="curve" smooth="yes"/>
+      <point x="2052" y="1220"/>
+      <point x="1888" y="1385"/>
+      <point x="1685" y="1384" type="curve" smooth="yes"/>
+      <point x="1483" y="1385"/>
+      <point x="1319" y="1220"/>
+      <point x="1319" y="1018" type="curve" smooth="yes"/>
+      <point x="1319" y="816"/>
+      <point x="1483" y="652"/>
+    </contour>
+  </outline>
+</glyph>

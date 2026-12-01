@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dblgravecmb" format="2">
+  <unicode hex="030F"/>
+  <note>
+Should be designed as a balance between isolated ideal spacing (to appear as one unit, not two separate strokes) yet is must work with /dieresis as it's used for /hungarumlaut
+</note>
+  <anchor x="746" y="1118" name="_top"/>
+  <anchor x="746" y="1582" name="top"/>
+  <outline>
+    <contour>
+      <point x="798" y="1256" type="line"/>
+      <point x="1062" y="1256" type="line"/>
+      <point x="964" y="1582" type="line"/>
+      <point x="638" y="1582" type="line"/>
+    </contour>
+    <contour>
+      <point x="428" y="1256" type="line"/>
+      <point x="700" y="1256" type="line"/>
+      <point x="530" y="1582" type="line"/>
+      <point x="170" y="1582" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresisacutecomb.lc" format="2">
+  <advance width="1330"/>
+  <unicode hex="E106"/>
+  <guideline y="1632"/>
+  <anchor x="757" y="1118" name="_top"/>
+  <outline>
+    <component base="dieresiscomb" xOffset="-4" yOffset="-24"/>
+    <component base="acute_compact" xScale="0.8" yScale="0.8" xOffset="519" yOffset="627"/>
+  </outline>
+</glyph>

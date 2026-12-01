@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="f" format="2">
+  <advance width="627"/>
+  <unicode hex="0066"/>
+  <anchor x="203" y="0" name="bottom"/>
+  <anchor x="327" y="768" name="cross"/>
+  <anchor x="548" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="674" y="1056" type="line"/>
+      <point x="102" y="1056" type="line"/>
+      <point x="78" y="910" type="line"/>
+      <point x="650" y="910" type="line"/>
+    </contour>
+    <component base="_part.f_base" xOffset="2"/>
+  </outline>
+</glyph>

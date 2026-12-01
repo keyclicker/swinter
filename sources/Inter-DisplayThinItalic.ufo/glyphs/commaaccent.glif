@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="commaaccent" format="2">
+  <unicode hex="F6C3"/>
+  <anchor x="122" y="0" name="_bottom"/>
+  <outline>
+    <contour>
+      <point x="-82" y="-494" type="line"/>
+      <point x="-46" y="-494" type="line"/>
+      <point x="126" y="-118" type="line"/>
+      <point x="76" y="-118" type="line"/>
+    </contour>
+  </outline>
+</glyph>

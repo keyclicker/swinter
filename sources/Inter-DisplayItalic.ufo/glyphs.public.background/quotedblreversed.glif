@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="quotedblreversed" format="2">
+  <outline>
+    <contour>
+      <point x="577.6949999999999" y="1001.0" type="line"/>
+      <point x="453.695" y="1001.0" type="line"/>
+      <point x="226.74200000000002" y="1490.0" type="line"/>
+      <point x="408.742" y="1490.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="271.695" y="1001.0" type="line"/>
+      <point x="147.695" y="1001.0" type="line"/>
+      <point x="-79.25799999999998" y="1490.0" type="line"/>
+      <point x="102.74200000000002" y="1490.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

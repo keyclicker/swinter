@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="hahook-cy" format="2">
+  <outline>
+    <contour>
+      <point x="263" y="1118" type="line"/>
+      <point x="65" y="1118" type="line"/>
+      <point x="419" y="558" type="line"/>
+      <point x="65" y="0" type="line"/>
+      <point x="263" y="0" type="line"/>
+      <point x="529" y="434" type="line"/>
+      <point x="797" y="0" type="line"/>
+      <point x="995" y="0" type="line"/>
+      <point x="635" y="558" type="line"/>
+      <point x="995" y="1118" type="line"/>
+      <point x="797" y="1118" type="line"/>
+      <point x="529" y="660" type="line"/>
+    </contour>
+  </outline>
+</glyph>

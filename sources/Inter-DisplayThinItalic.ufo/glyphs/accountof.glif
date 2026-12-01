@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="accountof" format="2">
+  <advance width="1626"/>
+  <unicode hex="2100"/>
+  <anchor x="433" y="952" name="bottom_1"/>
+  <anchor x="1202" y="-3" name="bottom_2"/>
+  <anchor x="708" y="952" name="bottomr"/>
+  <anchor x="1202" y="-3" name="cedilla"/>
+  <anchor x="1247" y="269" name="center"/>
+  <anchor x="708" y="952" name="ogonek"/>
+  <anchor x="524" y="1496" name="top_1"/>
+  <anchor x="1291" y="541" name="top_2"/>
+  <anchor x="798" y="1496" name="topr_1"/>
+  <anchor x="1519" y="364" name="topr_2"/>
+  <outline>
+    <component base="a.sups" xOffset="11" yOffset="66"/>
+    <component base="fraction" xOffset="692"/>
+    <component base="c.subs" xOffset="979" yOffset="311"/>
+  </outline>
+</glyph>

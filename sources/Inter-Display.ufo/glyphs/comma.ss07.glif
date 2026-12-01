@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="comma.ss07" format="2">
+  <advance width="450"/>
+  <unicode hex="E2AB"/>
+  <outline>
+    <contour>
+      <point x="117" y="-273" type="line"/>
+      <point x="136" y="-273" type="line" smooth="yes"/>
+      <point x="256" y="-273"/>
+      <point x="333" y="-197"/>
+      <point x="333" y="-47" type="curve" smooth="yes"/>
+      <point x="333" y="216" type="line"/>
+      <point x="117" y="216" type="line"/>
+      <point x="117" y="0" type="line"/>
+      <point x="253" y="0" type="line"/>
+      <point x="234" y="18" type="line"/>
+      <point x="234" y="-55" type="line" smooth="yes"/>
+      <point x="234" y="-134"/>
+      <point x="200" y="-180"/>
+      <point x="144" y="-180" type="curve" smooth="yes"/>
+      <point x="117" y="-180" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

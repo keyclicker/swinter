@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="afii10044" format="2">
+  <advance width="1512"/>
+  <unicode hex="042A"/>
+  <anchor x="738" y="1176" name="cross"/>
+  <outline>
+    <contour>
+      <point x="212" y="1444" type="line"/>
+      <point x="682" y="1444" type="line"/>
+      <point x="690" y="1490" type="line"/>
+      <point x="220" y="1490" type="line"/>
+    </contour>
+    <component base="Softsign-cy" xOffset="357"/>
+  </outline>
+</glyph>

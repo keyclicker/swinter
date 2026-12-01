@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes elidedfallbackname="Regular">
+    <axis tag="opsz" name="Optical size" minimum="14" maximum="32" default="14">
+      <labels ordering="0">
+        <label uservalue="14" name="Text"/>
+        <label uservalue="32" name="Display"/>
+      </labels>
+    </axis>
+    <axis tag="wght" name="Weight" minimum="100" maximum="900" default="400">
+      <map input="100" output="100"/>
+      <map input="400" output="400"/>
+      <map input="500" output="490"/>
+      <map input="600" output="580"/>
+      <map input="700" output="670"/>
+      <map input="800" output="780"/>
+      <map input="900" output="900"/>
+      <labels ordering="1">
+        <label uservalue="100" name="Thin"/>
+        <label uservalue="200" name="ExtraLight"/>
+        <label uservalue="300" name="Light"/>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+        <label uservalue="800" name="ExtraBold"/>
+        <label uservalue="900" name="Black"/>
+      </labels>
+    </axis>
+    <axis tag="ital" name="Italic" minimum="0" maximum="0" default="0">
+      <labels ordering="2">
+        <label uservalue="0" name="Roman" elidable="true" linkeduservalue="1"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="Inter-Thin.ufo" name="Inter Thin" familyname="Inter Variable" stylename="Thin">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="100"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="Inter-DisplayThin.ufo" name="Inter Display Thin" familyname="Inter Variable" stylename="Display Thin">
+      <location>
+        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Weight" xvalue="100"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="Inter-Regular.ufo" name="Inter Regular" familyname="Inter Variable" stylename="Regular">
+      <lib copy="1"/>
+      <groups copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="400"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="Inter-Display.ufo" name="Inter Display" familyname="Inter Variable" stylename="Display">
+      <location>
+        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Weight" xvalue="400"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="Inter-Black.ufo" name="Inter Black" familyname="Inter Variable" stylename="Black">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="900"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="Inter-DisplayBlack.ufo" name="Inter Display Black" familyname="Inter Variable" stylename="Display Black">
+      <location>
+        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Weight" xvalue="900"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance familyname="Inter Variable" stylename="Thin" filename="instance_ufos/Inter-Thin.ufo" postscriptfontname="InterVariable-Thin">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="100"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="ExtraLight" filename="instance_ufos/Inter-ExtraLight.ufo" postscriptfontname="InterVariable-ExtraLight">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="200"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="Light" filename="instance_ufos/Inter-Light.ufo" postscriptfontname="InterVariable-Light">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="300"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="Regular" filename="instance_ufos/Inter-Regular.ufo" postscriptfontname="InterVariable">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="400"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="Medium" filename="instance_ufos/Inter-Medium.ufo" postscriptfontname="InterVariable-Medium">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="490"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="SemiBold" filename="instance_ufos/Inter-SemiBold.ufo" postscriptfontname="InterVariable-SemiBold">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="580"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="Bold" filename="instance_ufos/Inter-Bold.ufo" postscriptfontname="InterVariable-Bold">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="670"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="ExtraBold" filename="instance_ufos/Inter-ExtraBold.ufo" postscriptfontname="InterVariable-ExtraBold">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="780"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="Black" filename="instance_ufos/Inter-Black.ufo" postscriptfontname="InterVariable-Black">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="900"/>
+        <dimension name="Italic" xvalue="0"/>
+      </location>
+    </instance>
+  </instances>
+  <lib>
+    <dict>
+      <key>public.skipExportGlyphs</key>
+      <array>
+        <string>_part.bottom_lfthook</string>
+        <string>_part.bottom_lfthook2_uc</string>
+        <string>_part.bottom_lfthook_t</string>
+        <string>_part.bottom_lfthook_uc</string>
+        <string>_part.bottom_rthook</string>
+        <string>_part.bottom_rthook_d</string>
+        <string>_part.bottom_rthook_left_lc</string>
+        <string>_part.bottom_rthook_left_uc</string>
+        <string>_part.bottom_rthook_r</string>
+        <string>_part.bottom_rthook_s</string>
+        <string>_part.bottom_rthook_uc</string>
+        <string>_part.bottomr_descend</string>
+        <string>_part.brackquill_left</string>
+        <string>_part.brackquill_right</string>
+        <string>_part.curl_sw</string>
+        <string>_part.divfrac</string>
+        <string>_part.lambdabar</string>
+        <string>_part.obar</string>
+        <string>_part.q_big</string>
+        <string>_part.rtopbar</string>
+        <string>_part.top_left_hook</string>
+        <string>_part.top_r_hook</string>
+        <string>_part.top_r_hook_C</string>
+        <string>_part.top_r_hook_G</string>
+        <string>_part.top_r_hook_c</string>
+        <string>_part.top_r_hook_g_sc</string>
+        <string>_part.topbar</string>
+        <string>_part.zeroslash</string>
+        <string>_zero_percent</string>
+        <string>_zero_percent1</string>
+      </array>
+    </dict>
+  </lib>
+</designspace>

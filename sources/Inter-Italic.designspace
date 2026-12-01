@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes elidedfallbackname="Italic">
+    <axis tag="opsz" name="Optical size" minimum="14" maximum="32" default="14">
+      <labels ordering="0">
+        <label uservalue="14" name="Text"/>
+        <label uservalue="32" name="Display"/>
+      </labels>
+    </axis>
+    <axis tag="wght" name="Weight" minimum="100" maximum="900" default="400">
+      <map input="100" output="100"/>
+      <map input="400" output="400"/>
+      <map input="500" output="490"/>
+      <map input="600" output="580"/>
+      <map input="700" output="670"/>
+      <map input="800" output="780"/>
+      <map input="900" output="900"/>
+      <labels ordering="1">
+        <label uservalue="100" name="Thin"/>
+        <label uservalue="200" name="ExtraLight"/>
+        <label uservalue="300" name="Light"/>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+        <label uservalue="800" name="ExtraBold"/>
+        <label uservalue="900" name="Black"/>
+      </labels>
+    </axis>
+    <axis tag="ital" name="Italic" minimum="1" maximum="1" default="1">
+      <labels ordering="2">
+        <label uservalue="1" name="Italic" linkeduservalue="0"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="Inter-ThinItalic.ufo" name="Inter Thin Italic" familyname="Inter Variable" stylename="Thin Italic">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="100"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </source>
+    <source filename="Inter-DisplayThinItalic.ufo" name="Inter Display Thin Italic" familyname="Inter Variable" stylename="Display Thin Italic">
+      <location>
+        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Weight" xvalue="100"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </source>
+    <source filename="Inter-Italic.ufo" name="Inter Italic" familyname="Inter Variable" stylename="Italic">
+      <lib copy="1"/>
+      <groups copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="400"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </source>
+    <source filename="Inter-DisplayItalic.ufo" name="Inter Display Italic" familyname="Inter Variable" stylename="Display Italic">
+      <location>
+        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Weight" xvalue="400"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </source>
+    <source filename="Inter-BlackItalic.ufo" name="Inter Black Italic" familyname="Inter Variable" stylename="Black Italic">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="900"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </source>
+    <source filename="Inter-DisplayBlackItalic.ufo" name="Inter Display Black Italic" familyname="Inter Variable" stylename="Display Black Italic">
+      <location>
+        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Weight" xvalue="900"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance familyname="Inter Variable" stylename="Thin Italic" filename="instance_ufos/Inter-ThinItalic.ufo" postscriptfontname="InterVariableItalic-Thin">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="100"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="ExtraLight Italic" filename="instance_ufos/Inter-ExtraLightItalic.ufo" postscriptfontname="InterVariableItalic-ExtraLight">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="200"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="Light Italic" filename="instance_ufos/Inter-LightItalic.ufo" postscriptfontname="InterVariableItalic-Light">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="300"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="Italic" filename="instance_ufos/Inter-Italic.ufo" postscriptfontname="InterVariableItalic">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="400"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="Medium Italic" filename="instance_ufos/Inter-MediumItalic.ufo" postscriptfontname="InterVariableItalic-Medium">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="490"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="SemiBold Italic" filename="instance_ufos/Inter-SemiBoldItalic.ufo" postscriptfontname="InterVariableItalic-SemiBold">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="580"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="Bold Italic" filename="instance_ufos/Inter-BoldItalic.ufo" postscriptfontname="InterVariableItalic-Bold">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="670"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="ExtraBold Italic" filename="instance_ufos/Inter-ExtraBoldItalic.ufo" postscriptfontname="InterVariableItalic-ExtraBold">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="780"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </instance>
+    <instance familyname="Inter Variable" stylename="Black Italic" filename="instance_ufos/Inter-BlackItalic.ufo" postscriptfontname="InterVariableItalic-Black">
+      <location>
+        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Weight" xvalue="900"/>
+        <dimension name="Italic" xvalue="1"/>
+      </location>
+    </instance>
+  </instances>
+  <lib>
+    <dict>
+      <key>public.skipExportGlyphs</key>
+      <array>
+        <string>_part.bottom_lfthook</string>
+        <string>_part.bottom_lfthook2_uc</string>
+        <string>_part.bottom_lfthook_t</string>
+        <string>_part.bottom_lfthook_uc</string>
+        <string>_part.bottom_rthook</string>
+        <string>_part.bottom_rthook_d</string>
+        <string>_part.bottom_rthook_left_lc</string>
+        <string>_part.bottom_rthook_left_uc</string>
+        <string>_part.bottom_rthook_r</string>
+        <string>_part.bottom_rthook_s</string>
+        <string>_part.bottom_rthook_uc</string>
+        <string>_part.bottomr_descend</string>
+        <string>_part.brackquill_left</string>
+        <string>_part.brackquill_right</string>
+        <string>_part.curl_sw</string>
+        <string>_part.divfrac</string>
+        <string>_part.obar</string>
+        <string>_part.q_big</string>
+        <string>_part.rtopbar</string>
+        <string>_part.top_left_hook</string>
+        <string>_part.top_r_hook</string>
+        <string>_part.top_r_hook_C</string>
+        <string>_part.top_r_hook_G</string>
+        <string>_part.top_r_hook_c</string>
+        <string>_part.top_r_hook_g_sc</string>
+        <string>_part.topbar</string>
+        <string>_part.zeroslash</string>
+        <string>_zero_percent</string>
+        <string>_zero_percent1</string>
+      </array>
+    </dict>
+  </lib>
+</designspace>

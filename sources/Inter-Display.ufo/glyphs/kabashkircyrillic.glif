@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="kabashkircyrillic" format="2">
+  <advance width="1235"/>
+  <unicode hex="04A1"/>
+  <anchor x="1165" y="0" name="cyrtic"/>
+  <anchor x="719" y="1056" name="top"/>
+  <outline>
+    <contour>
+      <point x="15" y="910" type="line"/>
+      <point x="423" y="910" type="line"/>
+      <point x="423" y="1056" type="line"/>
+      <point x="15" y="1056" type="line"/>
+    </contour>
+    <component base="kacyrillic" xOffset="201"/>
+  </outline>
+</glyph>

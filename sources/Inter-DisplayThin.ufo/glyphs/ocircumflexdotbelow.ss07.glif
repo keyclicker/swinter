@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ocircumflexdotbelow.ss07" format="2">
+  <advance width="1058"/>
+  <unicode hex="E24E"/>
+  <anchor x="530" y="0" name="bottom"/>
+  <anchor x="530" y="528" name="center"/>
+  <anchor x="992" y="528" name="ogonek"/>
+  <anchor x="530" y="1515" name="top"/>
+  <anchor x="530" y="1072" name="tophorn"/>
+  <outline>
+    <component base="o"/>
+    <component base="circumflexcomb" xOffset="178"/>
+    <component base="dotbelow.ss07" xOffset="407"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

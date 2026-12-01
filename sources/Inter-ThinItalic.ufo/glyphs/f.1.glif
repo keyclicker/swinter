@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="f.1" format="2">
+  <advance width="563"/>
+  <unicode hex="EE0D"/>
+  <anchor x="127" y="0" name="bottom"/>
+  <anchor x="256" y="768" name="cross"/>
+  <anchor x="519" y="1548" name="top"/>
+  <outline>
+    <contour>
+      <point x="610" y="1118" type="line"/>
+      <point x="306" y="1118" type="line"/>
+      <point x="298" y="1072" type="line"/>
+      <point x="602" y="1072" type="line"/>
+    </contour>
+    <component base="_part.f_base" xOffset="-97"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

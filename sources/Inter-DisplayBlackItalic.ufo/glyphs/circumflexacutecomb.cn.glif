@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="circumflexacutecomb.cn" format="2">
+  <advance width="856"/>
+  <guideline y="1536"/>
+  <anchor x="519" y="1056" name="_top"/>
+  <anchor x="647" y="1831" name="top"/>
+  <outline>
+    <component base="circumflexcomb"/>
+    <component base="acute_compact" xScale="0.8" yScale="0.9" xOffset="585" yOffset="473"/>
+  </outline>
+</glyph>

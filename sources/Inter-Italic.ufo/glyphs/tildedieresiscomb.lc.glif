@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tildedieresiscomb.lc" format="2">
+  <advance width="1024"/>
+  <unicode hex="EED0"/>
+  <guideline y="1717"/>
+  <guideline y="1392"/>
+  <guideline y="1717"/>
+  <anchor x="604" y="1118" name="_top"/>
+  <outline>
+    <component base="tildecomb" xOffset="-5" yOffset="-27"/>
+    <component base="dieresiscomb" xOffset="-39" yOffset="297"/>
+  </outline>
+</glyph>

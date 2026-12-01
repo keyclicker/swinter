@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="udieresismacron.1" format="2">
+  <advance width="1266"/>
+  <unicode hex="EE33"/>
+  <anchor x="633" y="0" name="bottom"/>
+  <anchor x="1180" y="446" name="ogonek"/>
+  <anchor x="633" y="1056" name="top"/>
+  <outline>
+    <component base="u.1"/>
+    <component base="dieresismacroncomb.lc" xOffset="-16"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

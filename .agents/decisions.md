@@ -70,6 +70,30 @@ Inter has `cv01`-`cv16` and `ss01`-`ss08`, plus `calt`, `case`,
 `dlig`, `frac`, `zero`, `tnum`, `sups`, `subs` and more. To prepare:
 a page showing every alternate for the maintainer to tick.
 
+### D-16 Where the reference fonts live for CI (was SW-28)
+
+Needed before: SW-8.
+
+`swinter diff` needs Inter's fonts from the old build (`make var` at
+`4f5f496`, about 0.9 MB per TTF) wherever it runs. They are on the
+build machine only, outside the repo. Inter's own v4.1 release files
+do not work: they are not `353b61b9f`.
+
+Options:
+
+1. A GitHub release on this repo, e.g. tag `reference-4f5f496`, fonts
+   as assets; CI downloads them. Keeps git history small; publishes
+   Inter's fonts under our repo, which OFL allows.
+2. Commit them under `reference/`. Simplest; every refresh adds about
+   2 MB to history.
+3. CI builds them from `4f5f496` with the old `Makefile` each run.
+   Minutes per run, and the old toolchain no longer installs on a
+   current Python.
+4. Git LFS. Bandwidth quotas, one more tool.
+
+Recommended: 1. Later gates compare against `master`'s build instead
+(SW-10), so the reference matters only until the port is accepted.
+
 ## Decided
 
 All by the maintainer, unless the entry says otherwise.

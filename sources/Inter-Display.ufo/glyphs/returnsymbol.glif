@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="returnsymbol" format="2">
+  <advance width="1954"/>
+  <unicode hex="23CE"/>
+  <guideline x="1770" y="896" angle="0"/>
+  <outline>
+    <contour>
+      <point x="602" y="220" type="line"/>
+      <point x="602" y="1084" type="line"/>
+      <point x="170" y="652" type="line"/>
+    </contour>
+    <contour>
+      <point x="470" y="574" type="line"/>
+      <point x="1778" y="574" type="line"/>
+      <point x="1778" y="730" type="line"/>
+      <point x="470" y="730" type="line"/>
+    </contour>
+    <contour>
+      <point x="1624" y="574" type="line"/>
+      <point x="1782" y="574" type="line"/>
+      <point x="1782" y="1490" type="line"/>
+      <point x="1624" y="1490" type="line"/>
+    </contour>
+    <contour>
+      <point x="1202" y="1332" type="line"/>
+      <point x="1778" y="1332" type="line"/>
+      <point x="1778" y="1490" type="line"/>
+      <point x="1202" y="1490" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Gcommaaccent.1.ss03" format="2">
+  <advance width="1497"/>
+  <unicode hex="EE7C"/>
+  <anchor x="651" y="0" name="bottom"/>
+  <anchor x="1130" y="392" name="cross"/>
+  <anchor x="930" y="1490" name="top"/>
+  <anchor x="1471" y="1008" name="topr"/>
+  <outline>
+    <component base="G.1"/>
+    <component base="commaaccent.ss03" xOffset="499"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

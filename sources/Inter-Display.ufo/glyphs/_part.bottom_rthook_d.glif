@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.bottom_rthook_d" format="2">
+  <advance width="640"/>
+  <note>
+Based on /_part.bottom_rthook
+</note>
+  <anchor x="298" y="0" name="_bottomr"/>
+  <outline>
+    <contour>
+      <point x="412" y="-418" type="curve" smooth="yes"/>
+      <point x="457" y="-418"/>
+      <point x="484" y="-418"/>
+      <point x="512" y="-418" type="curve"/>
+      <point x="512" y="-270" type="line"/>
+      <point x="491" y="-270"/>
+      <point x="432" y="-270"/>
+      <point x="412" y="-270" type="curve" smooth="yes"/>
+      <point x="327" y="-270"/>
+      <point x="298" y="-241"/>
+      <point x="298" y="-170" type="curve" smooth="yes"/>
+      <point x="298" y="176" type="line"/>
+      <point x="130" y="176" type="line"/>
+      <point x="130" y="-170" type="line" smooth="yes"/>
+      <point x="130" y="-332"/>
+      <point x="227" y="-418"/>
+    </contour>
+  </outline>
+</glyph>

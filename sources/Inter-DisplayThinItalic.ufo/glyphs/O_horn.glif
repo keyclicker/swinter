@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ohorn" format="2">
+  <advance width="1401"/>
+  <unicode hex="01A0"/>
+  <anchor x="615" y="0" name="bottom"/>
+  <anchor x="738" y="745" name="center"/>
+  <anchor x="1369" y="926" name="ogonek"/>
+  <anchor x="365" y="1490" name="tonos"/>
+  <anchor x="861" y="1490" name="top"/>
+  <anchor x="865" y="1510" name="tophorn"/>
+  <outline>
+    <contour>
+      <point x="856" y="1469" type="line"/>
+      <point x="1021" y="1469"/>
+      <point x="1029" y="1444"/>
+      <point x="1346" y="1444" type="curve" smooth="yes"/>
+      <point x="1425" y="1444"/>
+      <point x="1476" y="1488"/>
+      <point x="1489" y="1567" type="curve" smooth="yes"/>
+      <point x="1516" y="1730" type="line"/>
+      <point x="1470" y="1730" type="line"/>
+      <point x="1443" y="1567" type="line" smooth="yes"/>
+      <point x="1434" y="1513"/>
+      <point x="1408" y="1490"/>
+      <point x="1354" y="1490" type="curve" smooth="yes"/>
+      <point x="1037" y="1490"/>
+      <point x="1028" y="1510"/>
+      <point x="863" y="1510" type="curve"/>
+    </contour>
+    <component base="O"/>
+  </outline>
+</glyph>

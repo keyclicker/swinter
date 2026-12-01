@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresismacroncomb.lc.ss07" format="2">
+  <advance width="1068"/>
+  <unicode hex="E2D3"/>
+  <guideline y="1328"/>
+  <guideline y="1584"/>
+  <anchor x="621" y="1056" name="_top"/>
+  <outline>
+    <component base="macroncomb" xOffset="184" yOffset="206"/>
+    <component base="dieresiscomb.ss07" yOffset="2"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

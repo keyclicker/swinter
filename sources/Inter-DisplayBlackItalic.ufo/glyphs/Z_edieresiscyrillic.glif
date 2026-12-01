@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Zedieresiscyrillic" format="2">
+  <advance width="1306"/>
+  <unicode hex="04DE"/>
+  <anchor x="608" y="0" name="cedilla"/>
+  <anchor x="889" y="1924" name="top"/>
+  <outline>
+    <component base="afii10025"/>
+    <component base="dieresiscomb" xOffset="97" yOffset="434"/>
+  </outline>
+</glyph>

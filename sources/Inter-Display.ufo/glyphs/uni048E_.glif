@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni048E" format="2">
+  <advance width="1236"/>
+  <unicode hex="048E"/>
+  <anchor x="114" y="1490" name="tonos"/>
+  <anchor x="616" y="1490" name="top"/>
+  <anchor x="148" y="1490" name="topl"/>
+  <outline>
+    <contour>
+      <point x="794" y="958" type="line"/>
+      <point x="660" y="872" type="line"/>
+      <point x="962" y="408" type="line"/>
+      <point x="1096" y="494" type="line"/>
+    </contour>
+    <component base="P"/>
+  </outline>
+</glyph>

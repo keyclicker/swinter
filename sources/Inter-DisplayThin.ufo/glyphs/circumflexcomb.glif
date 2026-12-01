@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="circumflexcomb" format="2">
+  <unicode hex="0302"/>
+  <note>
+Harmonize with /breveinvnosp
+</note>
+  <anchor x="352" y="1056" name="_top"/>
+  <anchor x="352" y="1515" name="top"/>
+  <outline>
+    <contour>
+      <point x="136" y="1241" type="line"/>
+      <point x="351" y="1476" type="line"/>
+      <point x="569" y="1241" type="line"/>
+      <point x="627" y="1241" type="line"/>
+      <point x="627" y="1242" type="line"/>
+      <point x="373" y="1515" type="line"/>
+      <point x="329" y="1515" type="line"/>
+      <point x="77" y="1242" type="line"/>
+      <point x="77" y="1241" type="line"/>
+    </contour>
+  </outline>
+</glyph>

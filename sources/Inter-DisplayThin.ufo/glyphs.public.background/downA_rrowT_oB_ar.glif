@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="downArrowToBar" format="2">
+  <outline>
+    <contour>
+      <point x="814" y="1490" type="move"/>
+      <point x="768" y="1490" type="line"/>
+    </contour>
+  </outline>
+</glyph>

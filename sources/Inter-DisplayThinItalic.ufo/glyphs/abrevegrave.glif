@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="abrevegrave" format="2">
+  <advance width="1119"/>
+  <unicode hex="1EB1"/>
+  <anchor x="443" y="0" name="bottom"/>
+  <anchor x="897" y="0" name="bottomr"/>
+  <anchor x="897" y="0" name="ogonek"/>
+  <anchor x="734" y="1764" name="top"/>
+  <anchor x="1072" y="1056" name="topr"/>
+  <outline>
+    <component base="a"/>
+    <component base="brevegravecomb.cn" xOffset="177"/>
+  </outline>
+</glyph>

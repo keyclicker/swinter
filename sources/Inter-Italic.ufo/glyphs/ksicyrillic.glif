@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ksicyrillic" format="2">
+  <advance width="1069"/>
+  <unicode hex="046F"/>
+  <outline>
+    <contour>
+      <point x="292" y="-418" type="curve"/>
+      <point x="338" y="-418" type="line"/>
+      <point x="364" y="-258" type="line"/>
+      <point x="318" y="-258" type="line"/>
+      <point x="194" y="-258"/>
+      <point x="132" y="-212"/>
+      <point x="146" y="-129" type="curve"/>
+      <point x="159" y="-46"/>
+      <point x="234" y="0"/>
+      <point x="353" y="0" type="curve"/>
+      <point x="427" y="0" type="line"/>
+      <point x="668" y="0"/>
+      <point x="839" y="120"/>
+      <point x="870" y="311" type="curve"/>
+      <point x="902" y="500"/>
+      <point x="750" y="599"/>
+      <point x="526" y="599" type="curve"/>
+      <point x="274" y="599" type="line"/>
+      <point x="266" y="551" type="line"/>
+      <point x="502" y="551" type="line"/>
+      <point x="726" y="551"/>
+      <point x="907" y="626"/>
+      <point x="938" y="815" type="curve"/>
+      <point x="969" y="1001"/>
+      <point x="837" y="1118"/>
+      <point x="596" y="1118" type="curve"/>
+      <point x="236" y="1118" type="line"/>
+      <point x="210" y="958" type="line"/>
+      <point x="570" y="958" type="line"/>
+      <point x="711.993" y="958"/>
+      <point x="782" y="901"/>
+      <point x="765" y="799" type="curve"/>
+      <point x="748" y="696"/>
+      <point x="659" y="639"/>
+      <point x="517" y="639" type="curve"/>
+      <point x="281" y="639" type="line"/>
+      <point x="254" y="479" type="line"/>
+      <point x="506" y="479" type="line"/>
+      <point x="649" y="479"/>
+      <point x="719" y="422"/>
+      <point x="702" y="319" type="curve"/>
+      <point x="685" y="217"/>
+      <point x="596" y="160"/>
+      <point x="453" y="160" type="curve"/>
+      <point x="379" y="160" type="line"/>
+      <point x="161" y="160"/>
+      <point x="5" y="49"/>
+      <point x="-24" y="-129" type="curve"/>
+      <point x="-54" y="-307"/>
+      <point x="68" y="-418"/>
+    </contour>
+    <component base="caron" xOffset="88"/>
+  </outline>
+</glyph>

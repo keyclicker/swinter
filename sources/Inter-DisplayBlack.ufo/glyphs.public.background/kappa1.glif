@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="kappa1" format="2">
+  <outline>
+    <contour>
+      <point x="270" y="0" type="line"/>
+      <point x="518" y="0" type="line"/>
+      <point x="1390" y="1082" type="line"/>
+      <point x="1108" y="1082" type="line"/>
+    </contour>
+    <contour>
+      <point x="346" y="0" type="line"/>
+      <point x="632" y="264" type="line"/>
+      <point x="632" y="744" type="line" smooth="yes"/>
+      <point x="631" y="916"/>
+      <point x="613" y="1103"/>
+      <point x="312" y="1102" type="curve" smooth="yes"/>
+      <point x="249" y="1103"/>
+      <point x="165" y="1097"/>
+      <point x="122" y="1088" type="curve"/>
+      <point x="126" y="830" type="line"/>
+      <point x="151" y="832"/>
+      <point x="180" y="835"/>
+      <point x="210" y="834" type="curve" smooth="yes"/>
+      <point x="270" y="835"/>
+      <point x="340" y="820"/>
+      <point x="340" y="744" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="1314" y="-20" type="curve" smooth="yes"/>
+      <point x="1369" y="-20"/>
+      <point x="1457" y="-15"/>
+      <point x="1502" y="-6" type="curve"/>
+      <point x="1502" y="254" type="line"/>
+      <point x="1471" y="250"/>
+      <point x="1439" y="250"/>
+      <point x="1416" y="250" type="curve" smooth="yes"/>
+      <point x="1340" y="250"/>
+      <point x="1282" y="268"/>
+      <point x="1282" y="338" type="curve" smooth="yes"/>
+      <point x="1282" y="1082" type="line"/>
+      <point x="994" y="818" type="line"/>
+      <point x="994" y="340" type="line" smooth="yes"/>
+      <point x="994" y="198"/>
+      <point x="994" y="-20"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="circumflexgravecomb.cn" format="2">
+  <advance width="889"/>
+  <guideline y="1536"/>
+  <anchor x="519" y="1056" name="_top"/>
+  <anchor x="647" y="1829" name="top"/>
+  <outline>
+    <component base="circumflexcomb"/>
+    <component base="grave_compact" xScale="0.8" yScale="0.9" xOffset="433" yOffset="473"/>
+  </outline>
+</glyph>

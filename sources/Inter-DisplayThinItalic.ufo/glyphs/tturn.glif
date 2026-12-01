@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tturn" format="2">
+  <advance width="474"/>
+  <unicode hex="0287"/>
+  <anchor x="151" y="-286" name="bottom"/>
+  <anchor x="263" y="1056" name="top"/>
+  <anchor x="259.0" y="1056.0" name="cedilla"/>
+  <anchor x="118.0" y="1056.0" name="lfthook"/>
+  <anchor x="-38.0" y="-434.0" name="raccent"/>
+  <outline>
+    <component base="t" xScale="-1.0" yScale="-1.0" xOffset="474" yOffset="1056"/>
+  </outline>
+</glyph>

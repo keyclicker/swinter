@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Y.circled" format="2">
+  <advance width="2847"/>
+  <unicode hex="24CE"/>
+  <anchor x="1346" y="0" name="bottom"/>
+  <anchor x="1400" y="323" name="cross"/>
+  <anchor x="1550" y="0" name="ogonek"/>
+  <anchor x="840" y="1490" name="tonos"/>
+  <anchor x="1588" y="1490" name="top"/>
+  <outline>
+    <component base="largeCircle"/>
+    <component base="Y" xOffset="640"/>
+  </outline>
+</glyph>

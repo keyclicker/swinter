@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotmacron.lc" format="2">
+  <advance width="244"/>
+  <unicode hex="E10C"/>
+  <guideline y="1328"/>
+  <guideline y="1584"/>
+  <anchor x="209" y="1056" name="_top"/>
+  <outline>
+    <component base="dotaccentcomb" xOffset="-9" yOffset="-50"/>
+    <component base="macroncomb" xOffset="-228" yOffset="206"/>
+  </outline>
+</glyph>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="brevecomb_hookabovecomb" format="2">
+  <unicode hex="EE90"/>
+  <guideline x="1" y="1490" angle="0"/>
+  <guideline x="1" y="1328" angle="0"/>
+  <guideline x="1" y="1465" angle="0"/>
+  <anchor x="488" y="1056" name="_top"/>
+  <anchor x="555" y="1464" name="top"/>
+  <outline>
+    <component base="brevecomb" xOffset="-4" yOffset="-26"/>
+    <component base="hookabove_compact" xOffset="179" yOffset="249"/>
+  </outline>
+</glyph>

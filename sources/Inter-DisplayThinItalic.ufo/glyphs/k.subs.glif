@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="k.subs" format="2">
+  <advance width="618"/>
+  <unicode hex="2096"/>
+  <anchor x="196" y="-314" name="bottom"/>
+  <anchor x="130" y="453" name="top"/>
+  <outline>
+    <component base="k.sups" xOffset="-199" yOffset="-1200"/>
+  </outline>
+</glyph>

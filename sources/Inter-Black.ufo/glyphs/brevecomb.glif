@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="brevecomb" format="2">
+  <unicode hex="0306"/>
+  <note>
+Harmonize with /caron
+Mirrored in /breveinv.cn
+</note>
+  <guideline y="1256"/>
+  <guideline y="1582"/>
+  <anchor x="480" y="1118" name="_top"/>
+  <anchor x="480" y="1582" name="top"/>
+  <outline>
+    <contour>
+      <point x="480" y="1240" type="curve" smooth="yes"/>
+      <point x="704" y="1240"/>
+      <point x="872" y="1387"/>
+      <point x="872" y="1574" type="curve"/>
+      <point x="658" y="1574" type="line"/>
+      <point x="658" y="1496"/>
+      <point x="580" y="1435"/>
+      <point x="480" y="1435" type="curve" smooth="yes"/>
+      <point x="379" y="1435"/>
+      <point x="300" y="1496"/>
+      <point x="300" y="1574" type="curve"/>
+      <point x="88" y="1574" type="line"/>
+      <point x="88" y="1387"/>
+      <point x="256" y="1240"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="F.circled" format="2">
+  <advance width="2847"/>
+  <unicode hex="24BB"/>
+  <anchor x="999" y="0" name="bottom"/>
+  <anchor x="1067" y="410" name="cross"/>
+  <anchor x="976" y="0" name="lfthook"/>
+  <anchor x="1655" y="1490" name="top"/>
+  <outline>
+    <component base="largeCircle"/>
+    <component base="F" xOffset="895"/>
+  </outline>
+</glyph>

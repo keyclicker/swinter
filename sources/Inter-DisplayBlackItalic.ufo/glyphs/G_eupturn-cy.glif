@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Geupturn-cy" format="2">
+  <advance width="1169"/>
+  <unicode hex="0490"/>
+  <anchor x="413" y="745" name="cross"/>
+  <anchor x="409" y="0" name="cyrtic"/>
+  <anchor x="782" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="887" y="1490" type="line"/>
+      <point x="1287" y="1490" type="line"/>
+      <point x="1340" y="1812" type="line"/>
+      <point x="940" y="1812" type="line"/>
+    </contour>
+    <component base="Ge-cy"/>
+  </outline>
+</glyph>

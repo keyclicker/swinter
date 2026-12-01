@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="upBlackArrow" format="2">
+  <advance width="1640"/>
+  <unicode hex="2B06"/>
+  <guideline x="1814" y="1248" angle="0"/>
+  <outline>
+    <contour>
+      <point x="122" y="908" type="line"/>
+      <point x="518" y="908" type="line"/>
+      <point x="518" y="0" type="line"/>
+      <point x="1122" y="0" type="line"/>
+      <point x="1122" y="908" type="line"/>
+      <point x="1518" y="908" type="line"/>
+      <point x="820" y="1606" type="line"/>
+    </contour>
+  </outline>
+</glyph>

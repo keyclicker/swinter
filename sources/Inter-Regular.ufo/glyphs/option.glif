@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="option" format="2">
+  <advance width="2094"/>
+  <unicode hex="2325"/>
+  <note>
+stroke:
+L: 32,32,50%
+R: 108,110,50%
+B: 208,200,50%
+</note>
+  <guideline x="202" y="1938" angle="0"/>
+  <guideline x="2696" y="110" angle="0"/>
+  <outline>
+    <contour>
+      <point x="1212" y="1490" type="line"/>
+      <point x="1212" y="1324" type="line"/>
+      <point x="1908" y="1324" type="line"/>
+      <point x="1908" y="1490" type="line"/>
+    </contour>
+    <contour>
+      <point x="186" y="1324" type="line"/>
+      <point x="664" y="1324" type="line"/>
+      <point x="1333" y="0" type="line"/>
+      <point x="1908" y="0" type="line"/>
+      <point x="1908" y="166" type="line"/>
+      <point x="1432" y="166" type="line"/>
+      <point x="763" y="1490" type="line"/>
+      <point x="186" y="1490" type="line"/>
+    </contour>
+  </outline>
+</glyph>

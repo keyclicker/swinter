@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="psilivaria" format="2">
+  <advance width="947"/>
+  <unicode hex="1FCD"/>
+  <anchor x="497" y="1056" name="_top"/>
+  <outline>
+    <component base="psili"/>
+    <component base="varia" xScale="0.8486" yScale="1.1056" xOffset="268" yOffset="-134"/>
+  </outline>
+</glyph>

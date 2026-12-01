@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="d.subs" format="2">
+  <advance width="757"/>
+  <unicode hex="E0AB"/>
+  <anchor x="219" y="-314" name="bottom"/>
+  <anchor x="498" y="-314" name="bottomr"/>
+  <anchor x="559" y="336" name="cross"/>
+  <anchor x="695" y="453" name="raccent"/>
+  <anchor x="324" y="336" name="top"/>
+  <anchor x="625" y="453" name="topbar"/>
+  <outline>
+    <component base="d.sups" xOffset="-199" yOffset="-1200"/>
+  </outline>
+</glyph>

@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="lambda" format="2">
+  <advance width="1470"/>
+  <unicode hex="03BB"/>
+  <note>
+Built from a flipped /y with the tail copied to the lower right
+</note>
+  <anchor x="622" y="1198" name="bar"/>
+  <outline>
+    <contour>
+      <point x="12" y="0" type="line"/>
+      <point x="434" y="0" type="line"/>
+      <point x="579" y="510" type="line" smooth="yes"/>
+      <point x="622" y="663"/>
+      <point x="637" y="811"/>
+      <point x="672" y="998" type="curve"/>
+      <point x="599" y="998" type="line"/>
+      <point x="633" y="811"/>
+      <point x="666" y="662"/>
+      <point x="714" y="510" type="curve" smooth="yes"/>
+      <point x="780" y="300" type="line" smooth="yes"/>
+      <point x="854" y="64"/>
+      <point x="999" y="-28"/>
+      <point x="1207" y="-28" type="curve" smooth="yes"/>
+      <point x="1299" y="-28"/>
+      <point x="1402" y="-10"/>
+      <point x="1465" y="14" type="curve"/>
+      <point x="1377" y="289" type="line"/>
+      <point x="1325" y="278" type="line" smooth="yes"/>
+      <point x="1246" y="261"/>
+      <point x="1184" y="282"/>
+      <point x="1153" y="364" type="curve" smooth="yes"/>
+      <point x="840" y="1190" type="line" smooth="yes"/>
+      <point x="751" y="1424"/>
+      <point x="607" y="1515"/>
+      <point x="377" y="1515" type="curve" smooth="yes"/>
+      <point x="283" y="1515"/>
+      <point x="177" y="1500"/>
+      <point x="114" y="1476" type="curve"/>
+      <point x="202" y="1190" type="line"/>
+      <point x="243" y="1199" type="line" smooth="yes"/>
+      <point x="376" y="1228"/>
+      <point x="426" y="1212"/>
+      <point x="426" y="1137" type="curve" smooth="yes"/>
+      <point x="426" y="1119" type="line"/>
+    </contour>
+  </outline>
+</glyph>

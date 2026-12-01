@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.f_base" format="2">
+  <advance width="746"/>
+  <note>
+base of /f
+</note>
+  <anchor x="322" y="0" name="bottom"/>
+  <anchor x="322" y="768" name="cross"/>
+  <anchor x="400" y="1552" name="top"/>
+  <outline>
+    <contour>
+      <point x="232" y="0" type="line"/>
+      <point x="412" y="0" type="line"/>
+      <point x="412" y="1227" type="line" smooth="yes"/>
+      <point x="412" y="1335"/>
+      <point x="460" y="1393"/>
+      <point x="571" y="1393" type="curve" smooth="yes"/>
+      <point x="621" y="1393"/>
+      <point x="649" y="1382"/>
+      <point x="668" y="1376" type="curve"/>
+      <point x="718" y="1530" type="line"/>
+      <point x="691" y="1542"/>
+      <point x="635" y="1560"/>
+      <point x="550" y="1560" type="curve" smooth="yes"/>
+      <point x="387" y="1560"/>
+      <point x="232" y="1461"/>
+      <point x="232" y="1267" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

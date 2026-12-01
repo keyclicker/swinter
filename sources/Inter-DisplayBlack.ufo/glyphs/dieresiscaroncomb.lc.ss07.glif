@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresiscaroncomb.lc.ss07" format="2">
+  <advance width="1298"/>
+  <unicode hex="E2CF"/>
+  <guideline y="1552"/>
+  <anchor x="649" y="1056" name="_top"/>
+  <outline>
+    <component base="caroncomb" xScale="0.9" yScale="0.9" xOffset="257" yOffset="489"/>
+    <component base="dieresiscomb.ss07" xOffset="16"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

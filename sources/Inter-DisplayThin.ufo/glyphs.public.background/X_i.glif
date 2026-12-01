@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Xi" format="2">
+  <outline>
+    <contour>
+      <point x="168" y="0" type="line"/>
+      <point x="1070" y="0" type="line"/>
+      <point x="1070" y="46" type="line"/>
+      <point x="214" y="46" type="line"/>
+      <point x="214" y="738" type="line"/>
+      <point x="993" y="738" type="line"/>
+      <point x="993" y="784" type="line"/>
+      <point x="214" y="784" type="line"/>
+      <point x="214" y="1444" type="line"/>
+      <point x="1070" y="1444" type="line"/>
+      <point x="1070" y="1490" type="line"/>
+      <point x="168" y="1490" type="line"/>
+    </contour>
+  </outline>
+</glyph>

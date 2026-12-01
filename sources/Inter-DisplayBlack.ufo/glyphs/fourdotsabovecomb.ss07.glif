@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="fourdotsabovecomb.ss07" format="2">
+  <unicode hex="E2C2"/>
+  <note>
+COMBINING FOUR DOTS ABOVE
+</note>
+  <outline>
+    <component base="period.ss07" yOffset="1152"/>
+    <component base="period.ss07" xOffset="544" yOffset="1152"/>
+    <component base="period.ss07" xOffset="1088" yOffset="1152"/>
+    <component base="period.ss07" xOffset="1632" yOffset="1152"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

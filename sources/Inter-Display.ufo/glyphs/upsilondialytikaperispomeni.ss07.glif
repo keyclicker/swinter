@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="upsilondialytikaperispomeni.ss07" format="2">
+  <advance width="1120"/>
+  <unicode hex="E2A8"/>
+  <anchor x="560" y="0" name="bottom"/>
+  <anchor x="994" y="400" name="ogonek"/>
+  <anchor x="560" y="1056" name="top"/>
+  <outline>
+    <component base="upsilon"/>
+    <component base="dialytikaperispomeni.ss07" xOffset="80"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

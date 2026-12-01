@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="adotbelow.ss07" format="2">
+  <advance width="1060"/>
+  <unicode hex="E230"/>
+  <anchor x="524" y="0" name="bottom"/>
+  <anchor x="934" y="0" name="ogonek"/>
+  <anchor x="524" y="1056" name="top"/>
+  <outline>
+    <component base="a"/>
+    <component base="dotbelow.ss07" xOffset="312"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="idieresisacute" format="2">
+  <advance width="496"/>
+  <unicode hex="1E2F"/>
+  <guideline x="360" y="1968" angle="90"/>
+  <anchor x="249" y="0" name="bottom"/>
+  <anchor x="249" y="595" name="cross"/>
+  <anchor x="338" y="0" name="ogonek"/>
+  <anchor x="249" y="1118" name="top"/>
+  <outline>
+    <component base="idotless"/>
+    <component base="dieresisacutecomb.lc" xOffset="-351"/>
+  </outline>
+</glyph>

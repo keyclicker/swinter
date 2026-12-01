@@ -8,74 +8,17 @@ Kinds: `task`, `bug`.
 
 ## Stage 0: port and tools
 
-### SW-3 Build with `uv` and `fontc` (task)
-
-Replace the `Makefile` + `fontmake` build. Start from the Glyphs
-source, so compiler differences show up apart from format differences.
-
-What the old pipeline does besides compiling, and the new one must
-reproduce:
-
-- `postprocess-designspace.py`: `opsz` range from the instances
-  (14-32), `wght` 100-900; decomposes glyphs whose components are
-  scaled or flipped; version from `version.txt` plus the git hash;
-  WWS names for Display.
-- `gen-var-designspace.py`: keeps only the 9 text instances in `fvar`,
-  names them `InterVariable-<Style>` / `InterVariableItalic-<Style>`.
-- `fontmake` flags: `--flatten-components`, `--production-names`,
-  `--overlaps-backend pathops`, `--no-autohint`.
-- `bake-vf.py`: family `Inter Variable`, drops "Display" from style
-  names, sets name ID 25, builds `STAT` with format 1 and 3 records
-  only (Adobe apps break on others, `rsms/inter#577`).
-
-Seen when `fontc` 2.0.1 compiled `Inter-Roman.glyphspackage` directly,
-against the old pipeline's `InterVariable.ttf`:
-
-- Same: 2,987 glyphs, the mapped code points, `avar`, vertical
-  metrics, the 41 `GSUB` and 4 `GPOS` feature tags, `MVAR` tags.
-- Kerning: 18,496 letter pairs at `wght` 100, 400, 900 (`opsz` 14)
-  shape to the same advances.
-- Glyph images match at 5 weights, except `Ҋ`, `₫`, `đ` at Bold and
-  heavier. Cause unknown.
-- Names differ: `Inter` / `Version 3.000` instead of `Inter Variable` /
-  `Version 4.002;git-<hash>`.
-- 18 named instances instead of 9; no instance PostScript names.
-- Glyph names differ: `uni0189`, `u1F130` instead of `Dbar1`,
-  `A.squared`. Positions in the glyph order may differ too.
-- Not compared: Italic, `opsz` above 14, `GDEF`, `STAT`.
-
-### SW-4 Convert the sources to UFO + designspace (task)
-
-One script, run once, then the `.glyphspackage` files go. All 12
-masters: Thin, Regular, Black, each as text and Display, Roman and
-Italic.
-
-- Neither source has brace layers, bracket layers, or smart or corner
-  components: nothing UFO cannot hold.
-- Dropped on purpose: backup layers (Roman 1,826 in 319 glyphs, Italic
-  403 in 90) and side-bearing formulas (Roman 928 glyphs, Italic 911).
-  The formulas become numbers; only the Glyphs app evaluated them.
-- Automatic Glyphs features and classes (17 per source) become
-  explicit `.fea`.
-- First try: `fontc` on the old pipeline's master UFOs built in
-  0.38 s, but 103 glyphs and the glyph names differed from the direct
-  build. Explain before switching.
-- Family-level values repeat in each master's `fontinfo.plist`: SW-10
-  must check they agree.
-
 ### SW-5 Match report and preview for the port (task)
 
 The port is done when the converted source builds fonts that match
 Inter from the old pipeline, by the "sane match" rule.
 
-- Reference: build `4f5f496` with its own `Makefile` (`make var`,
-  `make static`).
-- Compare by behaviour, not bytes: glyph set, character map, outlines
-  and advances at every master and instance, shaping with each
-  feature, kerning pairs, names, `fvar`, `avar`, `STAT`, metrics.
-- List every accepted difference with its cause.
-- Ship a preview page: Inter and the port side by side, with the
-  differing glyphs called out.
+- Done (#2, #3): `swinter diff` compares by behaviour;
+  `accepted-differences.toml` lists every difference by exact id, with
+  its cause and hit count: 0 open for Roman (37) and Italic (43).
+- Left: the preview page, Inter and the port side by side, with the
+  differing glyphs called out. Input: the JSON of `swinter diff`.
+  Static fonts are compared in SW-6.
 
 ### SW-6 Static fonts (task)
 
@@ -89,6 +32,17 @@ static TTF and OTF for 9 weights x upright/italic x text/Display.
 - New way to try: cut instances from the variable font with
   `fontTools.varLib.instancer`, then remove overlaps.
 - Depends on D-12 (hinting).
+- Names: every master holds the variable font's names, family
+  `Inter Variable` and `openTypeNameRecords` for name ids 4 and 25
+  (SW-29). A static instance built from the masters would inherit
+  them; static fonts need their own names (`Inter`, `Inter Display`).
+- `USE_MY_METRICS`: Inter's static and variable TTFs set it on 1,517
+  (Roman) / 1,279 (Italic) composites; `fontc` sets it on none. Accepted
+  for the variable font (`accepted-differences.toml`); `hmtx` is the
+  same. Decide for the hinted statics: `ttfautohint` and FreeType's
+  glyph loader read it.
+- Components are flat (`flattenComponents` filter, depth 1), as Inter
+  built them; keep it so for hinting.
 
 ### SW-8 CI (task)
 
@@ -106,13 +60,69 @@ build does not use. New `README.md`; rewrite `AGENTS.md` "State".
 ### SW-10 Safety net (task)
 
 - Shaping tests: text in, expected glyphs and positions out.
-- Master compatibility check on every build.
 - `fontspector` lint with a baseline that may only go down. On the raw
   `fontc` build of Roman: 83 pass, 7 fail, 11 warn, 25 skip. Not
   triaged.
-- Merge gate: our own HarfBuzz comparison against `master`. The
-  changed glyphs must match what the PR claims.
-- Agreement of family-level values across masters (SW-4).
+- Merge gate: `swinter diff` against `master`. The changed glyphs must
+  match what the PR claims. Needs SW-28.
+- Done in #3, `tests/test_sources.py`: master compatibility,
+  agreement of family values across masters, dense kerning, ufoLib2
+  round trip.
+
+### SW-29 Drop the `fontc` workarounds (task)
+
+Three places work around `fontc` 2.0.1, each with its reason in the
+code. Drop each when `fontc` handles it:
+
+- `STAT` is rebuilt from the designspace 5 labels after compiling
+  (`build_stat` in `tools/swinter/build.py`): `fontc` ignores labels.
+- `ital` is a point axis (0..0 or 1..1) in the designspaces, so it
+  reaches `STAT` but not `fvar`: `fontc` panics on a discrete axis.
+- Name id 4 is set by `openTypeNameRecords` in every master: `fontc`
+  builds it from family + style and ignores `postscriptFullName`.
+  Checked 2026-11-30: still needed, without it Roman's name id 4 is
+  `Inter Variable Regular` instead of `Inter Variable`.
+
+### SW-30 Static instances for Display (task)
+
+The designspaces hold only the 9 text instances, as `fvar` does; the
+converter dropped the 9 Display instances and the WWS names of the
+Display masters (`openTypeNameWWS*`), which only the static Display
+fonts used. SW-6 must add them back without putting them into `fvar`,
+e.g. a second designspace or instances generated by the build.
+
+### SW-31 Propagate anchors into composites again (task)
+
+UFO has no anchor propagation, so the converter wrote the propagated
+anchors (glyphsLib 6.7.1, as Inter's build) into every composite.
+Moving an anchor in a base glyph no longer moves it in the composites.
+Ways out:
+
+- keep baked anchors, and give agents a script that re-propagates
+  them after edits; it must reproduce the anchors in `sources/` first
+  (newer glyphsLib does not, see SW-27);
+- strip them from composites and let the build propagate, if `fontc`
+  honours ufo2ft's `propagateAnchors` filter (not tested).
+
+Until then: an edit of anchors in a base glyph needs the same edit in
+its composites.
+
+### SW-32 Features that Glyphs generated are frozen code now (task)
+
+In the Glyphs sources, 14 features were "automatic": the app rebuilt
+them from glyph name suffixes on every export (`aalt locl case sups
+subs tnum pnum ordn numr dnom sinf ss03 ss07 ss08`). The conversion
+wrote out their code as it was (`# automatic` in
+`sources/features/Inter-*.fea`). A glyph added later, e.g. a new
+`.tf` figure, joins none of them unless someone edits the feature by
+hand; nothing fails.
+
+Test idea: per feature, a rule from the suffix to the feature, checked
+against the glyph set, e.g. every `X.tf` with an `X` has
+`sub X by X.tf` in `tnum`, every `X.case` is in `case`, `.sups` in
+`sups`, `.numr` in `numr`. Run it in `tests/test_sources.py`. A
+generator is a later option; not needed while the glyph set is
+Inter's.
 
 ### SW-11 Agent tools (task)
 
@@ -209,6 +219,41 @@ review), `#696`, `#221`, `#233`, `#369`, `#136` (`ц`, `К`), `#562`
 (`Гд` kerning), `#871` (accent marks on Cyrillic).
 
 ## Stage 6: upstream issues and release
+
+### SW-27 Mark attachment that newer glyphsLib propagates (task)
+
+The port keeps Inter's anchors (glyphsLib 6.7.1). glyphsLib 6.17.2,
+which follows the Glyphs app's propagation, attaches more; tried on
+`4f5f496` and measured with `swinter diff`. Worth bringing back one by
+one, each with a preview:
+
+- U+0342 (Greek perispomeni) gets `_top` and attaches; in Inter it
+  attaches nowhere.
+- `j` + U+0300: `j` gets a top anchor, the grave sits above it.
+- `IJ` (U+0132) gets anchors and takes marks.
+- Stacked Vietnamese marks (`ằ`, `Ǖ` + U+0300): a further mark goes
+  above the stack, not into it.
+- `d` + U+F6C3 attaches.
+
+Do not take these from 6.17 wholesale, it also broke marks: U+032C
+(caron below) got `_top` and sits above the letter, U+0358 (dot above
+right) got `_bottom` and drops below the baseline (`o͘` in Pe̍h-ōe-jī),
+U+1DCE (ogonek above) got `_ogonek`. It also zeroed `dotbelow`'s width.
+
+Related, a design call: kerning across U+0323. Inter kerns `dotbelow`
+like a base (ufo2ft's mark filtering set); 6.17 + `fontc` let the
+bases kern across it. Inter's behaviour is kept.
+
+### SW-33 Marks do not attach on Cyrillic and Greek (bug)
+
+Inter registers `mark` and `mkmk` (and `cpsp`) for `DFLT` and `latn`
+only; its `cyrl` and `grek` script records hold `kern` alone. HarfBuzz
+picks the `cyrl` record for Cyrillic text, so combining marks stay at
+their default place: `а` + U+0301 (the Ukrainian stress mark) gives
+the acute an offset of (0, 0), where Latin `a` + U+0301 composes or
+attaches. Same in Inter and the port. Check with `hb-shape`, fix the
+`languagesystem` lines of the feature code, test first. Related:
+`rsms/inter#871`.
 
 ### SW-25 Triage the upstream issues (task)
 

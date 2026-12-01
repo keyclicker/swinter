@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="fourdotsabovecomb" format="2">
+  <unicode hex="20DC"/>
+  <note>
+COMBINING FOUR DOTS ABOVE
+</note>
+  <outline>
+    <component base="period" yOffset="1155"/>
+    <component base="period" xOffset="544" yOffset="1155"/>
+    <component base="period" xOffset="1088" yOffset="1155"/>
+    <component base="period" xOffset="1632" yOffset="1155"/>
+  </outline>
+</glyph>

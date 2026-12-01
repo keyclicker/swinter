@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="circumflexhookcomb.cn" format="2">
+  <outline>
+    <contour>
+      <point x="625.4" y="1535.9" type="line"/>
+      <point x="836.6" y="1535.9" type="line"/>
+      <point x="1123.8000000000002" y="1829.3" type="line"/>
+      <point x="829.4000000000001" y="1829.3" type="line"/>
+    </contour>
+  </outline>
+</glyph>

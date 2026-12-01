@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni1F3B.1" format="2">
+  <advance width="1329"/>
+  <unicode hex="E021"/>
+  <anchor x="852" y="0" name="bottom"/>
+  <anchor x="978" y="768" name="cross"/>
+  <anchor x="1116" y="0" name="ogonek"/>
+  <anchor x="1141" y="0" name="right"/>
+  <anchor x="875" y="1490" name="tonos"/>
+  <anchor x="1099" y="1490" name="top"/>
+  <outline>
+    <component base="I.1" xOffset="560"/>
+    <component base="uni1FDD.tonos" xOffset="37" yOffset="-67"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

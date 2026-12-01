@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="capslock" format="2">
+  <advance width="1640"/>
+  <unicode hex="21EA"/>
+  <note>
+Based on upWhiteArrow
+</note>
+  <outline>
+    <contour>
+      <point x="508" y="500" type="line"/>
+      <point x="1112" y="500" type="line"/>
+      <point x="1182" y="908" type="line"/>
+      <point x="1576" y="908" type="line"/>
+      <point x="994" y="1606" type="line"/>
+      <point x="180" y="908" type="line"/>
+      <point x="576" y="908" type="line"/>
+    </contour>
+    <contour>
+      <point x="424" y="0" type="line"/>
+      <point x="1030" y="0" type="line"/>
+      <point x="1086" y="326" type="line"/>
+      <point x="480" y="326" type="line"/>
+    </contour>
+    <contour>
+      <point x="480" y="46" type="line"/>
+      <point x="518" y="280" type="line"/>
+      <point x="1030" y="280" type="line"/>
+      <point x="992" y="46" type="line"/>
+    </contour>
+    <contour>
+      <point x="562" y="546" type="line"/>
+      <point x="630" y="954" type="line"/>
+      <point x="302" y="954" type="line"/>
+      <point x="984" y="1540" type="line"/>
+      <point x="1472" y="954" type="line"/>
+      <point x="1142" y="954" type="line"/>
+      <point x="1074" y="546" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Oslash" format="2">
+  <advance width="1530"/>
+  <unicode hex="00D8"/>
+  <anchor x="672" y="-6" name="bottom"/>
+  <anchor x="796" y="739" name="center"/>
+  <anchor x="1427" y="920" name="ogonek"/>
+  <anchor x="431" y="1484" name="tonos"/>
+  <anchor x="919" y="1484" name="top"/>
+  <anchor x="922" y="1504" name="tophorn"/>
+  <outline>
+    <component base="O" xOffset="-1" yOffset="-6"/>
+    <component base="_part.Oslash" xOffset="189" yOffset="-6"/>
+  </outline>
+</glyph>

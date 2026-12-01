@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="acircumflexgrave.1" format="2">
+  <advance width="1254"/>
+  <unicode hex="E038"/>
+  <anchor x="614" y="0" name="bottom"/>
+  <anchor x="1096" y="0" name="bottomr"/>
+  <anchor x="1096" y="0" name="ogonek"/>
+  <anchor x="615" y="1890" name="top"/>
+  <anchor x="1096" y="1118" name="topr"/>
+  <outline>
+    <component base="a.1"/>
+    <component base="circumflexgravecomb.cn" xOffset="199"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

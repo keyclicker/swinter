@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="C.squared" format="2">
+  <advance width="2828"/>
+  <unicode hex="1F132"/>
+  <anchor x="1331" y="0" name="cedilla"/>
+  <anchor x="1448" y="745" name="center"/>
+  <anchor x="1577" y="1490" name="top"/>
+  <anchor x="2070" y="1024" name="topr"/>
+  <outline>
+    <component base="whiteLargeSquare"/>
+    <component base="C" xOffset="716"/>
+  </outline>
+</glyph>

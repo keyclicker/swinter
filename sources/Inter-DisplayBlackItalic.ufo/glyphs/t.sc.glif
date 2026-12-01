@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="t.sc" format="2">
+  <advance width="1122"/>
+  <unicode hex="1D1B"/>
+  <note>
+used by cyrillic glyphs
+</note>
+  <anchor x="673" y="0" name="cyrtic"/>
+  <anchor x="648" y="1056" name="top"/>
+  <outline>
+    <contour>
+      <point x="273" y="0" type="line"/>
+      <point x="673" y="0" type="line"/>
+      <point x="795" y="736" type="line"/>
+      <point x="1136" y="736" type="line"/>
+      <point x="1189" y="1056" type="line"/>
+      <point x="107" y="1056" type="line"/>
+      <point x="54" y="736" type="line"/>
+      <point x="395" y="736" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Letter</string>
+      <key>com.schriftgestaltung.Glyphs.subCategory</key>
+      <string>Small</string>
+    </dict>
+  </lib>
+</glyph>

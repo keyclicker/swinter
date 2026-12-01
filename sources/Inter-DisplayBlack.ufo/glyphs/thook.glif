@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="thook" format="2">
+  <advance width="844"/>
+  <unicode hex="01AD"/>
+  <note>
+Recipe:
+1. add &amp; decompose /t
+2. remove all anchors but top and bottom (move top anchor up to cap-height "Top anchors" guide)
+3. lower top
+</note>
+  <anchor x="472" y="0" name="bottom"/>
+  <anchor x="420" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="182" y="1056" type="line"/>
+      <point x="182" y="340" type="line" smooth="yes"/>
+      <point x="182" y="104"/>
+      <point x="304" y="0"/>
+      <point x="580" y="0" type="curve" smooth="yes"/>
+      <point x="670" y="0"/>
+      <point x="764" y="0"/>
+      <point x="800" y="0" type="curve"/>
+      <point x="800" y="304" type="line"/>
+      <point x="778" y="304"/>
+      <point x="726" y="304"/>
+      <point x="690" y="304" type="curve" smooth="yes"/>
+      <point x="611" y="304"/>
+      <point x="582" y="333"/>
+      <point x="582" y="410" type="curve" smooth="yes"/>
+      <point x="582" y="1056" type="line"/>
+    </contour>
+    <contour>
+      <point x="800" y="1056" type="line"/>
+      <point x="20" y="1056" type="line"/>
+      <point x="20" y="752" type="line"/>
+      <point x="800" y="752" type="line"/>
+    </contour>
+    <component base="_part.top_r_hook" xOffset="98"/>
+  </outline>
+</glyph>

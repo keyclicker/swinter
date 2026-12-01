@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="idieresis.ss07" format="2">
+  <advance width="496"/>
+  <unicode hex="E240"/>
+  <guideline x="448" y="1440" angle="90"/>
+  <guideline x="348" y="1560" angle="90"/>
+  <anchor x="249" y="0" name="bottom"/>
+  <anchor x="249" y="595" name="cross"/>
+  <anchor x="338" y="0" name="ogonek"/>
+  <anchor x="249" y="1490" name="top"/>
+  <outline>
+    <component base="idotless"/>
+    <component base="dieresiscomb.ss07" xOffset="-356"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

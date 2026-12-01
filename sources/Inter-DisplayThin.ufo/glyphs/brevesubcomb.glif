@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="brevesubcomb" format="2">
+  <unicode hex="EEAD"/>
+  <anchor x="-535" y="0" name="_bottom"/>
+  <outline>
+    <component base="brevecomb" xOffset="-887" yOffset="-1706"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+    </dict>
+  </lib>
+</glyph>

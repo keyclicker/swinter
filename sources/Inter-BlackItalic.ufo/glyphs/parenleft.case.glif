@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="parenleft.case" format="2">
+  <advance width="794"/>
+  <unicode hex="E081"/>
+  <guideline x="1150" y="1640" angle="0"/>
+  <guideline x="858" y="1752" angle="0"/>
+  <guideline x="418" y="1692" angle="90"/>
+  <guideline x="710" y="1584" angle="90"/>
+  <outline>
+    <component base="parenleft" xOffset="16" yOffset="94"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.67,0.95,0.38,1</string>
+    </dict>
+  </lib>
+</glyph>

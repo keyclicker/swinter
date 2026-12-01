@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="breveacutecomb.cn" format="2">
+  <advance width="704"/>
+  <guideline y="1465"/>
+  <anchor x="352" y="1056" name="_top"/>
+  <anchor x="352" y="1764" name="top"/>
+  <outline>
+    <component base="brevecomb" yOffset="-42"/>
+    <component base="acute_compact" xOffset="219" yOffset="249"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+    </dict>
+  </lib>
+</glyph>

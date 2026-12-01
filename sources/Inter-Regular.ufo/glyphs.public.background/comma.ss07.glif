@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="comma.ss07" format="2">
+  <outline>
+    <contour>
+      <point x="221" y="-359" type="line"/>
+      <point x="359" y="-359" type="line"/>
+      <point x="515" y="208" type="line"/>
+      <point x="309" y="208" type="line"/>
+    </contour>
+  </outline>
+</glyph>

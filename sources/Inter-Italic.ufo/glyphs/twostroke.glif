@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="twostroke" format="2">
+  <advance width="1249"/>
+  <unicode hex="01BB"/>
+  <guideline x="1476" y="80" angle="80.6"/>
+  <anchor x="709" y="634" name="cross"/>
+  <anchor x="778" y="1490" name="top"/>
+  <outline>
+    <component base="two"/>
+    <component base="crossbar.uc" xOffset="222" yOffset="-111"/>
+  </outline>
+</glyph>

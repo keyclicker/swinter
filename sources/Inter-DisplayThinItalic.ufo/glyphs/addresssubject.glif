@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="addresssubject" format="2">
+  <advance width="1573"/>
+  <unicode hex="2101"/>
+  <anchor x="433" y="952" name="bottom_1"/>
+  <anchor x="1167" y="-3" name="bottom_2"/>
+  <anchor x="708" y="952" name="bottomr"/>
+  <anchor x="1169" y="-3" name="cedilla"/>
+  <anchor x="708" y="952" name="ogonek"/>
+  <anchor x="962" y="160" name="rthook"/>
+  <anchor x="524" y="1496" name="top_1"/>
+  <anchor x="1258" y="541" name="top_2"/>
+  <anchor x="798" y="1496" name="topr"/>
+  <outline>
+    <component base="a.sups" xOffset="11" yOffset="66"/>
+    <component base="fraction" xOffset="692"/>
+    <component base="s.subs" xOffset="987" yOffset="311"/>
+  </outline>
+</glyph>

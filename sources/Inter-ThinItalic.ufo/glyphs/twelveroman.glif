@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="twelveroman" format="2">
+  <advance width="1910"/>
+  <unicode hex="217B"/>
+  <anchor x="419" y="0" name="bottom_1"/>
+  <anchor x="1152" y="0" name="bottom_2"/>
+  <anchor x="1595" y="0" name="bottom_3"/>
+  <anchor x="1248" y="582" name="cross_1"/>
+  <anchor x="1691" y="582" name="cross_2"/>
+  <anchor x="840" y="0" name="cyrtic"/>
+  <anchor x="1176" y="0" name="ogonek_1"/>
+  <anchor x="1619" y="0" name="ogonek_2"/>
+  <anchor x="741" y="0" name="right"/>
+  <anchor x="604" y="1118" name="top_1"/>
+  <anchor x="1395" y="1467" name="top_2"/>
+  <anchor x="1838" y="1467" name="top_3"/>
+  <outline>
+    <component base="x"/>
+    <component base="i" xOffset="1024"/>
+    <component base="i" xOffset="1467"/>
+  </outline>
+</glyph>

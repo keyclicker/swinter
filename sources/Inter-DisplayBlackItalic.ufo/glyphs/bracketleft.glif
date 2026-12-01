@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="bracketleft" format="2">
+  <advance width="736"/>
+  <unicode hex="005B"/>
+  <guideline x="0" y="636" angle="350.6" name="Mid center"/>
+  <anchor x="325.879" y="636" name="cross"/>
+  <outline>
+    <contour>
+      <point x="-28.081" y="-294" type="line"/>
+      <point x="539.919" y="-294" type="line"/>
+      <point x="590.246" y="10" type="line"/>
+      <point x="422.246" y="10" type="line"/>
+      <point x="629.513" y="1262" type="line"/>
+      <point x="797.513" y="1262" type="line"/>
+      <point x="847.84" y="1566" type="line"/>
+      <point x="279.84" y="1566" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="z.sups" format="2">
+  <advance width="639"/>
+  <unicode hex="1DBB"/>
+  <anchor x="378" y="886" name="bottom"/>
+  <anchor x="608" y="886" name="bottomr"/>
+  <anchor x="427" y="1163" name="cross"/>
+  <anchor x="469" y="1430" name="top"/>
+  <outline>
+    <contour>
+      <point x="149" y="886" type="line"/>
+      <point x="608" y="886" type="line"/>
+      <point x="615" y="929" type="line"/>
+      <point x="217" y="929" type="line"/>
+      <point x="217" y="930" type="line"/>
+      <point x="688" y="1389" type="line"/>
+      <point x="695" y="1430" type="line"/>
+      <point x="244" y="1430" type="line"/>
+      <point x="236" y="1387" type="line"/>
+      <point x="628" y="1387" type="line"/>
+      <point x="628" y="1386" type="line"/>
+      <point x="156" y="925" type="line"/>
+    </contour>
+  </outline>
+</glyph>

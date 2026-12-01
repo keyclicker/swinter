@@ -10,16 +10,37 @@ Not a fork to send back: nothing here is meant to be PR'd to
 
 ## State
 
-The tree is still an unmodified snapshot of `rsms/inter@353b61b9f`
-(v4.1 + 14 commits):
+Ported to the stack in `.agents/general-plan.md`; the design is still
+Inter `353b61b9f` (family name `Inter Variable`). Stage 0 continues:
+preview (SW-5), static fonts (SW-6), CI (SW-8).
 
-- `src/`: Glyphs sources, `Inter-Roman.glyphspackage` and
-  `Inter-Italic.glyphspackage`
-- `Makefile`, `misc/tools/`: Inter's `fontmake` build
-- `docs/`: Inter's website
+- `sources/`: UFO 3 masters (`Inter-*.ufo`, 6 per style),
+  `Inter-Roman.designspace`, `Inter-Italic.designspace`, feature code
+  in `features/` (masters only `include` it). Anchors, widths and GDEF
+  categories are Inter's (glyphsLib 6.7.1); notes, mark colours,
+  guidelines and background layers are kept for editing
+- `tools/swinter/`: the CLI; `tests/`: pytest
+- `accepted-differences.toml`: known differences from Inter's build,
+  by exact id and hit count
+- `scripts/glyphs_to_ufo.py`: the one-off conversion, kept for record
+- `Makefile`, `misc/tools/`, `docs/`: Inter's old build and website;
+  they no longer work without the Glyphs sources. SW-9 removes them.
 
-The port to the stack in `.agents/general-plan.md` has not started:
-`SW-3` in `.agents/issues.md`. Rewrite this section when it lands.
+Commands:
+
+```sh
+uv sync                     # once
+uv run swinter build        # build/fonts/var/*.ttf, *.woff2, ~3 s
+uv run swinter diff FONT REFERENCE --accept accepted-differences.toml
+                            # ~7 s per font
+uv run pytest               # incl. source and mutation checks, ~23 s
+uv run ruff check
+```
+
+Editing sources with scripts: use `ufoLib2`; load + save changes no
+byte. Keep per master what must agree (`tests/test_sources.py`): every
+kerning rule in every master, the same groups, lib and features.
+Anchors in composites are written out, not propagated (SW-31).
 
 ## Memory
 
@@ -43,9 +64,8 @@ Agents keep no memory between sessions. `.agents/` is the project's.
   options, facts, a recommendation. Take the conservative path until
   it is decided; when it is, move it to "Decided" with the date.
 - Issue ids (`SW-12`) and decision ids (`D-7`) are never reused or
-  renumbered. Next issue id: the highest in `issues.md` and
-  `completed.md`, plus one. `SW-7`, `SW-14`, `SW-15` and `SW-16` are
-  retired: they became `D-12` to `D-15`.
+  renumbered. Next issue id: the highest in `issues.md`,
+  `completed.md` and the "was SW-" notes of `decisions.md`, plus one.
 - Write facts, with numbers and how they were measured. No session
   narration.
 

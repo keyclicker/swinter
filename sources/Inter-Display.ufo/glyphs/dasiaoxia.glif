@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dasiaoxia" format="2">
+  <advance width="668"/>
+  <unicode hex="1FDE"/>
+  <anchor x="364" y="1056" name="_top"/>
+  <outline>
+    <component base="dasia"/>
+    <component base="oxia" xScale="0.9712" yScale="1.0416" xOffset="299" yOffset="-57"/>
+  </outline>
+</glyph>

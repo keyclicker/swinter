@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="afii10048" format="2">
+  <advance width="1866"/>
+  <unicode hex="042E"/>
+  <anchor x="191" y="-2" name="bottom_1"/>
+  <anchor x="1166" y="0" name="bottom_2"/>
+  <anchor x="1166" y="745" name="center"/>
+  <anchor x="191" y="766" name="cross"/>
+  <anchor x="214" y="-2" name="ogonek_1"/>
+  <anchor x="1782" y="744" name="ogonek_2"/>
+  <anchor x="222" y="-2" name="right"/>
+  <anchor x="168" y="1488" name="tonos_1"/>
+  <anchor x="670" y="1490" name="tonos_2"/>
+  <anchor x="191" y="1488" name="top_1"/>
+  <anchor x="1166" y="1490" name="top_2"/>
+  <anchor x="1166" y="1506" name="tophorn"/>
+  <outline>
+    <contour>
+      <point x="578" y="772" type="line"/>
+      <point x="188" y="772" type="line"/>
+      <point x="188" y="726" type="line"/>
+      <point x="578" y="726" type="line"/>
+    </contour>
+    <component base="I" yOffset="-2"/>
+    <component base="O" xOffset="464"/>
+  </outline>
+</glyph>

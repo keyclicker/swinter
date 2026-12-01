@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="carondot.lc" format="2">
+  <advance width="828"/>
+  <unicode hex="EECC"/>
+  <guideline y="1328"/>
+  <guideline y="1465"/>
+  <guideline y="1648"/>
+  <anchor x="414" y="1056" name="_top"/>
+  <outline>
+    <component base="caroncomb" yScale="0.94" xOffset="14" yOffset="76"/>
+    <component base="dotaccentcomb" xOffset="202" yOffset="270"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+    </dict>
+  </lib>
+</glyph>

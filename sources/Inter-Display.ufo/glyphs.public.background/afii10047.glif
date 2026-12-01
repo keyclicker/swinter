@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="afii10047" format="2">
+  <outline>
+    <contour>
+      <point x="144" y="0" type="line"/>
+      <point x="1113" y="0" type="line"/>
+      <point x="1113" y="160" type="line"/>
+      <point x="324" y="160" type="line"/>
+      <point x="324" y="683" type="line"/>
+      <point x="1055" y="683" type="line"/>
+      <point x="1055" y="843" type="line"/>
+      <point x="324" y="843" type="line"/>
+      <point x="324" y="1330" type="line"/>
+      <point x="1113" y="1330" type="line"/>
+      <point x="1113" y="1490" type="line"/>
+      <point x="144" y="1490" type="line"/>
+    </contour>
+  </outline>
+</glyph>

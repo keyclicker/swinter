@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="cheabkhasiancyrillic" format="2">
+  <advance width="1240"/>
+  <unicode hex="04BD"/>
+  <anchor x="718" y="0" name="bottom"/>
+  <anchor x="722" y="0" name="cedilla"/>
+  <anchor x="1160" y="316" name="ogonek"/>
+  <anchor x="718" y="1056" name="top"/>
+  <outline>
+    <contour>
+      <point x="268" y="528" type="curve"/>
+      <point x="268" y="574" type="line"/>
+      <point x="108" y="574"/>
+      <point x="46" y="633"/>
+      <point x="46" y="776" type="curve"/>
+      <point x="0" y="776" type="line"/>
+      <point x="0" y="607"/>
+      <point x="82" y="528"/>
+    </contour>
+    <component base="e" xOffset="192"/>
+  </outline>
+</glyph>

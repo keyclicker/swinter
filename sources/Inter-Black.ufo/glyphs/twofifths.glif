@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="twofifths" format="2">
+  <advance width="2146"/>
+  <unicode hex="2156"/>
+  <anchor x="465" y="1041" name="cross"/>
+  <anchor x="385" y="1490" name="top"/>
+  <outline>
+    <component base="two.numr"/>
+    <component base="fraction" xOffset="847"/>
+    <component base="five.dnom" xOffset="1321"/>
+  </outline>
+</glyph>

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ghemiddlehookcyrillic" format="2">
+  <advance width="1176"/>
+  <unicode hex="0495"/>
+  <anchor x="356" y="528" name="cross"/>
+  <anchor x="486" y="0" name="cyrtic"/>
+  <anchor x="504" y="1056" name="top"/>
+  <outline>
+    <contour>
+      <point x="544" y="-342" type="line"/>
+      <point x="628" y="-342" type="line" smooth="yes"/>
+      <point x="908" y="-342"/>
+      <point x="1130" y="-139.188"/>
+      <point x="1130" y="133" type="curve" smooth="yes"/>
+      <point x="1130" y="420.65"/>
+      <point x="944" y="607"/>
+      <point x="732" y="607" type="curve" smooth="yes"/>
+      <point x="498" y="607"/>
+      <point x="413" y="382"/>
+      <point x="413" y="149" type="curve"/>
+      <point x="486" y="149" type="line"/>
+      <point x="486" y="246"/>
+      <point x="541" y="307"/>
+      <point x="628" y="307" type="curve" smooth="yes"/>
+      <point x="715" y="307"/>
+      <point x="770" y="240"/>
+      <point x="770" y="133" type="curve" smooth="yes"/>
+      <point x="770" y="25"/>
+      <point x="706" y="-42"/>
+      <point x="604" y="-42" type="curve" smooth="yes"/>
+      <point x="544" y="-42" type="line"/>
+    </contour>
+    <component base="ge-cy"/>
+  </outline>
+</glyph>

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Q_rthook" format="2">
+  <advance width="1601"/>
+  <unicode hex="024A"/>
+  <note>
+Composed by O and a vertical stem with tail
+</note>
+  <guideline x="80" y="1024" angle="0"/>
+  <anchor x="1412" y="0" name="bottomr"/>
+  <outline>
+    <component base="_part.q_big"/>
+    <component base="_part.bottom_rthook" xOffset="975"/>
+  </outline>
+</glyph>

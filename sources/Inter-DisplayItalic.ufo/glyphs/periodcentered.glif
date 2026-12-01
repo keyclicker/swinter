@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="periodcentered" format="2">
+  <advance width="450"/>
+  <unicode hex="00B7"/>
+  <note>
+Sits right in between center of x-height and center of cap height
+</note>
+  <anchor x="8" y="709" name="_centerr"/>
+  <outline>
+    <component base="period" xOffset="99" yOffset="601"/>
+  </outline>
+</glyph>

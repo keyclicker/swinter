@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="copyright" format="2">
+  <outline>
+    <contour>
+      <point x="936" y="350" type="curve" smooth="yes"/>
+      <point x="1154" y="350"/>
+      <point x="1332" y="526"/>
+      <point x="1332" y="744" type="curve" smooth="yes"/>
+      <point x="1333" y="962"/>
+      <point x="1154" y="1140"/>
+      <point x="936" y="1140" type="curve" smooth="yes"/>
+      <point x="718" y="1141"/>
+      <point x="540" y="962"/>
+      <point x="542" y="744" type="curve" smooth="yes"/>
+      <point x="542" y="526"/>
+      <point x="718" y="348"/>
+    </contour>
+  </outline>
+</glyph>

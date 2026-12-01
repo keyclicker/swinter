@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uhorndotbelow.1" format="2">
+  <advance width="1411"/>
+  <unicode hex="EE39"/>
+  <anchor x="544" y="0" name="bottom"/>
+  <anchor x="1166" y="446" name="ogonek"/>
+  <anchor x="720" y="1056" name="top"/>
+  <outline>
+    <component base="uhorn.1"/>
+    <component base="dotbelow" xOffset="312"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

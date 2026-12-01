@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="mdotaccent.ss07" format="2">
+  <advance width="1932"/>
+  <unicode hex="E24A"/>
+  <anchor x="873" y="0" name="bottom"/>
+  <anchor x="1335" y="0" name="lfthook"/>
+  <anchor x="1137" y="1586" name="top"/>
+  <outline>
+    <component base="m"/>
+    <component base="dotaccentcomb.ss07" xOffset="632"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

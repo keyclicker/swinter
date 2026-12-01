@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Softsign-cy" format="2">
+  <advance width="1336"/>
+  <unicode hex="042C"/>
+  <note>
+Rougly speaking, half a /B
+</note>
+  <anchor x="362" y="1218" name="cross"/>
+  <outline>
+    <contour>
+      <point x="332" y="1014" type="line"/>
+      <point x="332" y="686" type="line"/>
+      <point x="680" y="686" type="line" smooth="yes"/>
+      <point x="808" y="686"/>
+      <point x="888" y="619"/>
+      <point x="888" y="512" type="curve" smooth="yes"/>
+      <point x="888" y="405"/>
+      <point x="808" y="338"/>
+      <point x="680" y="338" type="curve" smooth="yes"/>
+      <point x="496" y="338" type="line"/>
+      <point x="496" y="1490" type="line"/>
+      <point x="80" y="1490" type="line"/>
+      <point x="80" y="0" type="line"/>
+      <point x="752" y="0" type="line" smooth="yes"/>
+      <point x="1082" y="0"/>
+      <point x="1290" y="196"/>
+      <point x="1290" y="508" type="curve" smooth="yes"/>
+      <point x="1290" y="819"/>
+      <point x="1064" y="1014"/>
+      <point x="704" y="1014" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dzaltone" format="2">
+  <advance width="1961"/>
+  <unicode hex="02A3"/>
+  <anchor x="984" y="0" name="bottomr"/>
+  <anchor x="938" y="1262" name="cross"/>
+  <anchor x="1092" y="1490" name="raccent"/>
+  <anchor x="530" y="1262" name="top"/>
+  <anchor x="984" y="1490" name="topbar"/>
+  <outline>
+    <contour>
+      <point x="1126" y="0" type="line"/>
+      <point x="1882" y="0" type="line"/>
+      <point x="1882" y="46" type="line"/>
+      <point x="1183" y="46" type="line"/>
+      <point x="1183" y="47" type="line"/>
+      <point x="1876" y="1008" type="line"/>
+      <point x="1876" y="1056" type="line"/>
+      <point x="963" y="1056" type="line"/>
+      <point x="963" y="1010" type="line"/>
+      <point x="1821" y="1010" type="line"/>
+      <point x="1821" y="1009" type="line"/>
+      <point x="1126" y="46" type="line"/>
+    </contour>
+    <component base="d"/>
+  </outline>
+</glyph>

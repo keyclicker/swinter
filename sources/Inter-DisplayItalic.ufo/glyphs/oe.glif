@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="oe" format="2">
+  <advance width="1920"/>
+  <unicode hex="0153"/>
+  <anchor x="475" y="0" name="bottom_1"/>
+  <anchor x="1320" y="0" name="bottom_2"/>
+  <anchor x="1329" y="0" name="cedilla"/>
+  <anchor x="562" y="528" name="center"/>
+  <anchor x="1052" y="526" name="ogonek_1"/>
+  <anchor x="1818" y="315" name="ogonek_2"/>
+  <anchor x="649" y="1056" name="top_1"/>
+  <anchor x="1484" y="1056" name="top_2"/>
+  <anchor x="653" y="1080" name="tophorn"/>
+  <outline>
+    <component base="o"/>
+    <component base="e" xOffset="840"/>
+  </outline>
+</glyph>

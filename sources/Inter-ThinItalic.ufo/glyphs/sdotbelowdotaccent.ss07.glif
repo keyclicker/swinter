@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="sdotbelowdotaccent.ss07" format="2">
+  <advance width="1011"/>
+  <unicode hex="E25D"/>
+  <anchor x="425" y="0" name="bottom"/>
+  <anchor x="423" y="0" name="cedilla"/>
+  <anchor x="86" y="256" name="rthook"/>
+  <anchor x="663" y="1434" name="top"/>
+  <outline>
+    <component base="s"/>
+    <component base="dotbelow.ss07" xOffset="331"/>
+    <component base="dotaccentcomb.ss07" xOffset="332"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

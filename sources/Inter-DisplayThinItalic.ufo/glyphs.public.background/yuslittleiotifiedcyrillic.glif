@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="yuslittleiotifiedcyrillic" format="2">
+  <outline>
+    <contour>
+      <point x="893" y="996" type="line"/>
+      <point x="889" y="1056" type="line"/>
+      <point x="869" y="1056" type="line"/>
+      <point x="406" y="0" type="line"/>
+      <point x="456" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="1305" y="0" type="line"/>
+      <point x="1356" y="0" type="line"/>
+      <point x="892" y="1056" type="line"/>
+      <point x="873" y="1056" type="line"/>
+      <point x="869" y="996" type="line"/>
+    </contour>
+    <contour>
+      <point x="904" y="374" type="line"/>
+      <point x="858" y="374" type="line"/>
+      <point x="858" y="0" type="line"/>
+      <point x="904" y="0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

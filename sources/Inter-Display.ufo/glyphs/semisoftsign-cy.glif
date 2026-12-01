@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="semisoftsign-cy" format="2">
+  <advance width="1192"/>
+  <unicode hex="048D"/>
+  <outline>
+    <contour>
+      <point x="15" y="910" type="line"/>
+      <point x="766" y="910" type="line"/>
+      <point x="766" y="1056" type="line"/>
+      <point x="15" y="1056" type="line"/>
+    </contour>
+    <contour>
+      <point x="248" y="1056" type="line"/>
+      <point x="418" y="1056" type="line"/>
+      <point x="418" y="1344" type="line"/>
+      <point x="248" y="1344" type="line"/>
+    </contour>
+    <component base="softsigncyrillic" xOffset="122"/>
+  </outline>
+</glyph>

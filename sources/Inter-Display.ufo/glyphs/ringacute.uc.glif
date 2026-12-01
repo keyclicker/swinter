@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ringacute.uc" format="2">
+  <advance width="576"/>
+  <unicode hex="EECF"/>
+  <outline>
+    <contour>
+      <point x="221" y="2103" type="line"/>
+      <point x="361" y="2103" type="line"/>
+      <point x="549" y="2283" type="line"/>
+      <point x="367" y="2283" type="line"/>
+    </contour>
+    <component base="ringcomb.uc"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ringacute.uc" format="2">
+  <advance width="534"/>
+  <unicode hex="EECF"/>
+  <outline>
+    <contour>
+      <point x="417" y="2089" type="line"/>
+      <point x="557" y="2089" type="line"/>
+      <point x="775" y="2269" type="line"/>
+      <point x="593" y="2269" type="line"/>
+    </contour>
+    <component base="ringcomb.uc" xOffset="-66"/>
+  </outline>
+</glyph>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="fraction" format="2">
+  <advance width="258"/>
+  <unicode hex="2044"/>
+  <note>
+Anchor numr should be at the basline rightmost position in .numr and dnom should be at top leftmost in .dnomf
+</note>
+  <outline>
+    <contour>
+      <point x="-470" y="0" type="line"/>
+      <point x="-296" y="0" type="line"/>
+      <point x="728" y="1490" type="line"/>
+      <point x="554" y="1490" type="line"/>
+    </contour>
+  </outline>
+</glyph>

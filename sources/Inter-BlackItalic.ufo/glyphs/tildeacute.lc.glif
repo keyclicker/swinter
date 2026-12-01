@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tildeacute.lc" format="2">
+  <advance width="1025"/>
+  <unicode hex="E112"/>
+  <guideline y="1632"/>
+  <guideline y="1392"/>
+  <guideline y="1765"/>
+  <anchor x="604" y="1118" name="_top"/>
+  <outline>
+    <component base="tildecomb" xOffset="-4" yOffset="-24"/>
+    <component base="acute_compact" xScale="0.8" yScale="0.8" xOffset="363" yOffset="627"/>
+  </outline>
+</glyph>

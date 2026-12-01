@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dblgravecmb" format="2">
+  <unicode hex="030F"/>
+  <note>
+match acutedblnosp
+</note>
+  <anchor x="588" y="1056" name="_top"/>
+  <anchor x="660" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="685" y="1192" type="line"/>
+      <point x="827" y="1192" type="line"/>
+      <point x="757" y="1490" type="line"/>
+      <point x="563" y="1490" type="line"/>
+    </contour>
+    <contour>
+      <point x="395" y="1192" type="line"/>
+      <point x="541" y="1192" type="line"/>
+      <point x="423" y="1490" type="line"/>
+      <point x="229" y="1490" type="line"/>
+    </contour>
+  </outline>
+</glyph>

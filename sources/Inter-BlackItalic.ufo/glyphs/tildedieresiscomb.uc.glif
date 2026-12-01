@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tildedieresiscomb.uc" format="2">
+  <advance width="1038"/>
+  <unicode hex="EED1"/>
+  <outline>
+    <component base="tildedieresiscomb.lc"/>
+  </outline>
+</glyph>

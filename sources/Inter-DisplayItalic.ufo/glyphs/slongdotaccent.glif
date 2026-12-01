@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="slongdotaccent" format="2">
+  <advance width="512"/>
+  <unicode hex="1E9B"/>
+  <anchor x="252" y="768" name="cross"/>
+  <anchor x="545" y="1928" name="top"/>
+  <outline>
+    <component base="longs"/>
+    <component base="dotaccentcomb" xOffset="173" yOffset="434"/>
+  </outline>
+</glyph>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="macronacutecomb" format="2">
+  <unicode hex="1DC4"/>
+  <guideline x="1" y="1536" angle="0"/>
+  <guideline x="1" y="1318" angle="0"/>
+  <guideline x="1" y="1846" angle="0"/>
+  <anchor x="472" y="1056" name="_top"/>
+  <outline>
+    <component base="macroncomb" xOffset="-1" yOffset="-8"/>
+    <component base="acute_compact" xScale="0.9" yScale="0.9509" xOffset="274" yOffset="413"/>
+  </outline>
+</glyph>

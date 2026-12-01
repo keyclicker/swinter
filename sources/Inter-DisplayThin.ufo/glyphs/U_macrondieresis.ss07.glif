@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Umacrondieresis.ss07" format="2">
+  <advance width="1352"/>
+  <unicode hex="E21A"/>
+  <anchor x="676" y="0" name="bottom"/>
+  <anchor x="1212" y="510" name="ogonek"/>
+  <anchor x="738" y="0" name="right"/>
+  <anchor x="1164" y="1490" name="rtophorn"/>
+  <anchor x="676" y="1490" name="top"/>
+  <outline>
+    <component base="U"/>
+    <component base="macrondieresiscomb.cn.ss07" xOffset="292"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

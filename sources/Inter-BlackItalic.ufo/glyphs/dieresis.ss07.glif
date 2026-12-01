@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresis.ss07" format="2">
+  <advance width="1330"/>
+  <unicode hex="E2C5"/>
+  <outline>
+    <component base="dieresiscomb.ss07"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

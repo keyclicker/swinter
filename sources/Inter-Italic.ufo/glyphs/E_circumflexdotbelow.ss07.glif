@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ecircumflexdotbelow.ss07" format="2">
+  <advance width="1232"/>
+  <unicode hex="E1ED"/>
+  <anchor x="546" y="0" name="bottom"/>
+  <anchor x="546" y="0" name="cedilla"/>
+  <anchor x="1004" y="0" name="ogonek"/>
+  <anchor x="334" y="1490" name="tonos"/>
+  <anchor x="866" y="1930" name="top"/>
+  <outline>
+    <component base="E"/>
+    <component base="circumflexcomb" xOffset="277" yOffset="372"/>
+    <component base="dotbelow.ss07" xOffset="390"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

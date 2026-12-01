@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="feng" format="2">
+  <advance width="1723"/>
+  <unicode hex="02A9"/>
+  <anchor x="330" y="0" name="bottom_1"/>
+  <anchor x="1117" y="0" name="bottom_2"/>
+  <anchor x="1565" y="0" name="bottomr"/>
+  <anchor x="330" y="768" name="cross"/>
+  <anchor x="670" y="0" name="lfthook"/>
+  <anchor x="408" y="1552" name="top_1"/>
+  <anchor x="1117" y="1118" name="top_2"/>
+  <anchor x="850" y="1118" name="topr"/>
+  <outline>
+    <component base="f"/>
+    <component base="eng" xOffset="512"/>
+  </outline>
+</glyph>

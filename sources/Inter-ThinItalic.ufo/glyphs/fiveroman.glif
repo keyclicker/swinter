@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="fiveroman" format="2">
+  <advance width="1046"/>
+  <unicode hex="2174"/>
+  <anchor x="441" y="0" name="bottom"/>
+  <anchor x="626" y="1118" name="top"/>
+  <outline>
+    <component base="v" xOffset="-24"/>
+  </outline>
+</glyph>

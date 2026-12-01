@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="circumflexacutecomb.cn" format="2">
+  <advance width="800"/>
+  <guideline y="1328"/>
+  <guideline y="1490"/>
+  <anchor x="400" y="1056" name="_top"/>
+  <anchor x="400" y="1765" name="top"/>
+  <outline>
+    <component base="circumflexcomb" yOffset="-26"/>
+    <component base="acute_compact" xOffset="448" yOffset="249"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+    </dict>
+  </lib>
+</glyph>

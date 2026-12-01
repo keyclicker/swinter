@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="bar" format="2">
+  <advance width="798"/>
+  <unicode hex="007C"/>
+  <guideline x="-128" y="1240" angle="350.6"/>
+  <guideline x="-128" y="764" angle="350.6"/>
+  <outline>
+    <contour>
+      <point x="832.722" y="1970" type="line"/>
+      <point x="440.722" y="1970" type="line"/>
+      <point x="35.127" y="-480" type="line"/>
+      <point x="427.127" y="-480" type="line"/>
+    </contour>
+  </outline>
+</glyph>

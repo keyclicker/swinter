@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresiscomb.ss07" format="2">
+  <unicode hex="E2BF"/>
+  <guideline y="1330"/>
+  <anchor x="534" y="1056" name="_top"/>
+  <anchor x="534" y="1362" name="top"/>
+  <outline>
+    <component base="dotaccentcomb.ss07" xOffset="225"/>
+    <component base="dotaccentcomb.ss07" xOffset="597"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

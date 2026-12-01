@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="lcircumflexbelow.ss02" format="2">
+  <advance width="361"/>
+  <unicode hex="E05C"/>
+  <anchor x="143" y="0" name="bottom"/>
+  <anchor x="216" y="745" name="centerr"/>
+  <anchor x="198" y="768" name="cross"/>
+  <anchor x="478" y="1490" name="raccent"/>
+  <anchor x="317" y="1490" name="top"/>
+  <outline>
+    <component base="l.ss02"/>
+    <component base="circumflexsubcomb" xOffset="754"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

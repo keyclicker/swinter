@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="degreefarenheit" format="2">
+  <advance width="2002"/>
+  <unicode hex="2109"/>
+  <anchor x="1017" y="0" name="bottom"/>
+  <anchor x="1075" y="350" name="cross"/>
+  <anchor x="927" y="0" name="lfthook"/>
+  <anchor x="1643" y="1490" name="top"/>
+  <outline>
+    <component base="degree"/>
+    <component base="F" xOffset="866"/>
+  </outline>
+</glyph>

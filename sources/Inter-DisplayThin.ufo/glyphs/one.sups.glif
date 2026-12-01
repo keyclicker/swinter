@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="one.sups" format="2">
+  <advance width="472"/>
+  <unicode hex="00B9"/>
+  <guideline x="258" y="1638" angle="180"/>
+  <outline>
+    <contour>
+      <point x="334" y="1653" type="line"/>
+      <point x="279" y="1653" type="line"/>
+      <point x="84" y="1539" type="line"/>
+      <point x="84" y="1488" type="line"/>
+      <point x="286" y="1605" type="line"/>
+      <point x="287" y="1605" type="line"/>
+      <point x="287" y="886" type="line"/>
+      <point x="334" y="886" type="line"/>
+    </contour>
+  </outline>
+</glyph>

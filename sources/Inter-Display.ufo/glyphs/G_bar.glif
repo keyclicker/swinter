@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Gbar" format="2">
+  <advance width="1496"/>
+  <unicode hex="01E4"/>
+  <guideline x="876" y="744" angle="90"/>
+  <guideline x="780" y="148" angle="90"/>
+  <anchor x="758" y="0" name="bottom"/>
+  <anchor x="1152" y="392" name="cross"/>
+  <anchor x="758" y="1490" name="top"/>
+  <anchor x="1391" y="1008" name="topr"/>
+  <outline>
+    <component base="G"/>
+    <component base="_part.crossbar_compact_rext" xOffset="704" yOffset="-328"/>
+  </outline>
+</glyph>

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="topHalfWhiteSquare" format="2">
+  <advance width="1840"/>
+  <unicode hex="2B13"/>
+  <outline>
+    <contour>
+      <point x="358.407" y="760" type="line"/>
+      <point x="315.696" y="502" type="line"/>
+      <point x="1517.696" y="502" type="line"/>
+      <point x="1560.407" y="760" type="line"/>
+    </contour>
+    <component base="whiteRoundedCornersSquare"/>
+  </outline>
+</glyph>

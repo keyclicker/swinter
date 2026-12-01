@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ringsubcomb" format="2">
+  <unicode hex="EEC4"/>
+  <outline>
+    <component base="ringcomb" xOffset="-853" yOffset="-1700"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+    </dict>
+  </lib>
+</glyph>

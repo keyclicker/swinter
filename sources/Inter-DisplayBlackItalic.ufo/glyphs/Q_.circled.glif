@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Q.circled" format="2">
+  <advance width="2847"/>
+  <unicode hex="24C6"/>
+  <anchor x="1321" y="43" name="bottom"/>
+  <anchor x="1444" y="788" name="center"/>
+  <anchor x="2178" y="936" name="ogonek"/>
+  <anchor x="973" y="1533" name="tonos"/>
+  <anchor x="1567" y="1533" name="top"/>
+  <anchor x="1571" y="1557" name="tophorn"/>
+  <outline>
+    <component base="largeCircle"/>
+    <component base="Q" xOffset="643" yOffset="43"/>
+  </outline>
+</glyph>

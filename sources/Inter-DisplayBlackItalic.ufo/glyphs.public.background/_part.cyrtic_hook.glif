@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.cyrtic_hook" format="2">
+  <outline>
+    <contour>
+      <point x="119" y="-320" type="line"/>
+      <point x="505" y="-320" type="line"/>
+      <point x="635" y="320" type="line"/>
+      <point x="129" y="320" type="line"/>
+      <point x="76" y="0" type="line"/>
+      <point x="172" y="0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

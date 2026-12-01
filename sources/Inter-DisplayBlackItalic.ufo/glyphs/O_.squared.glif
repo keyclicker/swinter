@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="O.squared" format="2">
+  <advance width="2828"/>
+  <unicode hex="1F13E"/>
+  <anchor x="1328" y="0" name="bottom"/>
+  <anchor x="1451" y="745" name="center"/>
+  <anchor x="2185" y="893" name="ogonek"/>
+  <anchor x="980" y="1490" name="tonos"/>
+  <anchor x="1574" y="1490" name="top"/>
+  <anchor x="1578" y="1514" name="tophorn"/>
+  <outline>
+    <component base="whiteLargeSquare"/>
+    <component base="O" xOffset="650"/>
+  </outline>
+</glyph>

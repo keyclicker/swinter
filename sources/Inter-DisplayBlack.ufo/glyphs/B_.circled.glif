@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="B.circled" format="2">
+  <advance width="2846"/>
+  <unicode hex="24B7"/>
+  <anchor x="1431" y="0" name="bottom"/>
+  <anchor x="1095" y="459" name="cross"/>
+  <anchor x="1433" y="1490" name="top"/>
+  <anchor x="863" y="1490" name="topl"/>
+  <outline>
+    <component base="largeCircle"/>
+    <component base="B" xOffset="783"/>
+  </outline>
+</glyph>

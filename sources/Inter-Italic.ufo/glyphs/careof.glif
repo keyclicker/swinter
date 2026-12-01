@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="careof" format="2">
+  <advance width="1990"/>
+  <unicode hex="2105"/>
+  <anchor x="493" y="898" name="bottom_1"/>
+  <anchor x="1457" y="0" name="bottom_2"/>
+  <anchor x="493" y="898" name="cedilla"/>
+  <anchor x="544" y="1207" name="center_1"/>
+  <anchor x="1509" y="309" name="center_2"/>
+  <anchor x="1862" y="307" name="ogonek"/>
+  <anchor x="597" y="1517" name="top_1"/>
+  <anchor x="1561" y="619" name="top_2"/>
+  <anchor x="1561" y="625" name="tophorn"/>
+  <anchor x="877" y="1324" name="topr"/>
+  <outline>
+    <component base="c.sups"/>
+    <component base="fraction" xOffset="771"/>
+    <component base="o.subs" xOffset="1165" yOffset="302"/>
+  </outline>
+</glyph>

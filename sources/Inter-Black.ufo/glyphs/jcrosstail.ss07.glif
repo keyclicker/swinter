@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="jcrosstail.ss07" format="2">
+  <advance width="1138"/>
+  <unicode hex="E2D9"/>
+  <anchor x="780" y="-460" name="bottom"/>
+  <anchor x="750" y="610" name="cross"/>
+  <anchor x="954" y="0" name="ogonek"/>
+  <anchor x="752" y="1586" name="top"/>
+  <outline>
+    <component base="jcrosstail.ccmp"/>
+    <component base="dotaccentcomb.ss07" xOffset="417"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

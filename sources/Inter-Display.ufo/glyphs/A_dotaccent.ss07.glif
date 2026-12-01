@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Adotaccent.ss07" format="2">
+  <advance width="1338"/>
+  <unicode hex="E1E6"/>
+  <anchor x="672" y="0" name="bottom"/>
+  <anchor x="1318" y="0" name="ogonek"/>
+  <anchor x="499" y="1490" name="tonos"/>
+  <anchor x="672" y="1924" name="top"/>
+  <outline>
+    <component base="A"/>
+    <component base="dotaccentcomb.ss07" xOffset="460" yOffset="434"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

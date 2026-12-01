@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="hyphenbullet" format="2">
+  <advance width="752"/>
+  <unicode hex="2043"/>
+  <guideline x="-976" y="816" angle="350.6"/>
+  <outline>
+    <contour>
+      <point x="714.759" y="744" type="line"/>
+      <point x="108.759" y="744" type="line"/>
+      <point x="58.763" y="442" type="line"/>
+      <point x="664.763" y="442" type="line"/>
+    </contour>
+  </outline>
+</glyph>

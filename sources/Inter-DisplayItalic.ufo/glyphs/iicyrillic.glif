@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="iicyrillic" format="2">
+  <advance width="1137"/>
+  <unicode hex="0438"/>
+  <guideline x="-5236" y="1944" angle="80.6"/>
+  <anchor x="923" y="0" name="cyrtic"/>
+  <anchor x="656" y="1056" name="top"/>
+  <outline>
+    <contour>
+      <point x="923" y="0" type="line"/>
+      <point x="1098" y="1056" type="line"/>
+      <point x="928" y="1056" type="line"/>
+      <point x="256" y="268" type="line"/>
+      <point x="253" y="268" type="line"/>
+      <point x="384" y="1056" type="line"/>
+      <point x="214" y="1056" type="line"/>
+      <point x="39" y="0" type="line"/>
+      <point x="209" y="0" type="line"/>
+      <point x="880" y="787" type="line"/>
+      <point x="883" y="787" type="line"/>
+      <point x="753" y="0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

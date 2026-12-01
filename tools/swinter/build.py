@@ -40,17 +40,13 @@ class Target:
 
 
 TARGETS = (
-    Target("src/Inter-Roman.glyphspackage", "InterVariable"),
-    Target("src/Inter-Italic.glyphspackage", "InterVariable-Italic"),
+    Target("sources/Inter-Roman.designspace", "InterVariable"),
+    Target("sources/Inter-Italic.designspace", "InterVariable-Italic"),
 )
 
-FONTC_ARGS = (
-    # Components with a scale, flip or rotation become outlines. Kept as
-    # components, a flipped one keeps its reversed winding, and where it
-    # overlaps another contour nonzero fill cancels the overlap: holes in
-    # `đ`, `₫`, `Ҋ`. Inter's old build decomposed the same set.
-    "--decompose-transformed-components",
-)
+# Everything else comes from the sources, e.g. the decomposition of
+# transformed components is a filter in each UFO's lib.
+FONTC_ARGS: tuple[str, ...] = ()
 
 
 # ---------------------------------------------------------------------------

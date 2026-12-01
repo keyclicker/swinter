@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="macrongravecomb.lc" format="2">
+  <unicode hex="EE9B"/>
+  <guideline y="1318"/>
+  <guideline y="1846"/>
+  <guideline y="1536"/>
+  <anchor x="384" y="1056" name="_top"/>
+  <outline>
+    <component base="macroncomb" yOffset="-2"/>
+    <component base="grave_compact" xScale="0.9" yScale="0.95" xOffset="-68" yOffset="414"/>
+  </outline>
+</glyph>

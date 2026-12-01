@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni04FF" format="2">
+  <advance width="1038"/>
+  <unicode hex="04FF"/>
+  <anchor x="519" y="0" name="bottom"/>
+  <anchor x="961" y="0" name="cyrtic"/>
+  <anchor x="843" y="0" name="right"/>
+  <anchor x="519" y="1056" name="top"/>
+  <outline>
+    <contour>
+      <point x="85" y="465" type="line"/>
+      <point x="954" y="465" type="line"/>
+      <point x="954" y="611" type="line"/>
+      <point x="85" y="611" type="line"/>
+    </contour>
+    <component base="x"/>
+  </outline>
+</glyph>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="rightCornerDownArrow" format="2">
+  <advance width="1628"/>
+  <unicode hex="21B4"/>
+  <note>
+Mirror copy of carriagereturn
+</note>
+  <outline>
+    <contour>
+      <point x="935" y="-24" type="line"/>
+      <point x="1437" y="408" type="line"/>
+      <point x="573" y="408" type="line"/>
+    </contour>
+    <contour>
+      <point x="905" y="276" type="line"/>
+      <point x="1063" y="276" type="line"/>
+      <point x="1263" y="1486" type="line"/>
+      <point x="1105" y="1486" type="line"/>
+    </contour>
+    <contour>
+      <point x="299" y="1334" type="line"/>
+      <point x="1239" y="1334" type="line"/>
+      <point x="1265" y="1490" type="line"/>
+      <point x="325" y="1490" type="line"/>
+    </contour>
+  </outline>
+</glyph>

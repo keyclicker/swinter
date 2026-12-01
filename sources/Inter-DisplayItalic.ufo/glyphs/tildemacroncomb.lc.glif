@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tildemacroncomb.lc" format="2">
+  <advance width="972"/>
+  <unicode hex="EED2"/>
+  <guideline y="1328"/>
+  <guideline y="1624"/>
+  <anchor x="568" y="1056" name="_top"/>
+  <outline>
+    <component base="tildecomb" xOffset="-9" yOffset="-49"/>
+    <component base="macroncomb" yScale="0.9" xOffset="132" yOffset="413"/>
+  </outline>
+</glyph>

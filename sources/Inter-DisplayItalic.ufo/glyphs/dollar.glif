@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dollar" format="2">
+  <advance width="1259"/>
+  <unicode hex="0024"/>
+  <anchor x="546" y="0" name="bottom"/>
+  <anchor x="546" y="0" name="cedilla"/>
+  <anchor x="784" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="422" y="-222" type="line"/>
+      <point x="582" y="-222" type="line"/>
+      <point x="902" y="1712" type="line"/>
+      <point x="742" y="1712" type="line"/>
+    </contour>
+    <component base="S"/>
+  </outline>
+</glyph>

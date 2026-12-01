@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="deleteleft" format="2">
+  <advance width="2458"/>
+  <unicode hex="232B"/>
+  <note>
+stroke:
+L: 32
+R outer: 108,110,100%
+R x: 104,104,50%
+B outer: 208,200,100%
+B x: 200,200,50%
+</note>
+  <guideline x="1472" y="608" angle="0"/>
+  <guideline x="1440" y="590" angle="90"/>
+  <guideline x="1488" y="1440" angle="0"/>
+  <guideline x="2304" y="1488" angle="90"/>
+  <outline>
+    <contour>
+      <point x="898" y="0" type="line"/>
+      <point x="2288" y="0" type="line"/>
+      <point x="2288" y="1490" type="line"/>
+      <point x="898" y="1490" type="line"/>
+      <point x="158" y="744" type="line"/>
+    </contour>
+    <contour>
+      <point x="1026" y="290" type="line"/>
+      <point x="576" y="744" type="line"/>
+      <point x="1026" y="1198" type="line"/>
+      <point x="1986" y="1198" type="line"/>
+      <point x="1986" y="290" type="line"/>
+    </contour>
+    <contour>
+      <point x="1830" y="546" type="line"/>
+      <point x="1202" y="1152" type="line"/>
+      <point x="1000" y="942" type="line"/>
+      <point x="1628" y="338" type="line"/>
+    </contour>
+    <contour>
+      <point x="1202" y="338" type="line"/>
+      <point x="1830" y="942" type="line"/>
+      <point x="1628" y="1152" type="line"/>
+      <point x="1000" y="546" type="line"/>
+    </contour>
+  </outline>
+</glyph>

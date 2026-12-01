@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zrthook" format="2">
+  <advance width="1148"/>
+  <unicode hex="0290"/>
+  <guideline x="-3283" y="656" angle="80.6"/>
+  <anchor x="487" y="0" name="bottom"/>
+  <anchor x="963" y="0" name="bottomr"/>
+  <anchor x="576" y="528" name="cross"/>
+  <anchor x="660" y="1056" name="top"/>
+  <outline>
+    <component base="z"/>
+    <component base="_part.bottom_rthook" xOffset="522"/>
+  </outline>
+</glyph>

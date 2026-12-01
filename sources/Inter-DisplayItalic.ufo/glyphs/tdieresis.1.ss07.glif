@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tdieresis.1.ss07" format="2">
+  <advance width="560"/>
+  <unicode hex="E280"/>
+  <anchor x="223" y="0" name="bottom"/>
+  <anchor x="237" y="0" name="cedilla"/>
+  <anchor x="423" y="0" name="lfthook"/>
+  <anchor x="581" y="1490" name="raccent"/>
+  <anchor x="419" y="1778" name="top"/>
+  <outline>
+    <component base="t.1"/>
+    <component base="dieresiscomb.ss07" xOffset="-300" yOffset="288"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

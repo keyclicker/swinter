@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="quotedbl" format="2">
+  <advance width="954"/>
+  <unicode hex="0022"/>
+  <note>
+space in between:
+100 D: 2.5x
+100 T: 3.25x
+400: 1x
+900: 0.5x
+</note>
+  <outline>
+    <component base="quotesingle"/>
+    <component base="quotesingle" xOffset="340"/>
+  </outline>
+</glyph>

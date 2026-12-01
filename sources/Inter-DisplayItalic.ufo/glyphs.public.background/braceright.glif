@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="braceright" format="2">
+  <outline>
+    <contour>
+      <point x="-92.081" y="-294.0" type="line"/>
+      <point x="281.919" y="-294.0" type="line"/>
+      <point x="589.84" y="1566.0" type="line"/>
+      <point x="215.84" y="1566.0" type="line"/>
+      <point x="191.67" y="1420.0" type="line"/>
+      <point x="395.67" y="1420.0" type="line"/>
+      <point x="136.089" y="-148.0" type="line"/>
+      <point x="-67.911" y="-148.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

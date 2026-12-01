@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="schwa" format="2">
+  <advance width="1232"/>
+  <unicode hex="0259"/>
+  <guideline x="1061.5"/>
+  <anchor x="510" y="14" name="bottom"/>
+  <anchor x="681.0" y="1118.0" name="cedilla"/>
+  <anchor x="94.0" y="784.0" name="ogonek"/>
+  <anchor x="688" y="1118" name="top"/>
+  <outline>
+    <component base="eturn"/>
+  </outline>
+</glyph>

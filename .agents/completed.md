@@ -2,6 +2,76 @@
 
 Finished issues, newest first. Moved here from `issues.md`.
 
+## SW-4 Convert the sources to UFO + designspace
+
+Done 2026-11-30, #3 (converter in #2).
+
+`scripts/glyphs_to_ufo.py` (run once, 13 s, output byte-identical on a
+second run) wrote `sources/`: 12 master UFOs, one designspace 5 per
+style, the feature code in `sources/features/` (`Inter-Roman.fea`,
+`Inter-Italic.fea` + Inter's hand-written files). `src/*.glyphspackage`
+are gone.
+
+- glyphsLib pinned to 6.7.1, Inter's own (`fontmake` 3.9). Anchors,
+  widths and `openTypeCategories` equal the UFOs of `make var` at
+  `4f5f496`, all 12 masters checked. 6.17.2 had moved three marks to
+  the wrong anchor and zeroed `dotbelow`'s width (SW-27).
+- Now in the sources, not in build scripts: family `Inter Variable`,
+  the 9 text instances with their PostScript names, name ids 4 and 25,
+  STAT labels (axis labels, `ital` as a point axis), the
+  `decomposeTransformedComponents` and `flattenComponents` filters
+  (Inter's `--flatten-components`), version 4.002.
+- Kerning made dense: 1,329 (Roman) and 1,305 (Italic) sparse rules
+  filled into the masters that lacked them, by `lookupKerningValue`,
+  as fontmake did. Without it, `fontc` kerned 53 pairs differently
+  (`Ẏ…` −197 instead of −69).
+- Kept for editing, counted against the Glyphs master layers by the
+  script (Roman / Italic, per style over 6 masters): notes 1,032 / 642
+  (172 / 107 glyphs), mark colours 3,840 / 3,324, guidelines 1,548 /
+  1,419, background layers 1,067 / 1,005, category overrides 630 / 90,
+  subcategory overrides 84 / 84. Notes are stored as ufoLib reads them
+  (lines stripped, no blank lines); components in backgrounds are
+  decomposed (609 / 541 layers).
+- Dropped on purpose: backup layers (1,826 / 403, with 801 / 171
+  guidelines and 686 / 137 backgrounds), side-bearing formulas (kept as
+  numbers), other Glyphs lib keys and user data, the Display instances
+  (SW-30), the WWS names of the Display masters. The 14 automatic
+  features are frozen code (SW-32).
+- `tests/test_sources.py`: ufoLib2 load + save is byte-identical for
+  all 12 UFOs; fontinfo outside a per-master list, shared lib keys,
+  build filters, groups, features and kerning rules agree across
+  masters; masters are compatible (contours, point types, components,
+  anchors). 27 tests, 14 s.
+
+## SW-3 Build with `uv` and `fontc`
+
+Done 2026-11-30, #2 and #3.
+
+`uv run swinter build`: `fontc` 2.0.1 on `sources/*.designspace`, then
+version stamp (`version.txt` + git commit in name ids 3, 5 and
+`head`, `-dirty` for a tree with changes), STAT from the designspace
+labels, WOFF2. 2.4 s wall for both fonts (fontc 0.4 s per font, WOFF2
+1.8 s); `fontmake` took 19 s. `uv.lock` has `fontc` wheels for Linux,
+macOS, Windows.
+
+Match against Inter's `make var` at `4f5f496`, by `swinter diff` (18
+locations: `wght` 100..900 × `opsz` 14, 32): 0 outline, 0 kerning, 0
+mark, 0 `fvar`, 0 `avar`, 0 MVAR/metric, 0 GDEF differences; component
+depth 1 as in Inter. 37 (Roman) and 43 (Italic) differences remain,
+each accepted by exact id in `accepted-differences.toml` (7 / 6
+rules): Mac name records and the STAT axis spelling (old
+post-processing), the git commit (build time), FeatureParams writing
+"no name" as 0xFFFF, a name copy at 256+ and USE_MY_METRICS (compiler),
+and the dead lookup `sub_tt2` (in Inter's source). Every GSUB and GPOS
+lookup but that one is reached by a test. Independent check: every
+Unicode nonspacing mark on every letter, digit and symbol at 3
+between-master locations, 632,205 sequences per style, 0 differ.
+Open: SW-29.
+
+Raw `fontc` on the Glyphs sources had 670 / 682 differences; the
+cause of `Ҋ`, `₫`, `đ` at heavy weights: flipped components keep their
+reversed winding and cancel overlaps. Details in #2.
+
 ## SW-2 Choose the stack and the source format
 
 Done 2026-11-30. Outcome in `general-plan.md`, "Stack".

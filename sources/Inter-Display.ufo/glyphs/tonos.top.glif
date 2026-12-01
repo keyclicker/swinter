@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tonos.top" format="2">
+  <advance width="482"/>
+  <unicode hex="EE9A"/>
+  <guideline y="1192"/>
+  <guideline y="1490"/>
+  <anchor x="190" y="1056" name="_top"/>
+  <outline>
+    <contour>
+      <point x="130" y="1192" type="line"/>
+      <point x="250" y="1192" type="line"/>
+      <point x="339" y="1490" type="line"/>
+      <point x="169" y="1490" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+    </dict>
+  </lib>
+</glyph>

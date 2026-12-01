@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="G.1.squared" format="2">
+  <advance width="2828"/>
+  <unicode hex="EE74"/>
+  <anchor x="1291" y="0" name="bottom"/>
+  <anchor x="1782" y="434" name="cross"/>
+  <anchor x="1552" y="1490" name="top"/>
+  <anchor x="2126" y="998" name="topr"/>
+  <outline>
+    <component base="whiteLargeSquare"/>
+    <component base="G.1" xOffset="602"/>
+  </outline>
+</glyph>

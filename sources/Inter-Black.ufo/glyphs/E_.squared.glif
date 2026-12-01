@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="E.squared" format="2">
+  <advance width="2828"/>
+  <unicode hex="1F134"/>
+  <anchor x="1414" y="0" name="bottom"/>
+  <anchor x="1416" y="0" name="cedilla"/>
+  <anchor x="1947" y="0" name="ogonek"/>
+  <anchor x="877" y="1490" name="tonos"/>
+  <anchor x="1414" y="1490" name="top"/>
+  <outline>
+    <component base="whiteLargeSquare"/>
+    <component base="E" xOffset="781"/>
+  </outline>
+</glyph>

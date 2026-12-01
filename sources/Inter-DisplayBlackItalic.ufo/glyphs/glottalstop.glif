@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="glottalstop" format="2">
+  <advance width="1192"/>
+  <unicode hex="0294"/>
+  <guideline x="436" y="2140" angle="0"/>
+  <outline>
+    <contour>
+      <point x="458" y="574" type="line" name="hr00"/>
+      <point x="408" y="276" type="line"/>
+      <point x="534" y="276" type="line" smooth="yes"/>
+      <point x="878" y="276"/>
+      <point x="1100" y="506"/>
+      <point x="1150" y="830" type="curve" smooth="yes"/>
+      <point x="1170" y="960" type="line" smooth="yes"/>
+      <point x="1221" y="1281"/>
+      <point x="1081" y="1510"/>
+      <point x="726" y="1510" type="curve" smooth="yes"/>
+      <point x="450" y="1510"/>
+      <point x="215" y="1356"/>
+      <point x="174" y="1088" type="curve"/>
+      <point x="526" y="1088" type="line"/>
+      <point x="535" y="1169"/>
+      <point x="596" y="1210"/>
+      <point x="688" y="1210" type="curve" smooth="yes"/>
+      <point x="831" y="1210"/>
+      <point x="814" y="1095"/>
+      <point x="792" y="960" type="curve" smooth="yes"/>
+      <point x="772" y="830" type="line" smooth="yes"/>
+      <point x="747" y="663"/>
+      <point x="706" y="573"/>
+      <point x="584" y="574" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="808" y="574" type="line"/>
+      <point x="434" y="574" type="line"/>
+      <point x="338" y="0" type="line"/>
+      <point x="712" y="0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

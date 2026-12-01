@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Istroke" format="2">
+  <advance width="408"/>
+  <unicode hex="0197"/>
+  <note>
+effectiv sidebearings should match LSB of /t
+</note>
+  <anchor x="204" y="0" name="bottom"/>
+  <anchor x="204" y="768" name="cross"/>
+  <anchor x="227" y="0" name="ogonek"/>
+  <anchor x="235" y="0" name="right"/>
+  <anchor x="181" y="1490" name="tonos"/>
+  <anchor x="204" y="1490" name="top"/>
+  <outline>
+    <component base="I" xOffset="13"/>
+    <component base="_part.crossbar_compact" xOffset="-41" yOffset="23"/>
+  </outline>
+</glyph>

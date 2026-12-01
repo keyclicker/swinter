@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="pecyrillic" format="2">
+  <advance width="1205"/>
+  <unicode hex="043F"/>
+  <anchor x="251.0" y="1118.0" name="cyrtic"/>
+  <anchor x="695.0" y="1118.0" name="cyrtic_center"/>
+  <outline>
+    <component base="pecyrillicturn" xScale="-1.0" yScale="-1.0" xOffset="1205" yOffset="1118"/>
+  </outline>
+</glyph>

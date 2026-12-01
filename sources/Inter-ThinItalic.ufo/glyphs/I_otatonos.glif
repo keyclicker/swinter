@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Iotatonos" format="2">
+  <advance width="646"/>
+  <unicode hex="038A"/>
+  <anchor x="298" y="0" name="bottom"/>
+  <anchor x="425" y="768" name="cross"/>
+  <anchor x="321" y="0" name="ogonek"/>
+  <anchor x="329" y="0" name="right"/>
+  <anchor x="522" y="1490" name="tonos"/>
+  <anchor x="545" y="1490" name="top"/>
+  <outline>
+    <component base="I" xOffset="136"/>
+    <component base="tonos" xOffset="-3" yOffset="-67"/>
+  </outline>
+</glyph>

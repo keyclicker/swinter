@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tsecyrillic" format="2">
+  <advance width="1159"/>
+  <unicode hex="0446"/>
+  <note>
+!post:RemoveOverlap
+</note>
+  <anchor x="1004" y="0" name="cyrtic"/>
+  <anchor x="565" y="0" name="cyrtic_center"/>
+  <outline>
+    <component base="pecyrillicturn"/>
+    <component base="_part.cyrtic" xOffset="845"/>
+  </outline>
+</glyph>

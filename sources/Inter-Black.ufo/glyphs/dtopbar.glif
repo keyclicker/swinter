@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dtopbar" format="2">
+  <advance width="1322"/>
+  <unicode hex="018C"/>
+  <note>
+mirror of btopbar (decomposed for italics)
+</note>
+  <anchor x="1220" y="0" name="bottomr"/>
+  <anchor x="938" y="1304" name="cross"/>
+  <anchor x="1338" y="1490" name="raccent"/>
+  <anchor x="484" y="1304" name="top"/>
+  <anchor x="1220" y="1490" name="topbar"/>
+  <outline>
+    <component base="d"/>
+    <component base="_part.rtopbar" xOffset="200"/>
+  </outline>
+</glyph>

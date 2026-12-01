@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="asterisk.case" format="2">
+  <advance width="1322"/>
+  <unicode hex="E0A4"/>
+  <note>
+Recipe:
+1. make horizontal rect
+2. copy rect and paste
+3. rotate by 60 deg
+4. enter transform mode and center it
+5. copy the rotated piece and paste
+6. flip on vertical axis
+7. enter transform mode and center it
+</note>
+  <guideline x="658" y="745" angle="80.6"/>
+  <guideline x="658" y="745" angle="30"/>
+  <guideline x="658" y="745" angle="330"/>
+  <outline>
+    <contour>
+      <point x="533" y="255" type="line"/>
+      <point x="690" y="255" type="line"/>
+      <point x="751" y="696" type="line"/>
+      <point x="693" y="675" type="line"/>
+      <point x="1027" y="433" type="line"/>
+      <point x="1128" y="570" type="line"/>
+      <point x="763" y="774" type="line"/>
+      <point x="753" y="716" type="line"/>
+      <point x="1186" y="924" type="line"/>
+      <point x="1128" y="1060" type="line"/>
+      <point x="715" y="815" type="line"/>
+      <point x="768" y="794" type="line"/>
+      <point x="852" y="1235" type="line"/>
+      <point x="694" y="1235" type="line"/>
+      <point x="632" y="794" type="line"/>
+      <point x="690" y="815" type="line"/>
+      <point x="360" y="1060" type="line"/>
+      <point x="256" y="924" type="line"/>
+      <point x="621" y="716" type="line"/>
+      <point x="630" y="774" type="line"/>
+      <point x="197" y="570" type="line"/>
+      <point x="252" y="433" type="line"/>
+      <point x="667" y="675" type="line"/>
+      <point x="616" y="696" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.67,0.95,0.38,1</string>
+    </dict>
+  </lib>
+</glyph>

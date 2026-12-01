@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Thook.base" format="2">
+  <outline>
+    <contour>
+      <point x="184" y="1330" type="line"/>
+      <point x="670" y="1330" type="line"/>
+      <point x="450" y="0" type="line"/>
+      <point x="630" y="0" type="line"/>
+      <point x="850" y="1330" type="line"/>
+      <point x="1334" y="1330" type="line"/>
+      <point x="1361" y="1490" type="line"/>
+      <point x="211" y="1490" type="line"/>
+    </contour>
+  </outline>
+</glyph>

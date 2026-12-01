@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="t" format="2">
+  <advance width="472"/>
+  <unicode hex="0074"/>
+  <anchor x="352" y="1490" name="raccent"/>
+  <anchor x="308" y="0" name="bottom"/>
+  <anchor x="301" y="0" name="cedilla"/>
+  <anchor x="442" y="0" name="lfthook"/>
+  <anchor x="187" y="1344" name="top"/>
+  <outline>
+    <contour>
+      <point x="442" y="1056" type="line"/>
+      <point x="0" y="1056" type="line"/>
+      <point x="0" y="1010" type="line"/>
+      <point x="442" y="1010" type="line"/>
+    </contour>
+    <component base="_part.t_base" xOffset="-40"/>
+  </outline>
+</glyph>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="fdotaccent.1.ss07" format="2">
+  <advance width="563"/>
+  <unicode hex="E27C"/>
+  <anchor x="127" y="0" name="bottom"/>
+  <anchor x="256" y="768" name="cross"/>
+  <anchor x="571" y="1864" name="top"/>
+  <outline>
+    <component base="f.1"/>
+    <component base="dotaccentcomb.ss07" xOffset="240" yOffset="430"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

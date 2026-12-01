@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="X.squared" format="2">
+  <advance width="2828"/>
+  <unicode hex="1F147"/>
+  <anchor x="1321" y="0" name="bottom"/>
+  <anchor x="1446" y="756" name="cross"/>
+  <anchor x="1864" y="0" name="cyrtic"/>
+  <anchor x="1568" y="1490" name="top"/>
+  <outline>
+    <component base="whiteLargeSquare"/>
+    <component base="X" xOffset="779"/>
+  </outline>
+</glyph>

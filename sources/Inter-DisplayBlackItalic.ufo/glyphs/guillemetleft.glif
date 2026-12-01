@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="guillemetleft" format="2">
+  <advance width="1429"/>
+  <unicode hex="00AB"/>
+  <guideline x="-152" y="1240" angle="0"/>
+  <guideline x="-152" y="764" angle="0"/>
+  <outline>
+    <component base="guilsinglleft"/>
+    <component base="guilsinglleft" xOffset="522"/>
+  </outline>
+</glyph>

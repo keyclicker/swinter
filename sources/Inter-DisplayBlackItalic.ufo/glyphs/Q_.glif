@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Q" format="2">
+  <advance width="1530"/>
+  <unicode hex="0051"/>
+  <anchor x="678" y="0" name="bottom"/>
+  <anchor x="801" y="745" name="center"/>
+  <anchor x="1535" y="893" name="ogonek"/>
+  <anchor x="330" y="1490" name="tonos"/>
+  <anchor x="924" y="1490" name="top"/>
+  <anchor x="928" y="1514" name="tophorn"/>
+  <outline>
+    <contour>
+      <point x="601" y="552" type="line"/>
+      <point x="770" y="268" type="line"/>
+      <point x="884" y="96" type="line"/>
+      <point x="1020" y="-110" type="line"/>
+      <point x="1343" y="-110" type="line"/>
+      <point x="1135" y="192" type="line"/>
+      <point x="979" y="410" type="line"/>
+      <point x="888" y="552" type="line"/>
+    </contour>
+    <component base="O"/>
+  </outline>
+</glyph>

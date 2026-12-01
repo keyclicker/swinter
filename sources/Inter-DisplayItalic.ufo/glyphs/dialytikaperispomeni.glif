@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dialytikaperispomeni" format="2">
+  <advance width="960"/>
+  <unicode hex="1FC1"/>
+  <guideline y="1552"/>
+  <guideline y="1328"/>
+  <guideline y="1648"/>
+  <anchor x="567" y="1056" name="_top"/>
+  <outline>
+    <component base="dieresiscomb" xOffset="-97" yOffset="-50"/>
+    <component base="tildecomb" xOffset="51" yOffset="271"/>
+  </outline>
+</glyph>

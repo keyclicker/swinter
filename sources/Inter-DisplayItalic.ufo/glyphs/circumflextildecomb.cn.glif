@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="circumflextildecomb.cn" format="2">
+  <advance width="800"/>
+  <guideline x="1" y="1328" angle="0"/>
+  <guideline x="1" y="1765" angle="0"/>
+  <guideline x="1" y="1648" angle="0"/>
+  <anchor x="488" y="1056" name="_top"/>
+  <outline>
+    <component base="circumflexcomb" xOffset="-4" yOffset="-26"/>
+    <component base="tildecomb" xOffset="-36" yOffset="271"/>
+  </outline>
+</glyph>

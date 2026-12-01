@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="L.squared" format="2">
+  <advance width="2828"/>
+  <unicode hex="1F13B"/>
+  <anchor x="1367" y="0" name="bottom"/>
+  <anchor x="1256" y="745" name="cross"/>
+  <anchor x="1489" y="794" name="dot"/>
+  <anchor x="1612" y="1490" name="raccent"/>
+  <anchor x="1268" y="1490" name="top"/>
+  <outline>
+    <component base="whiteLargeSquare"/>
+    <component base="L" xOffset="870"/>
+  </outline>
+</glyph>

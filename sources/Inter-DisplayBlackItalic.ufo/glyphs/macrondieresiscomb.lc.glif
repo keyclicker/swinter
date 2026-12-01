@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="macrondieresiscomb.lc" format="2">
+  <advance width="769"/>
+  <unicode hex="E111"/>
+  <guideline x="-8" y="1696" angle="0"/>
+  <guideline x="-8" y="1318" angle="0"/>
+  <anchor x="463" y="1056" name="_top"/>
+  <outline>
+    <component base="macroncomb" xOffset="-9" yOffset="-2"/>
+    <component base="dieresiscomb" xScale="0.9" yScale="0.9" xOffset="-128" yOffset="486"/>
+  </outline>
+</glyph>

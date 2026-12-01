@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="H.squared" format="2">
+  <advance width="2828"/>
+  <unicode hex="1F137"/>
+  <anchor x="1327" y="0" name="bottom"/>
+  <anchor x="843" y="0" name="cedilla"/>
+  <anchor x="1904" y="0" name="cyrtic"/>
+  <anchor x="1724" y="0" name="lfthook"/>
+  <anchor x="1906" y="0" name="right"/>
+  <anchor x="997" y="1490" name="tonos"/>
+  <anchor x="1574" y="1490" name="top"/>
+  <outline>
+    <component base="whiteLargeSquare"/>
+    <component base="H" xOffset="689"/>
+  </outline>
+</glyph>

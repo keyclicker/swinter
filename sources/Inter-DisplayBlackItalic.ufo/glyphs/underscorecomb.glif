@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="underscorecomb" format="2">
+  <unicode hex="EEC8"/>
+  <guideline x="-176" y="-208" angle="0"/>
+  <outline>
+    <component base="underscore" xOffset="-1178" yOffset="-154"/>
+  </outline>
+</glyph>

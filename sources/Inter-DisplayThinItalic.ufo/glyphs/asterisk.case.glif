@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="asterisk.case" format="2">
+  <advance width="1086"/>
+  <unicode hex="E0A4"/>
+  <note>
+Recipe:
+1. make horizontal rect
+2. copy rect and paste
+3. rotate by 60 deg
+4. enter transform mode and center it
+5. copy the rotated piece and paste
+6. flip on vertical axis
+7. enter transform mode and center it
+</note>
+  <outline>
+    <contour>
+      <point x="485" y="323" type="line"/>
+      <point x="533" y="323" type="line"/>
+      <point x="597" y="726" type="line"/>
+      <point x="580" y="718" type="line"/>
+      <point x="895" y="514" type="line"/>
+      <point x="924" y="554" type="line"/>
+      <point x="609" y="753" type="line"/>
+      <point x="606" y="737" type="line"/>
+      <point x="987" y="936" type="line"/>
+      <point x="971" y="976" type="line"/>
+      <point x="589" y="772" type="line"/>
+      <point x="603" y="764" type="line"/>
+      <point x="673" y="1167" type="line"/>
+      <point x="625" y="1167" type="line"/>
+      <point x="561" y="764" type="line"/>
+      <point x="579" y="772" type="line"/>
+      <point x="264" y="976" type="line"/>
+      <point x="234" y="936" type="line"/>
+      <point x="550" y="737" type="line"/>
+      <point x="553" y="753" type="line"/>
+      <point x="171" y="554" type="line"/>
+      <point x="188" y="514" type="line"/>
+      <point x="570" y="718" type="line"/>
+      <point x="555" y="726" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.67,0.95,0.38,1</string>
+    </dict>
+  </lib>
+</glyph>

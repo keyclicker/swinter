@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="naira" format="2">
+  <advance width="1512"/>
+  <unicode hex="20A6"/>
+  <anchor x="658" y="0" name="bottom"/>
+  <anchor x="79" y="0" name="lfthook"/>
+  <anchor x="1237" y="0" name="lfthook2"/>
+  <anchor x="905" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="1567.199" y="946" type="line"/>
+      <point x="83.199" y="946" type="line"/>
+      <point x="59.029" y="800" type="line"/>
+      <point x="1543.029" y="800" type="line"/>
+    </contour>
+    <contour>
+      <point x="1515.217" y="632" type="line"/>
+      <point x="31.217" y="632" type="line"/>
+      <point x="7.047" y="486" type="line"/>
+      <point x="1491.047" y="486" type="line"/>
+    </contour>
+    <component base="N" xOffset="18"/>
+  </outline>
+</glyph>

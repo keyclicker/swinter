@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="njecyrillic" format="2">
+  <advance width="1836"/>
+  <unicode hex="045A"/>
+  <note>
+/h.sc + /softsigncyrillic mixed to have center stroke aligned
+</note>
+  <outline>
+    <contour>
+      <point x="1021" y="0" type="line"/>
+      <point x="1338" y="0" type="line" smooth="yes"/>
+      <point x="1580" y="0"/>
+      <point x="1732" y="128"/>
+      <point x="1732" y="330" type="curve" smooth="yes"/>
+      <point x="1732" y="529"/>
+      <point x="1580" y="653"/>
+      <point x="1338" y="653" type="curve" smooth="yes"/>
+      <point x="1017" y="653" type="line"/>
+      <point x="1017" y="487" type="line"/>
+      <point x="1338" y="487" type="line" smooth="yes"/>
+      <point x="1475" y="487"/>
+      <point x="1550" y="428"/>
+      <point x="1550" y="323" type="curve" smooth="yes"/>
+      <point x="1550" y="222"/>
+      <point x="1475" y="166"/>
+      <point x="1338" y="166" type="curve" smooth="yes"/>
+      <point x="1021" y="166" type="line"/>
+    </contour>
+    <contour>
+      <point x="158" y="0" type="line"/>
+      <point x="338" y="0" type="line"/>
+      <point x="338" y="1118" type="line"/>
+      <point x="158" y="1118" type="line"/>
+    </contour>
+    <contour>
+      <point x="295" y="485" type="line"/>
+      <point x="908" y="485" type="line"/>
+      <point x="908" y="652" type="line"/>
+      <point x="295" y="652" type="line"/>
+    </contour>
+    <contour>
+      <point x="866" y="0" type="line"/>
+      <point x="1046" y="0" type="line"/>
+      <point x="1046" y="1118" type="line"/>
+      <point x="866" y="1118" type="line"/>
+    </contour>
+  </outline>
+</glyph>

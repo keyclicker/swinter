@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni214D" format="2">
+  <advance width="1553"/>
+  <unicode hex="214D"/>
+  <anchor x="379" y="907" name="bottom_1"/>
+  <anchor x="1113" y="-3" name="bottom_2"/>
+  <anchor x="1111" y="-3" name="cedilla"/>
+  <anchor x="656" y="907" name="ogonek"/>
+  <anchor x="873" y="126" name="rthook"/>
+  <anchor x="415" y="1490" name="tonos"/>
+  <anchor x="476" y="1490" name="top_1"/>
+  <anchor x="1210" y="580" name="top_2"/>
+  <outline>
+    <component base="_part.A_frac"/>
+    <component base="fraction" xOffset="642"/>
+    <component base="s.subs" xOffset="891" yOffset="281"/>
+  </outline>
+</glyph>

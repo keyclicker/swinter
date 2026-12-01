@@ -1,0 +1,168 @@
+"""Checks on `sources/`: what scripted edits and the build rely on.
+
+- ufoLib2 load + save changes no byte, so a scripted edit makes a
+  minimal git diff.
+- Values that must agree across masters do.
+- Masters are interpolation-compatible, glyph by glyph.
+"""
+
+from __future__ import annotations
+
+import filecmp
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import pytest
+import ufoLib2
+from fontTools.designspaceLib import DesignSpaceDocument
+from fontTools.ufoLib import fontInfoAttributesVersion3
+
+from swinter.build import read_version
+from swinter.paths import repo_root
+
+ROOT = repo_root(Path(__file__).parent)
+SOURCES = ROOT / "sources"
+DESIGNSPACES = sorted(SOURCES.glob("*.designspace"))
+UFOS = sorted(SOURCES.glob("*.ufo"))
+
+# fontinfo that may differ per master; everything else must agree.
+PER_MASTER_INFO = {
+    "styleName", "styleMapStyleName", "postscriptFontName",
+    "postscriptFullName", "openTypeOS2WeightClass", "openTypeOS2Panose",
+    "postscriptBlueValues", "postscriptOtherBlues", "postscriptStemSnapH",
+    "postscriptStemSnapV", "postscriptUnderlinePosition",
+    "postscriptUnderlineThickness", "xHeight", "capHeight", "ascender",
+    "descender", "guidelines",
+}
+
+# lib keys that must agree across masters.
+SHARED_LIB = {
+    "public.glyphOrder", "public.postscriptNames",
+    "public.openTypeCategories", "public.skipExportGlyphs",
+    "com.github.googlei18n.ufo2ft.filters",
+}
+
+
+def _masters(designspace: Path) -> list[ufoLib2.Font]:
+    doc = DesignSpaceDocument.fromfile(designspace)
+    with ThreadPoolExecutor() as pool:
+        return list(pool.map(
+            lambda s: ufoLib2.Font.open(s.path, lazy=False), doc.sources
+        ))
+
+
+@pytest.fixture(scope="module", params=DESIGNSPACES,
+                ids=[p.stem for p in DESIGNSPACES])
+def masters(request) -> list[ufoLib2.Font]:
+    """All master UFOs of one designspace, fully loaded."""
+
+    return _masters(request.param)
+
+
+def test_there_are_twelve_masters():
+    assert len(DESIGNSPACES) == 2
+    assert len(UFOS) == 12
+
+
+# ---------------------------------------------------------------------------
+# Round trip
+
+
+def _differing_files(a: Path, b: Path) -> list[str]:
+    cmp = filecmp.dircmp(a, b)
+    out = [*cmp.left_only, *cmp.right_only, *cmp.diff_files]
+    for sub in cmp.common_dirs:
+        out += [f"{sub}/{f}" for f in _differing_files(a / sub, b / sub)]
+    return out
+
+
+@pytest.mark.parametrize("ufo", UFOS, ids=[p.stem for p in UFOS])
+def test_ufolib2_round_trip_is_a_no_op(ufo: Path, tmp_path: Path):
+    copy = tmp_path / ufo.name
+    ufoLib2.Font.open(ufo).save(copy)
+
+    # filecmp compares sizes first, then bytes; shallow=False below.
+    filecmp.clear_cache()
+    assert _differing_files(ufo, copy) == []
+
+
+# ---------------------------------------------------------------------------
+# Agreement across masters
+
+
+def test_family_fontinfo_agrees(masters):
+    def shared(font):
+        return {k: getattr(font.info, k)
+                for k in fontInfoAttributesVersion3 - PER_MASTER_INFO}
+
+    first = shared(masters[0])
+    for font in masters[1:]:
+        assert shared(font) == first, font.path
+
+
+def test_version_matches_version_txt(masters):
+    version = read_version(ROOT)
+    for font in masters:
+        assert (font.info.versionMajor, font.info.versionMinor) == version
+
+
+def test_shared_lib_groups_and_features_agree(masters):
+    first = masters[0]
+    for font in masters[1:]:
+        for key in SHARED_LIB:
+            assert font.lib.get(key) == first.lib.get(key), (font.path, key)
+        assert font.groups == first.groups, font.path
+        assert font.features.text == first.features.text, font.path
+
+
+def test_build_filters_are_inters(masters):
+    """Inter's compile step: decompose transformed, flatten nested."""
+
+    filters = [f["name"] for f in
+               masters[0].lib["com.github.googlei18n.ufo2ft.filters"]]
+    assert filters == ["decomposeTransformedComponents",
+                       "flattenComponents"]
+
+
+def test_kerning_is_dense(masters):
+    """Every rule in every master: no compiler-specific sparse filling."""
+
+    rules = set(masters[0].kerning)
+    for font in masters[1:]:
+        assert set(font.kerning) == rules, font.path
+
+
+def test_features_live_in_one_file(masters):
+    text = masters[0].features.text.strip()
+    assert text.startswith("include(features/") and text.endswith(");")
+    included = SOURCES / text[len("include("):-len(");")]
+    assert included.is_file()
+
+
+# ---------------------------------------------------------------------------
+# Interpolation compatibility
+
+
+def _structure(glyph) -> tuple:
+    """What must match across masters for a glyph to interpolate."""
+
+    contours = tuple(
+        tuple((p.type or "offcurve") for p in contour)
+        for contour in glyph.contours
+    )
+    components = tuple(c.baseGlyph for c in glyph.components)
+    anchors = tuple(sorted(a.name for a in glyph.anchors))
+    return contours, components, anchors
+
+
+def test_masters_are_compatible(masters):
+    names = masters[0].keys()
+    for font in masters[1:]:
+        assert font.keys() == names, font.path
+
+    broken = []
+    for name in sorted(names):
+        shapes = {_structure(font[name]) for font in masters}
+        if len(shapes) > 1:
+            broken.append(name)
+    assert broken == []

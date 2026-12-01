@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="quotedblbase.ss03" format="2">
+  <outline>
+    <contour>
+      <point x="148" y="-319" type="line"/>
+      <point x="268" y="-262"/>
+      <point x="372" y="-149"/>
+      <point x="372" y="41" type="curve" smooth="yes"/>
+      <point x="372" y="165"/>
+      <point x="309" y="232"/>
+      <point x="227" y="232" type="curve" smooth="yes"/>
+      <point x="150" y="232"/>
+      <point x="95" y="179"/>
+      <point x="95" y="108" type="curve" smooth="yes"/>
+      <point x="95" y="39"/>
+      <point x="146" y="-13"/>
+      <point x="207" y="-13" type="curve" smooth="yes"/>
+      <point x="257" y="-13"/>
+      <point x="290" y="16"/>
+      <point x="290" y="58" type="curve"/>
+      <point x="266" y="58" type="line"/>
+      <point x="266" y="55"/>
+      <point x="266" y="53"/>
+      <point x="266" y="50" type="curve" smooth="yes"/>
+      <point x="266" y="-113"/>
+      <point x="213" y="-169"/>
+      <point x="103" y="-229" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

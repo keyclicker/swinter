@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zero.tf" format="2">
+  <advance width="1328"/>
+  <unicode hex="E071"/>
+  <note>
+/zero.tf defines the width of all tabular figures
+Design is identical copy of /zero for 100 &amp; 400 wght but squeezed for 900
+</note>
+  <anchor x="664" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="664" y="-20" type="curve" smooth="yes"/>
+      <point x="997" y="-20"/>
+      <point x="1186" y="259"/>
+      <point x="1186" y="744" type="curve" smooth="yes"/>
+      <point x="1186" y="1227"/>
+      <point x="994" y="1510"/>
+      <point x="664" y="1510" type="curve" smooth="yes"/>
+      <point x="334" y="1510"/>
+      <point x="142" y="1227"/>
+      <point x="142" y="744" type="curve" smooth="yes"/>
+      <point x="142" y="259"/>
+      <point x="331" y="-20"/>
+    </contour>
+    <contour>
+      <point x="664" y="146" type="curve" smooth="yes"/>
+      <point x="446" y="146"/>
+      <point x="324" y="365"/>
+      <point x="324" y="744" type="curve" smooth="yes"/>
+      <point x="324" y="1125"/>
+      <point x="446" y="1345"/>
+      <point x="664" y="1345" type="curve" smooth="yes"/>
+      <point x="882" y="1345"/>
+      <point x="1004" y="1125"/>
+      <point x="1004" y="744" type="curve" smooth="yes"/>
+      <point x="1004" y="365"/>
+      <point x="882" y="146"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.5,0.09,0.79,1</string>
+    </dict>
+  </lib>
+</glyph>

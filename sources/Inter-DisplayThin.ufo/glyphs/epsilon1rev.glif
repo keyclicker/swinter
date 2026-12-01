@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="epsilon1rev" format="2">
+  <advance width="915"/>
+  <unicode hex="025C"/>
+  <note>
+epsilon mirrored
+</note>
+  <anchor x="453" y="1056" name="top"/>
+  <outline>
+    <component base="epsilon" xScale="-1" xOffset="915"/>
+  </outline>
+</glyph>

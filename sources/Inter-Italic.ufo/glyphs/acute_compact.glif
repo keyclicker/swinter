@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="acute_compact" format="2">
+  <advance width="662"/>
+  <unicode hex="EE9E"/>
+  <guideline x="1" y="1283" angle="0"/>
+  <guideline x="1" y="1557" angle="0"/>
+  <anchor x="339" y="1118" name="_top"/>
+  <anchor x="413" y="1558" name="top"/>
+  <outline>
+    <contour>
+      <point x="280" y="1282" type="line"/>
+      <point x="427" y="1282" type="line"/>
+      <point x="667" y="1558" type="line"/>
+      <point x="466" y="1558" type="line"/>
+    </contour>
+  </outline>
+</glyph>

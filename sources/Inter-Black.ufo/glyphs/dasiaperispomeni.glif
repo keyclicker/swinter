@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dasiaperispomeni" format="2">
+  <advance width="792"/>
+  <unicode hex="1FDF"/>
+  <outline>
+    <component base="dasia" xOffset="147"/>
+    <component base="tildecomb" yScale="0.9" xOffset="-116" yOffset="556"/>
+  </outline>
+</glyph>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="rightLongArrow" format="2">
+  <advance width="2618"/>
+  <unicode hex="27F6"/>
+  <outline>
+    <component base="leftLongArrow" xScale="-1" xOffset="2618"/>
+  </outline>
+</glyph>

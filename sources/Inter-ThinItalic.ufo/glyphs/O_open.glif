@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Oopen" format="2">
+  <advance width="1480"/>
+  <unicode hex="0186"/>
+  <anchor x="647" y="0" name="bottom"/>
+  <anchor x="894" y="1490" name="top"/>
+  <anchor x="869.0" y="1490.0" name="cedilla"/>
+  <anchor x="751.0" y="745.0" name="center"/>
+  <anchor x="129.0" y="466.0" name="topr"/>
+  <outline>
+    <component base="C" xScale="-1.0" yScale="-1.0" xOffset="1542" yOffset="1490"/>
+  </outline>
+</glyph>

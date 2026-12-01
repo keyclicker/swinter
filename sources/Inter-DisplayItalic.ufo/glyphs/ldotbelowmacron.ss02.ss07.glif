@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ldotbelowmacron.ss02.ss07" format="2">
+  <advance width="470"/>
+  <unicode hex="E27F"/>
+  <anchor x="189" y="0" name="bottom"/>
+  <anchor x="332" y="745" name="centerr"/>
+  <anchor x="254" y="768" name="cross"/>
+  <anchor x="602" y="1490" name="raccent"/>
+  <anchor x="431" y="1850" name="top"/>
+  <outline>
+    <component base="l.ss02"/>
+    <component base="dotbelow.ss07" xOffset="64"/>
+    <component base="macroncomb" xOffset="-133" yOffset="434"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

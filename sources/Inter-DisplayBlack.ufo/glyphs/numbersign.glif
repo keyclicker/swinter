@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="numbersign" format="2">
+  <advance width="1324"/>
+  <unicode hex="0023"/>
+  <note>
+1. outline
+2. slant 9.4 deg
+3. remove extra shapes created by outlining
+</note>
+  <outline>
+    <contour>
+      <point x="656" y="0" type="line"/>
+      <point x="946" y="0" type="line"/>
+      <point x="1192" y="1490" type="line"/>
+      <point x="900" y="1490" type="line"/>
+    </contour>
+    <contour>
+      <point x="-4" y="340" type="line"/>
+      <point x="1194" y="340" type="line"/>
+      <point x="1244" y="632" type="line"/>
+      <point x="46" y="632" type="line"/>
+    </contour>
+    <contour>
+      <point x="132" y="0" type="line"/>
+      <point x="424" y="0" type="line"/>
+      <point x="668" y="1490" type="line"/>
+      <point x="376" y="1490" type="line"/>
+    </contour>
+    <contour>
+      <point x="80" y="858" type="line"/>
+      <point x="1278" y="858" type="line"/>
+      <point x="1328" y="1150" type="line"/>
+      <point x="130" y="1150" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="breveacutecomb.cn" format="2">
+  <advance width="768"/>
+  <guideline x="1" y="1616" angle="0"/>
+  <guideline x="1" y="1529" angle="0"/>
+  <anchor x="477" y="1118" name="_top"/>
+  <anchor x="605" y="1890" name="top"/>
+  <outline>
+    <component base="brevecomb" xOffset="-4" yOffset="-28"/>
+    <component base="acute_compact" xOffset="210" yOffset="333"/>
+  </outline>
+</glyph>

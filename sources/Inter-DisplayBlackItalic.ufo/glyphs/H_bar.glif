@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Hbar" format="2">
+  <advance width="1674"/>
+  <unicode hex="0126"/>
+  <anchor x="741" y="0" name="bottom"/>
+  <anchor x="285" y="0" name="cedilla"/>
+  <anchor x="1405" y="0" name="cyrtic"/>
+  <anchor x="989" y="0" name="lfthook"/>
+  <anchor x="1405" y="0" name="right"/>
+  <anchor x="324" y="1490" name="tonos"/>
+  <anchor x="988" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="1756.506" y="1268" type="line"/>
+      <point x="162.506" y="1268" type="line"/>
+      <point x="130.721" y="1076" type="line"/>
+      <point x="1724.721" y="1076" type="line"/>
+    </contour>
+    <component base="H" xOffset="84"/>
+  </outline>
+</glyph>

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="projective" format="2">
+  <advance width="1534"/>
+  <unicode hex="2305"/>
+  <note>
+Based on control
+</note>
+  <outline>
+    <contour>
+      <point x="305" y="1330" type="line"/>
+      <point x="1491" y="1330" type="line"/>
+      <point x="1518" y="1490" type="line"/>
+      <point x="332" y="1490" type="line"/>
+    </contour>
+    <component base="control" xOffset="-53" yOffset="-319"/>
+  </outline>
+</glyph>

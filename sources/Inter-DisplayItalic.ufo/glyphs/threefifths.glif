@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="threefifths" format="2">
+  <advance width="1798"/>
+  <unicode hex="2157"/>
+  <anchor x="542" y="1490" name="top"/>
+  <outline>
+    <component base="three.numr"/>
+    <component base="fraction" xOffset="729"/>
+    <component base="five.dnom" xOffset="1068"/>
+  </outline>
+</glyph>

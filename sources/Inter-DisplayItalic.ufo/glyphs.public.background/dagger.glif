@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dagger" format="2">
+  <outline>
+    <contour>
+      <point x="424.528" y="652.0" type="line"/>
+      <point x="564.528" y="652.0" type="line"/>
+      <point x="605.504" y="972.0" type="line"/>
+      <point x="847.029" y="800.0" type="line"/>
+      <point x="937.226" y="922.0" type="line"/>
+      <point x="677.728" y="1070.0" type="line"/>
+      <point x="986.229" y="1218.0" type="line"/>
+      <point x="936.757" y="1342.0" type="line"/>
+      <point x="638.282" y="1170.0" type="line"/>
+      <point x="703.258" y="1490.0" type="line"/>
+      <point x="563.258" y="1490.0" type="line"/>
+      <point x="522.282" y="1170.0" type="line"/>
+      <point x="280.757" y="1342.0" type="line"/>
+      <point x="190.229" y="1218.0" type="line"/>
+      <point x="449.728" y="1070.0" type="line"/>
+      <point x="141.226" y="922.0" type="line"/>
+      <point x="191.029" y="800.0" type="line"/>
+      <point x="489.504" y="972.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

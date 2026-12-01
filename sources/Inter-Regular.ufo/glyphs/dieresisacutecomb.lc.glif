@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresisacutecomb.lc" format="2">
+  <advance width="1200"/>
+  <unicode hex="E106"/>
+  <guideline x="-4800" y="1920" angle="90"/>
+  <guideline y="1616"/>
+  <guideline y="1392"/>
+  <guideline y="1717"/>
+  <anchor x="600" y="1118" name="_top"/>
+  <outline>
+    <component base="dieresiscomb" yOffset="-28"/>
+    <component base="acute_compact" xOffset="367" yOffset="333"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+    </dict>
+  </lib>
+</glyph>

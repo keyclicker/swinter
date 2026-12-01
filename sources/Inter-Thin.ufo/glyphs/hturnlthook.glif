@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="hturnlthook" format="2">
+  <advance width="1218"/>
+  <unicode hex="02AE"/>
+  <note>
+Based on /h
+</note>
+  <outline>
+    <contour>
+      <point x="974" y="-418" type="line"/>
+      <point x="1020" y="-418" type="line"/>
+      <point x="1020" y="1118" type="line"/>
+      <point x="974" y="1118" type="line"/>
+      <point x="974" y="368" type="line" smooth="yes"/>
+      <point x="974" y="172"/>
+      <point x="818" y="30"/>
+      <point x="610" y="30" type="curve" smooth="yes"/>
+      <point x="407" y="30"/>
+      <point x="266" y="165"/>
+      <point x="266" y="368" type="curve" smooth="yes"/>
+      <point x="266" y="912" type="line" smooth="yes"/>
+      <point x="266" y="1062"/>
+      <point x="209" y="1126"/>
+      <point x="82" y="1126" type="curve" smooth="yes"/>
+      <point x="62" y="1126"/>
+      <point x="35" y="1125"/>
+      <point x="10" y="1122" type="curve"/>
+      <point x="10" y="1076" type="line"/>
+      <point x="36" y="1078"/>
+      <point x="62" y="1080"/>
+      <point x="82" y="1080" type="curve" smooth="yes"/>
+      <point x="185" y="1080"/>
+      <point x="220" y="1035"/>
+      <point x="220" y="912" type="curve" smooth="yes"/>
+      <point x="220" y="368" type="line" smooth="yes"/>
+      <point x="220" y="139"/>
+      <point x="381" y="-16"/>
+      <point x="610" y="-16" type="curve" smooth="yes"/>
+      <point x="780" y="-16"/>
+      <point x="938" y="69"/>
+      <point x="986" y="240" type="curve"/>
+      <point x="974" y="240" type="line"/>
+    </contour>
+  </outline>
+</glyph>

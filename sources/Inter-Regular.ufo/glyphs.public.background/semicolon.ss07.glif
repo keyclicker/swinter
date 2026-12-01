@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="semicolon.ss07" format="2">
+  <outline>
+    <contour>
+      <point x="178" y="0" type="line"/>
+      <point x="412" y="0" type="line"/>
+      <point x="412" y="232" type="line"/>
+      <point x="178" y="232" type="line"/>
+    </contour>
+    <contour>
+      <point x="178" y="823" type="line"/>
+      <point x="412" y="823" type="line"/>
+      <point x="412" y="1055" type="line"/>
+      <point x="178" y="1055" type="line"/>
+    </contour>
+  </outline>
+</glyph>

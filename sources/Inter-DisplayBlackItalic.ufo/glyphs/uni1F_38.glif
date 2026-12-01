@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni1F38" format="2">
+  <advance width="966"/>
+  <unicode hex="1F38"/>
+  <anchor x="590" y="0" name="bottom"/>
+  <anchor x="721" y="788" name="cross"/>
+  <anchor x="798" y="0" name="ogonek"/>
+  <anchor x="824" y="0" name="right"/>
+  <anchor x="629" y="1490" name="tonos"/>
+  <anchor x="837" y="1490" name="top"/>
+  <outline>
+    <component base="I" xOffset="389"/>
+    <component base="koronisaccentleft.cn" xOffset="-46" yOffset="-34"/>
+  </outline>
+</glyph>

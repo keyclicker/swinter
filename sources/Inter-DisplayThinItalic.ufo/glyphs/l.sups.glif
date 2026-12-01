@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="l.sups" format="2">
+  <advance width="285"/>
+  <unicode hex="02E1"/>
+  <anchor x="202" y="886" name="bottom"/>
+  <anchor x="225" y="886" name="bottomr"/>
+  <anchor x="289" y="1270" name="centerr"/>
+  <anchor x="268" y="1282" name="cross"/>
+  <anchor x="436" y="1653" name="raccent"/>
+  <anchor x="329" y="1653" name="top"/>
+  <outline>
+    <contour>
+      <point x="352" y="1653" type="line"/>
+      <point x="306" y="1653" type="line"/>
+      <point x="179" y="886" type="line"/>
+      <point x="225" y="886" type="line"/>
+    </contour>
+  </outline>
+</glyph>

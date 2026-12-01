@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Gamma1" format="2">
+  <outline>
+    <contour>
+      <point x="128" y="1446" type="line"/>
+      <point x="802" y="126" type="line" smooth="yes"/>
+      <point x="861" y="12"/>
+      <point x="881" y="-49"/>
+      <point x="882" y="-108" type="curve" smooth="yes"/>
+      <point x="881" y="-143"/>
+      <point x="884" y="-180"/>
+      <point x="840" y="-180" type="curve" smooth="yes"/>
+      <point x="800" y="-180"/>
+      <point x="800" y="-148"/>
+      <point x="800" y="-108" type="curve" smooth="yes"/>
+      <point x="800" y="-44"/>
+      <point x="826" y="15"/>
+      <point x="882" y="126" type="curve" smooth="yes"/>
+      <point x="1554" y="1446" type="line"/>
+      <point x="1086" y="1446" type="line"/>
+      <point x="738" y="642" type="line" smooth="yes"/>
+      <point x="599" y="320"/>
+      <point x="401" y="-29"/>
+      <point x="402" y="-126" type="curve" smooth="yes"/>
+      <point x="401" y="-358"/>
+      <point x="623" y="-436"/>
+      <point x="840" y="-436" type="curve" smooth="yes"/>
+      <point x="1059" y="-436"/>
+      <point x="1265" y="-358"/>
+      <point x="1266" y="-126" type="curve" smooth="yes"/>
+      <point x="1265" y="-26"/>
+      <point x="1088" y="326"/>
+      <point x="948" y="642" type="curve" smooth="yes"/>
+      <point x="594" y="1446" type="line"/>
+    </contour>
+  </outline>
+</glyph>

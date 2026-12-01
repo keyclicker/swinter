@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="brevetildecomb.cn" format="2">
+  <advance width="704"/>
+  <guideline x="1" y="1616" angle="0"/>
+  <guideline x="1" y="1529" angle="0"/>
+  <guideline x="1" y="1681" angle="0"/>
+  <anchor x="445" y="1118" name="_top"/>
+  <anchor x="562" y="1823" name="top"/>
+  <outline>
+    <contour>
+      <point x="470" y="1267" type="curve" smooth="yes"/>
+      <point x="617" y="1267"/>
+      <point x="751" y="1384"/>
+      <point x="775" y="1529" type="curve"/>
+      <point x="729" y="1529" type="line"/>
+      <point x="709" y="1408"/>
+      <point x="596" y="1311"/>
+      <point x="477" y="1311" type="curve" smooth="yes"/>
+      <point x="358" y="1311"/>
+      <point x="277" y="1408"/>
+      <point x="297" y="1529" type="curve"/>
+      <point x="251" y="1529" type="line"/>
+      <point x="227" y="1384"/>
+      <point x="323" y="1267"/>
+    </contour>
+    <component base="tildecomb" xOffset="-80" yOffset="335"/>
+  </outline>
+</glyph>

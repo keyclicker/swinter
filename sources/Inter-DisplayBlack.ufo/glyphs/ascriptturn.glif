@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ascriptturn" format="2">
+  <advance width="1274"/>
+  <unicode hex="0252"/>
+  <anchor x="627" y="0" name="bottom"/>
+  <anchor x="86" y="0" name="bottomr"/>
+  <anchor x="86" y="0" name="ogonek"/>
+  <anchor x="652" y="1056" name="top"/>
+  <anchor x="86" y="1056" name="topr"/>
+  <outline>
+    <component base="a.1" xScale="-1" xOffset="1274"/>
+  </outline>
+</glyph>

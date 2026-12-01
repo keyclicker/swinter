@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="enghecyrillic" format="2">
+  <advance width="1523"/>
+  <unicode hex="04A5"/>
+  <anchor x="573" y="0" name="bottom"/>
+  <anchor x="1136" y="0" name="cyrtic"/>
+  <anchor x="734" y="0" name="lfthook"/>
+  <anchor x="758" y="1118" name="top"/>
+  <outline>
+    <contour>
+      <point x="1144" y="826" type="line"/>
+      <point x="1542" y="826" type="line"/>
+      <point x="1590" y="1118" type="line"/>
+      <point x="1192" y="1118" type="line"/>
+    </contour>
+    <component base="encyrillic"/>
+  </outline>
+</glyph>

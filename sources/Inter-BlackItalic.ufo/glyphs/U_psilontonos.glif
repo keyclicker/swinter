@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Upsilontonos" format="2">
+  <advance width="2110"/>
+  <unicode hex="038E"/>
+  <anchor x="1228" y="0" name="bottom"/>
+  <anchor x="1282" y="323" name="cross"/>
+  <anchor x="1432" y="0" name="ogonek"/>
+  <anchor x="722" y="1490" name="tonos"/>
+  <anchor x="1470" y="1490" name="top"/>
+  <outline>
+    <component base="Y" xOffset="522"/>
+    <component base="tonos" xOffset="-215" yOffset="-92"/>
+  </outline>
+</glyph>

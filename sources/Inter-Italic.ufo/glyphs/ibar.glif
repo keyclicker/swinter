@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ibar" format="2">
+  <advance width="497"/>
+  <unicode hex="0268"/>
+  <guideline x="420" y="2148" angle="80.6"/>
+  <anchor x="157" y="0" name="bottom"/>
+  <anchor x="255" y="595" name="cross"/>
+  <anchor x="246" y="0" name="ogonek"/>
+  <anchor x="412" y="1539" name="top"/>
+  <outline>
+    <component base="i"/>
+    <component base="crossbar" xOffset="-240" yOffset="-150"/>
+  </outline>
+</glyph>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="breveacutecomb.cn" format="2">
+  <outline>
+    <contour>
+      <point x="280" y="1522" type="line"/>
+      <point x="406" y="1522" type="line"/>
+      <point x="598" y="1764" type="line"/>
+      <point x="404" y="1764" type="line"/>
+    </contour>
+  </outline>
+</glyph>

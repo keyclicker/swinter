@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="afii10018" format="2">
+  <advance width="1326"/>
+  <unicode hex="0411"/>
+  <note>
+Originally composed of afii10046 and Gamma
+</note>
+  <outline>
+    <contour>
+      <point x="3" y="0" type="line"/>
+      <point x="705" y="0" type="line" smooth="yes"/>
+      <point x="1000" y="0"/>
+      <point x="1215" y="182"/>
+      <point x="1263" y="471" type="curve" smooth="yes"/>
+      <point x="1309" y="751"/>
+      <point x="1148" y="894"/>
+      <point x="853" y="894" type="curve" smooth="yes"/>
+      <point x="555" y="894" type="line"/>
+      <point x="601" y="1170" type="line"/>
+      <point x="1253" y="1170" type="line"/>
+      <point x="1306" y="1490" type="line"/>
+      <point x="250" y="1490" type="line"/>
+    </contour>
+    <contour>
+      <point x="457" y="304" type="line"/>
+      <point x="510" y="622" type="line"/>
+      <point x="730" y="622" type="line" smooth="yes"/>
+      <point x="831" y="622"/>
+      <point x="890" y="552"/>
+      <point x="876" y="463" type="curve" smooth="yes"/>
+      <point x="861" y="374"/>
+      <point x="778" y="304"/>
+      <point x="677" y="304" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

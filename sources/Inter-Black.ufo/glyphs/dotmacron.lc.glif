@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotmacron.lc" format="2">
+  <advance width="670"/>
+  <unicode hex="E10C"/>
+  <guideline y="1392"/>
+  <guideline y="1765"/>
+  <anchor x="334" y="1118" name="_top"/>
+  <outline>
+    <component base="dotaccentcomb" yOffset="-24"/>
+    <component base="macroncomb" yScale="0.8" xOffset="-81" yOffset="632"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+    </dict>
+  </lib>
+</glyph>

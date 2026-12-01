@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.rtopbar" format="2">
+  <advance width="1148"/>
+  <note>
+Mirror copy of _part.topbar
+</note>
+  <anchor x="1174" y="1490" name="_topbar"/>
+  <outline>
+    <contour>
+      <point x="926" y="1198" type="line"/>
+      <point x="1174" y="1490" type="line"/>
+      <point x="282" y="1490" type="line" name="hr00"/>
+      <point x="234" y="1198" type="line"/>
+    </contour>
+  </outline>
+</glyph>

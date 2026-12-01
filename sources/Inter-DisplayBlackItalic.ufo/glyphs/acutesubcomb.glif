@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="acutesubcomb" format="2">
+  <unicode hex="EEA9"/>
+  <outline>
+    <component base="acutecomb" xOffset="-1330" yOffset="-1606"/>
+  </outline>
+</glyph>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="arrowtabright" format="2">
+  <advance width="2008"/>
+  <unicode hex="21E5"/>
+  <note>
+Mirror copy of arrowtableft
+</note>
+  <outline>
+    <contour>
+      <point x="1118" y="312" type="line"/>
+      <point x="1550" y="744" type="line"/>
+      <point x="1118" y="1176" type="line"/>
+    </contour>
+    <contour>
+      <point x="154" y="666" type="line"/>
+      <point x="1250" y="666" type="line"/>
+      <point x="1250" y="824" type="line"/>
+      <point x="154" y="824" type="line"/>
+    </contour>
+    <contour>
+      <point x="1696" y="314" type="line"/>
+      <point x="1854" y="314" type="line"/>
+      <point x="1854" y="1176" type="line"/>
+      <point x="1696" y="1176" type="line"/>
+    </contour>
+  </outline>
+</glyph>

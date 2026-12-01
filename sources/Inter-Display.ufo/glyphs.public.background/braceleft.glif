@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="braceleft" format="2">
+  <guideline x="717" y="1480" angle="0"/>
+  <guideline x="753" y="864" angle="0"/>
+  <outline>
+    <contour>
+      <point x="158" y="-294" type="line"/>
+      <point x="532" y="-294" type="line"/>
+      <point x="532" y="-148" type="line"/>
+      <point x="328" y="-148" type="line"/>
+      <point x="328" y="1420" type="line"/>
+      <point x="532" y="1420" type="line"/>
+      <point x="532" y="1566" type="line"/>
+      <point x="158" y="1566" type="line"/>
+    </contour>
+  </outline>
+</glyph>

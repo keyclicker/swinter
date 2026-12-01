@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="semisoftsign-cy" format="2">
+  <outline>
+    <contour>
+      <point x="947" y="1056" type="line"/>
+      <point x="151" y="1056" type="line"/>
+      <point x="100" y="752" type="line"/>
+      <point x="896" y="752" type="line"/>
+    </contour>
+    <contour>
+      <point x="377" y="1344" type="line"/>
+      <point x="207" y="316" type="line" smooth="yes"/>
+      <point x="171" y="96"/>
+      <point x="276" y="0"/>
+      <point x="553" y="0" type="curve" smooth="yes"/>
+      <point x="643" y="0"/>
+      <point x="737" y="0"/>
+      <point x="773" y="0" type="curve"/>
+      <point x="823" y="304" type="line"/>
+      <point x="801" y="304"/>
+      <point x="733" y="304"/>
+      <point x="697" y="304" type="curve" smooth="yes"/>
+      <point x="624" y="304"/>
+      <point x="608" y="323"/>
+      <point x="619" y="386" type="curve" smooth="yes"/>
+      <point x="777" y="1344" type="line"/>
+    </contour>
+  </outline>
+</glyph>

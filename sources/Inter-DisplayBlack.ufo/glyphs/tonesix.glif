@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tonesix" format="2">
+  <advance width="1440"/>
+  <unicode hex="0185"/>
+  <outline>
+    <contour>
+      <point x="273.655" y="554.158" type="line"/>
+      <point x="539" y="1056" type="line"/>
+      <point x="193.369" y="1056" type="line"/>
+      <point x="-3.655" y="713.842" type="line"/>
+    </contour>
+    <component base="softsigncyrillic" xOffset="308"/>
+  </outline>
+</glyph>

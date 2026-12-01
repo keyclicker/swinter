@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="cadauna" format="2">
+  <advance width="1600"/>
+  <unicode hex="2106"/>
+  <anchor x="445" y="920" name="bottom_1"/>
+  <anchor x="1135" y="0" name="bottom_2"/>
+  <anchor x="444" y="920" name="cedilla"/>
+  <anchor x="495" y="1208" name="center"/>
+  <anchor x="1417" y="0" name="ogonek"/>
+  <anchor x="1346" y="576" name="rtophorn"/>
+  <anchor x="537" y="1496" name="top_1"/>
+  <anchor x="1221" y="576" name="top_2"/>
+  <anchor x="797" y="1278" name="topr"/>
+  <outline>
+    <component base="c.sups" xOffset="7" yOffset="46"/>
+    <component base="fraction" xOffset="634"/>
+    <component base="u.subs" xOffset="881" yOffset="326"/>
+  </outline>
+</glyph>

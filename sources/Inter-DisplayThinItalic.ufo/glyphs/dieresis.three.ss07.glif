@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresis.three.ss07" format="2">
+  <advance width="1440"/>
+  <unicode hex="E2C7"/>
+  <guideline x="115" y="1333" angle="0"/>
+  <anchor x="807" y="1056" name="_top"/>
+  <anchor x="858" y="1362" name="top"/>
+  <outline>
+    <component base="dotaccentcomb.ss07" xOffset="225"/>
+    <component base="dotaccentcomb.ss07" xOffset="597"/>
+    <component base="dotaccentcomb.ss07" xOffset="969"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

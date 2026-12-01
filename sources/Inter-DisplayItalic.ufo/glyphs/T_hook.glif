@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Thook" format="2">
+  <advance width="1227"/>
+  <unicode hex="01AC"/>
+  <note>
+!post:RemoveOverlap
+</note>
+  <anchor x="584" y="1490" name="topl"/>
+  <outline>
+    <component base="Thook.base" xOffset="-8"/>
+    <component base="_part.top_left_hook" xOffset="-98"/>
+  </outline>
+</glyph>

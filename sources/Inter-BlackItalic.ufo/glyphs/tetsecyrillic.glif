@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tetsecyrillic" format="2">
+  <advance width="1548"/>
+  <unicode hex="04B5"/>
+  <anchor x="1205" y="0" name="cyrtic"/>
+  <anchor x="659" y="0" name="cyrtic_center"/>
+  <outline>
+    <contour>
+      <point x="853" y="1118" type="line"/>
+      <point x="113" y="1118" type="line"/>
+      <point x="63" y="814" type="line"/>
+      <point x="803" y="814" type="line"/>
+    </contour>
+    <component base="tsecyrillic" xOffset="101"/>
+  </outline>
+</glyph>

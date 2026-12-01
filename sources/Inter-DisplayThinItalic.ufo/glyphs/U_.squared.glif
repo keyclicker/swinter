@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="U.squared" format="2">
+  <advance width="2828"/>
+  <unicode hex="1F144"/>
+  <anchor x="1327" y="0" name="bottom"/>
+  <anchor x="1947" y="508" name="ogonek"/>
+  <anchor x="1389" y="0" name="right"/>
+  <anchor x="2061" y="1490" name="rtophorn"/>
+  <anchor x="1573" y="1490" name="top"/>
+  <outline>
+    <component base="whiteLargeSquare"/>
+    <component base="U" xOffset="738"/>
+  </outline>
+</glyph>

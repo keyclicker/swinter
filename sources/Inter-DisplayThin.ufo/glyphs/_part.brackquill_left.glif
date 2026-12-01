@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.brackquill_left" format="2">
+  <advance width="542"/>
+  <guideline y="636" name="Mid center"/>
+  <anchor x="128" y="636" name="_cross"/>
+  <outline>
+    <contour>
+      <point x="337" y="659" type="line"/>
+      <point x="128" y="659" type="line"/>
+      <point x="128" y="613" type="line"/>
+      <point x="337" y="613" type="line"/>
+    </contour>
+  </outline>
+</glyph>

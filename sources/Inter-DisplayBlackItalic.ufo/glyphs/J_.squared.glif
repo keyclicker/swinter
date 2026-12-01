@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="J.squared" format="2">
+  <advance width="2828"/>
+  <unicode hex="1F139"/>
+  <anchor x="1799" y="884" name="cross"/>
+  <anchor x="1900" y="1490" name="top"/>
+  <outline>
+    <component base="whiteLargeSquare"/>
+    <component base="J" xOffset="829"/>
+  </outline>
+</glyph>

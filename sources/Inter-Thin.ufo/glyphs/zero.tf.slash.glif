@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zero.tf.slash" format="2">
+  <advance width="1320"/>
+  <unicode hex="E07B"/>
+  <anchor x="660" y="1490" name="top"/>
+  <outline>
+    <component base="zero.tf"/>
+    <component base="_part.zeroslash" xOffset="55"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.98,0.36,0.67,1</string>
+    </dict>
+  </lib>
+</glyph>

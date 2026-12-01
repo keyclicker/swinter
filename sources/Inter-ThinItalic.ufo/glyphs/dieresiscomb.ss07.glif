@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresiscomb.ss07" format="2">
+  <unicode hex="E2BF"/>
+  <guideline y="1378"/>
+  <guideline x="724" y="1319" angle="80.5927"/>
+  <anchor x="690" y="1118" name="_top"/>
+  <anchor x="742" y="1434" name="top"/>
+  <outline>
+    <contour>
+      <point x="490" y="1319" type="line"/>
+      <point x="554" y="1319" type="line"/>
+      <point x="573" y="1434" type="line"/>
+      <point x="509" y="1434" type="line"/>
+    </contour>
+    <contour>
+      <point x="894" y="1319" type="line"/>
+      <point x="958" y="1319" type="line"/>
+      <point x="977" y="1434" type="line"/>
+      <point x="913" y="1434" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

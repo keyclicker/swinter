@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tenroman" format="2">
+  <advance width="908"/>
+  <unicode hex="2179"/>
+  <anchor x="380" y="0" name="bottom"/>
+  <anchor x="792" y="0" name="cyrtic"/>
+  <anchor x="654" y="0" name="right"/>
+  <anchor x="555" y="1056" name="top"/>
+  <outline>
+    <component base="x" xOffset="-20"/>
+  </outline>
+</glyph>

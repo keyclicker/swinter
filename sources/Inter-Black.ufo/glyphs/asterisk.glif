@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="asterisk" format="2">
+  <advance width="1246"/>
+  <unicode hex="002A"/>
+  <note>
+hexagonal angle: 30 deg
+</note>
+  <guideline x="24" y="1240" angle="0"/>
+  <guideline x="24" y="764" angle="0"/>
+  <guideline x="900" y="1752" angle="90"/>
+  <guideline x="856" y="1472" angle="330"/>
+  <guideline x="856" y="1472" angle="30"/>
+  <guideline x="856" y="1472" angle="60"/>
+  <guideline x="856" y="1472" angle="300"/>
+  <outline>
+    <contour>
+      <point x="506" y="652" type="line"/>
+      <point x="738" y="652" type="line"/>
+      <point x="716" y="908" type="line"/>
+      <point x="928" y="760" type="line"/>
+      <point x="1044" y="962" type="line"/>
+      <point x="812" y="1070" type="line"/>
+      <point x="1044" y="1178" type="line"/>
+      <point x="928" y="1382" type="line"/>
+      <point x="716" y="1234" type="line"/>
+      <point x="738" y="1490" type="line"/>
+      <point x="506" y="1490" type="line"/>
+      <point x="530" y="1234" type="line"/>
+      <point x="318" y="1382" type="line"/>
+      <point x="200" y="1178" type="line"/>
+      <point x="434" y="1070" type="line"/>
+      <point x="200" y="962" type="line"/>
+      <point x="318" y="760" type="line"/>
+      <point x="530" y="908" type="line"/>
+    </contour>
+  </outline>
+</glyph>

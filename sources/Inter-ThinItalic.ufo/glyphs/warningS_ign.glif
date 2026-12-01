@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="warningSign" format="2">
+  <advance width="2068"/>
+  <unicode hex="26A0"/>
+  <note>
+Intentionally larger than triagup
+</note>
+  <outline>
+    <contour>
+      <point x="-45" y="0" type="line"/>
+      <point x="1927" y="0" type="line"/>
+      <point x="1218" y="1676" type="line"/>
+    </contour>
+    <contour>
+      <point x="982" y="248" type="curve" smooth="yes"/>
+      <point x="942" y="249"/>
+      <point x="916" y="281"/>
+      <point x="922" y="322" type="curve" smooth="yes"/>
+      <point x="929" y="362"/>
+      <point x="966" y="394"/>
+      <point x="1006" y="394" type="curve" smooth="yes"/>
+      <point x="1047" y="394"/>
+      <point x="1075" y="362"/>
+      <point x="1068" y="322" type="curve" smooth="yes"/>
+      <point x="1062" y="281"/>
+      <point x="1023" y="249"/>
+    </contour>
+    <contour>
+      <point x="996" y="584" type="line"/>
+      <point x="1084" y="1118" type="line"/>
+      <point x="1170" y="1118" type="line"/>
+      <point x="1082" y="584" type="line"/>
+    </contour>
+  </outline>
+</glyph>

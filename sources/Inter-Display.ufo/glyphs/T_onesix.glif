@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Tonesix" format="2">
+  <advance width="1501"/>
+  <unicode hex="0184"/>
+  <anchor x="543" y="1176" name="cross"/>
+  <outline>
+    <contour>
+      <point x="167.736" y="957.715" type="line"/>
+      <point x="472.985" y="1490" type="line"/>
+      <point x="277.015" y="1490" type="line"/>
+      <point x="20.264" y="1042.285" type="line"/>
+    </contour>
+    <component base="Softsign-cy" xOffset="233"/>
+  </outline>
+</glyph>

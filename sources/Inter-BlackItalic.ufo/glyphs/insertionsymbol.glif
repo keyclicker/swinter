@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="insertionsymbol" format="2">
+  <advance width="1630"/>
+  <unicode hex="2380"/>
+  <anchor x="858" y="700" name="bottom"/>
+  <anchor x="1255" y="700" name="bottomr"/>
+  <anchor x="1255" y="700" name="ogonek"/>
+  <anchor x="984" y="1354" name="top"/>
+  <anchor x="1363" y="1354" name="topr"/>
+  <outline>
+    <contour>
+      <point x="718" y="-24" type="line"/>
+      <point x="1550" y="690" type="line"/>
+      <point x="1438" y="820" type="line"/>
+      <point x="748" y="228" type="line"/>
+      <point x="264" y="808" type="line"/>
+      <point x="124" y="690" type="line"/>
+    </contour>
+    <component base="a.sups" xOffset="334" yOffset="-186"/>
+  </outline>
+</glyph>

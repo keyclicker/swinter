@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="oslash" format="2">
+  <advance width="1280"/>
+  <unicode hex="00F8"/>
+  <guideline x="988" y="768" angle="0"/>
+  <guideline x="996" y="1444" angle="90"/>
+  <guideline x="772" y="768" angle="56.0235"/>
+  <guideline x="1672" y="1460" angle="325.5392"/>
+  <anchor x="547" y="0" name="bottom"/>
+  <anchor x="640" y="559" name="center"/>
+  <anchor x="1218" y="556" name="ogonek"/>
+  <anchor x="733" y="1118" name="top"/>
+  <anchor x="735" y="1132" name="tophorn"/>
+  <outline>
+    <component base="o"/>
+    <component base="_part.oslash" xOffset="-1"/>
+  </outline>
+</glyph>

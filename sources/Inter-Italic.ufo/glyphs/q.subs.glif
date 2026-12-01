@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="q.subs" format="2">
+  <advance width="893"/>
+  <unicode hex="E0AE"/>
+  <anchor x="509" y="-522" name="bottom"/>
+  <anchor x="533" y="-390" name="cross"/>
+  <anchor x="406" y="317" name="top"/>
+  <anchor x="735" y="317" name="topr"/>
+  <outline>
+    <component base="q.sups" xOffset="-199" yOffset="-1200"/>
+  </outline>
+</glyph>
