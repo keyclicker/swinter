@@ -16,6 +16,20 @@ from swinter.accept import AcceptRule, apply_rules, rule_problems
 
 SCHEMA = "swinter-diff/1"
 
+TOLERANCE_KEYS = ("coordinate_units", "position_units", "shape_units")
+"""The tolerances of a report; ``shape_grid_units`` is a resolution."""
+
+
+def describe_tolerances(tolerances: dict[str, float]) -> str:
+    """Say how a report compared: exactly, or with which tolerances."""
+
+    loose = [f"{key.removesuffix('_units')} {tolerances[key]:g}"
+             for key in TOLERANCE_KEYS if tolerances.get(key)]
+    if not loose:
+        return "exact: every difference counts"
+    return (f"with tolerances ({', '.join(loose)} units): not a list of "
+            "visual changes")
+
 
 # ---------------------------------------------------------------------------
 # Records
@@ -87,6 +101,12 @@ class Report:
     timings: dict[str, float] = field(default_factory=dict)
     rules: list[AcceptRule] = field(default_factory=list)
 
+    @property
+    def exact(self) -> bool:
+        """True when no tolerance hid a difference: a PR's list."""
+
+        return not any(self.tolerances.get(k) for k in TOLERANCE_KEYS)
+
     def add(self, diff: Difference) -> None:
         """Record one difference."""
 
@@ -139,6 +159,7 @@ class Report:
             "font": self.font,
             "reference": self.reference,
             "tolerances": self.tolerances,
+            "exact": self.exact,
             "locations": self.locations,
             "coverage": {
                 name: {
@@ -178,6 +199,7 @@ class Report:
         lines = [
             f"font:      {self.font['path']}",
             f"reference: {self.reference['path']}",
+            f"mode:      {describe_tolerances(self.tolerances)}",
             f"locations: {len(self.locations)} "
             f"({', '.join(loc['id'] for loc in self.locations)})",
             "",

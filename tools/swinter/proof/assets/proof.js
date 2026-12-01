@@ -465,7 +465,9 @@ function renderVerdict() {
       h("b", null, "Identical: "), same.join(", "), "."),
     alerts,
     styles.length > 0 && matchTable(styles),
-    styles.length > 0 && h("p", { class: "fine" }, locationsLine(styles[0])),
+    styles.length > 0 && h("p", { class: "fine" },
+      h("b", null, "Mode: "), `${styles[0].diff.mode}. `,
+      locationsLine(styles[0])),
   );
 }
 

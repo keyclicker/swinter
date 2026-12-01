@@ -76,9 +76,11 @@ static TTF and OTF for 9 weights x upright/italic x text/Display.
   239 `check`, 10 `naming`.
 - #10 fixed SW-44: 10,933 findings now (10,092 `defect`), all in
   Inter's build too.
-- Merge gate: `swinter diff` against the base branch. CI's `Proof`
-  job (#5) runs it on a PR and writes the counts into the job summary,
-  but only reports: open differences pass. Since D-20 CI runs on
+- Merge gate: `swinter diff` against the base branch, exact, of the
+  whole build, variable and static (#18). CI's `Proof` job (#5) runs
+  it on a PR and writes the counts into the job summary, but only
+  reports: open differences pass; a report made with tolerances fails
+  the job, and `swinter proof` refuses it. Since D-20 CI runs on
   demand only and `Proof` needs a PR, so until the first release the
   agent runs the diff locally. Left, by D-18:
   - the complete list of visual changes lands in the PR body (D-21);
@@ -190,13 +192,21 @@ seam has no distance, so the proof page shows 0 for it. #10 measured
 filled outlines (3.0 units at most). Add it to the diff for outlines
 of other structure.
 
-### SW-71 CI's base diff covers the variable fonts only (bug)
+### SW-73 The proof page shows the variable fonts only (task)
 
-Found in SW-52. The `Proof` job diffs `build/fonts/var/*.ttf` against
-the base; static fonts are not built there. A change of the static
-step alone, as in #10 (207 glyphs in 18 fonts, variable fonts
-unchanged), reaches no list unless the agent diffs the statics by
-hand. Build `--static` on both sides and diff the folders (15 s).
+Found in SW-72. The whole build is diffed (SW-71), but `swinter
+proof` pairs a Roman and an Italic font, so the differences of the 36
+static fonts reach only the JSON and CI's job summary. #10 changed
+statics alone: its page would be empty. Show static differences on
+the page, at least as a list per font with the glyphs drawn.
+
+### SW-74 Lookups that only `FeatureVariations` reach count as unreached (bug)
+
+Found in SW-72. The test corpus is shaped at the default location, so
+a lookup that a `FeatureVariations` record swaps in elsewhere (`rvrn`)
+is reported as "reached by no test" in both fonts; the shaping at the
+condition bounds is compared (SW-72) but not counted. Loud, not
+blind: it fails the diff. Inter has no `FeatureVariations` today.
 
 ### SW-42 What `render` and `shape` cannot do yet (task)
 

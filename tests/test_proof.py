@@ -230,6 +230,31 @@ def test_a_diff_of_other_bytes_is_refused(make_font, tmp_path: Path, capsys):
     assert not (tmp_path / "site").exists()
 
 
+def test_a_diff_with_tolerances_is_refused(make_font, tmp_path: Path,
+                                          capsys):
+    base = make_font("base")
+    changed = make_font("changed", kern=-81)
+    report = tmp_path / "diff.json"
+    main(["diff", str(changed), str(base), "--json", str(report),
+          "--other-compiler"])
+
+    assert main(["proof", "--before", str(base), "--after", str(changed),
+                 "--diff", str(report), "-o", str(tmp_path / "site")]) == 2
+    assert "not a list of visual changes" in capsys.readouterr().err
+
+
+def test_the_page_states_the_mode(make_font, tmp_path: Path):
+    base = make_font("base")
+    changed = make_font("changed", kern=-81)
+    report = _diff(changed, base, tmp_path / "diff.json")
+    site = tmp_path / "site"
+
+    assert main(["proof", "--before", str(base), "--after", str(changed),
+                 "--diff", str(report), "-o", str(site)]) == 0
+    (style,) = _data(site)["styles"]
+    assert style["diff"]["mode"] == "exact: every difference counts"
+
+
 # ---------------------------------------------------------------------------
 # Kinds of mark and kerning differences
 

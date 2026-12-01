@@ -51,7 +51,8 @@ it.
   glyphs, positions, gaps; two fonts on one text
 - `swinter diff FONT REFERENCE` (7 s): prove what a change did, and
   did not do, to the font's behaviour; exact, `--other-compiler`
-  against Inter's own build only
+  against Inter's own build only. Against the base, diff both
+  folders of a `--static` build, `var` and `static` (23 s)
 - `swinter lint` (2 s): `fontspector` on the built fonts (`build
   --static` first) against its baseline, `accepted-lint.toml`
 - `swinter proof --before DIR` (<1 s): the page the maintainer judges

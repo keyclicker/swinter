@@ -13,7 +13,9 @@ serve the folder with any static server. No network, no build step.
 A side is one or more font files or folders; Roman and Italic are
 told apart by the fonts themselves. A diff JSON belongs to the style
 whose "after" file it hashed. One made for other bytes is refused:
-run ``swinter diff`` again after each build.
+run ``swinter diff`` again after each build. So is one made with
+tolerances (``--other-compiler``): the page lists every visual change,
+and a tolerance hides some.
 
 Exit code: 0 when the site is written, 2 on bad input.
 """
@@ -26,6 +28,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from swinter.diff.report import describe_tolerances
 from swinter.paths import build_dir, repo_root
 
 from .fontset import FontFile, FontSetError, find_fonts
@@ -155,13 +158,18 @@ def _style_of(report: dict[str, Any], proof: Proof) -> str:
     """Return the style whose fonts ``report`` compared.
 
     Raises:
-        ValueError: The report compared other files.
+        ValueError: The report compared other files, or not exactly.
     """
 
     def match(fonts: dict[str, FontFile], key: str) -> str | None:
         sha = report[key]["sha256"]
         return next((s for s, f in fonts.items() if f.sha256 == sha), None)
 
+    if not report.get("exact"):
+        raise ValueError(
+            describe_tolerances(report.get("tolerances", {}))
+            + "; run `swinter diff` without tolerances"
+        )
     style = match(proof.after, "font")
     if style is None:
         raise ValueError(

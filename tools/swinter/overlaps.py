@@ -46,6 +46,8 @@ from fontTools.ttLib.removeOverlaps import (
 )
 from fontTools.ttLib.tables._g_l_y_f import Glyph
 
+from swinter import skia
+
 # Relative area change below which skia's `simplify` changed nothing.
 # Measured on the 37,314 simple glyphs of the 36 static fonts: float
 # error on a clean outline stays under 2e-15 of the glyph's area, the
@@ -287,23 +289,13 @@ def overlap(path: pathops.Path, merged: pathops.Path | None = None
 
 
 def _simplify(path: pathops.Path, name: str) -> pathops.Path:
-    """Merge overlaps, keeping the outer contours' direction.
-
-    skia fails on some float paths with close control points
-    (skia bug 11958); rounding first works around it, as fontTools'
-    `removeOverlaps` does.
-    """
+    """Merge overlaps, keeping the outer contours' direction."""
 
     try:
-        return pathops.simplify(path, clockwise=path.clockwise)
-    except pathops.PathOpsError:
-        rounded = pathops.Path()
-        for verb, points in path:
-            rounded.add(verb, *((round(x), round(y)) for x, y in points))
-        try:
-            return pathops.simplify(rounded, clockwise=path.clockwise)
-        except pathops.PathOpsError as e:
-            raise RemoveOverlapsError(f"{name!r}: skia fails") from e
+        return skia.robust(pathops.simplify, path,
+                           clockwise=path.clockwise)
+    except pathops.PathOpsError as e:
+        raise RemoveOverlapsError(f"{name!r}: skia fails") from e
 
 
 def _glyph_path(glyph: Glyph) -> pathops.Path:

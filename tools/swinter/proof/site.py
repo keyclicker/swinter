@@ -19,6 +19,8 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
+from swinter.diff.report import describe_tolerances
+
 from . import texts
 from .fontset import STYLES, FontFile
 from .groups import Grouped, group_differences
@@ -220,6 +222,7 @@ def _diff_data(report: dict[str, Any], grouped: Grouped) -> dict[str, Any]:
     """Return the differences of one style, grouped, with the verdict."""
 
     return {
+        "mode": describe_tolerances(report.get("tolerances", {})),
         "total": sum(len(g.items) for g in grouped.groups),
         "open": sum(g.open for g in grouped.groups),
         "check": sum(len(g.items) for g in grouped.groups

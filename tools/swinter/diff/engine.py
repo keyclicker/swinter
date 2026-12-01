@@ -126,6 +126,7 @@ def run_diff(font_path: Path, ref_path: Path,
         tables.check_metric_tables(font, ref, report, bbox_tolerance=shapes)
         tables.check_mvar_tags(font, ref, report)
         tables.check_layout_features(font, ref, report)
+        tables.check_table_set(font, ref, report)
 
     with _timed(report, "corpus"):
         layouts = [Layout(font), Layout(ref)]
@@ -147,6 +148,7 @@ def run_diff(font_path: Path, ref_path: Path,
         _check_cmap(font, ref, gmap, report)
         tables.check_gdef(font, ref, gmap, report)
         tables.check_glyf(font, ref, gmap, report)
+        tables.check_hinting(font, ref, gmap, report)
 
     # -- Per location: outlines, metrics, shaping ----------------------------
     outline_diffs: dict[str, Difference] = {}
@@ -424,23 +426,37 @@ def _check_cmap(font: Font, ref: Font, gmap: GlyphMap,
                         "reference": ref.glyph_order[r]},
             ))
 
-    def uvs(f: Font) -> dict:
+    # Variation sequences: each maps to its own glyph or, with None, to
+    # the base character's default glyph.
+    def uvs(f: Font) -> dict[tuple[int, int], int | None]:
         out = {}
         for st in f.tt["cmap"].tables:
             if st.format == 14:
                 for vs, entries in st.uvsDict.items():
                     for cp, g in entries:
-                        out[(cp, vs)] = g
+                        out[(cp, vs)] = f.gid_of[g] if g else f.cmap.get(cp)
         return out
 
     uf, ur = uvs(font), uvs(ref)
     for key in sorted(set(uf) | set(ur)):
+        label = f"U+{key[0]:04X}+U+{key[1]:04X}"
+        detail = {"codepoint": f"U+{key[0]:04X}",
+                  "selector": f"U+{key[1]:04X}"}
         if (key in uf) != (key in ur):
             report.add(Difference(
-                check="cmap", id=f"cmap:U+{key[0]:04X}+U+{key[1]:04X}",
+                check="cmap", id=f"cmap:{label}",
                 message="variation sequence in one font only",
-                detail={"codepoint": f"U+{key[0]:04X}",
-                        "selector": f"U+{key[1]:04X}"},
+                detail=detail,
+            ))
+        elif gmap.f2r.get(uf[key]) != ur[key]:
+            names = [f.glyph_order[g] if g is not None else None
+                     for f, g in ((font, uf[key]), (ref, ur[key]))]
+            report.add(Difference(
+                check="cmap", id=f"cmap:{label}",
+                message=f"variation sequence {label} maps to unpaired "
+                        "glyphs",
+                detail={**detail, "font": names[0],
+                        "reference": names[1]},
             ))
     report.cover("cmap", len(cps), "code points",
                  variation_sequences=len(set(uf) | set(ur)))
