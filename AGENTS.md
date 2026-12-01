@@ -11,8 +11,9 @@ Not a fork to send back: nothing here is meant to be PR'd to
 ## State
 
 Ported to the stack in `.agents/general-plan.md`; the design is still
-Inter `353b61b9f` (family name `Inter Variable`). Stage 0 continues:
-preview (SW-5), static fonts (SW-6), CI (SW-8).
+Inter `353b61b9f` (family name `Inter Variable`). The port waits for
+the maintainer's look at its preview (`swinter proof`). Stage 0
+continues: static fonts (SW-6), CI (SW-8).
 
 - `sources/`: UFO 3 masters (`Inter-*.ufo`, 6 per style),
   `Inter-Roman.designspace`, `Inter-Italic.designspace`, feature code
@@ -33,9 +34,18 @@ uv sync                     # once
 uv run swinter build        # build/fonts/var/*.ttf, *.woff2, ~3 s
 uv run swinter diff FONT REFERENCE --accept accepted-differences.toml
                             # ~7 s per font
+uv run swinter proof --before DIR   # build/proof/index.html, <1 s
 uv run pytest               # incl. source and mutation checks, ~23 s
 uv run ruff check
 ```
+
+`swinter proof` writes the page a person judges a change on: before
+and after in the browser's own rendering, the differences of `swinter
+diff` grouped by kind, text, sizes, the character set. `--before` is
+the old fonts (a folder with the Roman and the Italic), `--after`
+defaults to `build/fonts/var`, the diff JSON to `build/diff/`. Run
+`build`, then `diff` per font, then `proof`: a JSON made for other
+font bytes is refused. The site is static; never commit it.
 
 Editing sources with scripts: use `ufoLib2`; load + save changes no
 byte. Keep per master what must agree (`tests/test_sources.py`): every

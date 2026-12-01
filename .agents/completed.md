@@ -2,6 +2,28 @@
 
 Finished issues, newest first. Moved here from `issues.md`.
 
+## SW-5 Match report and preview for the port
+
+Done 2026-11-30: the report in #2 and #3, the preview in #4.
+
+`swinter diff` compares by behaviour; `accepted-differences.toml`
+lists every difference by exact id, with its cause and hit count: 0
+open for Roman (37) and Italic (43). None of them is visible in text:
+name records, the `STAT` axis name, `cvXX` name ids, a composite flag
+and one dead lookup. `swinter proof` turns the two JSON files into the
+preview page: Inter and the port side by side, overlaid or flipped.
+
+Checked independently of `swinter diff`: 632,205 base + mark
+sequences per style at 3 locations between masters shape the same in
+both fonts (HarfBuzz); `maxComponentDepth` is 1 as in Inter.
+
+The first conversion did not match: a newer glyphsLib moved anchors,
+and three marks attached on the wrong side of about 2,000 letters per
+style. An independent review and the proof page both found it;
+`swinter diff` had tested each mark on one base and showed 8 records.
+The converter is now pinned to Inter's glyphsLib, and the diff tests
+every mark on every base. What the newer anchors would improve: SW-27.
+
 ## SW-4 Convert the sources to UFO + designspace
 
 Done 2026-11-30, #3 (converter in #2).

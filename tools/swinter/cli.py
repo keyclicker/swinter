@@ -10,9 +10,9 @@ from __future__ import annotations
 
 import argparse
 
-from swinter import build, diff
+from swinter import build, diff, proof
 
-COMMANDS = (build, diff)
+COMMANDS = (build, diff, proof)
 
 
 def main(argv: list[str] | None = None) -> int:

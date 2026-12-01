@@ -40,6 +40,7 @@ class Options:
         kern: Kerning of ``AV``.
         names: Glyph renames, e.g. ``{"a.ss01": "a.alt"}``.
         wide_a: Extra width of the ``a`` box, an outline change.
+        wide_alt: Same for ``a.ss01``, a glyph without a code point.
         cpsp: Advance that `cpsp` adds to ``A``.
         cv01_label: The `cv01` UI label.
         nested: Build ``aacute`` from ``acute.cmp``, itself a component
@@ -50,6 +51,7 @@ class Options:
     kern: int = -80
     names: tuple[tuple[str, str], ...] = ()
     wide_a: int = 0
+    wide_alt: int = 0
     cpsp: int = 10
     cv01_label: str = "Alternate a"
     nested: bool = False
@@ -92,7 +94,9 @@ def _master(weight: int, opts: Options) -> TTFont:
         n["A"]: _box(20, 0, 20 + stem * 3, 700),
         n["V"]: _box(30, 0, 30 + stem * 3, 700),
         n["a"]: _box(40, 0, 40 + stem * 2 + opts.wide_a, 500),
-        n["a.ss01"]: _box(40, 0, 60 + stem * 2, 500),
+        n["a.ss01"]: _box(
+            40, 0, 60 + stem * 2 + opts.wide_alt, 500,
+        ),
         n["acutecomb"]: _box(-150, 550, -50, 650),
     }
     glyphs["acute.cmp"] = _composite(glyphs, (n["acutecomb"], 0, 0))

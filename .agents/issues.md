@@ -8,18 +8,6 @@ Kinds: `task`, `bug`.
 
 ## Stage 0: port and tools
 
-### SW-5 Match report and preview for the port (task)
-
-The port is done when the converted source builds fonts that match
-Inter from the old pipeline, by the "sane match" rule.
-
-- Done (#2, #3): `swinter diff` compares by behaviour;
-  `accepted-differences.toml` lists every difference by exact id, with
-  its cause and hit count: 0 open for Roman (37) and Italic (43).
-- Left: the preview page, Inter and the port side by side, with the
-  differing glyphs called out. Input: the JSON of `swinter diff`.
-  Static fonts are compared in SW-6.
-
 ### SW-6 Static fonts (task)
 
 Needed for software without variable font support. Inter builds
@@ -137,6 +125,27 @@ One HTML page per PR: before and after, reference overlays, a size
 waterfall, English and Ukrainian text, a weight slider. Attached to
 the PR by CI.
 
+- Done (#4): `swinter proof --before DIR [--after DIR] [--diff JSON]`
+  writes a static site (HTML, CSS, JS, `data.js`, the four fonts) in
+  0.3 s. Side by side, two-colour overlay, flip and blink; sliders for
+  every `fvar` axis and the size, every feature as a switch; the
+  differences of `swinter diff` in kinds, each with examples and the
+  full list; an inspector per difference with the locations it
+  differs at; English and Ukrainian text, 13 sizes, the character set
+  with changed glyphs marked. Checked in Chromium 157 and Firefox
+  161, light and dark, 1280 and 390 px wide.
+- Left: generation per PR in CI (SW-8), against `master`'s build.
+- Left: overlays of the reference fonts (Nimbus Sans, TeX Gyre Heros)
+  for Stage 4; a third font set would do.
+- Left: glyphs without a code point appear only when their outline
+  differs, drawn from the diff's paths; the character set lists
+  `cmap` only. Stage 1 and D-15 need every alternate on a page.
+- Left: design variants side by side (two or three "after" sets), as
+  Stages 4 and 5 work.
+- Known limit: a kerning difference after a private-use character
+  shows only next to a digit or punctuation; browsers put a letter
+  into another script run. The page says so on the sample.
+
 ### SW-13 Fontra for hand edits (task)
 
 Set it up for the maintainer on the UFO sources. Not tried yet.
@@ -234,6 +243,17 @@ one, each with a preview:
 - Stacked Vietnamese marks (`ằ`, `Ǖ` + U+0300): a further mark goes
   above the stack, not into it.
 - `d` + U+F6C3 attaches.
+
+Seen on the proof page of that state, to settle there:
+
+- On the digraphs `ǈ ǉ ǋ ǌ ĳ` the newer propagation moves a mark from
+  the first letter to the second (`ǈ` + U+0300: grave on `j`, not on
+  `L`). Glyphs takes the anchor of the last component, Inter's build
+  took the first.
+- `ɫ`, `Ẳ`, `ẳ` + U+0300 look worse with it: the grave lands beside
+  the tilde or the hook.
+- Proper anchors for the three marks below: `_bottom` for U+032C,
+  `_top` for U+1DCE; U+0358 needs a top-right anchor no base has.
 
 Do not take these from 6.17 wholesale, it also broke marks: U+032C
 (caron below) got `_top` and sits above the letter, U+0358 (dot above
