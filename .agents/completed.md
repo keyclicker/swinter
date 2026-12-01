@@ -10,8 +10,10 @@ server protocol (`editFinal`) and a headless browser.
 - Setup: Fontra 2026.10.2, from its git tag (PyPI stops at 0.5.2,
   Fontra Pak is desktop-only), `uv tool install` with its
   `requirements.txt` as constraints, built with Node 26. A user
-  service on the build machine, on its own checkout for hand edits
-  (branch `agents/hand-edits`, never pushed).
+  service on the build machine, serving a sandbox checkout only
+  (branch `agents/hand-edits`, never pushed, kept at `origin/master`):
+  the maintainer's debug view, and his manual edits for an agent to
+  stage. How they are used: `AGENTS.md`.
 - Opening changes no file. A glyph edit rewrites every layer of the
   glyph, byte-identical but the edited lines and a `<unicode>` added
   to its `public.background` glif (0 of 2,072 have one in the
@@ -40,7 +42,7 @@ server protocol (`editFinal`) and a headless browser.
   every UFO (it warns so).
 - A whole-UFO rewrite from outside (`ufoLib2` `save(overwrite=True)`)
   while Fontra runs leaves it with stale glyphs: stop it first.
-- Not measured: SW-63. How hand edits reach a PR: `AGENTS.md`.
+- Not measured: SW-63.
 
 ## SW-52 `swinter diff` does not see outline changes under 2 units
 

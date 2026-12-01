@@ -84,26 +84,32 @@ it.
   `swinter build` and `swinter shape` or `swinter diff`. Static fonts
   are cut from the variable ones, so they follow.
 
-## Hand edits in Fontra
+## Fontra
 
-The maintainer edits in Fontra, on its own checkout (branch
-`agents/hand-edits`, never pushed). What it writes: SW-13.
+The maintainer's debug view of the sources first, then a way for him
+to make manual edits that an agent stages. Agents do not edit with
+it. What it writes: SW-13.
 
-- For outlines, anchors, components, widths and kerning values. Not
-  for Font Info, sources or axes, features: those it writes wrong,
-  partly unseen (SW-13); they stay scripted edits. Not measured yet:
-  SW-63.
-- The pencil column of the Glyph sources panel edits all 6 masters
-  at once; an edit in one master only may break compatibility, saved
-  without a warning.
-- Only `glyphs*/*.glif` and `kerning.plist` may come out of a session.
-- His edit to a PR, when he says it is done: stop Fontra; `git status`
-  in its checkout, and revert anything else, telling him; run
-  `scripts/clear_background_unicodes.py` (SW-64); carry the change to
-  a new branch from `origin/master` and reset the checkout; `pytest`,
-  `ruff check`, `swinter render GLYPH -m all --before origin/master`,
-  `build`, `diff` against the base, `proof`; open the PR with the full
-  list of visual changes for his approval; start Fontra again.
+- It serves a sandbox checkout only (branch `agents/hand-edits`, never
+  pushed), never a worktree an agent works in. Keep the sandbox at
+  `origin/master`, so he sees the real sources.
+- A change there means nothing unless he says he made edits to stage;
+  anything else is accidental: discard it.
+- His edits: outlines, anchors, components, widths, kerning values.
+  Not Font Info, sources or axes, features: those it writes wrong,
+  partly unseen (SW-13). Not measured yet: SW-63. The pencil column of
+  the Glyph sources panel edits all 6 masters at once; an edit in one
+  master only may break compatibility, saved without a warning.
+- Only `glyphs*/*.glif` and `kerning.plist` may come out of the
+  sandbox.
+- On his word only: stop Fontra; `git status` in the sandbox: stage
+  the glyphs he names, ask about any other changed glyph, revert
+  anything else and tell him; run `scripts/clear_background_unicodes.py`
+  (SW-64); carry the change to a new branch from `origin/master` and
+  reset the sandbox; `pytest`, `ruff check`, `swinter render GLYPH -m
+  all --before origin/master`, `build`, `diff` against the base,
+  `proof`; open the PR with the full list of visual changes for his
+  approval; start Fontra again.
 
 ## Memory
 
