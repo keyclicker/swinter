@@ -153,12 +153,31 @@ every font (2.4 to 6.7 s of each run's 9 to 25 s) and rasterizes
 pixel). Corpus per style once, shared by its 18 fonts, would save
 most. Fine while statics are checked now and then, not in a loop.
 
-### SW-11 Agent tools (task)
+### SW-42 What `render` and `shape` cannot do yet (task)
 
-- `render`: one glyph from source, with nodes, metrics and a reference
-  font overlaid.
-- `shape`: text to a PNG and a glyph list, from a built font.
-- Timing budget: a build plus a check in seconds.
+Found while using them (#8). Add each when a task needs it:
+
+- `render`: measures ink only along horizontal and vertical cuts, so
+  the true thickness of a diagonal or a curve is not a number yet;
+  kerning and background layers are not drawn; a reference glyph is
+  found by character only (`--ref-char` for the rest), and only in a
+  compiled font, not in another UFO; a label that finds no free room
+  is left out (the JSON has every point); the legend is one line and
+  is cut off on a page narrower than about 700 pixels.
+- `shape`: one line per text, no wrapping; the gap between two glyphs
+  is horizontal only; anchors are not drawn; it does not say which
+  lookups fired.
+- No command lists the findings of `swinter.render.checks` for a whole
+  font; a loop over the 12 masters takes 2.8 s. That report is the
+  first step of SW-21.
+
+### SW-43 Drop the throwaway font of the canvas (task)
+
+`uharfbuzz` 0.57 rasterizes glyphs of a font only: the draw callbacks
+of `hb_raster_draw_t` (`hb_raster_draw_get_funcs`) are not exposed.
+`tools/swinter/canvas.py` therefore packs every other shape into a CFF
+font built in memory (`_scratch_font`, 10 ms of a 125 ms render). Feed
+the paths to the rasterizer directly once `uharfbuzz` allows it.
 
 ### SW-12 Proof pages (task)
 
@@ -237,20 +256,110 @@ becomes the default in SW-18.
 
 ### SW-20 `зʼї` renders wrong (bug)
 
-Reported by the maintainer; not investigated. Find which apostrophe
-is involved (U+02BC, U+2019, U+0027), write the failing shaping test,
-then fix.
+Reported by the maintainer. Reproduced 2026-11-30 (#8) with `swinter
+shape` on the variable Roman; not fixed. Left: the failing shaping
+test, then the fix.
+
+What is wrong: the apostrophe touches the left dot of `ї`.
+
+- U+02BC and U+2019 are one glyph, `quoteright` (both code points in
+  its `.glif`), so both behave the same. U+0027 is `quotesingle`.
+- Least horizontal distance between the ink of the apostrophe and of
+  the next letter, in font units (`gap` of `swinter shape`), at `wght`
+  100 / 400 / 700 / 900:
+
+  | Text        | 100 | 400 | 700 | 900 |
+  | ----------- | --- | --- | --- | --- |
+  | `ʼї`, `’ї`  | 76  | 15  | 4   | -5  |
+  | `'ї`        | 228 | 133 | 112 | 95  |
+  | `ʼі`        | 279 | 219 | 211 | 203 |
+  | `ʼя`        | 376 | 298 | 297 | 299 |
+  | `ʼє`        | 404 | 315 | 293 | 280 |
+  | `ʼю`        | 335 | 298 | 263 | 234 |
+
+  The gap before the apostrophe (`зʼ`) is 336 / 275 / 231 / 201.
+- Cause: `ї` (`yi-cy`, a component of `idieresis`) has an advance of
+  496 and ink from -80 to 578 in Regular: the dieresis hangs 80 units
+  over each side. `quoteright` has a right side bearing of 80. No
+  kerning pair covers it: `public.kern1.quotedblright` has 41 pairs
+  (`я` -69, `є` -128), none with `public.kern2.idieresis`. `з` +
+  `quoteright` is kerned by -40.
+- Not Cyrillic alone: `l’ï` (U+00EF) has the same 15 units, `“ї`
+  9 units, at `wght` 400.
+- Fix options, not tried: a positive kerning pair of the quote groups
+  with `public.kern2.idieresis` in all six masters of each style, or a
+  narrower dieresis on `ї`. Related: SW-41, `rsms/inter#782`.
+
+### SW-41 `’ϊ` overlap: the quote is kerned into the Greek dieresis (bug)
+
+Found with `swinter shape` (#8). U+2019 or U+02BC before U+03CA: the
+pair `public.kern1.quotedblright` + `public.kern2.iotadieresisgreek`
+is -128 in Regular (advance 406 instead of 534), and the ink overlaps
+by 51 / 114 / 132 units at `wght` 100 / 400 / 900. Same in Inter.
+Check the other quote groups before the dieresis letters, test first.
 
 ## Stage 3: outlines
 
 ### SW-21 Badly snapped outlines (bug)
 
-Agents reported points that miss the grid or the alignment zones. Not
-verified. Start with a lint report by class (off-zone points, missing
-extremes, kinks, near-duplicates), then fix class by class. Skip
-glyphs that Stage 4 redraws or Stage 1 drops.
+Agents reported points that miss the grid or the alignment zones.
+Verified 2026-11-30 (#8): real, in every class. Start with a lint
+report by class over the whole font (SW-42), then fix class by class.
+Skip glyphs that Stage 4 redraws or Stage 1 drops.
 
-## Stage 4: Latin
+Measured with `swinter.render.checks` on every glyph's own contours
+(components are not followed), thresholds in that module. Findings /
+glyphs that have one; "almost" is `almost-straight`, "extreme"
+`missing-extreme`, "tiny" `tiny-segment`:
+
+| Master        | off-grid | near-line | almost  | extreme | kink  | tiny   |
+| ------------- | -------- | --------- | ------- | ------- | ----- | ------ |
+| Thin          | 50/13    | 269/166   | 552/193 | 67/34   | 62/42 | 24/18  |
+| Regular       | 17/4     | 170/82    | 206/104 | 40/21   | 0     | 4/3    |
+| Black         | 8/3      | 98/55     | 617/186 | 54/28   | 61/39 | 8/7    |
+| Display Thin  | 50/12    | 197/118   | 533/183 | 36/16   | 56/36 | 115/83 |
+| Display       | 40/7     | 119/61    | 408/160 | 29/14   | 17/12 | 92/66  |
+| Display Black | 29/9     | 126/59    | 609/185 | 42/22   | 59/37 | 95/67  |
+
+Italic: the three Display masters have 1,539, 1,962 and 1,937
+off-grid points (107, 127 and 132 glyphs), the text masters 88, 35
+and 107. Every Italic master has about 1,300 missing extremes in
+about 400 glyphs: slanted outlines keep the upright nodes, likely
+meant. `almost-straight` skips near-vertical lines in Italic.
+
+The smooth flag of a point differs between the masters of 87 roman
+glyphs (`D`: smooth in some masters, a corner in others). The build
+ignores the flag; an editor does not, and a kink check reads it.
+
+Looked at with `swinter render GLYPH -m all --focus pN`, each visible
+at 6 to 60 pixels per unit:
+
+- `c`, Thin: points 4, 5, 15, 16 are at (934.79, 242.34), (924.78,
+  224.33), (918.78, 895.66), (930.19, 875.95); the five other masters
+  are on the grid.
+- `ampersand`, Display Thin: 22 of its points are off the grid, e.g.
+  (360.93, 711.7); the other masters none.
+- `section`: points 6 and 7 are 2 units apart in Thin, 1 unit in
+  Black and in all three Display masters, not in Regular. The curve
+  from point 58 rises 10.4 units above both its ends in Regular and
+  Display, 37.5 in Thin, with no node at the top.
+- `a`: the bowl's lowest point is at -24 / -26 / -18 in Thin / Regular
+  / Black and -16 / -16 / -19 in Display, where the zones end at -16 /
+  -24 / -24 and -16 / -24 / -24: 8 units outside the zone in Thin, 2
+  in Regular. Thin has a smooth point (24) 1.05 units off the line
+  through its handles.
+- `S`, Regular: bottom at -26, 2 outside the zone; Thin: bottom at
+  -24 and top at 1512, 8 and 6 outside.
+
+The zones of the two Thin masters are the largest class. They are 16
+units deep, the round shapes go further: in Thin 66 bottoms end 4
+below the baseline zone and 42 end 8 below it, 70 tops end 4 above
+the cap zone; Display Thin 52, 15 and 51. In Regular and Black the
+zones (24 deep) hold the commonest depths, -20 (72 and 82 points) and
+-24 (27 and 11); 8 and 18 bottoms end 8 below them. Whether the zones
+or the outlines move is D-22. `near-line` also catches shapes that
+pass a line by accident (a mark 3 above the cap zone): look before
+fixing.
 
 ### SW-22 Redraw `R`, `a`, `Q` (task)
 
@@ -259,10 +368,96 @@ machine), for looking only. Dependents to carry along: `Я`, `æ`,
 accented forms, `ª`, superscripts, small caps, the `cv11` and `cv16`
 forms of `a` if they survive D-15.
 
+Measured 2026-11-30 (#8): the Regular master against Nimbus Sans
+Regular scaled by 2.048 to our 2,048 units per em, with `swinter
+render R a Q --ref FONT --cut ...`; "ours / Nimbus Sans". TeX Gyre
+Heros Regular gives the same boxes for `R` and within 17 units for
+`a` and `Q`. Proportions first: cap height 1490 / 1493, x-height 1118
+/ 1073 (ours is 4.2% taller), `H` stem 190 / 190, `H` bar 168 / 168.
+
+`R`:
+
+- Advance 1318 / 1479, ink width 1076 / 1200, side bearings 180 and
+  62 / 190 and 88.
+- Stem 190 / 190; top bar 167 / 168; middle bar 169 / 168, at y 578
+  to 747 / 643 to 811, so the counter is 576 / 514 high.
+- Bowl: 1018 / 1139 wide from the stem's left edge, stroke at its
+  widest 189 / 197.
+- Leg, the main difference. Ours is a straight diagonal: from y 671
+  (x 676 to 890) to the baseline (x 1036 to 1256), 218 wide along a
+  horizontal cut, 28.6 degrees off the vertical. Nimbus Sans has a
+  curved leg that turns vertical: 228 wide at y 600, then 183 to 196
+  wide with its left edge at x 1113 to 1122 from y 450 down to y 150,
+  and a foot that flares right at the baseline (x 1157 to 1391, 234
+  wide).
+
+`a`:
+
+- Advance 1150 / 1139, side bearings 90 and 158 / 86 and 43, ink
+  width 902 / 1010.
+- Top 1132 / 1104, bottom -26 / -47.
+- Stem 180 / 170 wide at y 745. Ours ends square on the baseline (x
+  823 to 992). Nimbus Sans ends in a tail to the right: ink from x 813
+  to 1096 at y 60, 129 beyond the stem's right edge.
+- Arm at the top left: ours ends in a slanted cut from (122, 867) to
+  (296, 811); Nimbus Sans in a flat one, lower: its underside is at y
+  756 at x 250, ours at 825.
+- Bowl counter, as a box: 271 133 812 559 / 264 102 797 530; strokes
+  top 162 / 158, bowl top 151 / 140, bowl bottom 158 / 147.
+
+`Q`:
+
+- Advance 1566 / 1593, side bearings 122 and 122 / 78 and 74.
+- Bowl (`O`): 1322 / 1442 wide, y -20 to 1510 / -47 to 1518; side
+  strokes 185 / 190, top and bottom 176 / 168.
+- Tail. Ours is its own contour, a bar with flat ends from y 466
+  inside the counter (x 722 to 918) to y -140 (x 1180 to 1376), 197
+  wide, 37 degrees off the vertical; it stays 68 units inside the
+  bowl's right edge. Nimbus Sans: shorter and flatter, 50 degrees
+  off the vertical (its lower edge moves 24 units per 20 of height),
+  ends cut square to its direction, from inside the counter (ink 952
+  to 1034 at y 380, none at y 420) to a tip at x 1499, y 0, 21 inside
+  the bowl's right edge, and a lowest point of -121.
+
+Against Nimbus Sans Bold, at Black: advance 1368 / 1479 (`R`), 1222 /
+1139 (`a`), 1612 / 1593 (`Q`). Our Black is wider than its Bold in
+`a` and `Q`: compare weights by stem before comparing widths.
+
 ### SW-23 Lower the dot of `i` (task)
 
 Scope to settle with the maintainer on a proof page: `j`, Cyrillic
 `і ї ј`, dieresis and dot accents, and whether `! ? : ;` follow.
+
+Measured 2026-11-30 (#8) with `swinter render i -m all --ref FONT`;
+references scaled by 2.048. `i` is `idotless` + `dotaccentcomb`, so
+the dot is one glyph, shared with `j` and every dotted letter.
+"Dot" is its width x height, "Gap" the distance from the stem's top
+to the dot, "Top - cap" the dot's top minus the cap height.
+
+| Font                | Stem | Dot       | Dot y     | Gap | Top - cap |
+| ------------------- | ---- | --------- | --------- | --- | --------- |
+| Thin                | 46   | 94 x 94   | 1373-1467 | 255 | -23       |
+| Regular             | 180  | 251 x 238 | 1301-1539 | 183 | +49       |
+| Black               | 402  | 396 x 368 | 1232-1600 | 114 | +110      |
+| Display Thin        | 46   | 94 x 94   | 1331-1425 | 275 | -65       |
+| Display             | 170  | 232 x 232 | 1262-1494 | 206 | +4        |
+| Display Black       | 400  | 426 x 384 | 1126-1510 | 70  | +20       |
+| Nimbus Sans Regular | 170  | 172 x 215 | 1278-1493 | 205 | 0         |
+| Nimbus Sans Bold    | 287  | 287 x 256 | 1237-1493 | 131 | 0         |
+| TeX Gyre Heros Reg. | 170  | 213 x 213 | 1235-1448 | 162 | -45       |
+
+- Ours is round and 1.39 times as wide as the stem in Regular (2.04
+  in Thin, 0.99 in Black). Nimbus Sans has a square dot as wide as
+  the stem; TeX Gyre Heros a square one 1.25 times the stem.
+- In the text masters the dot is centred on y 1420 (the `LC mark
+  center` guideline) at every weight, so it grows up and down from
+  there and its top passes the cap height by 49 in Regular and 110 in
+  Black. Nimbus Sans keeps the top on the cap height and grows down.
+- To put the top on the cap height, the dot moves down 49 units in
+  Regular and 110 in Black, and up 23 in Thin.
+- Relative to the x-height our dot is not higher: its bottom is at
+  1.16 x-heights, Nimbus Sans' at 1.19. It looks high because our
+  x-height is 4.2% taller and the dot larger.
 
 ## Stage 5: Cyrillic
 

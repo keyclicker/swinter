@@ -10,6 +10,42 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
+### D-22 Thin zones are shallower than the Thin overshoots
+
+Needed before: the zone class of SW-21 (Stage 3).
+
+Each master declares alignment zones (`postscriptBlueValues`): 16
+units deep in Thin and Display Thin, 24 in the others (32 above the
+cap height in Black). Round shapes should end inside them. Counted
+over every glyph of a master (#8, more in SW-21): the lowest smooth
+point of round shapes, with how often it occurs.
+
+| Master       | Zone | Depth of round bottoms       | Outside |
+| ------------ | ---- | ---------------------------- | ------- |
+| Thin         | -16  | -20 (53), -24 (34), -16 (12) | 108     |
+| Display Thin | -16  | -16 (47), -20 (39), -24 (12) | 74      |
+| Regular      | -24  | -20 (72), -24 (27)           | 12      |
+| Black        | -24  | -20 (82), -14 (12), -24 (11) | 18      |
+
+"Outside": bottoms up to 8 units below the zone. Above the cap
+height, Thin has 70 tops 4 above its zone, Display Thin 51. One glyph
+across its masters: the bowl of `a` ends at -24 / -26 / -18 in Thin /
+Regular / Black. Zones steer the hinting of static fonts (D-12) and
+are what a snapping script would aim at.
+
+Options:
+
+1. Deepen the Thin zones to what the glyphs do (24). No outline
+   changes; hinting gets zones that hold the overshoots.
+2. Keep the zones, pull the Thin overshoots in to 16. About 300
+   points move by 4 or 8 units in two masters, each to be looked at:
+   a thin stroke may want the larger overshoot.
+3. Leave both: hinting flattens only part of the round glyphs.
+
+Recommended: 1. It changes no outline, and the Thin overshoots look
+deliberate: the same -20 and -24 as Regular. Taken until decided: no
+snapping to the zones in the Thin masters.
+
 ### D-20 Require CI before merging into `master`
 
 Needed before: merging the port.

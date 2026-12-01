@@ -41,6 +41,17 @@ uv run swinter proof --before OLD   # build/proof/index.html
 outlines, tables); `swinter proof` writes a page to judge the change
 by eye. CI does both for every pull request against its base branch.
 
+To look at the design itself, as pictures and as numbers:
+
+```sh
+uv run swinter render R a -m all    # glyphs from the sources: points,
+                                    # metrics, every master
+uv run swinter render R --ref FONT  # over a reference font's glyph
+uv run swinter shape "зʼїзд" --at wght=700   # text in the built font
+```
+
+Both write a PNG and a JSON into `build/`; `--help` has the rest.
+
 ## Credits and licence
 
 Swinter is a derivative of [Inter](https://rsms.me/inter/) by Rasmus

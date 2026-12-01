@@ -12,71 +12,64 @@ Not a fork to send back: nothing here is meant to be PR'd to
 
 Ported to the stack in `.agents/general-plan.md`; the design is still
 Inter `353b61b9f` (family name `Inter Variable`). The port waits for
-the maintainer's look at its preview (`swinter proof`). Stage 0
-continues: static fonts (SW-6), safety net (SW-10). Inter's old build,
-website and templates are gone (SW-9); everything in the tree is used.
+the maintainer's look at its preview. Stage 0 continues: static fonts
+(SW-6), safety net (SW-10).
 
-- `sources/`: UFO 3 masters (`Inter-*.ufo`, 6 per style),
-  `Inter-Roman.designspace`, `Inter-Italic.designspace`, feature code
-  in `features/` (masters only `include` it). Anchors, widths and GDEF
-  categories are Inter's (glyphsLib 6.7.1); notes, mark colours,
-  guidelines and background layers are kept for editing
-- `sources/Inter-*-Static.designspace`: the static fonts, 18 per
-  style: same axes, masters and lib as the variable designspace (a
-  test holds them equal), other instances, with their names, panose
-  and WWS names. Separate because `fontc` puts every instance into
-  `fvar`
+- `sources/Inter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
+  as text and Display, Roman and Italic
+- `sources/Inter-{Roman,Italic}.designspace`: the variable fonts, axes
+  `wght` 100-900 and `opsz` 14-32; `-Static.designspace`: the 18
+  static instances per style (SW-36)
+- `sources/features/`: feature code; the masters only `include` it
 - `tools/swinter/`: the CLI; `tests/`: pytest
-- `accepted-differences.toml`: known differences from Inter's build,
-  by exact id and hit count
-- `accepted-base-differences.toml`: differences every PR has against
-  its base build (the git commit in the names, a dead lookup)
-- `.github/workflows/ci.yml`: on every PR and on `master`. `Check`:
-  ruff, pytest, build on Linux, macOS, Windows; the Linux fonts as the
-  `fonts` artifact. `Proof` (PRs): diff and proof page against the
-  base branch's build, the `proof` artifact, counts in the job
-  summary. It reports and never fails on differences; it passes with a
-  notice when the base has no uv project (today `master`)
+- `accepted-differences.toml`: known differences from Inter's build;
+  `accepted-base-differences.toml`: those every PR has against its base
+- `.github/workflows/ci.yml`: `Check` on Linux, macOS and Windows;
+  `Proof` against the base branch, which reports and never fails
 - `notes/inter/`: what Inter knew and the build does not read: stems,
-  scaler values for sups and small caps, sample texts, install notes.
-  See its README
-- `scripts/glyphs_to_ufo.py`: the one-off conversion, kept for record
+  scaler values, sample texts
+- `scripts/glyphs_to_ufo.py`: the one-off conversion, for the record
 
-Commands:
+## Commands
 
-```sh
-uv sync                     # once
-uv run swinter build        # build/fonts/var/*.ttf, *.woff2, ~2.5 s
-uv run swinter build --static   # + build/fonts/static/*.ttf (36), ~6 s
-uv run swinter build Inter-Bold # one static font and its variable font
-uv run swinter diff FONT REFERENCE --accept accepted-differences.toml
-                            # ~7 s per variable font
-uv run swinter diff build/fonts/static REF/static-ttf \
-    --accept accepted-differences.toml   # folders: 36 fonts, ~35 s
-uv run swinter proof --before DIR   # build/proof/index.html, <1 s
-uv run pytest               # incl. source and mutation checks, ~30 s
-uv run ruff check
-```
+`uv sync` once, then `uv run <command>`. Details are in each
+command's `--help`. Output goes to the ignored `build/`: never commit
+it.
 
-Static fonts are cut from the variable fonts (`tools/swinter/static.py`):
-an edit to the sources reaches them through the variable font, so
-`swinter build` alone is the loop; `--static` when the statics matter.
-Two static fonts compare by shape: other points pass when the outlines
-are within `--shape-tolerance` (4 units); variable fonts compare by
-points.
+- `swinter render GLYPH...` (0.3 s): see glyphs of the sources, no
+  build: points, metrics, every master, over a reference font or a
+  git revision; numbers as JSON
+- `swinter build` (2.5 s): the variable fonts; `--static` (6 s) when
+  the 36 static fonts matter
+- `swinter shape TEXT...` (0.2 s): see how a built font sets a text:
+  glyphs, positions, gaps; two fonts on one text
+- `swinter diff FONT REFERENCE` (7 s): prove what a change did, and
+  did not do, to the font's behaviour
+- `swinter proof --before DIR` (<1 s): the page the maintainer judges
+  a change on
+- `pytest` (30 s) and `ruff check`: before every push
 
-`swinter proof` writes the page a person judges a change on: before
-and after in the browser's own rendering, the differences of `swinter
-diff` grouped by kind, text, sizes, the character set. `--before` is
-the old fonts (a folder with the Roman and the Italic), `--after`
-defaults to `build/fonts/var`, the diff JSON to `build/diff/`. Run
-`build`, then `diff` per font, then `proof`: a JSON made for other
-font bytes is refused. The site is static; never commit it.
+## Before you edit sources
 
-Editing sources with scripts: use `ufoLib2`; load + save changes no
-byte. Keep per master what must agree (`tests/test_sources.py`): every
-kerning rule in every master, the same groups, lib and features.
-Anchors in composites are written out, not propagated (SW-31).
+- Edit with `ufoLib2` scripts: load + save changes no byte.
+- `tests/test_sources.py` holds what must agree across masters:
+  compatible outlines, every kerning rule in every master, the same
+  groups, lib and features.
+- Anchors in composites are written out, not propagated (SW-31): an
+  anchor moved in a base glyph needs the same move in its composites.
+- The features Glyphs generated are frozen code (SW-32): a new
+  suffixed glyph (`.tf`, `.case`) joins no feature by itself.
+- Sources use Glyphs' names (`yi-cy`), built fonts production names
+  (`uni0457`). Name a glyph by its character and both tools find it.
+- The Thin masters' alignment zones are shallower than their
+  overshoots (SW-21, D-22): do not snap to them before that is
+  decided.
+- Kept in the UFOs for editing: notes, mark colours, guidelines,
+  background layers. Anchors, widths and GDEF categories are Inter's
+  (glyphsLib 6.7.1).
+- The loop: edit, `swinter render GLYPH -m all --before HEAD`, then
+  `swinter build` and `swinter shape` or `swinter diff`. Static fonts
+  are cut from the variable ones, so they follow.
 
 ## Memory
 

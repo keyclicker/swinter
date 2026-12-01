@@ -2,6 +2,46 @@
 
 Finished issues, newest first. Moved here from `issues.md`.
 
+## SW-11 Agent tools
+
+Done 2026-11-30, #8.
+
+`swinter render` draws glyphs from the UFO sources, no build: one
+glyph with its points (corner, smooth, off-curve told apart), handles,
+contour starts, components, anchors, metric lines, alignment zones,
+guidelines, bearings and rulers; `-m all` for the six masters of a
+style, `--at` for an interpolated location (fontTools'
+`VariationModel`), `--focus p14` to zoom until every unit has a grid
+line, `--ref FONT` over a reference font's glyph, `--before REV|DIR`
+over the glyph at a git revision or in another folder, 13 glyphs or
+more as a sheet. `swinter shape` sets text in a built font: glyph
+names, clusters, advances, offsets and the ink gap to the next glyph
+as a table, the line as a picture, `--at` repeated for a grid of
+texts by locations, `--ref FONT` for two fonts on one text with the
+differing clusters marked. Both write a PNG and a JSON under `build/`.
+
+- Numbers: per glyph the points with type and the metric line they sit
+  on, bounding box, advance, bearings, anchors, components, ink widths
+  along `--cut y=N|x=N` (non-zero winding, exact to 0.01 unit), the
+  commonest ink width each way, and checks for six marks of bad
+  snapping. A reference font gives boxes and cuts, never points.
+- Time, wall clock with `uv run`, 24-thread build machine: one glyph
+  0.30 s, six masters 0.33 s, four glyphs over a reference 0.39 s, a
+  sheet of 66 glyphs 0.40 s, six masters against a git revision
+  0.54 s; `shape` 0.18 to 0.23 s. Python starts in 0.09 s of that.
+- One rasterizer: HarfBuzz (`uharfbuzz.RasterDraw`), as `swinter diff`
+  uses; shapes that are not font glyphs go through a CFF font built in
+  memory (SW-43). New dependency: Pillow 13.0.0, to compose layers,
+  set labels in its built-in font and write PNG; wheels for the four
+  locked platforms.
+- Tests: 75 new (geometry, canvas, render, shape), 1.7 s; pictures are
+  checked by facts (size, the marker's colour at a known point).
+- Every glyph of a Roman and an Italic master draws without error
+  (3,017 and 2,932 glyphs, 12 s per master as sheets of 120), and
+  every glyph of both styles interpolates.
+- Used on SW-20, SW-21, SW-22 and SW-23, whose entries hold what was
+  found; SW-41 and D-22 came out of it. What they cannot do: SW-42.
+
 ## SW-40 Stale ruff exclude in `pyproject.toml`
 
 Done 2026-11-30, #6. The exclude of `docs` and `misc` went with the
