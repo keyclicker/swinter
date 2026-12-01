@@ -1,10 +1,12 @@
 # /// script
 # requires-python = ">=3.13"
 # dependencies = [
-#     "glyphsLib==6.17.2",
+#     "glyphsLib==6.7.1",
 #     "ufoLib2==0.19.1",
 #     "fonttools==4.69.1",
 # ]
+# [tool.uv]
+# exclude-newer = "2026-11-30T00:00:00Z"
 # ///
 """Convert Inter's Glyphs sources to UFO 3 + designspace. Run once.
 
@@ -15,6 +17,14 @@ writes `sources/`: one UFO per master, one designspace per style, and
 the feature code in `sources/features/`. `glyphsLib` is used here only;
 it is not a dependency of the project.
 
+`glyphsLib` is pinned to 6.7.1, the version in Inter's own pipeline
+(`fontmake` 3.9, `Pipfile.lock` at `4f5f496`). Its output is the
+reference: anchor propagation, the widths of nonspacing marks and the
+GDEF categories all changed in later versions (6.17 moved three marks
+to the wrong anchor and zeroed the width of `dotbelow`). With 6.7.1 the
+masters have exactly the anchors, widths and `openTypeCategories` of
+the UFOs that `make var` wrote to `build/ufo/`.
+
 What Inter's old build did to the sources after conversion now happens
 here, once, so the sources say it themselves:
 
@@ -23,21 +33,33 @@ here, once, so the sources say it themselves:
 - the 9 text instances only, as `fvar` holds them;
 - STAT labels, from `bake-vf.py`, as designspace 5 axis labels;
 - decomposition of transformed components, from
-  `postprocess-designspace.py`, as a filter in each UFO's lib;
+  `postprocess-designspace.py`, and flattening of nested components,
+  from the `Makefile`'s `--flatten-components`, as filters in each
+  UFO's lib;
 - kerning rules filled into the masters that lack them, as the old
   build's compiler did (see `densify_kerning`);
 - the version, from `version.txt`.
 
-Dropped on purpose (SW-4): backup layers, side-bearing formulas (kept as
-numbers), Glyphs editor state, the Display instances (no `fvar` entry),
-the WWS names of the Display masters (static Display fonts only).
+Kept for editing, with no effect on the binary: glyph notes, mark
+colours (`public.markColor`), guidelines, background layers
+(`public.background`), and the Glyphs category and subcategory
+overrides (glyph lib, read back by `glyphsLib`; the GDEF classes are in
+`public.openTypeCategories`). The script checks each count against the
+Glyphs source and fails if one is lost.
+
+Dropped on purpose (SW-4): backup layers (with their guidelines and
+backgrounds), side-bearing formulas (kept as numbers), other Glyphs lib
+keys and user data, the Display instances (no `fvar` entry), the WWS
+names of the Display masters (static Display fonts only).
 """
 
 from __future__ import annotations
 
 import argparse
+import logging
 import shutil
 import time
+from collections import Counter
 from pathlib import Path
 
 import glyphsLib
@@ -58,14 +80,23 @@ DISPLAY_OPSZ = 32
 WEIGHTS = ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold",
            "Bold", "ExtraBold", "Black"]
 
-# Lib keys that only the Glyphs app or glyphsLib read.
-DROP_LIB_PREFIXES = ("com.schriftgestaltung.", "GS", "UFO", "public.ufo2ft")
+# Lib keys that survive: UFO's own, the compiler's, and the category
+# overrides. Everything else is Glyphs app or plugin state.
+KEEP_LIB_PREFIXES = ("public.", "com.github.googlei18n.ufo2ft.")
+CATEGORY_KEY = "com.schriftgestaltung.Glyphs.category"
+SUBCATEGORY_KEY = "com.schriftgestaltung.Glyphs.subCategory"
+KEEP_LIB_KEYS = {CATEGORY_KEY, SUBCATEGORY_KEY}
 FILTERS_KEY = "com.github.googlei18n.ufo2ft.filters"
 WRITERS_KEY = "com.github.googlei18n.ufo2ft.featureWriters"
+BACKGROUND_LAYER = "public.background"
 
-# Components with a scale, flip or rotation become outlines at build
-# time. `fontc` reads this filter from the UFO lib.
-DECOMPOSE_FILTER = {"name": "decomposeTransformedComponents", "pre": True}
+# Inter's compile step, as UFO lib filters that `fontc` reads: components
+# with a scale, flip or rotation become outlines; nested components are
+# flattened to one level, as `--flatten-components` did.
+BUILD_FILTERS = [
+    {"name": "decomposeTransformedComponents", "pre": True},
+    {"name": "flattenComponents", "pre": True},
+]
 
 # ---------------------------------------------------------------------------
 # Names
@@ -95,10 +126,10 @@ def full_name(style: str) -> str:
 
 
 def clean_lib(lib) -> None:
-    """Drop Glyphs-only keys from a lib, in place."""
+    """Drop Glyphs app and plugin keys from a lib, in place."""
 
     for key in list(lib):
-        if key.startswith(DROP_LIB_PREFIXES):
+        if not key.startswith(KEEP_LIB_PREFIXES) and key not in KEEP_LIB_KEYS:
             del lib[key]
 
 
@@ -107,11 +138,103 @@ def clean_ufo(ufo: ufoLib2.Font) -> None:
 
     clean_lib(ufo.lib)
     ufo.lib.pop(WRITERS_KEY, None)  # fontc's defaults are the same set
-    ufo.lib[FILTERS_KEY] = [DECOMPOSE_FILTER]
+    ufo.lib[FILTERS_KEY] = list(BUILD_FILTERS)
     for layer in ufo.layers:
         clean_lib(layer.lib)
         for glyph in layer:
             clean_lib(glyph.lib)
+
+
+# ---------------------------------------------------------------------------
+# Editing data
+
+
+def drop_backup_layers(font: glyphsLib.GSFont) -> int:
+    """Delete every layer that is not a master, brace or bracket layer.
+
+    Backup layers are the Glyphs app's undo history; they are dropped on
+    purpose. glyphsLib also cannot convert Inter's: two backups of `P`
+    share a name. Returns how many layers were deleted.
+    """
+
+    masters = {m.id for m in font.masters}
+    dropped = 0
+    for glyph in font.glyphs:
+        for layer in list(glyph.layers):
+            if (layer.layerId in masters or layer._is_brace_layer()
+                    or layer._is_bracket_layer()):
+                continue
+            del glyph.layers[layer.layerId]
+            dropped += 1
+    return dropped
+
+
+def glyphs_counts(font: glyphsLib.GSFont) -> Counter:
+    """Editing data in a Glyphs font, per master layer.
+
+    Glyph-level data (notes, colours, categories) counts once per master,
+    as each master UFO holds its own copy.
+    """
+
+    masters = {m.id for m in font.masters}
+    counts: Counter = Counter()
+    for glyph in font.glyphs:
+        layers = [la for la in glyph.layers if la.layerId in masters]
+        n = len(layers)
+        counts["notes"] += n * bool(glyph.note)
+        counts["colours"] += n * (glyph.color is not None)
+        counts["categories"] += n * bool(glyph.category)
+        counts["subcategories"] += n * bool(glyph.subCategory)
+        counts["guidelines"] += sum(len(la.guides) for la in layers)
+        counts["backgrounds"] += sum(bool(la.hasBackground) for la in layers)
+    return counts
+
+
+def ufo_counts(ufos: list[ufoLib2.Font]) -> Counter:
+    """The same counts as `glyphs_counts`, in converted master UFOs."""
+
+    counts: Counter = Counter()
+    for ufo in ufos:
+        for glyph in ufo:
+            counts["notes"] += bool(glyph.note)
+            counts["colours"] += glyph.markColor is not None
+            counts["categories"] += CATEGORY_KEY in glyph.lib
+            counts["subcategories"] += SUBCATEGORY_KEY in glyph.lib
+            counts["guidelines"] += len(glyph.guidelines)
+        if BACKGROUND_LAYER in ufo.layers:
+            counts["backgrounds"] += len(ufo.layers[BACKGROUND_LAYER])
+    return counts
+
+
+class BackgroundComponents(logging.Filter):
+    """Count glyphsLib's per-glyph note on decomposed background components.
+
+    A UFO background layer holds no component glyphs, so glyphsLib
+    decomposes components there and says so once per glyph layer: 1,150
+    lines for Inter. The script prints the count instead.
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.count = 0
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        if "components of the background layer" in record.getMessage():
+            self.count += 1
+            return False
+        return True
+
+
+def check_editing_data(style: str, expected: Counter, ufos) -> None:
+    """Print the kept editing data; fail if any of it was lost."""
+
+    found = ufo_counts(ufos)
+    print(f"  kept for editing, {len(ufos)} masters: " + ", ".join(
+        f"{key} {found[key]}" for key in sorted(expected)))
+    lost = {k: (expected[k], found[k]) for k in expected
+            if expected[k] != found[k]}
+    if lost:
+        raise SystemExit(f"{style}: editing data lost, (Glyphs, UFO): {lost}")
 
 
 # ---------------------------------------------------------------------------
@@ -214,10 +337,19 @@ def convert(root: Path, out: Path, style: str, version: tuple[int, int]
     t = time.perf_counter()
     source = root / "src" / f"Inter-{style}.glyphspackage"
     font = glyphsLib.GSFont(str(source))
+    quiet = BackgroundComponents()
+    components_log = logging.getLogger("glyphsLib.builder.components")
+    components_log.addFilter(quiet)
+    dropped = drop_backup_layers(font)
+    print(f"  {dropped} backup layers dropped")
+    expected = glyphs_counts(font)
+
+    # Not minimal: that would drop notes, colours, guidelines and
+    # backgrounds. The Glyphs-only keys it adds are cleaned below.
     doc: DesignSpaceDocument = glyphsLib.to_designspace(
         font,
         ufo_module=ufoLib2,
-        minimal=True,
+        minimal=False,
         propagate_anchors=True,
         write_skipexportglyphs=True,
         store_editor_state=False,
@@ -267,7 +399,8 @@ def convert(root: Path, out: Path, style: str, version: tuple[int, int]
         info.postscriptFullName = full_name(info.styleName)
         info.openTypeNameRecords = [
             # fontc 2.0.1 takes name 4 from family + style, not from
-            # postscriptFullName; Inter's is the family alone.
+            # postscriptFullName; Inter's is the family alone. Still
+            # needed: without it, Roman's is `Inter Variable Regular`.
             {"nameID": 4, "platformID": 3, "encodingID": 1,
              "languageID": 0x409, "string": full_name(DEFAULT_STYLE[style])},
             {"nameID": 25, "platformID": 3, "encodingID": 1,
@@ -278,6 +411,9 @@ def convert(root: Path, out: Path, style: str, version: tuple[int, int]
 
     added = densify_kerning([src.font for src in doc.sources])
     print(f"  {added} sparse kerning rules filled in")
+    check_editing_data(style, expected, [src.font for src in doc.sources])
+    components_log.removeFilter(quiet)
+    print(f"  {quiet.count} background layers had components, decomposed")
 
     # -- Features: one file per style, masters include it ---------------------
     features = out / "features"
