@@ -67,7 +67,8 @@ TARGETS = (
 )
 
 # Everything else comes from the sources, e.g. the decomposition of
-# transformed components is a filter in each UFO's lib.
+# transformed components is a filter in each UFO's lib. Its key is
+# ufo2ft's, `com.github.googlei18n.ufo2ft.filters`: `fontc` reads it too.
 FONTC_ARGS: tuple[str, ...] = ()
 
 

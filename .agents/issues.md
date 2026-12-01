@@ -142,6 +142,12 @@ against the glyph set, e.g. every `X.tf` with an `X` has
 generator is a later option; not needed while the glyph set is
 Inter's.
 
+Found 2026-12-01: `sources/features/subs.fea` and `sups.fea` are
+included by neither style's file, and their rules differ from the
+written-out `subs` and `sups` features (`sub [eight eight.tf] by
+eight.subs;` against `sub eight by eight.subs;`). Delete them, or
+decide they are what was meant.
+
 ### SW-35 Inter Thin's master panose disagrees with its instance (bug)
 
 The Thin master says panose 2 11 2 3 2 0 2 2 0 4, its instance and
@@ -386,6 +392,56 @@ Ways out, none tried:
   `AGENTS.md`, plus a test in `tests/test_sources.py` that fails on a
   code point outside the default layer.
 
+### SW-80 One home for what the commands share (task)
+
+After #18 lands: it edits `diff/`, `proof/` and `overlaps.py`.
+The rule to reach: a command is a package, a top-level module is a
+library that commands share, and no command imports another. As of
+`b717a62d`:
+
+- `Location = dict[str, float]` is defined four times: `axes.py`,
+  `diff/font.py`, `proof/groups.py`, `proof/partner.py`. Keep the one
+  in `axes.py`.
+- `diff/font.py` (`Font`, `Shaped`) is imported by `render/overlay.py`
+  and `shape/shaper.py`: move it to `swinter/font.py`.
+- `OutlinePen` there and `OpsPen` in `geometry.py` record the same
+  `(op, points)` list: on all 2,987 glyphs of the built Roman, drawn
+  by HarfBuzz, the two give equal lists, and `shape` and `render`
+  already use `OpsPen` for that. They differ only for a pen call with
+  several curve points (`OpsPen` splits it) and for components
+  (`OpsPen` follows them). One pen, in `geometry.py`; if both stay,
+  that line goes with them.
+- `build.py`, `static.py`, `overlaps.py` and `version.py` are one
+  command: `build/{__init__,static,overlaps,version}.py`. Nothing
+  outside the build imports the last three. But `TARGETS` of
+  `build.py` is imported by `render/sources.py` and
+  `shape/__init__.py`: `Target` and `TARGETS` first move to a shared
+  module.
+- #18 adds two more of the kind: `skia.py`, shared by
+  `diff/outlines.py` and `overlaps.py` (fits the rule), and `proof`
+  importing `diff.report.describe_tolerances` (does not).
+- Default output paths: `render`, `shape`, `build`, `lint` and the
+  site of `proof` use `paths.build_dir(repo_root())`. `diff` writes
+  its JSON to `Path("build", "diff")` and `proof.load_reports` looks
+  for it there: relative to the current directory, so a run from a
+  subfolder writes a second `build/`. Each command spells its own
+  subfolder (`fonts/var` in four modules). One function per output in
+  `paths.py`.
+- Two `find_fonts` with different contracts: `lint.find_fonts(given,
+  fonts_dir)` returns the TTFs of files and folders, the built ones
+  by default; `proof.fontset.find_fonts(paths)` returns one font per
+  style, of four file types. `diff.run_folders` globs `*.ttf` a third
+  way. One finder, or two names.
+
+No font changes: `swinter diff` against the base shows none.
+
+### SW-81 Refresh the README (task)
+
+After #18 lands: it edits the README and adds `swinter build
+--static` there. Still stale then: "Static fonts, renaming and every
+design change are still ahead", but the 36 static fonts build since
+#6. `swinter lint` is not mentioned.
+
 ## Stage 1: make it Swinter
 
 ### SW-17 Rename the family to Swinter (task)
@@ -399,6 +455,24 @@ bit nor name IDs 21/22 (Regular and Italic fonts), `opsz` named
 `Optical size` (the registry says `Optical Size`), and PostScript
 names over 27 characters: `InterDisplay-ExtraBoldItalic` has 28, and
 `SwinterDisplay-ExtraBoldItalic` would have 30.
+
+### SW-82 Rename the source files with the family (task)
+
+With SW-17, as a PR of its own that only renames files: `swinter
+diff` shows nothing, and the PR that renames the family stays small:
+
+- `sources/Inter-*.ufo` (12), `sources/Inter-*.designspace` (4),
+  `sources/features/Inter-*.fea` (2);
+- what names them: `TARGETS` in `tools/swinter/build.py`, the
+  `filename` of every source in the designspaces, the `include` line
+  of every master's `features.fea`, the fixtures of
+  `tests/test_render.py`;
+- the font file stems in `accepted-lint.toml` (64 rules) follow the
+  output names, which SW-17 changes.
+
+To decide then: `accepted-differences.toml` lists the differences from
+Inter's own build. Once the fonts are no longer Inter's, it moves to
+`notes/inter/` or goes.
 
 ### SW-18 Make the fork's default alternates the default glyphs (task)
 

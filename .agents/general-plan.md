@@ -66,7 +66,7 @@ Chosen 2026-11-30, after trying each tool on Inter.
 | Shaping, render | HarfBuzz: `hb-shape`, `hb-view`, `uharfbuzz` |
 | Merge gate      | our own HarfBuzz comparison against `master` |
 | Lint            | `fontspector`                               |
-| Visual report   | `diffenator3`, for the HTML report only     |
+| Visual report   | `swinter proof`, our own static page        |
 | Hand editing    | Fontra                                      |
 
 One CLI wraps it: `uv run swinter build | render | shape | diff |
@@ -94,8 +94,9 @@ Not used:
   command away if it matures.
 - `fontmake`: slow, superseded by `fontc`.
 - `fontbakery`: no pushes since 2025-11; `fontspector` replaces it.
-- `diffenator3` as the gate: 69 s a run, and it reported 121,564
-  kerning changes where shaping showed none.
+- `diffenator3`: as the gate, 69 s a run, and it reported 121,564
+  kerning changes where shaping showed none. Its HTML report is not
+  used either: the proof page is `swinter proof`.
 - FontForge, Runebender: legacy or dead. Glyphs, RoboFont: proprietary.
 
 ## Stages

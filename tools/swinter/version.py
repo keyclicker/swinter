@@ -1,6 +1,10 @@
 """The version a build writes into the fonts: `version.txt` + git commit.
 
 What exists only at build time, so no source can hold it.
+
+`version.txt` is still Inter's 4.2, and every master repeats it as
+`versionMajor` and `versionMinor` (`tests/test_sources.py` keeps them
+equal). Swinter's own numbers: SW-56.
 """
 
 from __future__ import annotations

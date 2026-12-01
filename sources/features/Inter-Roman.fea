@@ -1,3 +1,10 @@
+# The feature code of the Roman masters: each one's `features.fea`
+# includes this file. Written out from Inter's Glyphs sources once and
+# hand-kept since (SW-32). `# automatic` marks what Glyphs rebuilt from
+# glyph names at every export; nothing rebuilds it now, so a new glyph
+# joins those classes and features by hand only. `include()` paths
+# count from `sources/`. The rest: `README.md` beside this file.
+
 @Numeral = [ zero
 one
 two
