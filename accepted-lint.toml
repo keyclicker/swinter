@@ -13,8 +13,8 @@
 #   check      the check is wrong here or does not apply
 #
 # Triaged 2026-11-30 with fontspector 1.9.2, profile `universal`,
-# against Inter's own build of 4f5f496: every finding but the `SW-44`
-# ones occurs there too.
+# against Inter's own build of 4f5f496: every finding occurs there too
+# (the 138 that did not, SW-44, are fixed).
 
 # -- base_has_width:zero-width-bases -------------------------------------------
 
@@ -555,49 +555,6 @@ ids = [
 hits = 3
 kind = "check"
 cause = "counts are a heuristic from other fonts; these are Inter's drawings, flagged in its own build too"
-
-[[accept]]
-font = [
-    "Inter-BoldItalic", "Inter-ExtraBoldItalic", "InterDisplay-BlackItalic",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBoldItalic",
-]
-ids = [
-    "contour_count:contour-count:s.subs", "contour_count:contour-count:s.sups",
-    "contour_count:contour-count:uni214D",
-]
-hits = 3
-kind = "defect"
-cause = "SW-44: overlap removal leaves sliver contours (Thin iota, pi: 2x1 units) and extra ones in static fonts"
-
-[[accept]]
-font = [
-    "Inter-Thin", "Inter-ThinItalic",
-]
-ids = [
-    "contour_count:contour-count:iota",
-    "contour_count:contour-count:iotadieresis",
-    "contour_count:contour-count:iotadieresistonos",
-    "contour_count:contour-count:iotatonos", "contour_count:contour-count:pi",
-    "contour_count:contour-count:uni1F30",
-    "contour_count:contour-count:uni1F31",
-    "contour_count:contour-count:uni1F32",
-    "contour_count:contour-count:uni1F33",
-    "contour_count:contour-count:uni1F34",
-    "contour_count:contour-count:uni1F35",
-    "contour_count:contour-count:uni1F36",
-    "contour_count:contour-count:uni1F37",
-    "contour_count:contour-count:uni1F76",
-    "contour_count:contour-count:uni1F77",
-    "contour_count:contour-count:uni1FD0",
-    "contour_count:contour-count:uni1FD1",
-    "contour_count:contour-count:uni1FD2",
-    "contour_count:contour-count:uni1FD3",
-    "contour_count:contour-count:uni1FD6",
-    "contour_count:contour-count:uni1FD7",
-]
-hits = 21
-kind = "defect"
-cause = "SW-44: overlap removal leaves sliver contours (Thin iota, pi: 2x1 units) and extra ones in static fonts"
 
 # -- ligature_carets:lacks-caret-pos -------------------------------------------
 
@@ -2374,10 +2331,9 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 font = "Inter-BoldItalic"
 ids = [
     "overlaps_bit:no-overlaps-bit:uni0459",
-    "overlaps_bit:no-overlaps-bit:uni1DD6",
     "overlaps_bit:no-overlaps-bit:uni24CC",
 ]
-hits = 3
+hits = 2
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -2442,12 +2398,8 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 
 [[accept]]
 font = "Inter-LightItalic"
-ids = [
-    "overlaps_bit:no-overlaps-bit:uni018A",
-    "overlaps_bit:no-overlaps-bit:uni01A4",
-    "overlaps_bit:no-overlaps-bit:uni0459",
-]
-hits = 3
+ids = ["overlaps_bit:no-overlaps-bit:uni0459"]
+hits = 1
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -2494,10 +2446,8 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni24CC",
     "overlaps_bit:no-overlaps-bit:uni24CD",
     "overlaps_bit:no-overlaps-bit:uni24CE",
-    "overlaps_bit:no-overlaps-bit:y.subs",
-    "overlaps_bit:no-overlaps-bit:y.sups",
 ]
-hits = 12
+hits = 10
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -2534,15 +2484,12 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 [[accept]]
 font = "InterDisplay-ExtraBoldItalic"
 ids = [
-    "overlaps_bit:no-overlaps-bit:uni0181",
-    "overlaps_bit:no-overlaps-bit:uni018A",
-    "overlaps_bit:no-overlaps-bit:uni01AC",
     "overlaps_bit:no-overlaps-bit:uni0459",
     "overlaps_bit:no-overlaps-bit:uni1FEA",
     "overlaps_bit:no-overlaps-bit:uni24C2",
     "overlaps_bit:no-overlaps-bit:uni24CC",
 ]
-hits = 7
+hits = 4
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -2563,14 +2510,8 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 
 [[accept]]
 font = "InterDisplay-ExtraLightItalic"
-ids = [
-    "overlaps_bit:no-overlaps-bit:nine.dnom",
-    "overlaps_bit:no-overlaps-bit:nine.numr",
-    "overlaps_bit:no-overlaps-bit:uni01BC",
-    "overlaps_bit:no-overlaps-bit:uni0459",
-    "overlaps_bit:no-overlaps-bit:uni2151",
-]
-hits = 5
+ids = ["overlaps_bit:no-overlaps-bit:uni0459"]
+hits = 1
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -2587,128 +2528,12 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 [[accept]]
 font = "InterDisplay-SemiBoldItalic"
 ids = [
-    "overlaps_bit:no-overlaps-bit:uni01AC",
     "overlaps_bit:no-overlaps-bit:uni0459",
     "overlaps_bit:no-overlaps-bit:uni24CC",
 ]
-hits = 3
+hits = 2
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
-
-[[accept]]
-font = "Inter-BoldItalic"
-ids = [
-    "overlaps_bit:no-overlaps-bit:m.sc",
-    "overlaps_bit:no-overlaps-bit:uni043C",
-]
-hits = 2
-kind = "defect"
-cause = "SW-44: overlap removal leaves self-overlaps in simple glyphs of static fonts; Inter's have none here"
-
-[[accept]]
-font = "Inter-Italic"
-ids = [
-    "overlaps_bit:no-overlaps-bit:comma.dnom.ss03",
-    "overlaps_bit:no-overlaps-bit:comma.numr.ss03",
-    "overlaps_bit:no-overlaps-bit:comma.ss03",
-    "overlaps_bit:no-overlaps-bit:quotedblbase.ss03",
-    "overlaps_bit:no-overlaps-bit:quotedblright.ss03",
-    "overlaps_bit:no-overlaps-bit:quoteright.ss03",
-    "overlaps_bit:no-overlaps-bit:quotesinglbase.ss03",
-    "overlaps_bit:no-overlaps-bit:semicolon.ss03",
-]
-hits = 8
-kind = "defect"
-cause = "SW-44: overlap removal leaves self-overlaps in simple glyphs of static fonts; Inter's have none here"
-
-[[accept]]
-font = "Inter-Regular"
-ids = [
-    "overlaps_bit:no-overlaps-bit:comma.dnom.ss03",
-    "overlaps_bit:no-overlaps-bit:comma.numr.ss03",
-    "overlaps_bit:no-overlaps-bit:comma.ss03",
-    "overlaps_bit:no-overlaps-bit:quotedblbase.ss03",
-    "overlaps_bit:no-overlaps-bit:quotedblleft.ss03",
-    "overlaps_bit:no-overlaps-bit:quotedblreversed.ss03",
-    "overlaps_bit:no-overlaps-bit:quotedblright.ss03",
-    "overlaps_bit:no-overlaps-bit:quoteleft.ss03",
-    "overlaps_bit:no-overlaps-bit:quotereversed.ss03",
-    "overlaps_bit:no-overlaps-bit:quoteright.ss03",
-    "overlaps_bit:no-overlaps-bit:quotesinglbase.ss03",
-    "overlaps_bit:no-overlaps-bit:semicolon.ss03",
-    "overlaps_bit:no-overlaps-bit:uni0122.1.ss03",
-    "overlaps_bit:no-overlaps-bit:uni0122.ss03",
-    "overlaps_bit:no-overlaps-bit:uni0136.ss03",
-    "overlaps_bit:no-overlaps-bit:uni0137.ss03",
-    "overlaps_bit:no-overlaps-bit:uni013B.ss03",
-    "overlaps_bit:no-overlaps-bit:uni013C.ss02.ss03",
-    "overlaps_bit:no-overlaps-bit:uni013C.ss03",
-    "overlaps_bit:no-overlaps-bit:uni0145.ss03",
-    "overlaps_bit:no-overlaps-bit:uni0146.ss03",
-    "overlaps_bit:no-overlaps-bit:uni0156.ss03",
-    "overlaps_bit:no-overlaps-bit:uni0157.ss03",
-    "overlaps_bit:no-overlaps-bit:uni0218.ss03",
-    "overlaps_bit:no-overlaps-bit:uni0219.ss03",
-    "overlaps_bit:no-overlaps-bit:uni021B.1.ss03",
-    "overlaps_bit:no-overlaps-bit:uni021B.ss03",
-    "overlaps_bit:no-overlaps-bit:uni0326.ss03",
-    "overlaps_bit:no-overlaps-bit:uni204F.ss03",
-]
-hits = 29
-kind = "defect"
-cause = "SW-44: overlap removal leaves self-overlaps in simple glyphs of static fonts; Inter's have none here"
-
-[[accept]]
-font = "Inter-ThinItalic"
-ids = [
-    "overlaps_bit:no-overlaps-bit:s", "overlaps_bit:no-overlaps-bit:sacute",
-    "overlaps_bit:no-overlaps-bit:scaron",
-    "overlaps_bit:no-overlaps-bit:scircumflex",
-    "overlaps_bit:no-overlaps-bit:uni0219",
-    "overlaps_bit:no-overlaps-bit:uni0219.ss03",
-    "overlaps_bit:no-overlaps-bit:uni0219.ss07",
-    "overlaps_bit:no-overlaps-bit:uni023F",
-    "overlaps_bit:no-overlaps-bit:uni0455",
-    "overlaps_bit:no-overlaps-bit:uni1E61",
-    "overlaps_bit:no-overlaps-bit:uni1E61.ss07",
-    "overlaps_bit:no-overlaps-bit:uni1E63",
-    "overlaps_bit:no-overlaps-bit:uni1E63.ss07",
-    "overlaps_bit:no-overlaps-bit:uni1E65",
-    "overlaps_bit:no-overlaps-bit:uni1E65.ss07",
-    "overlaps_bit:no-overlaps-bit:uni1E67",
-    "overlaps_bit:no-overlaps-bit:uni1E67.ss07",
-    "overlaps_bit:no-overlaps-bit:uni1E69",
-    "overlaps_bit:no-overlaps-bit:uni1E69.ss07",
-    "overlaps_bit:no-overlaps-bit:uni20A8",
-]
-hits = 20
-kind = "defect"
-cause = "SW-44: overlap removal leaves self-overlaps in simple glyphs of static fonts; Inter's have none here"
-
-[[accept]]
-font = "InterDisplay-MediumItalic"
-ids = [
-    "overlaps_bit:no-overlaps-bit:uni0376",
-    "overlaps_bit:no-overlaps-bit:uni040D",
-    "overlaps_bit:no-overlaps-bit:uni0418",
-    "overlaps_bit:no-overlaps-bit:uni0419",
-    "overlaps_bit:no-overlaps-bit:uni04E2",
-    "overlaps_bit:no-overlaps-bit:uni04E4",
-    "overlaps_bit:no-overlaps-bit:uni04E4.ss07",
-]
-hits = 7
-kind = "defect"
-cause = "SW-44: overlap removal leaves self-overlaps in simple glyphs of static fonts; Inter's have none here"
-
-[[accept]]
-font = "InterDisplay-ThinItalic"
-ids = [
-    "overlaps_bit:no-overlaps-bit:six.subs.ss01",
-    "overlaps_bit:no-overlaps-bit:six.sups.ss01",
-]
-hits = 2
-kind = "defect"
-cause = "SW-44: overlap removal leaves self-overlaps in simple glyphs of static fonts; Inter's have none here"
 
 # -- opentype/GDEF_mark_chars:mark-chars ---------------------------------------
 

@@ -20,7 +20,8 @@ static TTF and OTF for 9 weights x upright/italic x text/Display.
 - Done (#6): the 36 unhinted TTFs, `swinter build --static` into
   `build/fonts/static/`, named as Inter names them. Cut from the
   variable fonts with `fontTools.varLib.instancer`, overlaps removed
-  with skia-pathops in simple glyphs (composites stay), names and
+  with skia-pathops in simple glyphs (composites stay), clean on the
+  integer grid since #10 (`swinter.overlaps`, SW-44), names and
   `OS/2` values from `sources/Inter-*-Static.designspace` (SW-30).
   6.0 s for the 2 variable and 36 static fonts; `swinter build` stays
   2.2 s. `swinter diff` against Inter's `static-ttf/`: 36 of 36 pass,
@@ -53,6 +54,8 @@ static TTF and OTF for 9 weights x upright/italic x text/Display.
   occurs there too, except 125 in static fonts (SW-44). Real defects:
   SW-44 to SW-49. Rules by kind: 10,230 `defect`, 592 `inherited`,
   239 `check`, 10 `naming`.
+- #10 fixed SW-44: 10,933 findings now (10,092 `defect`), all in
+  Inter's build too.
 - Merge gate: `swinter diff` against the base branch. CI runs it on
   every PR since #5 (job `Proof`) and writes the counts into the job
   summary, but only reports: open differences pass. Left, by D-18:
@@ -117,16 +120,6 @@ against the glyph set, e.g. every `X.tf` with an `X` has
 generator is a later option; not needed while the glyph set is
 Inter's.
 
-### SW-34 `removeOverlaps` leaves composites a stale lsb (bug)
-
-fontTools 4.69.1 `removeOverlaps` sets `hmtx` lsb to the new xMin of
-each glyph it changes, not of the composites that use one. In Inter
-Bold, `one.subs.ss01` kept lsb 98 for xMin 99, which also cleared
-`head.flags` bit 1. A rasterizer that places the outline from the lsb
-shifts such a glyph. `remove_overlaps` in `tools/swinter/static.py`
-sets every lsb to xMin again afterwards. Drop that once fontTools does
-it; report it upstream with a reproducer first.
-
 ### SW-35 Inter Thin's master panose disagrees with its instance (bug)
 
 The Thin master says panose 2 11 2 3 2 0 2 2 0 4, its instance and
@@ -152,6 +145,8 @@ option); then the static build reads the one file.
 quadratics on all masters at once, so a static instance has the
 points every master needs; Inter converted each instance alone. Try
 `qu2cu` + `cu2qu` per static font, measure size and the shape diff.
+The same joint conversion makes the loops of SW-50. #10 (SW-44) left
+the size alone: 12,496,916 to 12,497,452 bytes.
 
 ### SW-38 Folder diff takes 35 s for 36 static fonts (task)
 
@@ -187,39 +182,34 @@ of `hb_raster_draw_t` (`hb_raster_draw_get_funcs`) are not exposed.
 font built in memory (`_scratch_font`, 10 ms of a 125 ms render). Feed
 the paths to the rasterizer directly once `uharfbuzz` allows it.
 
-### SW-44 Overlap removal leaves slivers and overlaps in static fonts (bug)
-
-Found by `swinter lint` (#9). `remove_overlaps` (`static.py`,
-skia-pathops on the quadratic outlines of the cut instance) leaves:
-
-- sliver contours: Inter Thin `iota` gets a second contour of 8 points
-  in a 2 x 1 unit box (425,46 to 427,47), so do `pi` and the 19 Greek
-  composites on them, in Thin and Thin Italic; 57 `contour_count`
-  findings in 7 fonts, also `s.sups` in the Bold Italics;
-- self-overlaps: 68 `overlaps_bit` findings in 6 fonts, e.g. Thin
-  Italic `s` (62 points, Inter's 41), Bold Italic `m.sc` (47 vs 32),
-  Regular `quoteleft.ss03` (23 vs 18), Display Medium Italic `И`.
-
-Inter's statics (fontmake removes overlaps on the cubic masters) have
-none of them. `swinter diff` passes them: the shapes match within
-`--shape-tolerance`. Invisible at text sizes; a speck or a seam at
-large sizes and under hinting (D-12). Fix before hinting: remove
-overlaps before the quadratic conversion, or clean the result
-(drop contours under 1 unit of area, retry tiny loops); the lint
-rules of SW-44 must then go.
-
 ### SW-45 No overlap flags in the fonts (bug)
 
 Found by `swinter lint` (#9), inherited from Inter's build. No glyph
 sets the `glyf` overlap flags. The variable fonts have overlapping
 contours or components in 1,496 glyphs (Roman: 560 simple, 936
 composites) and 1,446 (Italic); each static font in 137 to 168
-composites (components overlap, e.g. `Ç`, `Ą`). FreeType and macOS
+composites (components overlap, e.g. `Ç`, `Ą`; 13 simple glyphs
+filed here were SW-44 and went with it). FreeType and macOS
 need `OVERLAP_SIMPLE` / `OVERLAP_COMPOUND` to anti-alias an overlap
 right; without, the seam can render dark or light. Set the flags in
 the build (nothing sets them now: a step after `fontc` for every
 glyph with an overlap), then `swinter diff` must show no change and the rules of
 SW-45 go.
+
+### SW-52 `swinter diff` does not see outline changes under 2 units (bug)
+
+Found in #10. Against its base, the static fonts of #10 change 198
+glyphs in 21 fonts by up to 3 units (a contour of 0.7 unit² removed,
+points moved by one unit).
+`swinter diff --tolerance 0 --shape-tolerance 0` reports 65 of them, and nothing in 10 of the 21 fonts, Thin (43
+glyphs) and Thin Italic (66) among them. Two static fonts compare
+outlines of other points by shape only, rasterized at 2 units per pixel
+(`swinter.diff`), so a change smaller than a pixel is no change. The PR
+rule "every visual change, all of them" rests on this list. #10 listed
+its changes with a glyph-by-glyph comparison instead (points, contours,
+Hausdorff distance of the filled outline). Fix: compare static outlines
+exactly first (points, then filled shape by skia XOR), and fall back to
+raster only for the tolerance.
 
 ### SW-12 Proof pages (task)
 
@@ -408,6 +398,35 @@ zones (24 deep) hold the commonest depths, -20 (72 and 82 points) and
 or the outlines move is D-22. `near-line` also catches shapes that
 pass a line by accident (a mark 3 above the cap zone): look before
 fixing.
+
+### SW-50 Degenerate segments make loops in the variable fonts (bug)
+
+Found in #10 (SW-44). Some master segments have their handles the
+wrong way round: Inter Thin `iota`, from (430, 47) to (422, 45), has
+the handles (422, 45) and (430, 47): a straight line that stops and
+goes on. `fontc` converts the curves of all masters to quadratics
+together, and there the segment becomes a loop of 0.08 unit² that
+winds backwards. The variable fonts carry these loops; the static
+build drops them since #10 (`swinter.overlaps`). Cut at the 36
+static locations, loops are in: Thin and Thin Italic `iota`, `pi`,
+`l.ss02`, `uni026C.ss02` (and 37 composites on them); Bold Italic to
+Black Italic and the Display ones `s.sups`, `uni1DE7` (0.001 to 1.06
+unit²). Inter's own static fonts have the same specks inside one
+contour (0.5 to 0.67 unit², `s.sups` and `uni1DE7`, Display Black
+Italic). Fix in the sources, with SW-21: place the handles on the
+segment, then the loops leave the variable fonts. A visual change of
+the variable fonts.
+
+### SW-51 Pinholes and hairline gaps from Inter (bug)
+
+Found in #10, also in Inter's own static fonts. `ɦ` and `ɧ` have a
+counter of 1.35 x 3.18 units (2 unit², Inter ExtraLight) to 4.9 x 7.9
+(14 unit², Light Italic) where the hook meets the stem, in the text
+Italics and ExtraLight. Display Italic `Ɵ`, `ϴ`, `Ө`, `Ѳ`: the bar
+ends 0.07 units short of the bowl at (1283, 664), so its two counters
+are one contour (the `contour_count` rule of SW-10). Invisible at text
+sizes; a speck under hinting and at large sizes. Fix in the sources:
+close or open them for good.
 
 ### SW-22 Redraw `R`, `a`, `Q` (task)
 

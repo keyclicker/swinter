@@ -187,11 +187,24 @@ def build_test_font(path: Path, **options) -> Path:
 def roman(tmp_path_factory) -> Path:
     """Inter Roman, compiled from `sources/` once per session (0.5 s)."""
 
+    return compile_target(0, tmp_path_factory)
+
+
+@pytest.fixture(scope="session")
+def italic(tmp_path_factory) -> Path:
+    """Inter Italic, compiled from `sources/` once per session (0.5 s)."""
+
+    return compile_target(1, tmp_path_factory)
+
+
+def compile_target(index: int, tmp_path_factory) -> Path:
+    """Compile the variable font of ``swinter.build.TARGETS[index]``."""
+
     from swinter.build import TARGETS, compile_font
     from swinter.paths import repo_root
 
-    target = TARGETS[0]
-    work = tmp_path_factory.mktemp("roman")
+    target = TARGETS[index]
+    work = tmp_path_factory.mktemp(target.name)
     out = work / f"{target.name}.ttf"
     compile_font(repo_root(Path(__file__).parent) / target.source, out,
                  work / "fontc")

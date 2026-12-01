@@ -14,7 +14,8 @@ Steps per font, all in fontTools:
    that location: its outlines, advances, kerning, marks and metrics
    there, rounded to integers.
 2. Remove overlaps in the glyphs' own contours (skia-pathops), as
-   Inter's static build did. Composites stay composites.
+   Inter's static build did, clean on the integer grid
+   (`swinter.overlaps`). Composites stay composites.
 3. Write the names, style bits and `OS/2` values of the instance, drop
    what only a variable font has (`STAT`, name id 25), stamp the
    version.
@@ -33,10 +34,10 @@ from typing import Any
 
 from fontTools.designspaceLib import DesignSpaceDocument
 from fontTools.ttLib import TTFont
-from fontTools.ttLib.removeOverlaps import removeOverlaps
 from fontTools.varLib.instancer import OverlapMode, instantiateVariableFont
 from fontTools.varLib.instancer.names import pruningUnusedNames
 
+from swinter.overlaps import merge_overlaps
 from swinter.version import stamp_version
 
 # ---------------------------------------------------------------------------
@@ -175,21 +176,27 @@ def cut_instance(variable: TTFont, instance: StaticInstance) -> TTFont:
 def remove_overlaps(font: TTFont) -> None:
     """Merge overlapping contours of every simple glyph.
 
-    Composites keep their components, overlapping or not, as in Inter's
-    static fonts: the components render the same filled shape, and the
-    glyph stays small.
+    Each glyph through `swinter.overlaps.merge_overlaps`: no twist, and
+    no overlap left once rounded to the grid (SW-44). Composites keep
+    their components, overlapping or not, as in Inter's static fonts:
+    the components render the same filled shape, and the glyph stays
+    small.
 
-    `removeOverlaps` sets ``hmtx`` lsb to the new xMin of the glyphs it
-    changes, but not of the composites that use them; a composite with
-    a stale lsb is shifted by rasterizers that place the outline from
-    it. So every lsb is set to its glyph's xMin again afterwards, which
-    is what a compiler writes. SW-34.
+    A merged glyph has a new xMin, and so may every composite that uses
+    it; a stale lsb shifts the glyph in rasterizers that place the
+    outline from it. So every lsb is set to its glyph's xMin again,
+    which is what a compiler writes (SW-34).
     """
 
     glyf, hmtx = font["glyf"], font["hmtx"]
     order = font.getGlyphOrder()
-    simple = [g for g in order if glyf[g].numberOfContours > 0]
-    removeOverlaps(font, glyphNames=simple)
+
+    # A simple glyph draws no other glyph: replacing one in turn is safe.
+    for name in order:
+        if glyf[name].numberOfContours > 0:
+            merged = merge_overlaps(name, glyf[name])
+            if merged is not None:
+                glyf[name] = merged
 
     for name in order:
         glyph = glyf[name]

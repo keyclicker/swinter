@@ -2,6 +2,51 @@
 
 Finished issues, newest first. Moved here from `issues.md`.
 
+## SW-44 Overlap removal leaves slivers and overlaps in static fonts
+
+Done 2026-11-30, #10.
+
+fontTools' `removeOverlaps` merges in floating point (skia-pathops),
+then rounds the result to the grid. Three causes, measured on the 36
+static fonts:
+
+- Twists: the variable fonts' outlines cross themselves in 6 glyph
+  families (SW-50), loops of 0.001 to 1.06 unit² that wind
+  backwards. skia kept each as a contour; rounded, a petal of up to
+  2 units: the 57 `contour_count` findings.
+- Abutting contours: edges that touch in floats overlap once rounded,
+  up to 74 unit² along a 150-unit edge (`Ƭ`, `Ɗ`, `Ƥ`, `Ɓ`).
+- Crossing vertices: the nearest grid point lies across the other
+  edge, or leaves a spur of a split curve (`quoteleft.ss03`, Thin
+  Italic `s`).
+
+Fix, `tools/swinter/overlaps.py`, used by `remove_overlaps`: drop the
+contours where the outline winds backwards (TrueType ink winds
+clockwise; a contour drawn backwards fails the build instead), round,
+then merge again or move one point by one unit, whichever leaves less
+overlap, until skia finds none. No size threshold: in Inter the real
+pinholes (2 unit², SW-51) are as small as the loops. 13 one-unit
+moves in 9 fonts.
+
+Proof: `swinter lint` 11,071 findings to 10,933, the 125 of SW-44 and
+13 simple-glyph overlaps filed under SW-45; 0 open. Against the base,
+198 glyphs change in 21 fonts (52 own outlines, 146 composites on
+them), no advance; largest move 3.0 units (`uni1DE7`, Black Italic,
+the removed petal), all others up to 1.23. No glyph lost a real
+contour: each drop is a loop or a rounding piece, and matches Inter's
+statics. `swinter diff` against Inter's statics: 36 of 36 with the
+same rules. Variable fonts byte-identical but for the version stamp.
+`swinter build --static` 6.3 s, as before.
+`tests/test_overlaps.py` fails on the old step in Inter Thin, Regular
+and Light Italic.
+
+## SW-34 `removeOverlaps` leaves composites a stale lsb
+
+Closed 2026-11-30, #10. The static build no longer calls fontTools'
+`removeOverlaps` (SW-44); `remove_overlaps` replaces glyphs itself
+and sets every lsb to xMin as part of the step. The fontTools bug
+(4.69.1: only the changed glyphs get a new lsb) does not reach us.
+
 ## SW-11 Agent tools
 
 Done 2026-11-30, #8.
