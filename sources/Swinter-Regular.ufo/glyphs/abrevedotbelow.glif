@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="abrevedotbelow" format="2">
-  <advance width="1150"/>
+  <advance width="1171"/>
   <unicode hex="1EB7"/>
   <anchor x="557" y="0" name="bottom"/>
-  <anchor x="992" y="0" name="ogonek"/>
+  <anchor x="1146" y="5" name="ogonek"/>
   <anchor x="558" y="1558" name="top"/>
   <outline>
     <component base="a"/>

@@ -708,20 +708,13 @@ ids = [
     "overlaps_bit:no-overlaps-bit:Dzcaron_",
     "overlaps_bit:no-overlaps-bit:Eng", "overlaps_bit:no-overlaps-bit:Eogonek",
     "overlaps_bit:no-overlaps-bit:Eth", "overlaps_bit:no-overlaps-bit:Euro",
-    "overlaps_bit:no-overlaps-bit:G", "overlaps_bit:no-overlaps-bit:G.1",
-    "overlaps_bit:no-overlaps-bit:G.1.squared",
+    "overlaps_bit:no-overlaps-bit:G",
     "overlaps_bit:no-overlaps-bit:G.squared",
     "overlaps_bit:no-overlaps-bit:Gamma1", "overlaps_bit:no-overlaps-bit:Gbar",
-    "overlaps_bit:no-overlaps-bit:Gbar.1",
     "overlaps_bit:no-overlaps-bit:Gbreve",
-    "overlaps_bit:no-overlaps-bit:Gbreve.1",
     "overlaps_bit:no-overlaps-bit:Gcaron",
-    "overlaps_bit:no-overlaps-bit:Gcaron.1",
     "overlaps_bit:no-overlaps-bit:Gcircumflex",
-    "overlaps_bit:no-overlaps-bit:Gcircumflex.1",
     "overlaps_bit:no-overlaps-bit:Gdotaccent",
-    "overlaps_bit:no-overlaps-bit:Gdotaccent.1",
-    "overlaps_bit:no-overlaps-bit:Gdotaccent.1.ss07",
     "overlaps_bit:no-overlaps-bit:Gdotaccent.ss07",
     "overlaps_bit:no-overlaps-bit:Hbar",
     "overlaps_bit:no-overlaps-bit:Iogonek",
@@ -944,10 +937,10 @@ ids = [
     "overlaps_bit:no-overlaps-bit:lessequal.tf",
     "overlaps_bit:no-overlaps-bit:lira",
     "overlaps_bit:no-overlaps-bit:lmidtilde",
-    "overlaps_bit:no-overlaps-bit:lmidtilde.ss02",
+    "overlaps_bit:no-overlaps-bit:lmidtilde.1",
     "overlaps_bit:no-overlaps-bit:lozenge",
     "overlaps_bit:no-overlaps-bit:lslash",
-    "overlaps_bit:no-overlaps-bit:lslash.ss02",
+    "overlaps_bit:no-overlaps-bit:lslash.1",
     "overlaps_bit:no-overlaps-bit:lyogh", "overlaps_bit:no-overlaps-bit:m",
     "overlaps_bit:no-overlaps-bit:m.sc", "overlaps_bit:no-overlaps-bit:m.subs",
     "overlaps_bit:no-overlaps-bit:m.sups",
@@ -981,16 +974,15 @@ ids = [
     "overlaps_bit:no-overlaps-bit:omega",
     "overlaps_bit:no-overlaps-bit:omegaclosed",
     "overlaps_bit:no-overlaps-bit:omegatonos",
-    "overlaps_bit:no-overlaps-bit:one.dnom.ss01",
-    "overlaps_bit:no-overlaps-bit:one.numr.ss01",
-    "overlaps_bit:no-overlaps-bit:one.ss01",
-    "overlaps_bit:no-overlaps-bit:one.ss01.circled",
-    "overlaps_bit:no-overlaps-bit:one.ss01.squared",
-    "overlaps_bit:no-overlaps-bit:one.subs.ss01",
-    "overlaps_bit:no-overlaps-bit:one.sups.ss01",
+    "overlaps_bit:no-overlaps-bit:one",
+    "overlaps_bit:no-overlaps-bit:one.dnom",
+    "overlaps_bit:no-overlaps-bit:one.numr",
+    "overlaps_bit:no-overlaps-bit:one.squared",
+    "overlaps_bit:no-overlaps-bit:one.subs",
+    "overlaps_bit:no-overlaps-bit:one.sups",
     "overlaps_bit:no-overlaps-bit:one.tf",
-    "overlaps_bit:no-overlaps-bit:one.tf.2.ss01",
-    "overlaps_bit:no-overlaps-bit:one.tf.ss01",
+    "overlaps_bit:no-overlaps-bit:one.tf.2",
+    "overlaps_bit:no-overlaps-bit:onehalf",
     "overlaps_bit:no-overlaps-bit:onequarter",
     "overlaps_bit:no-overlaps-bit:oslash",
     "overlaps_bit:no-overlaps-bit:oslashacute",
@@ -1074,8 +1066,6 @@ ids = [
     "overlaps_bit:no-overlaps-bit:umacron",
     "overlaps_bit:no-overlaps-bit:uni00B5",
     "overlaps_bit:no-overlaps-bit:uni0122",
-    "overlaps_bit:no-overlaps-bit:uni0122.1",
-    "overlaps_bit:no-overlaps-bit:uni0122.1.ss07",
     "overlaps_bit:no-overlaps-bit:uni0122.ss07",
     "overlaps_bit:no-overlaps-bit:uni012F.ccmp",
     "overlaps_bit:no-overlaps-bit:uni0136",
@@ -1083,7 +1073,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni0137",
     "overlaps_bit:no-overlaps-bit:uni0137.ss07",
     "overlaps_bit:no-overlaps-bit:uni013B.ss07",
-    "overlaps_bit:no-overlaps-bit:uni013C.ss02.ss07",
+    "overlaps_bit:no-overlaps-bit:uni013C.1.ss07",
     "overlaps_bit:no-overlaps-bit:uni013C.ss07",
     "overlaps_bit:no-overlaps-bit:uni0145",
     "overlaps_bit:no-overlaps-bit:uni0145.ss07",
@@ -1103,12 +1093,11 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni018F",
     "overlaps_bit:no-overlaps-bit:uni0191",
     "overlaps_bit:no-overlaps-bit:uni0193",
-    "overlaps_bit:no-overlaps-bit:uni0193.1",
     "overlaps_bit:no-overlaps-bit:uni0197",
     "overlaps_bit:no-overlaps-bit:uni0197.1",
     "overlaps_bit:no-overlaps-bit:uni0199",
     "overlaps_bit:no-overlaps-bit:uni019A",
-    "overlaps_bit:no-overlaps-bit:uni019A.ss02",
+    "overlaps_bit:no-overlaps-bit:uni019A.1",
     "overlaps_bit:no-overlaps-bit:uni019E",
     "overlaps_bit:no-overlaps-bit:uni01A3",
     "overlaps_bit:no-overlaps-bit:uni01A4",
@@ -1154,7 +1143,6 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni01F1",
     "overlaps_bit:no-overlaps-bit:uni01F2",
     "overlaps_bit:no-overlaps-bit:uni01F4",
-    "overlaps_bit:no-overlaps-bit:uni01F4.1",
     "overlaps_bit:no-overlaps-bit:uni01F7",
     "overlaps_bit:no-overlaps-bit:uni01F8",
     "overlaps_bit:no-overlaps-bit:uni01F9",
@@ -1221,7 +1209,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni0267",
     "overlaps_bit:no-overlaps-bit:uni0268.ccmp",
     "overlaps_bit:no-overlaps-bit:uni026C",
-    "overlaps_bit:no-overlaps-bit:uni026C.ss02",
+    "overlaps_bit:no-overlaps-bit:uni026C.1",
     "overlaps_bit:no-overlaps-bit:uni0271",
     "overlaps_bit:no-overlaps-bit:uni0286",
     "overlaps_bit:no-overlaps-bit:uni0289",
@@ -1543,7 +1531,6 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni1E1F",
     "overlaps_bit:no-overlaps-bit:uni1E1F.ss07",
     "overlaps_bit:no-overlaps-bit:uni1E20",
-    "overlaps_bit:no-overlaps-bit:uni1E20.1",
     "overlaps_bit:no-overlaps-bit:uni1E23",
     "overlaps_bit:no-overlaps-bit:uni1E23.ss07",
     "overlaps_bit:no-overlaps-bit:uni1E25",
@@ -1857,7 +1844,13 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni212B",
     "overlaps_bit:no-overlaps-bit:uni213B",
     "overlaps_bit:no-overlaps-bit:uni214D",
+    "overlaps_bit:no-overlaps-bit:uni2150",
+    "overlaps_bit:no-overlaps-bit:uni2152",
+    "overlaps_bit:no-overlaps-bit:uni2153",
+    "overlaps_bit:no-overlaps-bit:uni2155",
     "overlaps_bit:no-overlaps-bit:uni2158",
+    "overlaps_bit:no-overlaps-bit:uni2159",
+    "overlaps_bit:no-overlaps-bit:uni215F",
     "overlaps_bit:no-overlaps-bit:uni2173",
     "overlaps_bit:no-overlaps-bit:uni2174",
     "overlaps_bit:no-overlaps-bit:uni2175",
@@ -1895,6 +1888,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni232B",
     "overlaps_bit:no-overlaps-bit:uni238B",
     "overlaps_bit:no-overlaps-bit:uni23CE",
+    "overlaps_bit:no-overlaps-bit:uni2460",
     "overlaps_bit:no-overlaps-bit:uni2463",
     "overlaps_bit:no-overlaps-bit:uni2467",
     "overlaps_bit:no-overlaps-bit:uni24B6",
@@ -1969,7 +1963,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:zero.tf.slash",
     "overlaps_bit:no-overlaps-bit:zeta",
 ]
-hits = 1344
+hits = 1337
 kind = "defect"
 cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
 
@@ -1982,62 +1976,67 @@ ids = [
     "overlaps_bit:no-overlaps-bit:Zcaron",
     "overlaps_bit:no-overlaps-bit:Zdotaccent",
     "overlaps_bit:no-overlaps-bit:Zdotaccent.ss07",
-    "overlaps_bit:no-overlaps-bit:Zeta", "overlaps_bit:no-overlaps-bit:a.2",
-    "overlaps_bit:no-overlaps-bit:a.2.subs",
-    "overlaps_bit:no-overlaps-bit:a.2.sups",
-    "overlaps_bit:no-overlaps-bit:aacute.2",
-    "overlaps_bit:no-overlaps-bit:abreve.2",
-    "overlaps_bit:no-overlaps-bit:acircumflex.2",
-    "overlaps_bit:no-overlaps-bit:adieresis.2",
-    "overlaps_bit:no-overlaps-bit:adieresis.2.ss07",
-    "overlaps_bit:no-overlaps-bit:agrave.2",
-    "overlaps_bit:no-overlaps-bit:amacron.2",
-    "overlaps_bit:no-overlaps-bit:aogonek.2",
-    "overlaps_bit:no-overlaps-bit:aring.2",
-    "overlaps_bit:no-overlaps-bit:aringacute.2",
-    "overlaps_bit:no-overlaps-bit:atilde.2",
-    "overlaps_bit:no-overlaps-bit:aturn.2",
+    "overlaps_bit:no-overlaps-bit:Zeta",
+    "overlaps_bit:no-overlaps-bit:a",
+    "overlaps_bit:no-overlaps-bit:a.subs",
+    "overlaps_bit:no-overlaps-bit:a.sups",
+    "overlaps_bit:no-overlaps-bit:aacute",
+    "overlaps_bit:no-overlaps-bit:abreve",
+    "overlaps_bit:no-overlaps-bit:acircumflex",
+    "overlaps_bit:no-overlaps-bit:addresssubject",
+    "overlaps_bit:no-overlaps-bit:adieresis",
+    "overlaps_bit:no-overlaps-bit:adieresis.ss07",
+    "overlaps_bit:no-overlaps-bit:agrave",
+    "overlaps_bit:no-overlaps-bit:amacron",
+    "overlaps_bit:no-overlaps-bit:aring",
+    "overlaps_bit:no-overlaps-bit:aringacute",
+    "overlaps_bit:no-overlaps-bit:atilde",
+    "overlaps_bit:no-overlaps-bit:aturn",
     "overlaps_bit:no-overlaps-bit:eight.dnom",
     "overlaps_bit:no-overlaps-bit:eight.numr",
     "overlaps_bit:no-overlaps-bit:fiveeighths",
     "overlaps_bit:no-overlaps-bit:oneeighth",
     "overlaps_bit:no-overlaps-bit:seveneighths",
     "overlaps_bit:no-overlaps-bit:threeeighths",
-    "overlaps_bit:no-overlaps-bit:uni01CE.2",
-    "overlaps_bit:no-overlaps-bit:uni01DF.2",
-    "overlaps_bit:no-overlaps-bit:uni01DF.2.ss07",
-    "overlaps_bit:no-overlaps-bit:uni01E1.2",
-    "overlaps_bit:no-overlaps-bit:uni0201.2",
-    "overlaps_bit:no-overlaps-bit:uni0203.2",
+    "overlaps_bit:no-overlaps-bit:uni01CE",
+    "overlaps_bit:no-overlaps-bit:uni01DF",
+    "overlaps_bit:no-overlaps-bit:uni01DF.ss07",
+    "overlaps_bit:no-overlaps-bit:uni01E1",
+    "overlaps_bit:no-overlaps-bit:uni0201",
+    "overlaps_bit:no-overlaps-bit:uni0203",
     "overlaps_bit:no-overlaps-bit:uni0224",
-    "overlaps_bit:no-overlaps-bit:uni0227.2",
-    "overlaps_bit:no-overlaps-bit:uni0227.2.ss07",
-    "overlaps_bit:no-overlaps-bit:uni0430.2",
-    "overlaps_bit:no-overlaps-bit:uni04D1.2",
-    "overlaps_bit:no-overlaps-bit:uni1E01.2",
+    "overlaps_bit:no-overlaps-bit:uni0227",
+    "overlaps_bit:no-overlaps-bit:uni0227.ss07",
+    "overlaps_bit:no-overlaps-bit:uni0430",
+    "overlaps_bit:no-overlaps-bit:uni04D1",
+    "overlaps_bit:no-overlaps-bit:uni04D3",
+    "overlaps_bit:no-overlaps-bit:uni1E01",
     "overlaps_bit:no-overlaps-bit:uni1E90",
     "overlaps_bit:no-overlaps-bit:uni1E92",
     "overlaps_bit:no-overlaps-bit:uni1E92.ss07",
     "overlaps_bit:no-overlaps-bit:uni1E94",
-    "overlaps_bit:no-overlaps-bit:uni1E9A.2",
-    "overlaps_bit:no-overlaps-bit:uni1EA1.2",
-    "overlaps_bit:no-overlaps-bit:uni1EA1.2.ss07",
-    "overlaps_bit:no-overlaps-bit:uni1EA3.2",
-    "overlaps_bit:no-overlaps-bit:uni1EA5.2",
-    "overlaps_bit:no-overlaps-bit:uni1EA7.2",
-    "overlaps_bit:no-overlaps-bit:uni1EA9.2",
-    "overlaps_bit:no-overlaps-bit:uni1EAB.2",
-    "overlaps_bit:no-overlaps-bit:uni1EAD.2",
-    "overlaps_bit:no-overlaps-bit:uni1EAD.2.ss07",
-    "overlaps_bit:no-overlaps-bit:uni1EAF.2",
-    "overlaps_bit:no-overlaps-bit:uni1EB1.2",
-    "overlaps_bit:no-overlaps-bit:uni1EB3.2",
-    "overlaps_bit:no-overlaps-bit:uni1EB5.2",
-    "overlaps_bit:no-overlaps-bit:uni1EB7.2",
-    "overlaps_bit:no-overlaps-bit:uni1EB7.2.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1E9A",
+    "overlaps_bit:no-overlaps-bit:uni1EA1",
+    "overlaps_bit:no-overlaps-bit:uni1EA1.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EA3",
+    "overlaps_bit:no-overlaps-bit:uni1EA5",
+    "overlaps_bit:no-overlaps-bit:uni1EA7",
+    "overlaps_bit:no-overlaps-bit:uni1EA9",
+    "overlaps_bit:no-overlaps-bit:uni1EAB",
+    "overlaps_bit:no-overlaps-bit:uni1EAD",
+    "overlaps_bit:no-overlaps-bit:uni1EAD.ss07",
+    "overlaps_bit:no-overlaps-bit:uni1EAF",
+    "overlaps_bit:no-overlaps-bit:uni1EB1",
+    "overlaps_bit:no-overlaps-bit:uni1EB3",
+    "overlaps_bit:no-overlaps-bit:uni1EB5",
+    "overlaps_bit:no-overlaps-bit:uni1EB7",
+    "overlaps_bit:no-overlaps-bit:uni1EB7.ss07",
+    "overlaps_bit:no-overlaps-bit:uni2100",
+    "overlaps_bit:no-overlaps-bit:uni2151",
+    "overlaps_bit:no-overlaps-bit:uni2380",
     "overlaps_bit:no-overlaps-bit:uni24CF",
 ]
-hits = 62
+hits = 66
 kind = "defect"
 cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
 
@@ -2050,6 +2049,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:five.tf",
     "overlaps_bit:no-overlaps-bit:nine.dnom",
     "overlaps_bit:no-overlaps-bit:nine.numr",
+    "overlaps_bit:no-overlaps-bit:oneeighth",
     "overlaps_bit:no-overlaps-bit:ringacute.lc",
     "overlaps_bit:no-overlaps-bit:s.subs",
     "overlaps_bit:no-overlaps-bit:s.sups",
@@ -2058,7 +2058,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni2151",
     "overlaps_bit:no-overlaps-bit:uni2464",
 ]
-hits = 13
+hits = 14
 kind = "defect"
 cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
 
@@ -2087,7 +2087,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:Dbar1",
     "overlaps_bit:no-overlaps-bit:Dcroat",
     "overlaps_bit:no-overlaps-bit:Eogonek", "overlaps_bit:no-overlaps-bit:Eth",
-    "overlaps_bit:no-overlaps-bit:Gbar", "overlaps_bit:no-overlaps-bit:Gbar.1",
+    "overlaps_bit:no-overlaps-bit:Gbar",
     "overlaps_bit:no-overlaps-bit:Iogonek",
     "overlaps_bit:no-overlaps-bit:Iogonek.1",
     "overlaps_bit:no-overlaps-bit:Lslash",
@@ -2114,9 +2114,9 @@ ids = [
     "overlaps_bit:no-overlaps-bit:jdotlessbar",
     "overlaps_bit:no-overlaps-bit:jhookdblbar",
     "overlaps_bit:no-overlaps-bit:lmidtilde",
-    "overlaps_bit:no-overlaps-bit:lmidtilde.ss02",
+    "overlaps_bit:no-overlaps-bit:lmidtilde.1",
     "overlaps_bit:no-overlaps-bit:lslash",
-    "overlaps_bit:no-overlaps-bit:lslash.ss02",
+    "overlaps_bit:no-overlaps-bit:lslash.1",
     "overlaps_bit:no-overlaps-bit:oe", "overlaps_bit:no-overlaps-bit:oslash",
     "overlaps_bit:no-overlaps-bit:oslashacute",
     "overlaps_bit:no-overlaps-bit:pipedblbar",
@@ -2127,7 +2127,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni0197",
     "overlaps_bit:no-overlaps-bit:uni0197.1",
     "overlaps_bit:no-overlaps-bit:uni019A",
-    "overlaps_bit:no-overlaps-bit:uni019A.ss02",
+    "overlaps_bit:no-overlaps-bit:uni019A.1",
     "overlaps_bit:no-overlaps-bit:uni01BB",
     "overlaps_bit:no-overlaps-bit:uni01EA",
     "overlaps_bit:no-overlaps-bit:uni01EB",
@@ -2209,7 +2209,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:yogonek",
     "overlaps_bit:no-overlaps-bit:zbar",
 ]
-hits = 133
+hits = 132
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -2219,11 +2219,10 @@ font = [
     "Swinter-SemiBold",
 ]
 ids = [
-    "overlaps_bit:no-overlaps-bit:aogonek.2",
     "overlaps_bit:no-overlaps-bit:uni0459",
     "overlaps_bit:no-overlaps-bit:uni24CC",
 ]
-hits = 3
+hits = 2
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -2263,11 +2262,10 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 [[accept]]
 font = "Swinter-ExtraLight"
 ids = [
-    "overlaps_bit:no-overlaps-bit:aogonek.2",
     "overlaps_bit:no-overlaps-bit:tcaron",
     "overlaps_bit:no-overlaps-bit:uni0459",
 ]
-hits = 3
+hits = 2
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -2299,10 +2297,9 @@ font = [
     "Swinter-Light", "Swinter-Regular",
 ]
 ids = [
-    "overlaps_bit:no-overlaps-bit:aogonek.2",
     "overlaps_bit:no-overlaps-bit:uni0459",
 ]
-hits = 2
+hits = 1
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -2314,18 +2311,8 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "Swinter-Thin"
-ids = [
-    "overlaps_bit:no-overlaps-bit:aogonek.2",
-]
-hits = 1
-kind = "defect"
-cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
-
-[[accept]]
 font = "SwinterDisplay-Black"
 ids = [
-    "overlaps_bit:no-overlaps-bit:aogonek.2",
     "overlaps_bit:no-overlaps-bit:peseta",
     "overlaps_bit:no-overlaps-bit:uni0459",
     "overlaps_bit:no-overlaps-bit:uni24B6",
@@ -2337,7 +2324,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni24CD",
     "overlaps_bit:no-overlaps-bit:uni24CE",
 ]
-hits = 11
+hits = 10
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -2364,26 +2351,24 @@ font = [
     "SwinterDisplay-Bold", "SwinterDisplay-Medium", "SwinterDisplay-SemiBold",
 ]
 ids = [
-    "overlaps_bit:no-overlaps-bit:aogonek.2",
     "overlaps_bit:no-overlaps-bit:peseta",
     "overlaps_bit:no-overlaps-bit:uni0459",
     "overlaps_bit:no-overlaps-bit:uni24CC",
 ]
-hits = 4
+hits = 3
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
 font = "SwinterDisplay-ExtraBold"
 ids = [
-    "overlaps_bit:no-overlaps-bit:aogonek.2",
     "overlaps_bit:no-overlaps-bit:peseta",
     "overlaps_bit:no-overlaps-bit:uni0459",
     "overlaps_bit:no-overlaps-bit:uni24C2",
     "overlaps_bit:no-overlaps-bit:uni24C6",
     "overlaps_bit:no-overlaps-bit:uni24CC",
 ]
-hits = 6
+hits = 5
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -2405,11 +2390,10 @@ font = [
     "SwinterDisplay-Regular", "SwinterDisplay-Thin",
 ]
 ids = [
-    "overlaps_bit:no-overlaps-bit:aogonek.2",
     "overlaps_bit:no-overlaps-bit:peseta",
     "overlaps_bit:no-overlaps-bit:uni0459",
 ]
-hits = 3
+hits = 2
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 

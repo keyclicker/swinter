@@ -8,8 +8,8 @@
     <string>E_zh.glif</string>
     <key>F</key>
     <string>F_.glif</string>
-    <key>G.1</key>
-    <string>G_.1.glif</string>
+    <key>G</key>
+    <string>G_.glif</string>
     <key>Kabashkircyrillic</key>
     <string>K_abashkircyrillic.glif</string>
     <key>Ksicyrillic</key>
@@ -172,10 +172,10 @@
     <string>ogonekcomb.glif</string>
     <key>oi</key>
     <string>oi.glif</string>
-    <key>one.tf.2.ss01</key>
-    <string>one.tf.2.ss01.glif</string>
-    <key>one.tf.ss01</key>
-    <string>one.tf.ss01.glif</string>
+    <key>one.tf</key>
+    <string>one.tf.glif</string>
+    <key>one.tf.2</key>
+    <string>one.tf.2.glif</string>
     <key>oopen</key>
     <string>oopen.glif</string>
     <key>ordfeminine</key>

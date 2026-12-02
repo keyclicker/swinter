@@ -10,6 +10,65 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
+### D-38 Calls of taste in SW-18
+
+Needed before: SW-210's redo of the new letters' kerning and refits.
+#31 took the first option of each; only call 1 is "as Inter drew it".
+Sizes, one method for all: HarfBuzz on #31's variable fonts, at the
+6 masters per style; each pair of the glyph with every encoded
+letter, figure, punctuation mark and symbol that #31 does not change
+(private use left out), the sum of both advances, against `master`
+with only that call's switch on; "looser" counts pairs #31 sets wider.
+
+1. `ӏ` (U+04CF), `ⅼ` (U+217C), `ȴ`, `ɭ` keep the straight `l`
+   (`l.1`). The switch left them straight too; nothing changes.
+   Option: the tailed one. Palochka is no `l`, `ⅼ` is a numeral
+   beside `Ⅰ ⅰ`, `ȴ ɭ` end in their own curl and hook.
+2. `ä ã ā`, left side: the old default's own pairs, not the switch's
+   (Inter's tailed forms lack six pairs with `T V Y`; without them
+   `Yä` overlaps by 59 units, Display Black). Against `cv16` on: 106
+   to 132 pairs per Roman master differ, -31 to +180 units, 98 to 132
+   of them looser. Option: the switch's kerning.
+3. The accented spurred G (`Ĝ Ğ Ġ Ģ Ǥ Ǧ Ǵ Ḡ Ɠ`) kern as `G`; the switch
+   gave them no kerning at all. Against `cv10` on: 3,834 to 4,986
+   pairs per master, -140 to +93, 63 looser. `ŀ`: the left side as the
+   tailed `l`, the right side as `master`'s `ŀ` (its dot:
+   `public.kern1.H` and +69 against `Đ Ɨ`), where the switch gave the
+   right side none. Against `cv05` on: 59 to 96 pairs, +10 to +200,
+   all looser: the tailed `ŀ`'s right side bearing is larger
+   (Regular 68, `master` 0). Option: no kerning, as the switch; or
+   `ŀ` on the tailed `l`'s row (Display Black `ŀч` ink gap 34, the
+   review's measure).
+4. `Ⓖ` and `🄶` (`G.squared`): the spurred G at the old G's offset,
+   centred like it. On `master` neither changed with `cv10`: `ss06`
+   gives `G.squared` before `cv10` runs, so Inter's `G.1.squared`
+   (its G 7 to 43 units left of centre) was reachable by no text;
+   #31 deletes it. Option: draw them from `G.1.squared` anyway.
+5. Glyphs built on a new letter with no switch of their own, refitted
+   by rule: each part sits at the previous part's offset plus its
+   advance, with the gaps of `master` (fractions, `℀ ℁`, `ǉ`; checked
+   against `master` once, in #31); `₲` and `ӓ` take their letter's
+   advance, `ą̊` the ogonek of the new `ą`, `⎀` keeps its `a`
+   centred, `Ⓖ 🄶` as call 4. Every part, advance and anchor of these
+   18 / 14 glyphs is pinned in `tests/refits/`, the fractions' rule
+   tested besides. The switch never set them. Size of the refit, the
+   option "Inter's offsets": fractions -1 to -22 units per figure
+   (`⅒` twice), `℀ ℁` +2 to +32, `ǉ` +29 to +85.
+6. `ӓ ą̊ ₲` kern as `ӑ`, `ą` and `G`, the promoted glyphs next to
+   them; they had no switch. Option: the old letter's row (`ӓТ` -140
+   where `аТ` is 0, Regular).
+7. `cpsp` gives `G` and its 9 accented forms +32 (every master), as
+   it gave `master`'s `G`; Inter's switch skipped `G.1`. Option: none.
+8. The rest keeps Inter's groups of the alternates, as the switch
+   set them: accented tailed `a` in `public.kern1.u` (`ấ ẩ` in `H`,
+   Cyrillic and `.ss07` forms in `ltail`), `ɐ` in `kern1.e` and
+   `kern2.t` (`master`'s `ɐ`: `kern2.m`), accented tailed `l` in
+   `public.kern1.H`, `ƚ ł ɫ ɬ` in `t`. Option: each with its letter.
+
+Recommendation: as taken. 2, 3, 6 and 8 come back in SW-210, with
+measured kerning, together with SW-22's tail; 5 there with a look at
+each refit.
+
 ### D-37 Comparing with Inter once Swinter departs from it
 
 Needed before: nothing waits on it; SW-130 took option 1.

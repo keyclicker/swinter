@@ -18,8 +18,6 @@
     <string>F_.glif</string>
     <key>G</key>
     <string>G_.glif</string>
-    <key>G.1</key>
-    <string>G_.1.glif</string>
     <key>Geupturn-cy</key>
     <string>G_eupturn-cy.glif</string>
     <key>Haabkhasiancyrillic</key>
@@ -94,8 +92,6 @@
     <string>afii10059.glif</string>
     <key>afii10148</key>
     <string>afii10148.glif</string>
-    <key>ahookabove</key>
-    <string>ahookabove.glif</string>
     <key>alpha</key>
     <string>alpha.glif</string>
     <key>asterisk</key>
@@ -256,16 +252,12 @@
     <string>oi.glif</string>
     <key>omegaclosed</key>
     <string>omegaclosed.glif</string>
-    <key>one</key>
-    <string>one.glif</string>
     <key>one.sups</key>
     <string>one.sups.glif</string>
-    <key>one.sups.ss01</key>
-    <string>one.sups.ss01.glif</string>
-    <key>one.tf.2.ss01</key>
-    <string>one.tf.2.ss01.glif</string>
-    <key>one.tf.ss01</key>
-    <string>one.tf.ss01.glif</string>
+    <key>one.tf</key>
+    <string>one.tf.glif</string>
+    <key>one.tf.2</key>
+    <string>one.tf.2.glif</string>
     <key>oopen</key>
     <string>oopen.glif</string>
     <key>ordfeminine</key>

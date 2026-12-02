@@ -25,6 +25,8 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   writes measured, the damage caught by tests.
 - SW-17, 2026-12-01, #25: the family is Swinter, Swinter Display, Swinter
   Variable (D-31); WWS bit, `Optical Size`, nothing claims Inter's maker.
+- SW-18, 2026-12-02, #31: tailed `l`, spurred `G`, tailed `a` (Roman)
+  and alternate `1` by default; `cv05` gives the straight `l`.
 - SW-30, 2026-11-30, #6: the 18 static instances per style, Display too,
   in `Inter-*-Static.designspace`.
 - SW-34, 2026-11-30, #10: closed, `remove_overlaps` sets every lsb itself
@@ -52,5 +54,7 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   `v0.1`, its last build of Inter's design; whether to go on: D-37.
 - SW-150, 2026-12-01, #28: 16 features, 145 / 104 glyphs and 122 / 85
   PUA code points dropped, 18 compact `f t` held; default text unchanged.
+- SW-191, 2026-12-02, #31: the Italic glyph order lists no glyph it
+  lacks (41 names); the built fonts differ in build time only.
 - SW-192, 2026-12-02, #30: every kerning and mark test sets its glyphs
   or counts as not reachable by text; a `GPOS` gate compares every value.

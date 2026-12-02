@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Gacute" format="2">
-  <advance width="1545"/>
+  <advance width="1562"/>
   <unicode hex="01F4"/>
   <anchor x="782" y="0" name="bottom"/>
   <anchor x="1201" y="434" name="cross"/>

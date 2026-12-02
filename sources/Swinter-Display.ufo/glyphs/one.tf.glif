@@ -9,7 +9,7 @@
       <point x="1141" y="160" type="line"/>
       <point x="220" y="160" type="line"/>
     </contour>
-    <component base="one" xOffset="189"/>
+    <component base="one" xOffset="186"/>
   </outline>
   <lib>
     <dict>

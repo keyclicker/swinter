@@ -1,0 +1,61 @@
+# Spacing that SW-18 changes on purpose, beyond what the promoted
+# switches did, read by `swinter diff --promoted cv01,cv05,cv10,cv16
+# --spacing promoted-spacing.toml` (`swinter.diff.spacing`). Each rule
+# is checked against the fonts: a difference it covers gets the cause
+# `promoted_spacing` only where the glyph equals the rule's model;
+# anything else stays open. The choices: D-38. Glyph names are the
+# built fonts' production names. Step 1c (SW-19) replaces this file.
+
+[[rule]]
+name = "accented spurred G kern as G"
+# Inter's switch gave these alternates no kerning at all
+glyphs = [
+    "Gbar", "Gbreve", "Gcaron", "Gcircumflex", "Gdotaccent",
+    "Gdotaccent.ss07", "uni0122", "uni0122.ss07", "uni0193", "uni01F4",
+    "uni1E20",
+]
+side = "both"
+as = "G"
+
+[[rule]]
+name = "₲ kerns as G"
+glyphs = ["uni20B2"]
+side = "both"
+as = "G"
+
+[[rule]]
+name = "ŀ keeps the right side of its dot"
+# master's ŀ: public.kern1.H and three pairs of its own
+glyphs = ["ldot", "ldot.ss07"]
+side = "right"
+own = true
+
+[[rule]]
+name = "ä ã ā keep their pairs with T V Y"
+# Inter's tailed forms lack them: Yä overlapped by 59 units
+glyphs = ["adieresis", "atilde", "amacron"]
+side = "left"
+own = true
+
+[[rule]]
+name = "ӓ kerns as ӑ"
+glyphs = ["uni04D3"]
+side = "both"
+as = "uni04D1"
+
+[[rule]]
+name = "ą̊ kerns as ą"
+glyphs = ["aringogonek"]
+side = "both"
+as = "aogonek"
+
+[[rule]]
+name = "cpsp reaches the spurred G"
+# master gave G and the accented G +32 (Regular), Inter's switch did not
+glyphs = [
+    "G", "Gbar", "Gbreve", "Gcaron", "Gcircumflex", "Gdotaccent",
+    "uni0122", "uni0193", "uni01F4", "uni1E20",
+]
+side = "right"
+feature = "cpsp"
+own = true

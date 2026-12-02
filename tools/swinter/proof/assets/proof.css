@@ -543,3 +543,14 @@ h1 .signal {
     margin: 6px 0 0;
   }
 }
+
+/* 00 Lead: before over after, per style, optical size and weight */
+.lead-block { margin: 0 0 32px; }
+.lead-row { display: grid; grid-template-columns: 3.5em 1fr; gap: 8px;
+  align-items: center; margin: 10px 0; }
+.lead-line { font-size: 72px; line-height: 1.2; color: var(--ink);
+  white-space: nowrap; overflow-x: auto; }
+.lead-line .tag { font: 11px/1 var(--ui); vertical-align: middle;
+  display: inline-block; width: 6em; text-align: center;
+  margin-right: 16px; }
+@media (max-width: 640px) { .lead-line { font-size: 32px; } }

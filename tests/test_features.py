@@ -28,11 +28,17 @@ DROPPED = {
 `cv02`-`cv04` and `ss01`-`ss03` for other switches."""
 
 KEPT = {
-    "aalt", "calt", "case", "ccmp", "cv01", "cv05", "cv07", "cv08", "cv10",
-    "cv15", "dnom", "frac", "locl", "numr", "ordn", "sinf", "ss05", "ss06",
-    "ss07", "ss08", "subs", "sups", "tnum", "zero",
+    "aalt", "calt", "case", "ccmp", "cv05", "cv07", "cv08", "cv15", "dnom",
+    "frac", "locl", "numr", "ordn", "sinf", "ss05", "ss06", "ss07", "ss08",
+    "subs", "sups", "tnum", "zero",
 }
-"""`GSUB` features of both styles; `cv16` is Roman only (D-15)."""
+"""`GSUB` features of both styles (D-15). SW-18 made the alternates of
+`cv01`, `cv10` and `cv16` the default and dropped them; `cv05` now
+switches back to the straight `l`."""
+
+PROMOTED = {"cv01", "cv10", "cv16"}
+"""Switches whose alternates became the default (SW-18): no font has
+them."""
 
 HELD = {
     "f.1", "fdotaccent.1", "feng.1", "t.1", "tpalatalhook.1", "tcedilla.1",
@@ -50,14 +56,13 @@ def _gsub_tags(path: Path) -> set[str]:
     return {rec.FeatureTag for rec in gsub.FeatureList.FeatureRecord}
 
 
-@pytest.mark.parametrize("style, extra", [("roman", {"cv16"}),
-                                          ("italic", set())])
-def test_gsub_has_the_kept_features_only(style, extra, request):
+@pytest.mark.parametrize("style", ["roman", "italic"])
+def test_gsub_has_the_kept_features_only(style, request):
     font = request.getfixturevalue(style)
     tags = _gsub_tags(font)
 
-    assert not tags & DROPPED
-    assert tags == KEPT | extra
+    assert not tags & (DROPPED | PROMOTED)
+    assert tags == KEPT
 
 
 @pytest.mark.parametrize("style", ["roman", "italic"])

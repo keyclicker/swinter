@@ -4,8 +4,8 @@
   <dict>
     <key>Ezh</key>
     <string>E_zh.glif</string>
-    <key>G.1</key>
-    <string>G_.1.glif</string>
+    <key>G</key>
+    <string>G_.glif</string>
     <key>Kabashkircyrillic</key>
     <string>K_abashkircyrillic.glif</string>
     <key>Ksicyrillic</key>
@@ -46,8 +46,8 @@
     <string>_part.top_r_hook_c.glif</string>
     <key>_part.top_r_hook_g_sc</key>
     <string>_part.top_r_hook_g_sc.glif</string>
-    <key>a.2</key>
-    <string>a.2.glif</string>
+    <key>a</key>
+    <string>a.glif</string>
     <key>acute</key>
     <string>acute.glif</string>
     <key>acute_compact</key>
@@ -166,10 +166,10 @@
     <string>omega.glif</string>
     <key>omegaclosed</key>
     <string>omegaclosed.glif</string>
-    <key>one.tf.2.ss01</key>
-    <string>one.tf.2.ss01.glif</string>
-    <key>one.tf.ss01</key>
-    <string>one.tf.ss01.glif</string>
+    <key>one.tf</key>
+    <string>one.tf.glif</string>
+    <key>one.tf.2</key>
+    <string>one.tf.2.glif</string>
     <key>oopen</key>
     <string>oopen.glif</string>
     <key>p</key>

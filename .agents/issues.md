@@ -12,9 +12,9 @@ The port is merged and accepted (2026-12-01). The order of work from
 here (D-28):
 
 1. Stage 1, D-15 decided: four PRs, one at a time, each merged
-   before the next starts: SW-150 (drop, done), SW-18 (letters, next),
-   SW-19 (dots and quotes), SW-113 (the switches). Then the tag
-   `v0.2`.
+   before the next starts: SW-150 (drop, done), SW-18 (letters,
+   done), SW-19 (dots and quotes, next), SW-113 (the switches). Then
+   the tag `v0.2`.
 2. Stage 2, SW-33 first (it brings `cpsp` to Cyrillic and Greek).
 
 SW-251 (single-storey `a`) fits between SW-18 and SW-113.
@@ -638,7 +638,7 @@ approval of its visual list (D-18).
 | PR | Issue  | Does                                  | Default text |
 | -- | ------ | ------------------------------------- | ------------ |
 | 1a | SW-150 | done: 16 features and their glyphs    | unchanged    |
-| 1b | SW-18  | `l G a 1`: the alternates by default  | changes      |
+| 1b | SW-18  | done: `l G a 1` by default            | changed      |
 | 1c | SW-19  | square dots and quotes by default     | changes      |
 | 1d | SW-113 | new tags, `calt` cut, arrows, `aalt`  | changes      |
 
@@ -674,43 +674,6 @@ forms. Also in `dlig` (joined bars), dropped too.
   out of `kern`.
 - SW-19 squares their dots with the rest.
 - Ends when he decides: a start for SW-153, or deleted.
-
-### SW-18 Stage 1b: `l G a 1` as the default glyphs (task)
-
-D-15: tailed `l` (old `cv05`), spurred `G` (`cv10`), tailed `a`
-(`cv16`, Roman only), alternate `1` (`cv01`). The fork added the
-features' lookups to `ccmp` at build time
-(`misc/tools/default-features.py`); not ported: the sources swap.
-
-- How: each default glyph takes its alternate's outline or
-  components, offsets, width, anchors and kerning groups, keeps its
-  name and code points; the alternate is deleted with its PUA code
-  point. The old `l` drawings move to new names and `cv05` is
-  inverted to reach them (it becomes `cv01` in SW-113).
-- Counts, Roman / Italic, after SW-150: rules 76 / 34 (`cv16` 42
-  Roman only); own outlines swapped 9 / 7 (`G a a.sups l lbelt one
-  one.dnom one.sups one.tf`; Italic without the two `a`);
-  alternates merged 61 / 19, PUA code points freed 30 / 30;
-  straight `l` forms kept under new names 15 / 15.
-- Encoded glyphs that change with no rule today, through a
-  component: 22 / 18. Most should follow: the fractions `½ ⅓ ¼ …`
-  and `⅟` (on `one.dnom`), `Ⓖ`, `₲`, `ǉ`, `ӓ` (Roman: SW-48 found
-  `cv16` misses it), `℀ ℁`. Look at each before it follows: `ӏ`
-  (U+04CF), `ⅼ` (U+217C) and the hooked `ȴ`, `ɭ` may want the
-  straight `l` as their base.
-- Kerning follows the drawing: `G` joins `G.1`'s left group
-  `public.kern1.R` (the cause of `rsms/inter#797`: check `GO GC GG`),
-  `l` the group `ltail`, `a` `atail`, `1` `one`. Widths change, in
-  Regular: `l` 496 to 564, `G` 1528 to 1550, `a` 1150 to 1171, `1`
-  833 to 816; composites without a twin keep the old width and
-  offsets: fix them.
-- A reader sees: every `l G 1` and the Roman `a` in default text,
-  and the 22 / 18 above; the switches `cv01 cv05 cv10 cv16` gone,
-  `cv05` reaching the straight `l`.
-- Prove unchanged: shaping of the base with `cv01,cv05,cv10,cv16` on
-  equals the PR's default shaping, but for the glyphs above; the
-  Italic `a`; every text without these letters.
-- The note of `pi` names `/l.ss02` (tested): point it at `/l`.
 
 ### SW-19 Stage 1c: square by default, round as a switch (task)
 
@@ -929,16 +892,60 @@ it otherwise, measured on both variable fonts of #28 against the base:
 - Fix in SW-113: write `aalt` explicitly, decide what `ş ţ Ş` offer,
   and test every number as HarfBuzz applies it.
 
-### SW-191 The Italic glyph order names 41 glyphs it lacks (bug)
+### SW-210 Kerning and composites of the new default letters (bug)
 
-Found in SW-150 (#28), inherited from Inter. `public.glyphOrder` of
-the 6 Italic masters lists `a.1` and the 40 `.2` forms of the
-single-storey `a` (`aacute.2`, `adotbelow.2.ss07`), which exist in no
-master of either style (Glyphs kept one order for both). #28 removed
-the 39 `.1` names it deleted from the Roman. `tests/test_sources.py`
-allows these 41 (`DANGLING`) and no other. Fix: drop them, then
-`DANGLING`. `scripts/delete_glyphs.py` cleans its own style's order
-only.
+Found in SW-18 (#31), which made Inter's alternates of `l G a 1` the
+default glyphs and took their kerning as Inter grouped them, with the
+exceptions D-38 lists (`promoted-spacing.toml`). What Inter's
+alternates bring, measured on the sources of `5ad74581`, Regular:
+
+- The tailed `a` kerns as group `public.kern1.atail`: 23 pairs, where
+  the two-storey `a` had 73 in `public.kern1.a`. `aT`, `aY`, `aW` are
+  0 now (were -140, -151, -104). Its composites sit in three other
+  groups: `á` and 31 more in `public.kern1.u`, `ấ ẩ` in
+  `public.kern1.H`, Cyrillic `а ӑ ӓ` and the `.ss07` forms in
+  `public.kern1.ltail`; `ɐ` in `kern1.e` and `kern2.t` (`master`'s:
+  `kern2.m`). The accented tailed `l` kern on the right as `H`,
+  `ƚ ł ɫ ɬ` as `t`.
+- Composites built on the new letters with no switch of their own were
+  refitted by rule (D-38, call 5): the fractions on `one.numr` and
+  `one.dnom`, `ǉ`, `₲`, `Ⓖ` and the squared G, `ӓ`, `ą̊`, `⎀`, `℀ ℁`.
+- 20 more `overlaps_bit` findings in the variable fonts (`½ ⅐ ⅒ ⅓ ⅕ ⅙
+  ⅟` both styles, `⅑ ℀ ℁ ӓ ⎀` Roman, `⅛` Italic), in SW-45's rules of
+  `accepted-lint.toml`: the new letters' own overlapping contours, not
+  parts placed on each other. Contour areas less their union
+  (`skia-pathops`, Regular) are the letter's alone: `½` and `one.numr`
+  174, `ӓ` and `a`, `⎀` and `a.sups`. SW-45 sets the flags.
+- `ª` and the superscript `ˡ` keep the old shapes, as `master` with
+  the switches on does: no switch reached them. Look at them with the
+  rest.
+- The `ss07` forms of `ŀ ļ Ģ` and U+E247 (private-use `ŀ`, Regular
+  advance 736 to 804) and the `ss06` squared G `🄶` now hold the new
+  letters; `master`'s switches never set them so. `swinter diff`
+  names it `promoted_twin`; look at them with the rest.
+
+Redo the kerning of the tailed `a` with SW-22's redraw of its tail, by
+measuring, not by copying a group; look at the refitted composites
+then.
+
+### SW-211 `swinter diff` cannot see a part in a merged static outline (bug)
+
+Found in SW-18. `promotions.redrawn_composites` finds a refitted glyph
+that the build decomposed (`₲`: `G` plus a bar) by looking for the
+promoted glyph's contours, moved as a whole, in its outline. The
+static fonts remove overlaps, which merges the `G` with the bar
+(`swinter.overlaps`), so the static diff leaves `₲` open in all 36
+fonts and `⎀` in 14 of the 18 upright ones: 1,334 records on #31's
+head (`₲` 36 outlines, 25 advances, 829 marks, 24 gate records of its
+anchors; `⎀` 14 outlines, 392 marks, 14 gate records) and
+`xAvgCharWidth` in `SwinterDisplay-Bold`, which `₲`'s width moves
+across a rounding. The variable diff explains both
+(`promoted_composite`).
+
+- Fix: prove it as regions, not contours: the font glyph is the
+  promoted part united with the rest of the reference glyph less the
+  part it replaced (`skia-pathops`, which the build has). Exact, and
+  the offset of the part must be found first.
 
 ### SW-151 Remove the kerning that fuses `ff` and `ft` (task)
 

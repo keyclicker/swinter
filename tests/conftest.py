@@ -72,10 +72,14 @@ class Options:
 
 def pytest_addoption(parser) -> None:
     """``--write-switches``: rewrite `tests/switches/` from the built
-    fonts, for a change to a switch on purpose (`test_switches`)."""
+    fonts, for a change to a switch on purpose (`test_switches`);
+    ``--write-refits``: rewrite `tests/refits/` from the sources, for a
+    refit of a composed glyph on purpose (`test_sources`)."""
 
     parser.addoption("--write-switches", action="store_true",
                      help="rewrite the switch snapshots of tests/switches")
+    parser.addoption("--write-refits", action="store_true",
+                     help="rewrite the refit snapshots of tests/refits")
 
 
 def _box(x0: int, y0: int, x1: int, y1: int, *more: tuple[int, ...]):

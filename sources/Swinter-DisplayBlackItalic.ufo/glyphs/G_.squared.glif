@@ -2,7 +2,7 @@
 <glyph name="G.squared" format="2">
   <advance width="2828"/>
   <unicode hex="1F136"/>
-  <anchor x="1330" y="0" name="bottom"/>
+  <anchor x="1322" y="6" name="bottom"/>
   <anchor x="1816" y="432" name="cross"/>
   <anchor x="1580" y="1490" name="top"/>
   <anchor x="2180" y="976" name="topr"/>

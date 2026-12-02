@@ -12,8 +12,10 @@ Not a fork to send back: nothing here is meant to be PR'd to
 
 Ported to the stack in `.agents/general-plan.md`, merged into `master`
 and accepted by the maintainer (2026-12-01). Named Swinter, version
-0.1 (`version.txt`, D-31, D-32); the design is still Inter
-`353b61b9f`. What comes next: "Next" in `.agents/issues.md`.
+0.1 (`version.txt`, D-31, D-32); the design is Inter `353b61b9f`
+less 16 switches (SW-150), with the tailed `l`, spurred `G`, tailed
+`a` and alternate `1` by default (SW-18). What comes next: "Next" in
+`.agents/issues.md`.
 
 - `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -30,6 +32,8 @@ and accepted by the maintainer (2026-12-01). Named Swinter, version
 - `known-causes.toml`: causes `swinter diff` names for open
   differences, with their issue; the proof page shows them, the
   records stay open
+- `promoted-spacing.toml`: the spacing SW-18 changes beyond its
+  switches, glyph by glyph (`swinter diff --spacing`); 1c replaces it
 - `tests/switches/`: what every switch does to each character, per
   style (`tests/test_switches.py`)
 - `.github/workflows/ci.yml`: on demand only until the first release
@@ -42,7 +46,8 @@ and accepted by the maintainer (2026-12-01). Named Swinter, version
 - `scripts/glyphs_to_ufo.py`: the one-off conversion, for the record;
   `clear_background_unicodes.py`: after Fontra (SW-64);
   `delete_glyphs.py`: delete glyphs from every master of a style, with
-  their kerning, groups and lib entries
+  their kerning, groups and lib entries; `promote_alternates.py`: make
+  a switch's alternates the default glyphs (SW-18)
 
 ## Commands
 
@@ -66,12 +71,15 @@ it.
   from removed glyphs, private-use characters or features only where
   the font sets it exactly as the reference less those removals; a
   glyph that something kept reached stays open.
+  `--promoted TAG,...` for a change that made switches the default:
+  the reference is shaped with them on; `--spacing TOML` states the
+  spacing it changes besides, each value checked.
   Against the base, diff both folders of a `--static` build, `var`
   and `static` (23 s)
 - `swinter lint` (2 s): `fontspector` on the built fonts (`build
   --static` first) against its baseline, `accepted-lint.toml`
 - `swinter proof --before DIR` (<1 s): the page the maintainer judges
-  a change on
+  a change on; `--lead TEXT` shows lines before over after, first
 - `swinter compare --ref FONT...` (3 s): the page he lays reference
   fonts over ours on, marks what he prefers and copies the marks
 - `pytest` (30 s) and `ruff check`: before every push. CI runs on
@@ -84,6 +92,9 @@ it.
 - Delete glyphs with `scripts/delete_glyphs.py`: every layer, kerning,
   groups and lib of a style's masters at once; it refuses while a
   glyph that stays holds one. Rules that name them are edited by hand.
+- Make alternates the default with `scripts/promote_alternates.py`:
+  the drawing moves to the default's name, kerning follows it; it
+  prints the feature lines to rewrite by hand.
 - `tests/test_sources.py` holds what must agree across masters:
   compatible outlines, every kerning rule in every master, the same
   groups, lib and features.

@@ -514,6 +514,51 @@ def test_a_removed_switch_gets_its_own_group(make_font, tmp_path: Path):
     assert grouped.changed == {}
 
 
+def test_a_promotion_gets_its_group_and_its_causes(make_font,
+                                                   tmp_path: Path):
+    """SW-18: the tests the promotion explains are one group, first;
+    open records with a cause the project knows get its title."""
+
+    before = make_font("before")
+    after = make_font("after", names={"a.ss01": "a.1"}, wide_a=20,
+                      wide_alt=-20)
+    out, rules = tmp_path / "d.json", tmp_path / "spacing.toml"
+    rules.write_text('[[rule]]\nname = "mark on a"\nglyphs = ["a"]\n'
+                     'side = "right"\nfeature = "mark"\nown = true\n',
+                     encoding="utf-8")
+    main(["diff", str(after), str(before), "--promoted", "cv01",
+          "--spacing", str(rules), "--json", str(out)])
+    report = json.loads(out.read_text(encoding="utf-8"))
+
+    known = {"promoted_composite": KnownCause("SW-1", "Refitted", "Why.")}
+    grouped = group_differences(report, feature_names={"cv01": "Alt a"},
+                                known=known)
+    ids = [g.kind.id for g in grouped.groups]
+    assert ids[0] == "promoted-cv01"
+    assert grouped.groups[0].title.startswith("Now the default: cv01 (Alt a)")
+    assert "cause-promoted-composite" in ids
+    assert "cause-promoted-spacing" in ids
+    composite = ids.index("cause-promoted-composite")
+    assert grouped.groups[composite].title.startswith("Refitted")
+
+    # Only `a` changed its own glyph; the characters beside it in tested
+    # pairs and marks combine otherwise at most.
+    strong = {cp for cp, level in grouped.changed.items() if level == 2}
+    assert strong == {ord("a")}
+
+
+def test_the_lead_lines_reach_the_page(make_font, tmp_path: Path):
+    base = make_font("base")
+    site = tmp_path / "site"
+    assert main([*PROOF, "--before", str(base), "--after", str(base),
+                 "--lead", "Aa", "--lead", "VA", "-o", str(site)]) == 0
+
+    lead = _data(site)["lead"]
+    assert lead["lines"] == ["Aa", "VA"]
+    assert [opsz for _, opsz in lead["opsz"]] == [14, 32]
+    assert lead["wght"] == [100, 400, 700, 900]
+
+
 def test_alternates_walked_otherwise_say_why():
     """SW-190: open, with the cause the diff knows; the lists of one
     are named in the group's note."""
@@ -547,6 +592,24 @@ def test_alternates_walked_otherwise_say_why():
     assert group.title == "Numbers: \u015f"
     assert group.to_json()["blurb"] == "Why. (SW-1)"
     assert group.open == 1
+
+
+def test_a_cause_of_two_mechanisms_groups_by_the_first():
+    """SW-18: a twin set on a refitted glyph is the twin's, and its item
+    names both, in the order the diff wrote them."""
+
+    diff = _mark_diff("\U0001F136", [["G.squared", 0, 0, 0]],
+                      [["G.squared", 0, 0, 0]], kind="glyphs", delta=0)
+    diff.pop("accepted")
+    diff["detail"]["cause"] = {"promoted_twin": ["\U0001F136"],
+                               "promoted_composite": ["G.squared"]}
+    known = {"promoted_twin": KnownCause("SW-1", "Twin", "Why."),
+             "promoted_composite": KnownCause("SW-2", "Refitted", "Why.")}
+
+    (group,) = group_differences(_report(diff), known=known).groups
+    assert group.kind.id == "cause-promoted-twin"
+    assert group.items[0].known == ("Twin (SW-1): \U0001F136; "
+                                    "Refitted (SW-2): G.squared")
 
 
 def test_lost_glyph_is_no_removal():

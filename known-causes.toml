@@ -16,3 +16,42 @@ later lookup, which the output of the first one can feed. So the \
 number reaches what the packing of the lists allows, not what the \
 lists say. Normal text and the switches themselves are unaffected. \
 SW-113 writes aalt by hand and tests every number."""
+
+[promoted_composite]
+issue = "SW-210"
+title = "Built on a new default letter, refitted"
+text = """\
+Glyphs with no switch of their own, built on a letter that is now the \
+default: the fractions ½ ⅓ ¼ … ⅟ on the alternate 1; ǉ on the tailed l; \
+₲, Ⓖ and the squared G on the spurred G; ӓ, ą̊, ⎀, ℀ and ℁ on the tailed \
+a. Their parts moved by rule (each part at the previous part's offset \
+plus its advance, as before; ⎀ keeps its a centred) and their anchors \
+follow, so text and marks around them sit accordingly. Only where the \
+table gate finds no other value changed in the text. The base never \
+set them so: look at each."""
+
+[promoted_spacing]
+issue = "SW-210"
+title = "Spacing the change states, glyph by glyph"
+text = """\
+The glyphs are those of the base with the switches on; the spacing is \
+not, where promoted-spacing.toml says so, and the diff checks each \
+value against what it says: the accented spurred G (Ĝ Ğ Ġ Ģ Ǥ Ǧ Ǵ Ḡ Ɠ) \
+and ₲ kern as G, where Inter's switch gave them nothing; ŀ keeps the \
+right side of its dot from the base; ä ã ā keep their pairs with T, V \
+and Y (without them Yä overlapped by 59 units in Display Black); ӓ \
+kerns as ӑ, ą̊ as ą; capital spacing (cpsp) gives G and its accented \
+forms +32, as it gave the base's G. Any other spacing change stays \
+open (D-38)."""
+
+[promoted_twin]
+issue = "SW-210"
+title = "A new default under another switch"
+text = """\
+ss07 on ŀ, ļ and Ģ, and U+E247, the private-use ŀ: the square dot or \
+comma now sits on the tailed l or spurred G, the new default letters; \
+🄶, ss06's squared G, holds the spurred G (refitted, D-38). The base \
+never set this: under ss07 and ss06 its switches for them kept the \
+straight l and the plain G. Only where the text is set exactly as the \
+base less its removals, with the switches on and their ss07 forms \
+paired (ldot.ss07 as ldot.ss02.ss07): look at each."""

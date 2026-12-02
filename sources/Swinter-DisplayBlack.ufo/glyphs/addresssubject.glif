@@ -1,17 +1,17 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="addresssubject" format="2">
-  <advance width="1756"/>
+  <advance width="1763"/>
   <unicode hex="2101"/>
   <anchor x="381" y="895" name="bottom_1"/>
-  <anchor x="1386" y="-2" name="bottom_2"/>
-  <anchor x="1383" y="-2" name="cedilla"/>
-  <anchor x="704" y="895" name="ogonek"/>
-  <anchor x="1048" y="197" name="rthook"/>
+  <anchor x="1393" y="-2" name="bottom_2"/>
+  <anchor x="1390" y="-2" name="cedilla"/>
+  <anchor x="738" y="895" name="ogonek"/>
+  <anchor x="1055" y="197" name="rthook"/>
   <anchor x="383" y="1492" name="top_1"/>
-  <anchor x="1386" y="595" name="top_2"/>
+  <anchor x="1393" y="595" name="top_2"/>
   <outline>
     <component base="a.sups" yOffset="41"/>
-    <component base="fraction" xOffset="683"/>
-    <component base="s.subs" xOffset="1010" yOffset="344"/>
+    <component base="fraction" xOffset="690"/>
+    <component base="s.subs" xOffset="1017" yOffset="344"/>
   </outline>
 </glyph>

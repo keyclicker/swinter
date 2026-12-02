@@ -34,6 +34,14 @@ font added or dropped. After a rename of the family, --rename pairs
 the old names with the new ones: --rename Inter=Swinter pairs
 Inter-Bold.ttf of the reference with Swinter-Bold.ttf.
 
+--promoted is for a change that makes some of the reference's switches
+its default glyphs (SW-18: --promoted cv01,cv05,cv10,cv16): a test
+follows from the promotion when the font sets it as the reference less
+its removals sets it with those features on; one the font still has
+switches back, so a test that turns it on is set as the reference with
+it off. Glyphs pair through the promotion: the font's `a` is the
+reference's tailed `a.2`, not its old `a`. See `promotions`.
+
 Exit code: 0 when every difference is accepted (or there is none) and
 every accept rule accepted exactly its expected number, 1 otherwise, 2
 on bad input.
@@ -59,6 +67,7 @@ from .engine import (
     lonely_report,
     run_diff,
 )
+from .spacing import Rule, SpacingError, load_rules
 
 
 def add_parser(subparsers) -> None:
@@ -111,6 +120,18 @@ def add_parser(subparsers) -> None:
         "with the font whose name starts with NEW instead, e.g. "
         "Inter=Swinter",
     )
+    p.add_argument(
+        "--promoted", type=_tags, default=(), metavar="TAG,...",
+        help="reference features the font made its default glyphs; a tag "
+        "the font keeps switches back; tags the reference lacks are "
+        "ignored",
+    )
+    p.add_argument(
+        "--spacing", type=Path, metavar="TOML",
+        help="with --promoted: the spacing the change makes on purpose, "
+        "[[rule]] tables (see swinter.diff.spacing); only differences "
+        "they explain get the cause promoted_spacing",
+    )
     p.add_argument("--examples", type=int, default=5, metavar="N",
                    help="examples per check in the summary (default 5)")
     p.set_defaults(func=run)
@@ -122,6 +143,16 @@ def run(args: argparse.Namespace) -> int:
     if args.accept is not None and not args.accept.is_file():
         print(f"not a file: {args.accept}", file=sys.stderr)
         return 2
+    args.rules = ()
+    if args.spacing is not None:
+        if not args.promoted:
+            print("--spacing needs --promoted", file=sys.stderr)
+            return 2
+        try:
+            args.rules = tuple(load_rules(args.spacing))
+        except SpacingError as e:
+            print(e, file=sys.stderr)
+            return 2
     if args.font.is_dir() and args.reference.is_dir():
         return run_folders(args)
     for path in (args.font, args.reference):
@@ -132,7 +163,8 @@ def run(args: argparse.Namespace) -> int:
     out = args.json or Path("build", "diff", f"{args.font.stem}.json")
     try:
         outcome = diff_one(args.font, args.reference, args.accept, out,
-                           _tolerances(args), args.examples)
+                           _tolerances(args), args.examples, args.promoted,
+                           args.rules)
     except ValueError as e:
         print(e, file=sys.stderr)
         return 2
@@ -152,6 +184,15 @@ def _tolerances(args: argparse.Namespace) -> Tolerances:
     }
     return replace(preset, **{k: v for k, v in given.items()
                               if v is not None})
+
+
+def _tags(text: str) -> tuple[str, ...]:
+    """Parse the comma-separated feature tags of ``--promoted``."""
+
+    tags = tuple(t.strip() for t in text.split(",") if t.strip())
+    if not tags or any(len(t) != 4 for t in tags):
+        raise argparse.ArgumentTypeError(f"not TAG,...: {text!r}")
+    return tags
 
 
 def _rename(text: str) -> tuple[str, str]:
@@ -186,7 +227,9 @@ class Outcome:
 
 
 def diff_one(font: Path, reference: Path, accept: Path | None, out: Path,
-             tolerances: Tolerances, examples: int) -> Outcome:
+             tolerances: Tolerances, examples: int,
+             promoted: tuple[str, ...] = (),
+             spacing: tuple[Rule, ...] = ()) -> Outcome:
     """Compare one pair and write its JSON.
 
     Raises:
@@ -194,7 +237,7 @@ def diff_one(font: Path, reference: Path, accept: Path | None, out: Path,
     """
 
     rules = load_accept_rules(accept, font.stem) if accept else []
-    report = run_diff(font, reference, tolerances)
+    report = run_diff(font, reference, tolerances, promoted, spacing)
     report.apply_accept_rules(rules)
     report.write_json(out)
     total, open_ = len(report.differences), len(report.open_differences)
@@ -247,7 +290,8 @@ def run_folders(args: argparse.Namespace) -> int:
         jobs = {
             name: pool.submit(diff_one, fonts[name], refs[name], args.accept,
                               out_dir / f"{fonts[name].stem}.json",
-                              _tolerances(args), args.examples)
+                              _tolerances(args), args.examples,
+                              args.promoted, args.rules)
             for name in pairs
         }
         results = {name: job.result() for name, job in jobs.items()}

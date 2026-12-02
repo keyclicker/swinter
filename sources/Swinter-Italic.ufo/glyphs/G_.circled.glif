@@ -5,7 +5,7 @@
   <anchor x="1342" y="0" name="bottom"/>
   <anchor x="1785" y="392" name="cross"/>
   <anchor x="1593" y="1490" name="top"/>
-  <anchor x="2128" y="1023" name="topr"/>
+  <anchor x="2127" y="1023" name="topr"/>
   <outline>
     <component base="largeCircle"/>
     <component base="G" xOffset="662"/>

@@ -13,6 +13,12 @@ Evidence, strongest first:
    counted over the whole corpus at the default location; it pairs
    the glyphs whose names differ, a rename.
 
+A font that made some of the reference's switches its default
+(`promotions`) is paired with the reference as the promotion shows it:
+cmap and name evidence go ``through`` the promotion (the font's `a` is
+the reference's `a.2`), and the shaping evidence is the reference
+shaped with the promoted features.
+
 Pairs are taken greedily, by kind of evidence and then by votes, so a
 glyph pairs with at most one other. What is left over is reported by
 the glyph set check: a glyph only in the reference is one the font
@@ -50,6 +56,7 @@ def build_glyph_map(
     font: Font,
     ref: Font,
     aligned: Iterable[tuple[list[int], list[int]]],
+    through: dict[int, int] | None = None,
 ) -> GlyphMap:
     """Pair glyphs from cmap, names and aligned shaping output.
 
@@ -58,7 +65,12 @@ def build_glyph_map(
         ref: The reference.
         aligned: ``(font gids, reference gids)`` per shaped unit whose
             two outputs have the same length and clusters.
+        through: Reference glyph to the one a promotion shows in its
+            place (`promotions.Promotion.through`); cmap and name
+            evidence pair with that one.
     """
+
+    through = through or {}
 
     votes: Counter[tuple[int, int]] = Counter()
     sources: dict[tuple[int, int], str] = {}
@@ -66,6 +78,7 @@ def build_glyph_map(
     for cp, f in font.cmap.items():
         r = ref.cmap.get(cp)
         if r is not None:
+            r = through.get(r, r)
             votes[(f, r)] += CMAP_WEIGHT
             sources[(f, r)] = "cmap"
 
@@ -84,6 +97,8 @@ def build_glyph_map(
 
     for f, name in enumerate(font.glyph_order):
         r = ref.gid_of.get(name)
+        if r is not None:
+            r = through.get(r, r)
         if r is not None and _free(gmap, f, r):
             gmap.pair(f, r, "name")
 

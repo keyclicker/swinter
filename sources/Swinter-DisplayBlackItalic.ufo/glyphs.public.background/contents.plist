@@ -12,8 +12,8 @@
     <string>E_zh.glif</string>
     <key>F</key>
     <string>F_.glif</string>
-    <key>G.1</key>
-    <string>G_.1.glif</string>
+    <key>G</key>
+    <string>G_.glif</string>
     <key>Gamma1</key>
     <string>G_amma1.glif</string>
     <key>Geupturn-cy</key>
@@ -240,14 +240,10 @@
     <string>omegacyrillic.glif</string>
     <key>one.dnom</key>
     <string>one.dnom.glif</string>
-    <key>one.dnom.ss01</key>
-    <string>one.dnom.ss01.glif</string>
-    <key>one.sups</key>
-    <string>one.sups.glif</string>
-    <key>one.tf.2.ss01</key>
-    <string>one.tf.2.ss01.glif</string>
-    <key>one.tf.ss01</key>
-    <string>one.tf.ss01.glif</string>
+    <key>one.tf</key>
+    <string>one.tf.glif</string>
+    <key>one.tf.2</key>
+    <string>one.tf.2.glif</string>
     <key>oopen</key>
     <string>oopen.glif</string>
     <key>p</key>

@@ -2,9 +2,9 @@
 <glyph name="insertionsymbol" format="2">
   <advance width="1598"/>
   <unicode hex="2380"/>
-  <anchor x="765" y="668" name="bottom"/>
-  <anchor x="1088" y="668" name="ogonek"/>
-  <anchor x="767" y="1265" name="top"/>
+  <anchor x="749" y="668" name="bottom"/>
+  <anchor x="1105" y="668" name="ogonek"/>
+  <anchor x="750" y="1265" name="top"/>
   <outline>
     <contour>
       <point x="798" y="-24" type="line"/>
@@ -14,6 +14,6 @@
       <point x="212" y="814" type="line"/>
       <point x="86" y="690" type="line"/>
     </contour>
-    <component base="a.sups" xOffset="384" yOffset="-186"/>
+    <component base="a.sups" xOffset="367" yOffset="-186"/>
   </outline>
 </glyph>

@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Gcaron" format="2">
-  <advance width="1385"/>
+  <advance width="1384"/>
   <unicode hex="01E6"/>
-  <anchor x="606" y="0" name="bottom"/>
-  <anchor x="968" y="354" name="cross"/>
-  <anchor x="928" y="1949" name="top"/>
-  <anchor x="1355" y="1024" name="topr"/>
+  <anchor x="604" y="0" name="bottom"/>
+  <anchor x="967" y="354" name="cross"/>
+  <anchor x="936" y="1949" name="top"/>
+  <anchor x="1353" y="1024" name="topr"/>
   <outline>
     <component base="G"/>
-    <component base="caroncomb" xOffset="413" yOffset="434"/>
+    <component base="caroncomb" xOffset="421" yOffset="434"/>
   </outline>
 </glyph>

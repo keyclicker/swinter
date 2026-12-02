@@ -12,7 +12,6 @@
 from __future__ import annotations
 
 import filecmp
-import re
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -299,19 +298,101 @@ def test_masters_are_compatible(masters):
     assert broken == []
 
 
-# The Italic masters list Inter's single-storey `a` alternates of the
-# Roman (`a.1`, `a.2` and its accented forms), which the Italic never
-# had. Their cleanup is SW-191; no other name may dangle.
-DANGLING = re.compile(r"a\.1|a[a-z]*\.2(\.ss07)?")
-
-
 def test_glyph_order_names_glyphs(masters):
-    """`public.glyphOrder` names glyphs of the master, but SW-191's in
-    the Italic."""
+    """`public.glyphOrder` names glyphs of the master only."""
 
     for font in masters:
-        allowed = DANGLING if "Italic" in Path(font.path).name else None
-        dangling = [n for n in font.lib["public.glyphOrder"]
-                    if n not in font]
-        assert [n for n in dangling
-                if not (allowed and allowed.fullmatch(n))] == [], font.path
+        assert [n for n in font.lib["public.glyphOrder"]
+                if n not in font] == [], font.path
+
+
+FRACTIONS = ("onehalf", "onequarter", "onethird", "oneeighth", "onefifth",
+             "onesixth", "oneseventh", "oneninth", "onetenth",
+             "onefraction")
+"""Built of a numerator, `fraction` and a denominator, side by side."""
+
+
+def _gaps(font: ufoLib2.Font, name: str) -> list[float]:
+    """Space before each component of ``name``, after the previous one's
+    advance, then after the last one's: 0 where parts touch."""
+
+    glyph, edge, out = font[name], 0.0, []
+    for comp in glyph.components:
+        out.append(comp.transformation.dx - edge)
+        edge = comp.transformation.dx + font[comp.baseGlyph].width
+    return [*out, glyph.width - edge]
+
+
+REFITTED = (*FRACTIONS, "accountof", "addresssubject", "lj", "guarani",
+            "G.circled", "G.squared", "adieresiscyrillic", "aringogonek",
+            "insertionsymbol")
+"""Composed glyphs SW-18 refitted on the new default letters (D-38,
+call 5): `½ … ⅟ ℀ ℁ ǉ ₲ Ⓖ 🄶 ӓ ą̊ ⎀`."""
+
+REFITS = ROOT / "tests" / "refits"
+
+
+def _refit_lines(masters: list[ufoLib2.Font]) -> list[str]:
+    """Each refitted glyph of each master: its advance, every part with
+    its offset, every anchor; one line each."""
+
+    out = []
+    for font in masters:
+        master = Path(font.path).stem
+        for name in REFITTED:
+            if name not in font:
+                continue
+            glyph = font[name]
+            parts = " ".join(
+                f"{c.baseGlyph}@{c.transformation.dx:g},"
+                f"{c.transformation.dy:g}" for c in glyph.components)
+            anchors = " ".join(f"{a.name}@{a.x:g},{a.y:g}"
+                               for a in glyph.anchors)
+            out.append(f"{master} {name} width={glyph.width:g} "
+                       f"contours={len(glyph.contours)} {parts} | {anchors}")
+    return out
+
+
+def test_refitted_glyphs_are_what_the_snapshot_says(masters, request):
+    """Pins every part's offset, the advance and the anchors of the
+    refitted glyphs in every master, so no part moves unseen. A refit on
+    purpose: ``pytest tests/test_sources.py --write-refits``, then read
+    `git diff tests/refits/`."""
+
+    style = "Italic" if "Italic" in Path(masters[0].path).name \
+        else "Roman"
+    lines = _refit_lines(masters)
+    snapshot = REFITS / f"Swinter-{style}.txt"
+    pinned = snapshot.read_text(encoding="utf-8").splitlines() \
+        if snapshot.is_file() else []
+    if lines == pinned:
+        return
+    changed = sorted(set(lines) ^ set(pinned))[:20]
+    if request.config.getoption("--write-refits"):
+        REFITS.mkdir(exist_ok=True)
+        snapshot.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        pytest.fail(f"rewrote {snapshot.name}; review `git diff "
+                    "tests/refits/`, then run the tests again", pytrace=False)
+    pytest.fail(f"{snapshot.name} differs; on purpose: --write-refits\n"
+                + "\n".join(changed), pytrace=False)
+
+
+def test_composed_glyphs_keep_their_parts_side_by_side(masters):
+    """The rule of the fractions' refit, besides the snapshot: the
+    figures of one number touch, a fraction's numerator is as far from
+    its slash in each fraction of a master, and the advance ends at the
+    last part's; `ǉ` is `l` then `j`."""
+
+    for font in masters:
+        slash = set()
+        for name in FRACTIONS:
+            gaps = _gaps(font, name)
+            comps = [c.baseGlyph for c in font[name].components]
+            cut = comps.index("fraction")
+            assert gaps[0] == 0 and gaps[-1] == 0, (font.path, name)
+            assert gaps[1:cut] == [0] * (cut - 1), (font.path, name)
+            assert gaps[cut + 2:-1] == [0] * (len(comps) - cut - 2), (
+                font.path, name)
+            slash.add(gaps[cut])
+        assert len(slash) == 1, (font.path, slash)
+        assert _gaps(font, "lj") == [0, 0, 0], font.path

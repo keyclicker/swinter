@@ -7,7 +7,7 @@ or regenerates anything here (SW-32).
 | ----------------------------- | ---------------------------------------- |
 | `Swinter-Roman.fea`           | the whole feature file of the Roman      |
 | `Swinter-Italic.fea`          | the same for the Italic                  |
-| the 14 they include           | one feature's rules each, no wrapper     |
+| the 11 they include           | one feature's rules each, no wrapper     |
 | `subs.fea`, `sups.fea`        | nothing the build reads (see below)      |
 
 ## How it is wired
@@ -23,9 +23,11 @@ or regenerates anything here (SW-32).
   either includes a file from here or holds its rules itself.
 - A `cvNN` file holds rules only; its block in the style's file
   carries the name (`cvParameters`).
-- Roman only: `cv16` and its file. The Italic `a` is single-storey
-  already.
-- The set is D-15's after Stage 1a (SW-150); SW-18, SW-19 and SW-113
+- Both styles have the same features. `cv05-l-straight.fea` goes
+  back from the tailed `l`, the default since SW-18, to the straight
+  one (`l.1`); `cv01`, `cv10` and `cv16` went when their alternates
+  became the default glyphs.
+- The set is D-15's after Stage 1b (SW-150, SW-18); SW-19 and SW-113
   still swap or rename some. `tests/test_features.py` pins the set,
   `tests/test_switches.py` what each switch does to each character
   and which features `aalt` names; a change on purpose rewrites the

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Gmacron" format="2">
-  <advance width="1528"/>
+  <advance width="1550"/>
   <unicode hex="1E20"/>
   <anchor x="773" y="0" name="bottom"/>
   <anchor x="1151" y="392" name="cross"/>

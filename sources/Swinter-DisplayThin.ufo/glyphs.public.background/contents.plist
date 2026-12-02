@@ -8,8 +8,8 @@
     <string>E_zh.glif</string>
     <key>F</key>
     <string>F_.glif</string>
-    <key>G.1</key>
-    <string>G_.1.glif</string>
+    <key>G</key>
+    <string>G_.glif</string>
     <key>Haabkhasiancyrillic</key>
     <string>H_aabkhasiancyrillic.glif</string>
     <key>Kabashkircyrillic</key>
@@ -58,10 +58,6 @@
     <string>acute.glif</string>
     <key>acutedotcomb.lc.ss07</key>
     <string>acutedotcomb.lc.ss07.glif</string>
-    <key>adieresis</key>
-    <string>adieresis.glif</string>
-    <key>adieresis.2.ss07</key>
-    <string>adieresis.2.ss07.glif</string>
     <key>adieresis.ss07</key>
     <string>adieresis.ss07.glif</string>
     <key>ae</key>
@@ -186,10 +182,10 @@
     <string>oi.glif</string>
     <key>omegaclosed</key>
     <string>omegaclosed.glif</string>
-    <key>one.tf.2.ss01</key>
-    <string>one.tf.2.ss01.glif</string>
-    <key>one.tf.ss01</key>
-    <string>one.tf.ss01.glif</string>
+    <key>one.tf</key>
+    <string>one.tf.glif</string>
+    <key>one.tf.2</key>
+    <string>one.tf.2.glif</string>
     <key>oopen</key>
     <string>oopen.glif</string>
     <key>ordfeminine</key>

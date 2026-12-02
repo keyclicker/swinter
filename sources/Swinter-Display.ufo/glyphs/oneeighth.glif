@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="oneeighth" format="2">
-  <advance width="1567"/>
+  <advance width="1566"/>
   <unicode hex="215B"/>
   <outline>
     <component base="one.numr"/>
-    <component base="fraction" xOffset="563"/>
-    <component base="eight.dnom" xOffset="821"/>
+    <component base="fraction" xOffset="562"/>
+    <component base="eight.dnom" xOffset="820"/>
   </outline>
 </glyph>

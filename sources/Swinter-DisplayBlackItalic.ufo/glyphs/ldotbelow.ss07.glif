@@ -1,16 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ldotbelow.ss07" format="2">
-  <advance width="573"/>
+  <advance width="635"/>
   <unicode hex="E248"/>
-  <anchor x="198" y="0" name="bottom"/>
-  <anchor x="399" y="0" name="bottomr"/>
+  <anchor x="255" y="0" name="bottom"/>
   <anchor x="522" y="745" name="centerr"/>
-  <anchor x="326" y="768" name="cross"/>
-  <anchor x="762" y="1490" name="raccent"/>
+  <anchor x="330" y="788" name="cross"/>
+  <anchor x="764" y="1490" name="raccent"/>
   <anchor x="446" y="1490" name="top"/>
   <outline>
     <component base="l"/>
-    <component base="dotbelow.ss07" xOffset="-34"/>
+    <component base="dotbelow.ss07" xOffset="23"/>
   </outline>
   <lib>
     <dict>

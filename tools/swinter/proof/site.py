@@ -47,6 +47,11 @@ MATCH_ROWS = (
 """Rows of the verdict table. Checks not listed make the last row,
 "Names and tables"."""
 
+LEAD = {"opsz": (("Text", 14), ("Display", 32)),
+        "wght": (100, 400, 700, 900)}
+"""Where the lead lines are shown: each optical size by each weight,
+clamped to the style's axes."""
+
 CHARSET_ORDER = ("Latin", "Cyrillic", "Greek", "Figures", "Punctuation",
                  "Symbols", "Combining marks", "Private use")
 """Sections of the character set, in page order."""
@@ -70,6 +75,7 @@ class Proof:
             terminal should know.
         known: How the project names the causes the diff knows
             (`swinter.known`).
+        lead: Lines the page shows first, before over after (`LEAD`).
     """
 
     before: dict[str, FontFile]
@@ -80,6 +86,7 @@ class Proof:
     labels: dict[str, str] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
     known: dict[str, KnownCause] = field(default_factory=dict)
+    lead: list[str] = field(default_factory=list)
 
     @property
     def styles(self) -> list[str]:
@@ -125,7 +132,8 @@ def page_data(proof: Proof) -> dict[str, Any]:
                 if name:
                     names[str(cp)] = name
 
-    missing = sorted(set(texts.all_text()) - {chr(cp) for cp in first.cmap}
+    missing = sorted(set(texts.all_text() + "".join(proof.lead))
+                     - {chr(cp) for cp in first.cmap}
                      - {" "})
     if missing:
         more = f" and {len(missing) - 12} more" if len(missing) > 12 else ""
@@ -146,6 +154,8 @@ def page_data(proof: Proof) -> dict[str, Any]:
         },
         "styles": styles,
         "static": proof.static,
+        "lead": {"lines": proof.lead, "opsz": LEAD["opsz"],
+                 "wght": LEAD["wght"]},
         "names": names,
         "texts": {
             "hero": texts.HERO,

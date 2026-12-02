@@ -4,6 +4,6 @@
   <unicode hex="E13F"/>
   <outline>
     <component base="whiteLargeSquare"/>
-    <component base="one" xOffset="1012"/>
+    <component base="one" xOffset="1031"/>
   </outline>
 </glyph>

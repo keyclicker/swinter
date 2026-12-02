@@ -284,14 +284,16 @@ class Side:
 
     Attributes:
         font: The font.
-        index: Glyph name to shared index; glyphs the other font lacks
-            are not in it.
+        index: Glyph name to its shared indices; glyphs the other font
+            lacks are not in it. One per name, but in a model pass
+            (`differing_cells`), where several glyphs of the font are
+            compared with one glyph of the other.
         names: Shared index to this font's glyph name.
         variations: Its variation store.
     """
 
     font: Font
-    index: dict[str, int]
+    index: dict[str, tuple[int, ...]]
     names: list[str]
     variations: Variations
 
@@ -327,8 +329,13 @@ def _matrix(side: Side, lookup, rows: np.ndarray, cols: np.ndarray,
     done = np.zeros(out.shape, dtype=bool)
     var = side.variations
 
-    def row(name: str) -> int | None:
-        return row_of.get(side.index.get(name, -1))
+    def rows_of(name: str) -> list[int]:
+        return [row_of[i] for i in side.index.get(name, ())
+                if i in row_of]
+
+    def cols_of(name: str) -> list[int]:
+        return [col_of[i] for i in side.index.get(name, ())
+                if i in col_of]
 
     for kind, st in _subtables(lookup):
         if kind == SINGLE:
@@ -336,24 +343,22 @@ def _matrix(side: Side, lookup, rows: np.ndarray, cols: np.ndarray,
             values = [st.Value] * len(covered) if st.Format == 1 \
                 else st.Value
             for name, value in zip(covered, values, strict=True):
-                i = row(name)
-                if i is not None and not done[i, 0]:
-                    out[i, 0] = records.id(_value_key(value, var))
-                    done[i, 0] = True
+                for i in rows_of(name):
+                    if not done[i, 0]:
+                        out[i, 0] = records.id(_value_key(value, var))
+                        done[i, 0] = True
 
         elif kind == PAIR and st.Format == 1:
             for first, pairs in zip(st.Coverage.glyphs, st.PairSet,
                                     strict=True):
-                i = row(first)
-                if i is None:
-                    continue
-                for rec in pairs.PairValueRecord:
-                    j = col_of.get(side.index.get(rec.SecondGlyph, -1))
-                    if j is not None and not done[i, j]:
-                        out[i, j] = records.id(_pair_key(
-                            rec.Value1, getattr(rec, "Value2", None),
-                            bool(st.ValueFormat2), var))
-                        done[i, j] = True
+                for i in rows_of(first):
+                    for rec in pairs.PairValueRecord:
+                        for j in cols_of(rec.SecondGlyph):
+                            if not done[i, j]:
+                                out[i, j] = records.id(_pair_key(
+                                    rec.Value1, getattr(rec, "Value2", None),
+                                    bool(st.ValueFormat2), var))
+                                done[i, j] = True
 
         elif kind == PAIR:
             cells = np.array([[records.id(_pair_key(
@@ -364,7 +369,7 @@ def _matrix(side: Side, lookup, rows: np.ndarray, cols: np.ndarray,
             class1 = st.ClassDef1.classDefs
             covered = [(i, class1.get(name, 0))
                        for name in st.Coverage.glyphs
-                       if (i := row(name)) is not None]
+                       for i in rows_of(name)]
             if not covered:
                 continue
             class2 = st.ClassDef2.classDefs
@@ -391,17 +396,16 @@ def _matrix(side: Side, lookup, rows: np.ndarray, cols: np.ndarray,
                 base_anchors = [r.Mark2Anchor for r in
                                 st.Mark2Array.Mark2Record]
             for base, anchors in zip(bases, base_anchors, strict=True):
-                i = row(base)
-                if i is None:
-                    continue
-                for mark, rec in zip(marks, mark_records, strict=True):
-                    j = col_of.get(side.index.get(mark, -1))
-                    anchor = anchors[rec.Class]
-                    if j is None or anchor is None or done[i, j]:
-                        continue
-                    out[i, j] = records.id((_anchor(anchor, var),
-                                            _anchor(rec.MarkAnchor, var)))
-                    done[i, j] = True
+                for i in rows_of(base):
+                    for mark, rec in zip(marks, mark_records, strict=True):
+                        anchor = anchors[rec.Class]
+                        for j in cols_of(mark):
+                            if anchor is None or done[i, j]:
+                                continue
+                            out[i, j] = records.id((
+                                _anchor(anchor, var),
+                                _anchor(rec.MarkAnchor, var)))
+                            done[i, j] = True
     return out
 
 
@@ -463,9 +467,14 @@ class _Group:
     lookups: tuple[list[int], list[int]]
 
 
+Cell = tuple[str, str, str | None]
+"""A compared value by the font's glyph names: ``(feature, first glyph,
+second glyph or None)``."""
+
+
 def check_gpos(font: Font, ref: Font, gmap: GlyphMap,
                locations: list[NamedLocation], tolerance: float,
-               report: Report) -> None:
+               report: Report) -> dict[str, set[Cell]]:
     """Compare every positioning value of both fonts, glyph by glyph.
 
     Args:
@@ -477,25 +486,14 @@ def check_gpos(font: Font, ref: Font, gmap: GlyphMap,
             in font units.
         report: Gets one difference per feature, first glyph and lookup
             flags, and the coverage ``GPOS``.
+
+    Returns:
+        Per record id, the cells that differ, by the font's names.
     """
 
     if "GPOS" not in font.tt or "GPOS" not in ref.tt:
-        return
-    shared = sorted(gmap.r2f)
-    sides = [
-        Side(font, {font.glyph_order[gmap.r2f[r]]: i
-                    for i, r in enumerate(shared)},
-             [font.glyph_order[gmap.r2f[r]] for r in shared],
-             Variations(font)),
-        Side(ref, {ref.glyph_order[r]: i for i, r in enumerate(shared)},
-             [ref.glyph_order[r] for r in shared], Variations(ref)),
-    ]
-    places = [(loc, [s.variations.normalized(loc.coords) for s in sides])
-              for loc in locations]
-    same_space = all(a == b for _, (a, b) in places)
-    records = Records()
-    stats = {"pair": 0, "mark": 0, "single": 0}
-    found: dict[str, Difference] = {}
+        return {}
+    sides = _sides(font, ref, [(gmap.r2f[r], r) for r in sorted(gmap.r2f)])
     unmodelled = {side: _unmodelled(s.font)
                   for side, s in zip(SIDES, sides, strict=True)}
     for side, things in unmodelled.items():
@@ -506,7 +504,80 @@ def check_gpos(font: Font, ref: Font, gmap: GlyphMap,
                         "gate",
                 detail={"side": side, "not_compared": key}))
 
+    found: dict[str, Difference] = {}
+    cells: dict[str, set[Cell]] = defaultdict(set)
+    stats = {"pair": 0, "mark": 0, "single": 0}
+    for group, first, second, loc, values, delta in _differing(
+            sides, locations, tolerance, stats):
+        diff = _add(found, sides, group, first, second, loc, values, delta)
+        cells[diff.id].add((group.feature, sides[0].names[first],
+                            None if second is None
+                            else sides[0].names[second]))
+
+    for diff in found.values():
+        report.add(diff)
+    report.cover("GPOS", sum(stats.values()), "values, each everywhere",
+                 pairs=stats["pair"], attachments=stats["mark"],
+                 single=stats["single"], locations=len(locations),
+                 not_compared={side: sorted(things)
+                               for side, things in unmodelled.items()},
+                 sized_device_tables_not_compared={
+                     side: len(s.variations.sized)
+                     for side, s in zip(SIDES, sides, strict=True)})
+    return dict(cells)
+
+
+def differing_cells(font: Font, ref: Font, pairs: list[tuple[int, int]],
+                    locations: list[NamedLocation], tolerance: float,
+                    feature: str) -> set[Cell]:
+    """The cells of ``feature`` that differ when the font's glyphs are
+    compared with the reference glyphs ``pairs`` gives them, ``(font
+    gid, reference gid)``: a model pass, where several font glyphs may
+    share one reference glyph (all accented G against the reference's
+    plain one)."""
+
+    if "GPOS" not in font.tt or "GPOS" not in ref.tt:
+        return set()
+    sides = _sides(font, ref, pairs)
+    return {(group.feature, sides[0].names[first],
+             None if second is None else sides[0].names[second])
+            for group, first, second, *_ in _differing(
+                sides, locations, tolerance, defaultdict(int),
+                {feature})}
+
+
+def _sides(font: Font, ref: Font, pairs: list[tuple[int, int]]
+           ) -> list[Side]:
+    """Both fonts' sides, a shared index per pair."""
+
+    index: list[dict[str, list[int]]] = [defaultdict(list),
+                                         defaultdict(list)]
+    names: list[list[str]] = [[], []]
+    for i, gids in enumerate(pairs):
+        for k, (f, gid) in enumerate(zip((font, ref), gids, strict=True)):
+            name = f.glyph_order[gid]
+            index[k][name].append(i)
+            names[k].append(name)
+    return [Side(f, {n: tuple(v) for n, v in index[k].items()}, names[k],
+                 Variations(f))
+            for k, f in enumerate((font, ref))]
+
+
+def _differing(sides: list[Side], locations: list[NamedLocation],
+               tolerance: float, stats: dict[str, int],
+               features: set[str] | None = None) -> Iterator[tuple]:
+    """Every cell that differs, at each location where it does:
+    ``(group, first, second or None, location, values, delta)``; counts
+    the compared cells into ``stats`` by kind. Only ``features``, if
+    given."""
+
+    places = [(loc, [s.variations.normalized(loc.coords) for s in sides])
+              for loc in locations]
+    same_space = all(a == b for _, (a, b) in places)
+    records = Records()
     for group in _groups(sides):
+        if features is not None and group.feature not in features:
+            continue
         stacks, rows, cols = _stacks(sides, group, records)
         if not rows.size or not cols.size:
             continue
@@ -519,19 +590,9 @@ def check_gpos(font: Font, ref: Font, gmap: GlyphMap,
         for i, p in zip(*np.nonzero(suspect), strict=True):
             cells = [[int(m[i, p]) for m in stack] for stack in stacks]
             second = None if group.category == "single" else int(cols[p])
-            _compare_cell(sides, group, cells, records, places, tolerance,
-                          int(rows[i]), second, found)
-
-    for diff in found.values():
-        report.add(diff)
-    report.cover("GPOS", sum(stats.values()), "values, each everywhere",
-                 pairs=stats["pair"], attachments=stats["mark"],
-                 single=stats["single"], locations=len(locations),
-                 not_compared={side: sorted(things)
-                               for side, things in unmodelled.items()},
-                 sized_device_tables_not_compared={
-                     side: len(s.variations.sized)
-                     for side, s in zip(SIDES, sides, strict=True)})
+            for loc_id, values, delta in _compare_cell(
+                    group, cells, records, places, tolerance):
+                yield group, int(rows[i]), second, loc_id, values, delta
 
 
 def _groups(sides: list[Side]) -> list[_Group]:
@@ -622,13 +683,13 @@ def _signature(side: Side, lookup) -> tuple:
     attach = filtering = None
     if flags & MARK_ATTACHMENT and gdef is not None:
         cls = flags >> 8
-        attach = frozenset(side.index[g] for g, c in
+        attach = frozenset(i for g, c in
                            gdef.MarkAttachClassDef.classDefs.items()
-                           if c == cls and g in side.index)
+                           if c == cls for i in side.index.get(g, ()))
     if flags & MARK_FILTERING and gdef is not None:
         cov = gdef.MarkGlyphSetsDef.Coverage[lookup.MarkFilteringSet]
-        filtering = frozenset(side.index[g] for g in cov.glyphs
-                              if g in side.index)
+        filtering = frozenset(i for g in cov.glyphs
+                              for i in side.index.get(g, ()))
     return (flags & (IGNORE_FLAGS | MARK_FILTERING | MARK_ATTACHMENT),
             attach, filtering)
 
@@ -671,25 +732,27 @@ def _covered(sides: list[Side], group: _Group) -> tuple[set[int],
                     first, mark = st.BaseCoverage, st.MarkCoverage
                 else:
                     first, mark = st.Mark2Coverage, st.Mark1Coverage
-                firsts |= {side.index[g] for g in first.glyphs
-                           if g in side.index}
+                firsts |= {i for g in first.glyphs
+                           for i in side.index.get(g, ())}
                 if mark is not None:
-                    marks |= {side.index[g] for g in mark.glyphs
-                              if g in side.index}
+                    marks |= {i for g in mark.glyphs
+                              for i in side.index.get(g, ())}
     return firsts, marks
 
 
-def _compare_cell(sides: list[Side], group: _Group, cells: list[list[int]],
-                  records: Records, places, tolerance: float, first: int,
-                  second: int | None, found: dict[str, Difference]) -> None:
+def _compare_cell(group: _Group, cells: list[list[int]], records: Records,
+                  places, tolerance: float
+                  ) -> list[tuple[str, dict[str, list], float]]:
     """Compare one cell, by its record numbers per font, at every
-    location; add what differs to the record of its first glyph.
+    location: ``(location id, values that differ, largest delta)`` where
+    it differs.
 
     A mark attached by one font only differs, though an unattached mark
     sits where one attached at offset 0 would.
     """
 
     fields = FIELDS[group.category]
+    out = []
     for loc, normalized in places:
         mine, theirs = (records.value(ids, group.category, norm)
                         for ids, norm in zip(cells, normalized, strict=True))
@@ -703,7 +766,8 @@ def _compare_cell(sides: list[Side], group: _Group, cells: list[list[int]],
             values["attached"] = [mine is not None, theirs is not None]
         elif delta <= tolerance and SKIPS not in values:
             continue
-        _add(found, sides, group, first, second, loc.id, values, delta)
+        out.append((loc.id, values, delta))
+    return out
 
 
 KIND_WORDS = {"pair": "kerns otherwise with",
@@ -713,9 +777,9 @@ KIND_WORDS = {"pair": "kerns otherwise with",
 
 def _add(found: dict[str, Difference], sides: list[Side], group: _Group,
          first: int, second: int | None, location: str,
-         values: dict[str, list], delta: float) -> None:
+         values: dict[str, list], delta: float) -> Difference:
     """Add one cell at one location to its record: one per feature,
-    first glyph (the base, for marks) and lookup flags."""
+    first glyph (the base, for marks) and lookup flags; return it."""
 
     name = sides[1].names[first]
     key = f"GPOS:{group.feature}:{name}" + (
@@ -760,3 +824,4 @@ def _add(found: dict[str, Difference], sides: list[Side], group: _Group,
     diff.message = (f"{group.feature}: {name} {KIND_WORDS[group.category]}"
                     + (f" {shown}" if seconds else "")
                     + (f", {', '.join(how)}" if how else ""))
+    return diff

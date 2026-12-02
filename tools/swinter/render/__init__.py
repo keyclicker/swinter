@@ -1,7 +1,7 @@
 """``swinter render``: look at glyphs of the sources, no build needed.
 
 Writes a PNG to look at and a JSON with the same glyphs as numbers,
-and prints a summary. Glyphs are named by glyph name (R, one.ss01), by
+and prints a summary. Glyphs are named by glyph name (R, l.1), by
 character (я) or by code point (U+0457); --chars takes a string of
 characters.
 
@@ -128,7 +128,7 @@ def add_parser(subparsers) -> None:
     other.add_argument(
         "--ref-char", metavar="CHAR",
         help="the reference's character, for a glyph without a code "
-        "point (one.ss01)")
+        "point (l.1)")
     other.add_argument(
         "--before", metavar="REV|DIR",
         help="overlay the glyph from a git revision or from another "

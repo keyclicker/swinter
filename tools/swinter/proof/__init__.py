@@ -91,6 +91,12 @@ def add_parser(subparsers) -> None:
         help="where to write the site (default: build/proof)",
     )
     p.add_argument("--title", default="", help="page title")
+    p.add_argument(
+        "--lead", action="append", default=[], metavar="TEXT",
+        help="a line shown first, large, before over after, in every "
+        "style at Text and Display and four weights: the words a change "
+        "is about; repeat for more lines",
+    )
     p.add_argument("--before-label", default="", metavar="TEXT",
                    help="name of the before side (default: its version)")
     p.add_argument("--after-label", default="", metavar="TEXT",
@@ -109,7 +115,7 @@ def run(args: argparse.Namespace) -> int:
         after = find_fonts(args.after or [fonts_dir(repo_root()) / "var"])
         proof = Proof(before, after, title=args.title, labels={
             "before": args.before_label, "after": args.after_label,
-        })
+        }, lead=list(args.lead))
         if not proof.styles:
             raise FontSetError(
                 f"no style on both sides: before has {sorted(before)}, "

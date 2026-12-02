@@ -89,17 +89,17 @@ def swap_slashed_zero(font: TTFont) -> None:
     raise AssertionError("zero has no single substitution of zero")
 
 
-def relabel_cv01(font: TTFont) -> None:
-    """Give `cv01` the UI label of `ss07`."""
+def relabel_cv05(font: TTFont) -> None:
+    """Give `cv05` the UI label of `ss07`."""
 
     records = {r.FeatureTag: r.Feature
                for r in font["GSUB"].table.FeatureList.FeatureRecord}
     ss07 = records["ss07"].FeatureParams.UINameID
-    records["cv01"].FeatureParams.FeatUILabelNameID = ss07
+    records["cv05"].FeatureParams.FeatUILabelNameID = ss07
 
 
 MUTATIONS = (shift_cpsp, raise_top_anchor_of_o, loosen_T_o,
-             swap_slashed_zero, relabel_cv01)
+             swap_slashed_zero, relabel_cv05)
 
 
 # ---------------------------------------------------------------------------
@@ -152,7 +152,7 @@ def test_substitution_change_is_found(report: Report):
 
 
 def test_feature_param_change_is_found(report: Report):
-    assert "features:GSUB cv01 params" in _ids(report, "features")
+    assert "features:GSUB cv05 params" in _ids(report, "features")
 
 
 def test_the_table_gate_finds_each_value(report: Report):

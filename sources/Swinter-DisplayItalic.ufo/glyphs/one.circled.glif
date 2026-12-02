@@ -5,6 +5,6 @@
   <unicode hex="2780"/>
   <outline>
     <component base="largeCircle"/>
-    <component base="one" xOffset="1004"/>
+    <component base="one" xOffset="973"/>
   </outline>
 </glyph>

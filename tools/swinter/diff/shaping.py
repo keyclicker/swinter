@@ -18,6 +18,7 @@ for those only the zeroing itself is compared.
 from __future__ import annotations
 
 import bisect
+import itertools
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
@@ -26,6 +27,7 @@ from .corpus import Run
 from .font import Font, Shaped
 from .removals import Removals
 from .report import Difference
+from .spacing import Binding
 
 CHECK_OF_KIND = {
     "chars": "shaping",
@@ -123,17 +125,46 @@ class ShapingComparison:
             (`removals.Removals.expected`) at every location it
             differs at. Otherwise it may get a ``cause``: under `aalt`,
             with the lists as expected, the unit set as expected once
-            `aalt` is off: the same lists walked otherwise.
+            `aalt` is off: the same lists walked otherwise. Under a
+            promotion, the expected glyphs set otherwise: by a glyph
+            built from a promoted one that the font redrew
+            (``promoted_composite``, where the gate finds no other value
+            changed), or by spacing a rule states (``promoted_spacing``,
+            the rules: `spacing`). Where the font combines a new default
+            with another switch as the reference never did (a twin, set
+            as `removals.Removals.twinned` sets it): ``promoted_twin``,
+            the characters, first, then ``promoted_composite`` or
+            ``promoted_spacing`` where those moved its positions.
+        redrawn: Font glyph ids built from a promoted glyph whose outline
+            or advance differs from the reference's
+            (`promotions.redrawn_composites`).
+        spacing: The promotion's spacing rules, checked by the gate: a
+            unit whose glyphs are the expected ones gets
+            ``promoted_spacing`` only where the gate's differing cells
+            in it, kerned pairs and single positioning, are all ones the
+            rules explain (`spacing.Binding.explain_unit`).
     """
 
     def __init__(self, font: Font, ref: Font, f2r: dict[int, int],
-                 tolerance: float, removals: Removals | None = None
-                 ) -> None:
+                 tolerance: float, removals: Removals | None = None,
+                 redrawn: frozenset[int] = frozenset(),
+                 spacing: Binding | None = None) -> None:
         self.font = font
         self.ref = ref
         self.f2r = f2r
         self.tolerance = tolerance
         self.removals = removals
+        self.redrawn = redrawn
+        self._redrawn_names = frozenset(font.glyph_order[g] for g in redrawn)
+        self.spacing = spacing
+        promotion = removals.promotion if removals else None
+        self._twin_glyphs = frozenset(
+            y for pairs in (promotion.twins if promotion else {}).values()
+            for y in pairs.values())
+        gdef = font.tt["GDEF"].table if "GDEF" in font.tt else None
+        classes = gdef.GlyphClassDef.classDefs \
+            if gdef is not None and gdef.GlyphClassDef else {}
+        self._marks = frozenset(n for n, c in classes.items() if c == 3)
         self.diffs: dict[str, Difference] = {}
         self._verdicts: dict[str, _Verdict] = {}
         self._shaped: dict[tuple, RunResult] = {}
@@ -230,16 +261,41 @@ class ShapingComparison:
         """
 
         verdict = self._verdicts.setdefault(diff.id, _Verdict())
-        expected = self.removals.expected
-        se = self._shape(expected, run)
+        se = self._shape(self.removals.expected, run)
         setting = run.setting(lo, hi)
         same = self._same_unit(run, lo, hi, sf, se)
         if same:
             for key, values in self.removals.touched(
-                    self.ref, run, lo, hi, sr).items():
+                    self.ref, run, lo, hi, sr, se).items():
                 verdict.touched.setdefault(key, set()).update(values)
         else:
             verdict.explained = False
+            verdict.glyphs_same &= self._same_unit(run, lo, hi, sf, se,
+                                                   glyphs_only=True)
+            a = bisect.bisect_left(sf.clusters, lo)
+            b = bisect.bisect_left(sf.clusters, hi)
+            twinned = self.removals.twinned
+            if twinned is None:
+                verdict.twin = False
+            else:
+                st = self._shape(twinned, run)
+                verdict.twin &= self._same_unit(run, lo, hi, sf, st,
+                                                glyphs_only=True)
+                verdict.twin_exact &= self._same_unit(run, lo, hi, sf, st)
+                verdict.twins |= {chr(run.codepoints[c]) for g, c in zip(
+                    sf.gids[a:b], sf.clusters[a:b], strict=True)
+                    if self.f2r.get(g) in self._twin_glyphs}
+            verdict.redrawn |= {self.font.glyph_order[g]
+                                for g in sf.gids[a:b] if g in self.redrawn}
+            # the advance after the unit counts too, but in kerning runs
+            end = b + (run.kind != "kerning")
+            cells = self._cells(sf.gids[a:end], setting)
+            rules = None if self.spacing is None \
+                else self.spacing.explain_unit(cells)
+            verdict.spaced &= rules is not None
+            verdict.rules |= rules or set()
+            verdict.clear &= self.spacing is not None \
+                and self.spacing.clear(cells, self._redrawn_names)
             order = self._walked_otherwise(run, lo, hi, sf, se)
             if order is None:
                 verdict.order = False
@@ -257,6 +313,46 @@ class ShapingComparison:
             diff.detail["cause"] = {
                 "alternates_order": sorted(verdict.chars),
                 "features": sorted(verdict.features)}
+        elif verdict.glyphs_same and verdict.redrawn and verdict.clear:
+            diff.detail["cause"] = {"promoted_composite": sorted(
+                verdict.redrawn)}
+        elif verdict.glyphs_same and verdict.spaced and verdict.rules:
+            diff.detail["cause"] = {"promoted_spacing": sorted(
+                verdict.rules)}
+        elif verdict.twin and verdict.twins:
+            # set as the twins set it; positions as they would be, or
+            # moved by a refitted glyph or a stated rule
+            cause = {"promoted_twin": sorted(verdict.twins)}
+            if verdict.twin_exact:
+                diff.detail["cause"] = cause
+            elif verdict.redrawn and verdict.clear:
+                diff.detail["cause"] = {**cause, "promoted_composite":
+                                        sorted(verdict.redrawn)}
+            elif verdict.spaced and verdict.rules:
+                diff.detail["cause"] = {**cause, "promoted_spacing":
+                                        sorted(verdict.rules)}
+
+    def _cells(self, gids: list[int], setting: dict[str, int]
+               ) -> list[tuple[str, str, str | None]]:
+        """The `GPOS` cells a unit set as ``gids`` uses, by glyph name
+        (`gpos.Cell`): its pairs of glyphs, marks skipped; its glyphs
+        under each set feature; each mark on its base and on the mark
+        before it."""
+
+        names = [self.font.glyph_order[g] for g in gids]
+        bases = [n for n in names if n not in self._marks]
+        cells: list = [("kern", a, b) for a, b in itertools.pairwise(bases)]
+        cells += [(tag, n, None) for tag, v in setting.items() if v
+                  for n in names]
+        base = None
+        for prev, n in itertools.pairwise([None, *names]):
+            if n not in self._marks:
+                base = n
+            elif base is not None:
+                cells.append(("mark", base, n))
+                if prev in self._marks:
+                    cells.append(("mkmk", prev, n))
+        return cells
 
     def _walked_otherwise(self, run: Run, lo: int, hi: int,
                           sf: RunResult, se: RunResult) -> set[str] | None:
@@ -289,12 +385,14 @@ class ShapingComparison:
                 if a[0] != b[0]}
 
     def _same_unit(self, run: Run, lo: int, hi: int, sf: RunResult,
-                   se: RunResult) -> bool:
-        """True if the font's unit equals the expected font's."""
+                   se: RunResult, glyphs_only: bool = False) -> bool:
+        """True if the font's unit equals the expected font's; with
+        ``glyphs_only``, if its glyphs do, wherever they sit."""
 
-        return _compare_unit(_rows(sf, self._mapped(sf), lo, hi),
-                             _rows(se, se.gids, lo, hi), self.tolerance,
-                             trailing=run.kind != "kerning") is None
+        found = _compare_unit(_rows(sf, self._mapped(sf), lo, hi),
+                              _rows(se, se.gids, lo, hi), self.tolerance,
+                              trailing=run.kind != "kerning")
+        return found is None or (glyphs_only and found[0] != "glyphs")
 
     def _mapped(self, s: RunResult) -> list[int]:
         """The font's glyphs of ``s`` in reference ids, once per result:
@@ -309,13 +407,17 @@ class ShapingComparison:
     def _shape(self, font: Font, run: Run,
                off: frozenset[str] = frozenset()) -> RunResult:
         """``run`` shaped in ``font`` at the current location, with the
-        features ``off`` turned off, once. Keyed by the corpus run, which
-        lives as long as the diff: a run made here would leave its id to
-        the next one."""
+        features ``off`` turned off, once; in the expected font as it is
+        shaped for the test (`removals.Removals.expected_run`). Keyed by
+        the corpus run, which lives as long as the diff: a run made here
+        would leave its id to the next one."""
 
         key = (id(font), id(run), off)
         if key not in self._shaped:
             variant = run.turned_off(off) if off else run
+            if font is self.removals.expected \
+                    or font is self.removals.twinned:
+                variant = self.removals.expected_run(variant)
             self._shaped[key] = shape_run(font, variant, _Advances(font))
         return self._shaped[key]
 
@@ -331,6 +433,21 @@ class _Verdict:
             explained it each time (`_walked_otherwise`).
         chars: The characters that order changed.
         features: The `AGGREGATE` features that were set.
+        glyphs_same: Where not as expected, the glyphs were each time;
+            only where they sit differs.
+        redrawn: Names of the font's redrawn composites in the unit
+            (`ShapingComparison.redrawn`), where not as expected.
+        spaced: Where not as expected, spacing rules explained the
+            gate's differing cells in the unit each time, and there were
+            some (`spacing.Binding.explain_unit`).
+        rules: Those rules.
+        clear: Where not as expected, the gate found no value in the
+            unit differing that no rule explains: a redrawn glyph's
+            unit is ``promoted_composite`` only then.
+        twin: Where not as expected, the font set the glyphs the
+            expected font with the twins sets (`removals.Removals.twinned`)
+            each time; ``twin_exact``: positions too.
+        twins: The characters set as a twin.
     """
 
     explained: bool = True
@@ -338,6 +455,14 @@ class _Verdict:
     order: bool = True
     chars: set[str] = field(default_factory=set)
     features: set[str] = field(default_factory=set)
+    glyphs_same: bool = True
+    redrawn: set[str] = field(default_factory=set)
+    spaced: bool = True
+    rules: set[str] = field(default_factory=set)
+    clear: bool = True
+    twin: bool = True
+    twin_exact: bool = True
+    twins: set[str] = field(default_factory=set)
 
 
 class _Advances(Sequence[int]):

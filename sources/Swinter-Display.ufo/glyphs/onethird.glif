@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="onethird" format="2">
-  <advance width="1588"/>
+  <advance width="1587"/>
   <unicode hex="2153"/>
-  <anchor x="1213" y="812" name="top"/>
+  <anchor x="1212" y="812" name="top"/>
   <outline>
     <component base="one.numr"/>
-    <component base="fraction" xOffset="563"/>
-    <component base="three.dnom" xOffset="831"/>
+    <component base="fraction" xOffset="562"/>
+    <component base="three.dnom" xOffset="830"/>
   </outline>
 </glyph>

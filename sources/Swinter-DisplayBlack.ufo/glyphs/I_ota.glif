@@ -8,6 +8,6 @@
   <anchor x="604" y="1490" name="raccent"/>
   <anchor x="286" y="1490" name="top"/>
   <outline>
-    <component base="l.ss02"/>
+    <component base="l"/>
   </outline>
 </glyph>

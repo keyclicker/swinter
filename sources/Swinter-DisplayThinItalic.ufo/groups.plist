@@ -294,22 +294,6 @@
       <string>Fdotaccent.ss07</string>
       <string>Digamma</string>
     </array>
-    <key>public.kern1.G</key>
-    <array>
-      <string>G</string>
-      <string>Gbar</string>
-      <string>Ghook</string>
-      <string>Gcircumflex</string>
-      <string>Gbreve</string>
-      <string>Gdotaccent</string>
-      <string>Gcommaaccent</string>
-      <string>Gcaron</string>
-      <string>Gacute</string>
-      <string>Gmacron</string>
-      <string>guarani</string>
-      <string>Gdotaccent.ss07</string>
-      <string>Gcommaaccent.ss07</string>
-    </array>
     <key>public.kern1.H</key>
     <array>
       <string>Eturn</string>
@@ -406,11 +390,18 @@
       <string>dlinebelow</string>
       <string>dcedilla</string>
       <string>dcircumflexbelow</string>
-      <string>l</string>
-      <string>lslash</string>
-      <string>lbar</string>
-      <string>lmidtilde</string>
-      <string>ldot</string>
+      <string>l.1</string>
+      <string>lslash.1</string>
+      <string>lbar.1</string>
+      <string>lmidtilde.1</string>
+      <string>ldot.1</string>
+      <string>lacute.1</string>
+      <string>lcommaaccent.1</string>
+      <string>lcaron.1</string>
+      <string>ldotbelow.1</string>
+      <string>ldotbelowmacron.1</string>
+      <string>llinebelow.1</string>
+      <string>lcircumflexbelow.1</string>
       <string>lacute</string>
       <string>lcommaaccent</string>
       <string>lcaron</string>
@@ -418,13 +409,6 @@
       <string>ldotbelowmacron</string>
       <string>llinebelow</string>
       <string>lcircumflexbelow</string>
-      <string>lacute.ss02</string>
-      <string>lcommaaccent.ss02</string>
-      <string>lcaron.ss02</string>
-      <string>ldotbelow.ss02</string>
-      <string>ldotbelowmacron.ss02</string>
-      <string>llinebelow.ss02</string>
-      <string>lcircumflexbelow.ss02</string>
       <string>uni04CF</string>
       <string>Pi</string>
       <string>afii10029</string>
@@ -432,7 +416,6 @@
       <string>Che-cy</string>
       <string>Sha-cy</string>
       <string>afii10045</string>
-      <string>one</string>
       <string>bar</string>
       <string>paragraph</string>
       <string>blackSquare</string>
@@ -452,15 +435,15 @@
       <string>Ndotbelow.ss07</string>
       <string>ddotaccent.ss07</string>
       <string>ddotbelow.ss07</string>
-      <string>ldot.ss07</string>
+      <string>ldot.1.ss07</string>
+      <string>ldotbelow.1.ss07</string>
+      <string>ldotbelowmacron.1.ss07</string>
       <string>ldotbelow.ss07</string>
       <string>ldotbelowmacron.ss07</string>
-      <string>ldotbelow.ss02.ss07</string>
-      <string>ldotbelowmacron.ss02.ss07</string>
       <string>Idieresis-cy.ss07</string>
       <string>Ncommaaccent.ss07</string>
+      <string>lcommaaccent.1.ss07</string>
       <string>lcommaaccent.ss07</string>
-      <string>lcommaaccent.ss02.ss07</string>
       <string>Pe-cy</string>
       <string>Omegacyrillic</string>
       <string>palochkacyrillic</string>
@@ -476,17 +459,14 @@
       <string>notedbl-musical</string>
       <string>exclamdown.case</string>
       <string>Pe-cy.turn</string>
-    </array>
-    <key>public.kern1.H.dnom</key>
-    <array>
-      <string>one.dnom</string>
+      <string>ldot</string>
+      <string>ldot.ss07</string>
     </array>
     <key>public.kern1.H.sups</key>
     <array>
       <string>d.sups</string>
       <string>l.sups</string>
       <string>one.sups</string>
-      <string>one.sups.ss01</string>
     </array>
     <key>public.kern1.Idieresis</key>
     <array>
@@ -606,7 +586,7 @@
     </array>
     <key>public.kern1.R</key>
     <array>
-      <string>G.1</string>
+      <string>G</string>
       <string>R</string>
       <string>Racute</string>
       <string>Rcommaaccent</string>
@@ -624,6 +604,18 @@
       <string>Rdotbelow.ss07</string>
       <string>Rdotbelowmacron.ss07</string>
       <string>Rcommaaccent.ss07</string>
+      <string>Gbar</string>
+      <string>Ghook</string>
+      <string>Gcircumflex</string>
+      <string>Gbreve</string>
+      <string>Gdotaccent</string>
+      <string>Gdotaccent.ss07</string>
+      <string>Gcommaaccent</string>
+      <string>Gcaron</string>
+      <string>Gacute</string>
+      <string>Gmacron</string>
+      <string>Gcommaaccent.ss07</string>
+      <string>guarani</string>
     </array>
     <key>public.kern1.S</key>
     <array>
@@ -1370,7 +1362,7 @@
     </array>
     <key>public.kern1.ltail</key>
     <array>
-      <string>l.ss02</string>
+      <string>l</string>
       <string>decyrillic</string>
       <string>tsecyrillic</string>
       <string>shchacyrillic</string>
@@ -1591,16 +1583,15 @@
     </array>
     <key>public.kern1.one</key>
     <array>
-      <string>one.ss01</string>
+      <string>one</string>
     </array>
     <key>public.kern1.one.dnom</key>
     <array>
-      <string>one.dnom.ss01</string>
+      <string>one.dnom</string>
     </array>
     <key>public.kern1.one.frac</key>
     <array>
       <string>one.numr</string>
-      <string>one.numr.ss01</string>
     </array>
     <key>public.kern1.parenleft</key>
     <array>
@@ -1854,11 +1845,11 @@
       <string>jdotlessbar</string>
       <string>uni0249</string>
       <string>uni0249.ccmp</string>
+      <string>lbelt.1</string>
+      <string>lslash</string>
+      <string>lbar</string>
+      <string>lmidtilde</string>
       <string>lbelt</string>
-      <string>lslash.ss02</string>
-      <string>lbar.ss02</string>
-      <string>lmidtilde.ss02</string>
-      <string>lbelt.ss02</string>
       <string>ncurl</string>
       <string>t</string>
       <string>tpalatalhook</string>
@@ -2136,7 +2127,6 @@
       <string>zero.subs</string>
       <string>zero.subs.slash</string>
       <string>one.subs</string>
-      <string>one.subs.ss01</string>
       <string>two.subs</string>
       <string>three.subs</string>
       <string>four.subs</string>
@@ -2454,12 +2444,21 @@
       <string>kdotbelow</string>
       <string>klinebelow</string>
       <string>k.base</string>
-      <string>l</string>
-      <string>lslash</string>
-      <string>lbar</string>
-      <string>lmidtilde</string>
+      <string>l.1</string>
+      <string>lslash.1</string>
+      <string>lbar.1</string>
+      <string>lmidtilde.1</string>
       <string>lrthook</string>
       <string>lcurl</string>
+      <string>ldot.1</string>
+      <string>lacute.1</string>
+      <string>lcommaaccent.1</string>
+      <string>lcaron.1</string>
+      <string>ldotbelow.1</string>
+      <string>ldotbelowmacron.1</string>
+      <string>llinebelow.1</string>
+      <string>lcircumflexbelow.1</string>
+      <string>l</string>
       <string>ldot</string>
       <string>lacute</string>
       <string>lcommaaccent</string>
@@ -2468,15 +2467,6 @@
       <string>ldotbelowmacron</string>
       <string>llinebelow</string>
       <string>lcircumflexbelow</string>
-      <string>l.ss02</string>
-      <string>ldot.ss02</string>
-      <string>lacute.ss02</string>
-      <string>lcommaaccent.ss02</string>
-      <string>lcaron.ss02</string>
-      <string>ldotbelow.ss02</string>
-      <string>ldotbelowmacron.ss02</string>
-      <string>llinebelow.ss02</string>
-      <string>lcircumflexbelow.ss02</string>
       <string>uni04CF</string>
       <string>germandbls</string>
       <string>germandbls.1</string>
@@ -2552,13 +2542,13 @@
       <string>hdotaccent.ss07</string>
       <string>hdotbelow.ss07</string>
       <string>kdotbelow.ss07</string>
+      <string>ldot.1.ss07</string>
+      <string>ldotbelow.1.ss07</string>
+      <string>ldotbelowmacron.1.ss07</string>
+      <string>fdotaccent.1.ss07</string>
       <string>ldot.ss07</string>
       <string>ldotbelow.ss07</string>
       <string>ldotbelowmacron.ss07</string>
-      <string>fdotaccent.1.ss07</string>
-      <string>ldot.ss02.ss07</string>
-      <string>ldotbelow.ss02.ss07</string>
-      <string>ldotbelowmacron.ss02.ss07</string>
       <string>tdieresis.1.ss07</string>
       <string>tdotaccent.1.ss07</string>
       <string>tdotbelow.1.ss07</string>
@@ -2570,8 +2560,8 @@
       <string>Ncommaaccent.ss07</string>
       <string>Rcommaaccent.ss07</string>
       <string>kcommaaccent.ss07</string>
+      <string>lcommaaccent.1.ss07</string>
       <string>lcommaaccent.ss07</string>
-      <string>lcommaaccent.ss02.ss07</string>
       <string>tcommaaccent.1.ss07</string>
       <string>finalkaf</string>
       <string>lyogh</string>
@@ -2618,16 +2608,6 @@
       <string>Oopen</string>
       <string>uni03F9</string>
       <string>G</string>
-      <string>Gbar</string>
-      <string>Ghook</string>
-      <string>Gcircumflex</string>
-      <string>Gbreve</string>
-      <string>Gdotaccent</string>
-      <string>Gcommaaccent</string>
-      <string>Gcaron</string>
-      <string>Gacute</string>
-      <string>Gmacron</string>
-      <string>G.1</string>
       <string>O</string>
       <string>Odieresis</string>
       <string>Otilde</string>
@@ -2690,7 +2670,6 @@
       <string>afii10038</string>
       <string>afii10047</string>
       <string>afii10053</string>
-      <string>guarani</string>
       <string>coloncurrency</string>
       <string>cedi</string>
       <string>at</string>
@@ -2698,7 +2677,6 @@
       <string>circleblack</string>
       <string>circlewhite</string>
       <string>Cdotaccent.ss07</string>
-      <string>Gdotaccent.ss07</string>
       <string>Ocircumflexdotbelow.ss07</string>
       <string>Odieresis.ss07</string>
       <string>Odieresismacron.ss07</string>
@@ -2708,11 +2686,22 @@
       <string>Otildedieresis.ss07</string>
       <string>Schwadieresis-cy.ss07</string>
       <string>Obarreddieresis-cy.ss07</string>
-      <string>Gcommaaccent.ss07</string>
       <string>afii10035</string>
       <string>Ukcyrillic</string>
       <string>Esdescendercyrillic</string>
       <string>Schwadieresiscyrillic</string>
+      <string>Gbar</string>
+      <string>Ghook</string>
+      <string>Gcircumflex</string>
+      <string>Gbreve</string>
+      <string>Gdotaccent</string>
+      <string>Gdotaccent.ss07</string>
+      <string>Gcommaaccent</string>
+      <string>Gcaron</string>
+      <string>Gacute</string>
+      <string>Gmacron</string>
+      <string>Gcommaaccent.ss07</string>
+      <string>guarani</string>
     </array>
     <key>public.kern2.C.001</key>
     <array>
@@ -3716,22 +3705,18 @@
     <key>public.kern2.one</key>
     <array>
       <string>one</string>
-      <string>one.ss01</string>
     </array>
     <key>public.kern2.one.dnom</key>
     <array>
       <string>one.dnom</string>
-      <string>one.dnom.ss01</string>
     </array>
     <key>public.kern2.one.frac</key>
     <array>
       <string>one.numr</string>
-      <string>one.numr.ss01</string>
     </array>
     <key>public.kern2.one.sups</key>
     <array>
       <string>one.sups</string>
-      <string>one.sups.ss01</string>
     </array>
     <key>public.kern2.parenleft</key>
     <array>
@@ -3943,11 +3928,11 @@
       <string>ibar</string>
       <string>uni0249</string>
       <string>uni0249.ccmp</string>
+      <string>lbelt.1</string>
+      <string>lslash</string>
+      <string>lbar</string>
+      <string>lmidtilde</string>
       <string>lbelt</string>
-      <string>lslash.ss02</string>
-      <string>lbar.ss02</string>
-      <string>lmidtilde.ss02</string>
-      <string>lbelt.ss02</string>
       <string>t</string>
       <string>tpalatalhook</string>
       <string>trthook</string>
@@ -4201,7 +4186,6 @@
       <string>zero.subs</string>
       <string>zero.subs.slash</string>
       <string>one.subs</string>
-      <string>one.subs.ss01</string>
       <string>two.subs</string>
       <string>three.subs</string>
       <string>six.subs</string>

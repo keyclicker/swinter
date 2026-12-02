@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="onefifth" format="2">
-  <advance width="1934"/>
+  <advance width="1913"/>
   <unicode hex="2155"/>
   <outline>
     <component base="one.numr"/>
-    <component base="fraction" xOffset="634"/>
-    <component base="five.dnom" xOffset="1108"/>
+    <component base="fraction" xOffset="613"/>
+    <component base="five.dnom" xOffset="1087"/>
   </outline>
 </glyph>

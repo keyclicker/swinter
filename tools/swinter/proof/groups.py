@@ -85,6 +85,14 @@ class Kind:
 SWITCH_REMOVED = "switch-removed"
 """Id prefix of the groups of removed switches, one per feature tag."""
 
+PROMOTED = "promoted"
+"""Id prefix of the groups of switches made the default, one per set of
+feature tags (`swinter.diff.promotions`)."""
+
+REMOVAL_KEYS = frozenset({"features", "codepoints", "neighbours", "glyphs",
+                          "alternates", "removals"})
+"""Keys of ``follows_from`` that name a removal, not a promotion."""
+
 ALTERNATES_ORDER = "alternates-order"
 """Id of the group of the ``alternates_order`` cause: alternate lists
 that are right, walked otherwise."""
@@ -160,6 +168,36 @@ TABLE_TITLES = {
 """Titles for checks on tables; others read "<check> table"."""
 
 SHAPING_CHECKS = ("shaping", "kerning", "marks")
+
+
+def _promoted_kind(tags: list[str], names: dict[str, str]) -> Kind:
+    """Return the kind for the tests a promotion of ``tags`` explains."""
+
+    shown = ", ".join(f"{t} ({names[t]})" if names.get(t) else t
+                      for t in tags)
+    return Kind(f"{PROMOTED}-{'-'.join(tags)}",
+                f"Now the default: {shown}",
+                "Before: the text as it was. After: the text as the "
+                "reference set it with the switch on, glyph for glyph and "
+                "position for position.")
+
+
+def _cause_text(key: str, values: list[str],
+                known: dict[str, KnownCause] | None) -> str:
+    """One mechanism of a record's cause, as its item names it."""
+
+    found = (known or {}).get(key)
+    return (f"{found.title} ({found.issue}): " if found else "") \
+        + ", ".join(values)
+
+
+def _cause_kind(key: str, known: KnownCause | None) -> Kind:
+    """Return the kind of an open difference with a known cause."""
+
+    return Kind(f"cause-{key.replace('_', '-')}",
+                known.title if known else key.replace("_", " "),
+                f"{known.text} ({known.issue})" if known else "Open, with "
+                "a cause the diff names.", tone="check")
 
 
 def _switch_kind(tag: str, name: str) -> Kind:
@@ -386,15 +424,24 @@ def group_differences(
     for diff in report.get("differences", []):
         kind, item = builder.build(diff)
         follows = diff.get("detail", {}).get("follows_from")
-        if follows and diff["check"] in SHAPING_CHECKS:
+        cause = diff.get("detail", {}).get("cause", {})
+        if follows and "promoted" in follows and not REMOVAL_KEYS & set(
+                follows) and diff["check"] in (*SHAPING_CHECKS, "cmap"):
+            kind = _promoted_kind(follows["promoted"], feature_names or {})
+        elif follows and diff["check"] in SHAPING_CHECKS:
             kind = _removal_kind(diff["detail"], follows, feature_names or {})
             item.chars = []
         if is_removal(diff):
             item.removal = removal_text(diff)
-        elif diff.get("detail", {}).get("cause", {}).get("alternates_order"):
+        elif cause.get("alternates_order"):
             kind = next(k for k in KINDS if k.id == ALTERNATES_ORDER)
-            item.known = _order_text(diff["detail"]["cause"])
+            item.known = _order_text(cause)
             item.chars = []
+        elif cause:
+            key = next(iter(cause))  # the diff writes the main one first
+            kind = _cause_kind(key, (known or {}).get(key))
+            item.known = "; ".join(_cause_text(k, v, known)
+                                   for k, v in cause.items())
         counts = by_check.setdefault(diff["check"], {})
         counts[kind.id] = counts.get(kind.id, 0) + 1
         accepted = diff.get("accepted")
@@ -408,7 +455,9 @@ def group_differences(
 
     order = {kind.id: i for i, kind in enumerate(KINDS)}
     groups = sorted(by_kind.values(), key=lambda g: (
-        not g.kind.samples, not g.kind.id.startswith(SWITCH_REMOVED),
+        not g.kind.samples, not g.kind.id.startswith(PROMOTED),
+        not g.kind.id.startswith("cause-"),
+        not g.kind.id.startswith(SWITCH_REMOVED),
         order.get(g.kind.id, len(order)), g.kind.id,
     ))
 
@@ -421,11 +470,24 @@ def group_differences(
         if group.kind.id == ALTERNATES_ORDER:
             _name_order_group(group, report, codepoint_of,
                               (known or {}).get("alternates_order"))
-        level = 2 if group.kind.strong else 1
         for item in group.items:
+            level = 2 if group.kind.strong or _glyph_changed(item) else 1
             for cp in item.chars:
                 changed[cp] = max(changed.get(cp, 0), level)
     return Grouped(groups, causes, changed, by_check)
+
+
+def _glyph_changed(item: Item) -> bool:
+    """True if the item shows a character's own glyph changed, in a
+    group whose kind does not say so: an outline or a width with a
+    cause, a character mapped to another drawing (a promoted letter, a
+    twin), or a single character set by default otherwise. A pair or a
+    mark beside it only combines otherwise."""
+
+    if item.id.startswith(("outline:", "advance:", "cmap:")):
+        return True
+    return item.id.startswith("shaping:") and not item.features \
+        and len(item.codepoints) == 1
 
 
 def _order_text(cause: dict[str, list[str]]) -> str:
@@ -495,6 +557,9 @@ def removal_text(diff: dict[str, Any]) -> str:
     follows = diff.get("detail", {}).get("follows_from")
     if not follows:
         return "removed"
+    if set(follows) == {"promoted"}:
+        return ("as the reference with " + ", ".join(follows["promoted"])
+                + " on")
     return "; ".join(f"{key.replace('_', ' ')}: {', '.join(values)}"
                      for key, values in sorted(follows.items()))
 

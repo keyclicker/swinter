@@ -8,9 +8,9 @@
   <guideline x="1120" y="-32" angle="45"/>
   <guideline x="2140" y="906" angle="315"/>
   <guideline x="108" y="916" angle="45"/>
-  <anchor x="820" y="712" name="bottom"/>
-  <anchor x="1123" y="712" name="ogonek"/>
-  <anchor x="825" y="1331" name="top"/>
+  <anchor x="764" y="712" name="bottom"/>
+  <anchor x="1177" y="724" name="ogonek"/>
+  <anchor x="768" y="1329" name="top"/>
   <outline>
     <contour>
       <point x="814" y="-24" type="line"/>
@@ -20,6 +20,6 @@
       <point x="200" y="786" type="line"/>
       <point x="102" y="690" type="line"/>
     </contour>
-    <component base="a.sups" xOffset="418" yOffset="-186"/>
+    <component base="a.sups" xOffset="362" yOffset="-186"/>
   </outline>
 </glyph>

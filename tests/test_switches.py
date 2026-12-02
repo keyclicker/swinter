@@ -1,6 +1,6 @@
 """What every switch does to a single character, pinned per style.
 
-A switch is a `GSUB` feature that text gets only when asked: `cv10`,
+A switch is a `GSUB` feature that text gets only when asked: `cv05`,
 `ss07`, `tnum`, `aalt` by number, `locl` by language. For each, on the
 built font, every character outside the private-use areas is shaped
 alone with the switch and without it; where the glyphs differ, the
@@ -8,7 +8,7 @@ line ``tag[=value] [lang] U+XXXX: glyphs`` goes into a snapshot,
 `switches/Swinter-<Style>.txt`, with the features `aalt` names on top.
 `aalt` goes through every number its longest list has, and one past
 the end. Two switches together get a line ``a+b U+XXXX: glyphs`` where
-they give what neither gives alone (`cv10` and `ss07` on `Ġ`).
+they give what neither gives alone (`cv05` and `ss07` on `ŀ`).
 
 Single characters only: a rule with context (`frac`, `calt`) shows
 only where one character is context enough. A change to a switch on

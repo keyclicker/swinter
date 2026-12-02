@@ -1,15 +1,14 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="lcommaaccent.ss07" format="2">
-  <advance width="442"/>
-  <anchor x="129" y="0" name="bottom"/>
-  <anchor x="151" y="0" name="bottomr"/>
+  <advance width="471"/>
+  <anchor x="201" y="0" name="bottom"/>
   <anchor x="274" y="745" name="centerr"/>
   <anchor x="256" y="768" name="cross"/>
   <anchor x="536" y="1490" name="raccent"/>
   <anchor x="375" y="1490" name="top"/>
   <outline>
     <component base="l"/>
-    <component base="commaaccent.ss07" xOffset="-38"/>
+    <component base="commaaccent.ss07" xOffset="34"/>
   </outline>
   <lib>
     <dict>

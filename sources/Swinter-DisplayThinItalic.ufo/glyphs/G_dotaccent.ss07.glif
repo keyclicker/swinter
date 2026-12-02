@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Gdotaccent.ss07" format="2">
-  <advance width="1385"/>
+  <advance width="1383"/>
   <unicode hex="E1F2"/>
-  <anchor x="606" y="0" name="bottom"/>
-  <anchor x="968" y="354" name="cross"/>
-  <anchor x="903" y="1796" name="top"/>
-  <anchor x="1355" y="1024" name="topr"/>
+  <anchor x="604" y="0" name="bottom"/>
+  <anchor x="967" y="354" name="cross"/>
+  <anchor x="911" y="1796" name="top"/>
+  <anchor x="1353" y="1024" name="topr"/>
   <outline>
     <component base="G"/>
-    <component base="dotaccentcomb.ss07" xOffset="641" yOffset="434"/>
+    <component base="dotaccentcomb.ss07" xOffset="649" yOffset="434"/>
   </outline>
   <lib>
     <dict>

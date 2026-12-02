@@ -1,0 +1,114 @@
+Swinter-Thin onehalf width=1525 contours=0 one.numr@0,0 fraction@505,0 two.dnom@781,0 | cross@1204,336 top@1149,767
+Swinter-Thin onequarter width=1348 contours=0 one.numr@0,0 fraction@505,0 four.dnom@631,0 | 
+Swinter-Thin onethird width=1503 contours=0 one.numr@0,0 fraction@505,0 three.dnom@791,0 | top@1153,767
+Swinter-Thin oneeighth width=1508 contours=0 one.numr@0,0 fraction@505,0 eight.dnom@781,0 | 
+Swinter-Thin onefifth width=1511 contours=0 one.numr@0,0 fraction@505,0 five.dnom@821,0 | 
+Swinter-Thin onesixth width=1475 contours=0 one.numr@0,0 fraction@505,0 six.dnom@781,0 | 
+Swinter-Thin oneseventh width=1549 contours=0 one.numr@0,0 fraction@505,0 seven.dnom@891,0 | 
+Swinter-Thin oneninth width=1475 contours=0 one.numr@0,0 fraction@505,0 nine.dnom@781,0 | 
+Swinter-Thin onetenth width=1959 contours=0 one.numr@0,0 fraction@505,0 one.dnom@781,0 zero.dnom@1246,0 | center@1602,384 top@1602,767
+Swinter-Thin onefraction width=781 contours=0 one.numr@0,0 fraction@505,0 | 
+Swinter-Thin accountof width=1784 contours=0 a.sups@0,0 fraction@752,0 c.subs@1020,283 | bottom_1@369,916 bottom_2@1433,-1 cedilla@1433,-1 center@1433,290 ogonek@723,918 top_1@367,1499 top_2@1433,582 topr@1686,467
+Swinter-Thin addresssubject width=1729 contours=0 a.sups@0,0 fraction@752,0 s.subs@1020,283 | bottom_1@369,916 bottom_2@1385,-1 cedilla@1384,-1 ogonek@723,918 rthook@1124,127 top_1@367,1499 top_2@1385,582
+Swinter-Thin lj width=920 contours=0 l@0,0 j@472,0 | bottom@294,0 centerr@244,745 cross@222,768 raccent@382,1490 top@221,1490
+Swinter-Thin guarani width=1536 contours=1 G@0,0 | bottom@756,0 cross@1060,354 top@756,1490 topr@1336,1024
+Swinter-Thin G.circled width=2846 contours=0 largeCircle@0,0 G@667,0 | bottom@1423,0 cross@1727,354 top@1423,1490 topr@2003,1024
+Swinter-Thin G.squared width=2828 contours=0 whiteLargeSquare@0,0 G@667,0 | bottom@1423,0 cross@1727,354 top@1423,1490 topr@2003,1024
+Swinter-Thin adieresiscyrillic width=1082 contours=0 adieresis@0,0 | bottom@530,0 ogonek@1052,3 top@526,1467
+Swinter-Thin aringogonek width=1082 contours=0 aring@0,0 ogonek.a.2@594,0 | bottom@530,0 ogonek@1052,3 top@526,1118
+Swinter-Thin insertionsymbol width=1630 contours=1 a.sups@390,-186 | bottom@758,730 ogonek@1113,732 top@756,1311
+Swinter-DisplayThin onehalf width=1411 contours=0 one.numr@0,0 fraction@442,0 two.dnom@718,0 | cross@1103,304 top@1076,767
+Swinter-DisplayThin onequarter width=1305 contours=0 one.numr@0,0 fraction@442,0 four.dnom@558,0 | 
+Swinter-DisplayThin onethird width=1431 contours=0 one.numr@0,0 fraction@442,0 three.dnom@728,0 | top@1081,767
+Swinter-DisplayThin oneeighth width=1406 contours=0 one.numr@0,0 fraction@442,0 eight.dnom@718,0 | 
+Swinter-DisplayThin onefifth width=1436 contours=0 one.numr@0,0 fraction@442,0 five.dnom@758,0 | 
+Swinter-DisplayThin onesixth width=1409 contours=0 one.numr@0,0 fraction@442,0 six.dnom@718,0 | 
+Swinter-DisplayThin oneseventh width=1468 contours=0 one.numr@0,0 fraction@442,0 seven.dnom@808,0 | 
+Swinter-DisplayThin oneninth width=1409 contours=0 one.numr@0,0 fraction@442,0 nine.dnom@718,0 | 
+Swinter-DisplayThin onetenth width=1888 contours=0 one.numr@0,0 fraction@442,0 one.dnom@718,0 zero.dnom@1160,0 | center@1524,384 top@1524,767
+Swinter-DisplayThin onefraction width=718 contours=0 one.numr@0,0 fraction@442,0 | 
+Swinter-DisplayThin accountof width=1606 contours=0 a.sups@0,66 fraction@671,0 c.subs@907,311 | bottom_1@340,952 bottom_2@1270,-3 cedilla@1270,-3 center@1270,269 ogonek@646,952 top_1@338,1496 top_2@1270,541 topr@1527,364
+Swinter-DisplayThin addresssubject width=1552 contours=0 a.sups@0,66 fraction@671,0 s.subs@915,311 | bottom_1@340,952 bottom_2@1235,-3 cedilla@1233,-3 ogonek@646,952 rthook@1002,160 top_1@338,1496 top_2@1235,541
+Swinter-DisplayThin lj width=680 contours=0 l@0,0 j@360,0 | bottom@230,0 centerr@180,745 cross@158,768 raccent@318,1490 top@157,1490
+Swinter-DisplayThin guarani width=1422 contours=1 G@0,0 | bottom@692,0 cross@996,354 top@692,1490 topr@1272,1024
+Swinter-DisplayThin G.circled width=2846 contours=0 largeCircle@0,0 G@731,0 | bottom@1423,0 cross@1727,354 top@1423,1490 topr@2003,1024
+Swinter-DisplayThin G.squared width=2828 contours=0 whiteLargeSquare@0,0 G@731,0 | bottom@1423,0 cross@1727,354 top@1423,1490 topr@2003,1024
+Swinter-DisplayThin adieresiscyrillic width=1026 contours=0 adieresis@0,0 | bottom@490,0 ogonek@996,0 top@486,1425
+Swinter-DisplayThin aringogonek width=1026 contours=0 aring@0,0 ogonek.a.2@615,0 | bottom@490,0 ogonek@996,0 top@486,1056
+Swinter-DisplayThin insertionsymbol width=1502 contours=1 a.sups@411,-186 | bottom@751,700 ogonek@1057,700 top@749,1244
+Swinter-Regular onehalf width=1718 contours=0 one.numr@0,0 fraction@572,0 two.dnom@965,0 | cross@1383,362 top@1343,812
+Swinter-Regular onequarter width=1626 contours=0 one.numr@0,0 fraction@572,0 four.dnom@825,0 | 
+Swinter-Regular onethird width=1746 contours=0 one.numr@0,0 fraction@572,0 three.dnom@965,0 | top@1367,812
+Swinter-Regular oneeighth width=1738 contours=0 one.numr@0,0 fraction@572,0 eight.dnom@965,0 | 
+Swinter-Regular onefifth width=1747 contours=0 one.numr@0,0 fraction@572,0 five.dnom@985,0 | 
+Swinter-Regular onesixth width=1745 contours=0 one.numr@0,0 fraction@572,0 six.dnom@965,0 | 
+Swinter-Regular oneseventh width=1785 contours=0 one.numr@0,0 fraction@572,0 seven.dnom@1075,0 | 
+Swinter-Regular oneninth width=1745 contours=0 one.numr@0,0 fraction@572,0 nine.dnom@965,0 | 
+Swinter-Regular onetenth width=2271 contours=0 one.numr@0,0 fraction@572,0 one.dnom@965,0 zero.dnom@1487,0 | center@1879,406 top@1879,812
+Swinter-Regular onefraction width=965 contours=0 one.numr@0,0 fraction@572,0 | 
+Swinter-Regular accountof width=2002 contours=0 a.sups@0,-8 fraction@846,0 c.subs@1167,288 | bottom_1@402,890 bottom_2@1606,-14 cedilla@1606,-14 center@1605,295 ogonek@815,902 top_1@407,1509 top_2@1606,605 topr@1919,412
+Swinter-Regular addresssubject width=1965 contours=0 a.sups@0,-8 fraction@846,0 s.subs@1167,288 | bottom_1@402,890 bottom_2@1571,-14 cedilla@1572,-14 ogonek@815,902 rthook@1249,153 top_1@407,1509 top_2@1569,605
+Swinter-Regular lj width=1060 contours=0 l@0,0 j@564,0 | bottom@311,0 centerr@338,745 cross@249,769 raccent@481,1490 top@248,1490
+Swinter-Regular guarani width=1550 contours=1 G@0,0 | bottom@773,0 cross@1151,392 top@777,1490 topr@1389,1023
+Swinter-Regular G.circled width=2846 contours=0 largeCircle@0,0 G@662,0 | bottom@1435,0 cross@1813,392 top@1439,1490 topr@2051,1023
+Swinter-Regular G.squared width=2828 contours=0 whiteLargeSquare@0,0 G@653,0 | bottom@1426,0 cross@1804,392 top@1430,1490 topr@2042,1023
+Swinter-Regular adieresiscyrillic width=1171 contours=0 adieresis@0,0 | bottom@557,0 ogonek@1146,5 top@558,1538
+Swinter-Regular aringogonek width=1171 contours=0 aring@0,0 ogonek.a.2@597,0 | bottom@557,0 ogonek@1146,5 top@558,1118
+Swinter-Regular insertionsymbol width=1630 contours=1 a.sups@362,-186 | bottom@764,712 ogonek@1177,724 top@768,1329
+Swinter-Display onehalf width=1547 contours=0 one.numr@0,0 fraction@562,0 two.dnom@820,0 | cross@1232,341 top@1181,812
+Swinter-Display onequarter width=1481 contours=0 one.numr@0,0 fraction@562,0 four.dnom@690,0 | 
+Swinter-Display onethird width=1587 contours=0 one.numr@0,0 fraction@562,0 three.dnom@830,0 | top@1212,812
+Swinter-Display oneeighth width=1566 contours=0 one.numr@0,0 fraction@562,0 eight.dnom@820,0 | 
+Swinter-Display onefifth width=1630 contours=0 one.numr@0,0 fraction@562,0 five.dnom@900,0 | 
+Swinter-Display onesixth width=1569 contours=0 one.numr@0,0 fraction@562,0 six.dnom@820,0 | 
+Swinter-Display oneseventh width=1622 contours=0 one.numr@0,0 fraction@562,0 seven.dnom@950,0 | 
+Swinter-Display oneninth width=1569 contours=0 one.numr@0,0 fraction@562,0 nine.dnom@820,0 | 
+Swinter-Display onetenth width=2097 contours=0 one.numr@0,0 fraction@562,0 one.dnom@820,0 zero.dnom@1312,0 | center@1705,406 top@1705,812
+Swinter-Display onefraction width=820 contours=0 one.numr@0,0 fraction@562,0 | 
+Swinter-Display accountof width=1551 contours=0 a.sups@0,54 fraction@676,0 c.subs@814,322 | bottom_1@363,928 bottom_2@1195,-4 cedilla@1195,-4 center@1197,284 ogonek@699,928 top_1@364,1504 top_2@1195,572 topr@1488,354
+Swinter-Display addresssubject width=1521 contours=0 a.sups@0,54 fraction@668,0 s.subs@830,322 | bottom_1@363,928 bottom_2@1177,-4 cedilla@1178,-4 ogonek@699,928 rthook@894,178 top_1@364,1504 top_2@1177,572
+Swinter-Display lj width=892 contours=0 l@0,0 j@470,0 | bottom@276,0 centerr@296,745 cross@214,768 raccent@442,1490 top@211,1490
+Swinter-Display guarani width=1521 contours=1 G@0,0 | bottom@760,0 cross@1152,392 top@760,1490 topr@1391,1008
+Swinter-Display G.circled width=2846 contours=0 largeCircle@0,0 G@675,0 | bottom@1435,0 cross@1827,392 top@1435,1490 topr@2066,1008
+Swinter-Display G.squared width=2828 contours=0 whiteLargeSquare@0,0 G@669,0 | bottom@1429,0 cross@1821,392 top@1429,1490 topr@2060,1008
+Swinter-Display adieresiscyrillic width=1072 contours=0 adieresis@0,0 | bottom@524,0 ogonek@1047,0 top@524,1490
+Swinter-Display aringogonek width=1072 contours=0 aring@0,0 ogonek.a.2@629,0 | bottom@524,0 ogonek@1047,0 top@524,1056
+Swinter-Display insertionsymbol width=1566 contours=1 a.sups@391,-186 | bottom@754,688 ogonek@1090,688 top@755,1264
+Swinter-Black onehalf width=1842 contours=0 one.numr@0,0 fraction@611,0 two.dnom@1075,0 | cross@1540,393 top@1460,842
+Swinter-Black onequarter width=1786 contours=0 one.numr@0,0 fraction@611,0 four.dnom@955,0 | 
+Swinter-Black onethird width=1909 contours=0 one.numr@0,0 fraction@611,0 three.dnom@1105,0 | top@1504,842
+Swinter-Black oneeighth width=1903 contours=0 one.numr@0,0 fraction@611,0 eight.dnom@1075,0 | 
+Swinter-Black onefifth width=1910 contours=0 one.numr@0,0 fraction@611,0 five.dnom@1085,0 | 
+Swinter-Black onesixth width=1892 contours=0 one.numr@0,0 fraction@611,0 six.dnom@1075,0 | 
+Swinter-Black oneseventh width=1894 contours=0 one.numr@0,0 fraction@611,0 seven.dnom@1185,0 | 
+Swinter-Black oneninth width=1892 contours=0 one.numr@0,0 fraction@611,0 nine.dnom@1075,0 | 
+Swinter-Black onetenth width=2486 contours=0 one.numr@0,0 fraction@611,0 one.dnom@1075,0 zero.dnom@1626,0 | center@2056,421 top@2056,842
+Swinter-Black onefraction width=1075 contours=0 one.numr@0,0 fraction@611,0 | 
+Swinter-Black accountof width=2210 contours=0 a.sups@0,-29 fraction@921,0 c.subs@1292,307 | bottom_1@446,857 bottom_2@1769,-7 cedilla@1769,-7 center@1765,320 ogonek@898,882 top_1@461,1511 top_2@1769,647 topr@2127,396
+Swinter-Black addresssubject width=2194 contours=0 a.sups@0,-29 fraction@921,0 s.subs@1292,307 | bottom_1@446,857 bottom_2@1739,-7 cedilla@1748,-7 ogonek@898,882 rthook@1292,130 top_1@461,1511 top_2@1735,647
+Swinter-Black lj width=1297 contours=0 l@0,0 j@691,0 | bottom@358,0 centerr@504,745 cross@302,788 raccent@620,1490 top@303,1490
+Swinter-Black guarani width=1562 contours=1 G@0,0 | bottom@782,0 cross@1201,434 top@786,1490 topr@1452,998
+Swinter-Black G.circled width=2846 contours=0 largeCircle@0,0 G@630,0 | bottom@1412,0 cross@1831,434 top@1416,1490 topr@2082,998
+Swinter-Black G.squared width=2828 contours=0 whiteLargeSquare@0,0 G@644,0 | bottom@1426,0 cross@1845,434 top@1430,1490 topr@2096,998
+Swinter-Black adieresiscyrillic width=1260 contours=0 adieresis@0,0 | bottom@602,0 ogonek@1255,24 top@616,1585
+Swinter-Black aringogonek width=1260 contours=0 aring@0,0 ogonek.a.2@574,0 | bottom@602,0 ogonek@1255,24 top@616,1118
+Swinter-Black insertionsymbol width=1630 contours=1 a.sups@330,-186 | bottom@775,700 ogonek@1228,725 top@789,1349
+Swinter-DisplayBlack onehalf width=1793 contours=0 one.numr@0,0 fraction@554,0 two.dnom@1034,0 | cross@1466,369 top@1411,842
+Swinter-DisplayBlack onequarter width=1732 contours=0 one.numr@0,0 fraction@554,0 four.dnom@904,0 | 
+Swinter-DisplayBlack onethird width=1819 contours=0 one.numr@0,0 fraction@554,0 three.dnom@1044,0 | top@1438,842
+Swinter-DisplayBlack oneeighth width=1807 contours=0 one.numr@0,0 fraction@554,0 eight.dnom@1034,0 | 
+Swinter-DisplayBlack onefifth width=1818 contours=0 one.numr@0,0 fraction@554,0 five.dnom@1074,0 | 
+Swinter-DisplayBlack onesixth width=1812 contours=0 one.numr@0,0 fraction@554,0 six.dnom@1034,0 | 
+Swinter-DisplayBlack oneseventh width=1833 contours=0 one.numr@0,0 fraction@554,0 seven.dnom@1134,0 | 
+Swinter-DisplayBlack oneninth width=1812 contours=0 one.numr@0,0 fraction@554,0 nine.dnom@1034,0 | 
+Swinter-DisplayBlack onetenth width=2367 contours=0 one.numr@0,0 fraction@554,0 one.dnom@1034,0 zero.dnom@1548,0 | center@1957,421 top@1957,842
+Swinter-DisplayBlack onefraction width=1034 contours=0 one.numr@0,0 fraction@554,0 | 
+Swinter-DisplayBlack accountof width=1795 contours=0 a.sups@0,41 fraction@690,0 c.subs@1025,344 | bottom_1@381,895 bottom_2@1417,-2 cedilla@1417,-2 center@1422,296 ogonek@738,895 top_1@383,1492 top_2@1417,595 topr@1751,333
+Swinter-DisplayBlack addresssubject width=1763 contours=0 a.sups@0,41 fraction@690,0 s.subs@1017,344 | bottom_1@381,895 bottom_2@1393,-2 cedilla@1390,-2 ogonek@738,895 rthook@1055,197 top_1@383,1492 top_2@1393,595
+Swinter-DisplayBlack lj width=1208 contours=0 l@0,0 j@634,0 | bottom@342,0 centerr@486,745 cross@286,788 raccent@604,1490 top@286,1490
+Swinter-DisplayBlack guarani width=1530 contours=1 G@0,0 | bottom@752,0 cross@1175,432 top@756,1490 topr@1449,976
+Swinter-DisplayBlack G.circled width=2846 contours=0 largeCircle@0,0 G@665,0 | bottom@1417,0 cross@1840,432 top@1421,1490 topr@2114,976
+Swinter-DisplayBlack G.squared width=2828 contours=0 whiteLargeSquare@0,0 G@664,0 | bottom@1416,0 cross@1839,432 top@1420,1490 topr@2113,976
+Swinter-DisplayBlack adieresiscyrillic width=1204 contours=0 adieresis@0,0 | bottom@590,0 ogonek@1174,0 top@592,1490
+Swinter-DisplayBlack aringogonek width=1204 contours=0 aring@0,0 ogonek.a.2@591,0 | bottom@590,0 ogonek@1174,0 top@592,1056
+Swinter-DisplayBlack insertionsymbol width=1598 contours=1 a.sups@367,-186 | bottom@749,668 ogonek@1105,668 top@750,1265

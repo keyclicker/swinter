@@ -13,7 +13,9 @@ from swinter.cli import main
 from swinter.diff import paired_name
 from swinter.diff.engine import OTHER_COMPILER, run_diff
 from swinter.diff.outlines import compare_outlines
+from swinter.diff.promotions import _twins
 from swinter.diff.report import Difference
+from swinter.diff.spacing import Rule, SpacingError, load_rules
 
 
 def _checks(report) -> dict[str, list[str]]:
@@ -1138,3 +1140,131 @@ def test_a_list_walked_otherwise_is_named_not_explained():
     assert {rn[g] for g in shortened.past_end["aalt"]} == {"a.1"}
 
     assert shortened.disagree(f2r) == {}
+
+
+# ---------------------------------------------------------------------------
+# Promotions (SW-18)
+
+
+def _promoted_font(make_font) -> Path:
+    """``a`` drawn as the base's ``a.ss01``, which is kept as ``a.1``,
+    drawn as the base's ``a``: `cv01` and `ss01` now give the old ``a``."""
+
+    return make_font("promoted", names={"a.ss01": "a.1"}, wide_a=20,
+                     wide_alt=-20)
+
+
+MARK_ON_A = Rule("a keeps its mark", ("a",), "right", "mark")
+"""The new `a` carries its mark as the old one did: the alternate had
+no anchor."""
+
+
+def test_a_promotion_explains_what_follows_from_it(make_font):
+    base, promoted = make_font("base"), _promoted_font(make_font)
+    report = run_diff(promoted, base, promoted=("cv01",),
+                      spacing=[MARK_ON_A])
+    diffs = _by_id(report)
+
+    # Glyphs pair through the promotion: no outline of `a` or `a.1`
+    # differs, `aacute` on the wider `a` is a refitted composite.
+    assert "outline:a" not in diffs and "outline:a.1" not in diffs
+    assert diffs["outline:aacute"].detail["cause"] == {
+        "promoted_composite": ["aacute"]}
+
+    # Default text, and `cv01` switching back to the old `a`, follow.
+    for test in ("shaping:a", "shaping:cv01=on:a", "shaping:cv01=off:a"):
+        assert diffs[test].detail["follows_from"] == {"promoted": ["cv01"]}
+
+    # `ss01` gives the old `a` now, where the base gave the alternate
+    # with `cv01` on: true, and open.
+    assert "follows_from" not in diffs["shaping:ss01=on:a"].detail
+    # The mark on the new `a`, which the alternate never had: the rule
+    # says so, the gate and the shaping test agree.
+    cause = {"promoted_spacing": ["a keeps its mark"]}
+    assert diffs["marks:a\u0301"].detail["cause"] == cause
+    assert diffs["GPOS:mark:a.ss01"].detail["cause"] == cause
+
+    assert report.removed["promoted"] == {"features": ["cv01"],
+                                          "switched_back": ["cv01"]}
+
+
+def test_without_promotion_the_same_fonts_stay_open(make_font):
+    base, promoted = make_font("base"), _promoted_font(make_font)
+    report = run_diff(promoted, base)
+
+    assert "outline:a" in _by_id(report)
+    assert not any(d.detail.get("follows_from") or d.detail.get("cause")
+                   for d in report.differences)
+    assert "promoted" not in report.removed
+
+
+def test_spacing_no_rule_states_stays_open(make_font):
+    """The mark rule explains the mark only: a kerning change beside it
+    (`AV` kerned otherwise) stays open in the gate and in shaping, and
+    so does the mark when no rule states it."""
+
+    base = make_font("base")
+    promoted = make_font("promoted", names={"a.ss01": "a.1"}, wide_a=20,
+                         wide_alt=-20, kern=-160)
+    report = run_diff(promoted, base, promoted=("cv01",),
+                      spacing=[MARK_ON_A])
+    diffs = _by_id(report)
+    assert "cause" not in diffs["GPOS:kern:A"].detail
+    assert not any(d.detail.get("cause") or d.detail.get("follows_from")
+                   for d in report.differences if d.check == "kerning")
+
+    plain = _by_id(run_diff(promoted, base, promoted=("cv01",)))
+    assert "cause" not in plain["marks:a\u0301"].detail
+    assert "cause" not in plain["GPOS:mark:a.ss01"].detail
+
+
+def test_spacing_rules_are_read_and_checked(tmp_path: Path):
+    path = tmp_path / "spacing.toml"
+    path.write_text('[[rule]]\nname = "G"\nglyphs = ["Gbreve"]\n'
+                    'side = "both"\nas = "G"\n', encoding="utf-8")
+    assert load_rules(path) == [Rule("G", ("Gbreve",), "both", "kern", "G")]
+
+    path.write_text('[[rule]]\nname = "G"\nglyphs = ["Gbreve"]\n'
+                    'side = "both"\nas = "G"\nown = true\n',
+                    encoding="utf-8")
+    with pytest.raises(SpacingError):
+        load_rules(path)
+
+
+def test_a_character_that_shows_another_drawing_gets_a_record(make_font):
+    """SW-18's U+E247: the promoted `a` maps to the alternate's drawing,
+    and `a.dot`, the square-dot form `ss07` gives (a private-use
+    character, no shaping test), to its twin's: each code point gets a
+    record, the twin's with the cause ``promoted_twin``."""
+
+    fea = "feature ss07 { sub a by a.dot; sub a.ss01 by a.ss01.dot; } ss07;"
+    base = make_font("base", extra=(("a.dot", 0xE000), ("a.ss01.dot", None)),
+                     fea=fea)
+    promoted = make_font(
+        "promoted", names={"a.ss01": "a.1"}, wide_a=20, wide_alt=-20,
+        extra=(("a.1.dot", None), ("a.dot", 0xE000)),
+        fea="feature ss07 { sub a by a.dot; sub a.1 by a.1.dot; } ss07;")
+    diffs = _by_id(run_diff(promoted, base, promoted=("cv01",)))
+
+    assert diffs["cmap:U+0061"].detail["follows_from"] == {
+        "promoted": ["cv01"]}
+    twin = diffs["cmap:U+E000"].detail
+    assert twin["cause"] == {"promoted_twin": ["\ue000"]}
+    assert twin["shows"] == "a.ss01.dot"
+    assert "outline:a.ss01.dot" not in diffs
+
+
+def test_twins_follow_the_promoted_glyph_into_other_features():
+    """`cv05`: l -> l.1 (1 -> 2); `ss07`: l -> l.dot, l.1 -> l.1.dot
+    (1 -> 3, 2 -> 4), so l.dot's twin is l.1.dot; `aalt` gives none."""
+
+    single, alternate = 1, 3
+    lookups = {
+        "cv05": [(0, {1: (single, [2])})],
+        "ss07": [(1, {1: (single, [3]), 2: (single, [4])})],
+        "aalt": [(2, {1: (alternate, [2, 3]), 2: (single, [4])})],
+    }
+
+    assert _twins(lookups, frozenset({"cv05"})) == {"cv05": {3: 4}}
+    assert _twins(lookups, frozenset({"ss07"})) == {}
+

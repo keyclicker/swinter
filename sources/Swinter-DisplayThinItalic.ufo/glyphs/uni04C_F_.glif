@@ -9,6 +9,6 @@
   <anchor x="478" y="1490" name="raccent"/>
   <anchor x="317" y="1490" name="top"/>
   <outline>
-    <component base="l"/>
+    <component base="l.1"/>
   </outline>
 </glyph>

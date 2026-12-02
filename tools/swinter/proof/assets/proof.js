@@ -402,7 +402,8 @@ function headline(styles, statics) {
     known > 0 && [`${fmt(known)} open, each with its cause on the page: `
       + "look at them.", "signal"],
     removals > 0 && [`${fmt(removals)} of them are removed glyphs, `
-      + "characters and switches, or follow from them.", ""],
+      + "characters and switches, follow from them, or are set as the "
+      + "reference set them with a switch now the default.", ""],
     check > known && [`${fmt(check - known)} to check by eye.`, "signal"],
     staticLine,
   ].filter(Boolean);
@@ -538,6 +539,39 @@ function locationsLine(s) {
   });
   return `Compared at ${plural(locations.length, "location")}`
     + (axes.length ? `: ${axes.join(" × ")}.` : ".");
+}
+
+// ---------------------------------------------------------------------------
+// 00 Lead: the words a change is about, first and large
+
+// Before over after, in each style at each optical size and weight the
+// data names: fixed locations, not the reader's, so all show at once.
+function renderLead() {
+  const lead = D.lead || { lines: [] };
+  const box = document.getElementById("lead");
+  if (!lead.lines.length) {
+    box.hidden = true;
+    return;
+  }
+  const at = (s, opsz, wght) => {
+    const axis = (tag) => s.axes.find((a) => a.tag === tag);
+    const parts = [["opsz", opsz], ["wght", wght]]
+      .filter(([tag]) => axis(tag))
+      .map(([tag, v]) => `"${tag}" ${clamp(v, axis(tag).min, axis(tag).max)}`);
+    return parts.join(", ") || "normal";
+  };
+  const blocks = D.styles.flatMap((s) => lead.opsz.map(([label, opsz]) => (
+    h("div", { class: "lead-block" },
+      h("h3", null, `${s.name} · ${label}`),
+      lead.lines.map((line) => lead.wght.map((wght) => h("div", {
+        class: "lead-row",
+      }, h("span", { class: "px" }, wght), h("div", null, SIDES.map(
+        (side) => h("div", {
+          class: `lead-line ${side}`,
+          style: `font-family: "proof-${side}-${s.id}"; `
+            + `font-variation-settings: ${at(s, opsz, wght)}`,
+        }, h("span", { class: `tag ${side}` }, side), line))))))))));
+  fill(box, heading("00", "What changed", "before over after"), blocks);
 }
 
 // ---------------------------------------------------------------------------
@@ -698,7 +732,7 @@ function groupCounts(group) {
     group.known > 0 && h("span", { class: "known" },
       `${fmt(group.known)} open, cause below`),
     group.explained > 0 && h("span", { class: "explained" },
-      `${fmt(group.explained)} follow from the removals`),
+      `${fmt(group.explained)} explained by the diff`),
   ];
 }
 
@@ -750,7 +784,7 @@ function renderDifferences() {
         diff.groups.length, "kind")}`),
     diff.total > 0 && h("input", {
       type: "search", class: "field", value: state.q, spellcheck: "false",
-      placeholder: "filter: a letter, 1DCE, ogonek, cv16 …",
+      placeholder: "filter: a letter, 1DCE, ogonek, cv05 …",
       "aria-label": "Filter the differences",
       oninput: (e) => {
         state.q = e.target.value.trim();
@@ -819,7 +853,7 @@ function renderInspector() {
       h("p", { class: "msg" }, item.m),
       item.plain ? null : item.c != null ? causes([item.c])
         : item.r ? h("p", { class: "explained" }, h("b", null,
-          "Follows from the removals: "), item.r)
+          "Explained: "), item.r)
         : item.k ? h("p", { class: "known" }, h("b", null,
           "Open, cause known: "), item.k)
         : h("p", { class: "unexplained" }, "No accept rule explains this.")),
@@ -1043,6 +1077,7 @@ const params = readHash();
 document.title = D.title;
 installFonts();
 renderBar();
+renderLead();
 renderVerdict();
 renderCompare();
 renderDifferences();

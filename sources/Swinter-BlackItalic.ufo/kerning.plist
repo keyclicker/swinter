@@ -51,7 +51,7 @@
       <integer>69</integer>
       <key>Istroke</key>
       <integer>69</integer>
-      <key>lbar</key>
+      <key>lbar.1</key>
       <integer>81</integer>
       <key>public.kern2.B</key>
       <integer>69</integer>
@@ -661,7 +661,7 @@
       <key>public.kern2.idieresis</key>
       <integer>69</integer>
     </dict>
-    <key>lacute</key>
+    <key>lacute.1</key>
     <dict>
       <key>public.kern2.idblgrave</key>
       <integer>81</integer>
@@ -687,7 +687,16 @@
       <key>public.kern2.Dcroat</key>
       <integer>69</integer>
     </dict>
-    <key>ldotbelowmacron</key>
+    <key>ldot.1</key>
+    <dict>
+      <key>Dcroat</key>
+      <integer>69</integer>
+      <key>Istroke</key>
+      <integer>69</integer>
+      <key>public.kern2.Dcroat</key>
+      <integer>69</integer>
+    </dict>
+    <key>ldotbelowmacron.1</key>
     <dict>
       <key>public.kern2.idblgrave</key>
       <integer>81</integer>
@@ -697,7 +706,7 @@
       <key>public.kern2.T</key>
       <integer>-104</integer>
     </dict>
-    <key>lslash</key>
+    <key>lslash.1</key>
     <dict>
       <key>Dcroat</key>
       <integer>69</integer>
@@ -1014,9 +1023,9 @@
       <integer>81</integer>
       <key>itildebelow</key>
       <integer>0</integer>
-      <key>lcircumflexbelow</key>
+      <key>lcircumflexbelow.1</key>
       <integer>0</integer>
-      <key>llinebelow</key>
+      <key>llinebelow.1</key>
       <integer>93</integer>
       <key>public.kern2.Dcroat</key>
       <integer>69</integer>
@@ -2354,7 +2363,7 @@
       <integer>69</integer>
       <key>itilde</key>
       <integer>69</integer>
-      <key>llinebelow</key>
+      <key>llinebelow.1</key>
       <integer>0</integer>
       <key>public.kern2.idblgrave</key>
       <integer>69</integer>

@@ -37,7 +37,6 @@ sub seven          by seven.circled;
 sub eight          by eight.circled;
 sub nine           by nine.circled;
 sub zero.slash     by zero.slash.circled;
-sub one.ss01       by one.ss01.circled;
 sub exclam         by exclam.circled;
 sub question       by question.circled;
 sub numbersign     by numbersign.circled;
