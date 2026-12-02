@@ -23,9 +23,15 @@ and accepted by the maintainer (2026-12-01). Named Swinter, version
 - `sources/features/`: feature code; the masters only `include` it
 - `tools/swinter/`: the CLI; `tests/`: pytest
 - `accepted-differences.toml`: known differences from Inter's build,
-  names and version included (SW-130);
+  names and version included; frozen at `v0.1`, the last build of
+  Inter's design (SW-130, D-37);
   `accepted-base-differences.toml`: those every PR has against its base
 - `accepted-lint.toml`: the `fontspector` findings known and triaged
+- `known-causes.toml`: causes `swinter diff` names for open
+  differences, with their issue; the proof page shows them, the
+  records stay open
+- `tests/switches/`: what every switch does to each character, per
+  style (`tests/test_switches.py`)
 - `.github/workflows/ci.yml`: on demand only until the first release
   (D-20); `Check` on Linux, macOS and Windows; `Proof` needs a PR, so
   a manual run skips it
@@ -34,7 +40,9 @@ and accepted by the maintainer (2026-12-01). Named Swinter, version
 - `notes/reference-fonts.md`: the open reference fonts and what each
   is for
 - `scripts/glyphs_to_ufo.py`: the one-off conversion, for the record;
-  `clear_background_unicodes.py`: after Fontra (SW-64)
+  `clear_background_unicodes.py`: after Fontra (SW-64);
+  `delete_glyphs.py`: delete glyphs from every master of a style, with
+  their kerning, groups and lib entries
 
 ## Commands
 
@@ -51,7 +59,10 @@ it.
   glyphs, positions, gaps; two fonts on one text
 - `swinter diff FONT REFERENCE` (7 s): prove what a change did, and
   did not do, to the font's behaviour; exact, `--other-compiler`
-  against Inter's own build only, with `--rename Inter=Swinter`.
+  against Inter's own build only, with `--rename Inter=Swinter`. A
+  test follows from removed glyphs, private-use characters or features
+  only where the font sets it exactly as the reference less those
+  removals; a glyph that something kept reached stays open.
   Against the base, diff both folders of a `--static` build, `var`
   and `static` (23 s)
 - `swinter lint` (2 s): `fontspector` on the built fonts (`build
@@ -67,6 +78,9 @@ it.
 ## Before you edit sources
 
 - Edit with `ufoLib2` scripts: load + save changes no byte.
+- Delete glyphs with `scripts/delete_glyphs.py`: every layer, kerning,
+  groups and lib of a style's masters at once; it refuses while a
+  glyph that stays holds one. Rules that name them are edited by hand.
 - `tests/test_sources.py` holds what must agree across masters:
   compatible outlines, every kerning rule in every master, the same
   groups, lib and features.
@@ -74,6 +88,8 @@ it.
   anchor moved in a base glyph needs the same move in its composites.
 - The features Glyphs generated are frozen code (SW-32): a new
   suffixed glyph (`.tf`, `.case`) joins no feature by itself.
+- A switch changed on purpose: `pytest tests/test_switches.py
+  --write-switches`; the diff of `tests/switches/` is what it changed.
 - Sources use Glyphs' names (`yi-cy`), built fonts production names
   (`uni0457`). Name a glyph by its character and both tools find it.
 - The Thin masters' alignment zones are 16 deep, shallower than their

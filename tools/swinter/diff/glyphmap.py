@@ -3,12 +3,20 @@
 Evidence, strongest first:
 
 1. `cmap`: both fonts map a code point to it.
-2. Shaping: both fonts output it at the same place for the same text,
-   counted over the whole corpus at the default location.
-3. Name: same glyph name, for glyphs no text reaches.
+2. Name: the same glyph name in both. Two builds of one family name a
+   glyph the same while it exists, so the name outranks shaping:
+   shaping evidence changes with the very behaviour the diff reports.
+   When a font drops an alternate, `aalt` falls back to the next one
+   (`quotedblright.ss03` to `.ss08`), and shaping alone would pair the
+   fallback with the dropped glyph and report its outline as changed.
+3. Shaping: both fonts output it at the same place for the same text,
+   counted over the whole corpus at the default location; it pairs
+   the glyphs whose names differ, a rename.
 
-Pairs are taken greedily by evidence, so a glyph pairs with at most one
-other. What is left over is reported by the glyph set check.
+Pairs are taken greedily, by kind of evidence and then by votes, so a
+glyph pairs with at most one other. What is left over is reported by
+the glyph set check: a glyph only in the reference is one the font
+dropped.
 """
 
 from __future__ import annotations
@@ -43,7 +51,7 @@ def build_glyph_map(
     ref: Font,
     aligned: Iterable[tuple[list[int], list[int]]],
 ) -> GlyphMap:
-    """Pair glyphs from cmap, aligned shaping output and names.
+    """Pair glyphs from cmap, names and aligned shaping output.
 
     Args:
         font: The font under test.
@@ -68,15 +76,24 @@ def build_glyph_map(
 
     gmap = GlyphMap()
     gmap.pair(0, 0, "notdef")
-    for (f, r), _ in sorted(votes.items(), key=lambda kv: (-kv[1], kv[0])):
-        if f in gmap.f2r or r in gmap.r2f:
-            continue
-        gmap.pair(f, r, sources[(f, r)])
+    ranked = sorted(votes.items(), key=lambda kv: (-kv[1], kv[0]))
+
+    for (f, r), _ in ranked:
+        if sources[(f, r)] == "cmap" and _free(gmap, f, r):
+            gmap.pair(f, r, "cmap")
 
     for f, name in enumerate(font.glyph_order):
-        if f in gmap.f2r:
-            continue
         r = ref.gid_of.get(name)
-        if r is not None and r not in gmap.r2f:
+        if r is not None and _free(gmap, f, r):
             gmap.pair(f, r, "name")
+
+    for (f, r), _ in ranked:
+        if _free(gmap, f, r):
+            gmap.pair(f, r, "shaping")
     return gmap
+
+
+def _free(gmap: GlyphMap, f: int, r: int) -> bool:
+    """Neither glyph is paired yet."""
+
+    return f not in gmap.f2r and r not in gmap.r2f

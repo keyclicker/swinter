@@ -1,0 +1,18 @@
+# Mechanisms `swinter diff` names for open differences (`detail.cause`),
+# as the project tracks them. The records stay open: see
+# `tools/swinter/known.py`. Remove a table with its issue.
+
+[alternates_order]
+issue = "SW-190"
+title = "aalt: alternates by number"
+text = """\
+Asked for an alternate by its number (the aalt feature, as a glyph \
+palette or font-feature-settings "aalt" 2 asks), these characters get \
+another one than the reference less its removals would give, though \
+each one's list of alternates is the expected one. The compiler writes \
+a list of one alternate as a single substitution, which applies at \
+every number, and a longer list as an alternate substitution in a \
+later lookup, which the output of the first one can feed. So the \
+number reaches what the packing of the lists allows, not what the \
+lists say. Normal text and the switches themselves are unaffected. \
+SW-113 writes aalt by hand and tests every number."""

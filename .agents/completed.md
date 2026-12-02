@@ -46,3 +46,9 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   ours on one page; the maintainer marks glyphs and copies the marks.
 - SW-100, 2026-12-01, #25: `swinter diff --rename` pairs renamed fonts;
   the comparison with Inter's build stays, names by exact rules; SW-130.
+- SW-110, 2026-12-01, #28: `pnum` dropped with D-15's other 15 features
+  (SW-150).
+- SW-130, 2026-12-01, #28: the comparison with Inter's build frozen at
+  `v0.1`, its last build of Inter's design; whether to go on: D-37.
+- SW-150, 2026-12-01, #28: 16 features, 145 / 104 glyphs and 122 / 85
+  PUA code points dropped, 18 compact `f t` held; default text unchanged.

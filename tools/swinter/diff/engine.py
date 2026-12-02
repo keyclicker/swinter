@@ -22,6 +22,7 @@ from .outlines import (
     shape_mismatch,
     svg_path,
 )
+from .removals import Removals
 from .report import CheckStats, Difference, Report
 from .shaping import ShapingComparison, shape_run
 
@@ -150,7 +151,9 @@ def run_diff(font_path: Path, ref_path: Path,
         shaped = [(shape_run(font, run, adv_f), shape_run(ref, run, adv_r))
                   for run in corpus.runs]
         gmap = build_glyph_map(font, ref, _aligned(corpus.runs, shaped))
-        _check_glyph_set(font, ref, gmap, report)
+        removals = Removals.find(font, ref, gmap)
+        report.removed = removals.to_json(ref)
+        _check_glyph_set(font, ref, gmap, removals, report)
         _check_cmap(font, ref, gmap, report)
         tables.check_gdef(font, ref, gmap, report)
         tables.check_glyf(font, ref, gmap, report)
@@ -163,12 +166,14 @@ def run_diff(font_path: Path, ref_path: Path,
                       "max_delta_within_tolerance": 0.0}
     if shapes is not None:
         outline_stats_.update(same_shape=0, max_shape_mismatch_units=0.0)
-    shaping = ShapingComparison(font, ref, gmap.f2r, tolerances.position)
+    shaping = ShapingComparison(font, ref, gmap.f2r, tolerances.position,
+                                removals)
     n_metrics = 0
 
     for loc in locations:
         font.set_location(loc.coords)
         ref.set_location(loc.coords)
+        removals.expected.set_location(loc.coords)
         adv_f, adv_r = _advances(font), _advances(ref)
 
         with _timed(report, "outlines"):
@@ -193,6 +198,7 @@ def run_diff(font_path: Path, ref_path: Path,
     for diff in (*outline_diffs.values(), *metric_diffs.values(),
                  *shaping.diffs.values()):
         report.add(diff)
+    removals.explain_tables(font, ref, report)
 
     # -- Coverage ------------------------------------------------------------
     n_loc = len(locations)
@@ -406,8 +412,13 @@ def _compare_glyphs(font, ref, gmap, loc_id, adv_f, adv_r, coord_tol,
 
 
 def _check_glyph_set(font: Font, ref: Font, gmap: GlyphMap,
-                     report: Report) -> None:
-    """Report unpaired glyphs, and renamed ones as one record."""
+                     removals: Removals, report: Report) -> None:
+    """Report unpaired glyphs, and renamed ones as one record.
+
+    A glyph only in the reference says whether something the font kept
+    reached it (``lost``, `Removals.lost`): if not, it went with removed
+    features or private-use code points; if so, it is a loss.
+    """
 
     for f, name in enumerate(font.glyph_order):
         if f not in gmap.f2r:
@@ -418,10 +429,12 @@ def _check_glyph_set(font: Font, ref: Font, gmap: GlyphMap,
             ))
     for r, name in enumerate(ref.glyph_order):
         if r not in gmap.r2f:
+            lost = r in removals.lost
             report.add(Difference(
                 check="glyphset", id=f"glyphset:reference-only:{name}",
-                message=f"glyph {name} has no counterpart in font",
-                detail={"glyph": name, "side": "reference"},
+                message=f"glyph {name} has no counterpart in font"
+                        + ("; reached by what stays" if lost else ""),
+                detail={"glyph": name, "side": "reference", "lost": lost},
             ))
 
     renamed = [

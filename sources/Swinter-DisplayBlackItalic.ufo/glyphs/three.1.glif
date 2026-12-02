@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="three.1" format="2">
   <advance width="1294"/>
-  <unicode hex="E06D"/>
   <guideline x="245" y="512" angle="180"/>
   <anchor x="817" y="1490" name="top"/>
   <outline>

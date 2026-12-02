@@ -1,0 +1,430 @@
+"""What the font dropped, and which differences follow from the drop.
+
+A change that removes glyphs, code points or features changes every
+test that touched them: a feature test of a dropped feature, a kerning
+pair with a dropped private-use character, a mark on a dropped
+alternate. Thousands of records, each true, and among them must stand
+out what a removal does not explain: a glyph that stays and moved, a
+default text that shapes otherwise, a kept switch that stopped.
+
+The rule: a difference follows from the removals only by an exact
+derivation; where there is none, it stays open.
+
+- A removed glyph is *intended* only if nothing that stays reached it in
+  the reference: text outside the private-use areas, through every
+  feature both fonts have but `aalt`, and components (`kept_reach`).
+  One that something kept reached is *lost*: it stays open.
+- The *expected font* is the reference with exactly the removals
+  applied (`expected_font`): without the intended glyphs, the removed
+  features and the removed private-use code points, and with the
+  `aalt` entries they took out (`alternates.Shortened`). A shaping,
+  kerning or mark test follows from the removals when the font sets
+  it, glyphs and positions, as the expected font does, at every
+  location where it differs from the reference.
+- Tables the removals change by themselves (feature lists and names, a
+  dead lookup, the average advance) are derived in
+  `Removals.explain_tables`.
+
+What is open, but whose mechanism the tool can derive without a
+removal, gets a *cause* (`shaping.ShapingComparison`): the record stays
+open and says why.
+"""
+
+from __future__ import annotations
+
+import bisect
+import io
+import unicodedata
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Any
+
+from fontTools import subset
+from fontTools.misc.xmlWriter import XMLWriter
+from fontTools.ttLib import TTFont
+
+from .alternates import AGGREGATE, EXTENSION, SINGLE, Shortened
+from .corpus import Run
+from .font import Font
+from .glyphmap import GlyphMap
+from .report import Difference, Report
+
+if TYPE_CHECKING:
+    from .shaping import RunResult
+
+PARAM_NAME_FIELDS = ("UINameID", "FeatUILabelNameID",
+                     "FeatUITooltipTextNameID", "SampleTextNameID",
+                     "FirstParamUILabelNameID")
+"""FeatureParams fields that hold a name id."""
+
+
+def is_private_use(cp: int) -> bool:
+    """True for a code point of a private-use area."""
+
+    return unicodedata.category(chr(cp)) == "Co"
+
+
+def layout_features(font: Font) -> set[str]:
+    """Every `GSUB` and `GPOS` feature tag of the font."""
+
+    tags = set()
+    for table in ("GSUB", "GPOS"):
+        if table in font.tt:
+            records = font.tt[table].table.FeatureList.FeatureRecord
+            tags |= {rec.FeatureTag for rec in records}
+    return tags
+
+
+def kept_reach(ref: Font, kept: set[str]) -> set[int]:
+    """Reference glyphs that what stays reaches.
+
+    The closure of fontTools' subsetter: every code point outside the
+    private-use areas, through the ``kept`` features (all lookup types,
+    contexts included) and components. It may reach more than text can,
+    never less: a glyph it misses is one nothing kept can show.
+    """
+
+    tt = TTFont(io.BytesIO(ref.data))
+    options = subset.Options()
+    options.layout_features = sorted(kept)
+    options.layout_scripts = ["*"]
+    options.glyph_names = True
+    options.notdef_outline = True
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(unicodes=[cp for cp in ref.cmap
+                                 if not is_private_use(cp)])
+    subsetter.subset(tt)
+    return {ref.gid_of[name] for name in tt.getGlyphOrder()}
+
+
+def expected_font(ref: Font, intended: Iterable[int],
+                  codepoints: Iterable[int], features: Iterable[str],
+                  left: dict[str, set[tuple[str, str]]]) -> Font:
+    """The reference with exactly the removals applied.
+
+    fontTools' subsetter, without closure and with the glyph ids kept,
+    drops the ``intended`` glyphs and every rule that names them, the
+    ``codepoints`` from `cmap`, and every feature but ``features``;
+    then the ``left`` entries of the `AGGREGATE` features go.
+
+    Raises:
+        ValueError: An `AGGREGATE` feature shares a lookup with another
+            feature: taking entries out would change that one too.
+    """
+
+    tt = TTFont(io.BytesIO(ref.data))
+    options = subset.Options()
+    options.layout_features = sorted(features)
+    options.layout_scripts = ["*"]
+    options.layout_closure = False
+    options.retain_gids = True
+    options.glyph_names = True
+    options.notdef_outline = True
+    options.name_IDs = ["*"]
+    options.name_languages = ["*"]
+    options.hinting = True
+    options.legacy_kern = True
+    gone, unmapped = set(intended), set(codepoints)
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(
+        glyphs=[n for i, n in enumerate(ref.glyph_order) if i not in gone],
+        unicodes=[cp for cp in ref.cmap if cp not in unmapped])
+    subsetter.subset(tt)
+    # The subsetter keeps a kept glyph's code points, removed or not.
+    for table in tt["cmap"].tables:
+        if table.isUnicode() and table.format != 14:
+            table.cmap = {cp: g for cp, g in table.cmap.items()
+                          if cp not in unmapped}
+    _take_out(tt, left)
+
+    out = io.BytesIO()
+    tt.save(out)
+    return Font(ref.path.with_name(f"{ref.path.stem}-expected.ttf"),
+                out.getvalue())
+
+
+def _take_out(tt: TTFont, left: dict[str, set[tuple[str, str]]]) -> None:
+    """Delete ``left`` entries from the lookups of their features."""
+
+    if "GSUB" not in tt:
+        return
+    gsub = tt["GSUB"].table
+    used: dict[int, set[str]] = {}
+    for rec in gsub.FeatureList.FeatureRecord:
+        for li in rec.Feature.LookupListIndex:
+            used.setdefault(li, set()).add(rec.FeatureTag)
+    for li, tags in sorted(used.items()):
+        pairs = set().union(*(left.get(tag, set()) for tag in tags))
+        if not pairs:
+            continue
+        if len(tags) > 1:
+            raise ValueError(f"GSUB lookup {li} serves {sorted(tags)}")
+        lookup = gsub.LookupList.Lookup[li]
+        for st in lookup.SubTable:
+            kind = lookup.LookupType
+            if kind == EXTENSION:
+                kind, st = st.ExtensionLookupType, st.ExtSubTable
+            if kind == SINGLE:
+                st.mapping = {g: x for g, x in st.mapping.items()
+                              if (g, x) not in pairs}
+            else:
+                alts = {g: [x for x in xs if (g, x) not in pairs]
+                        for g, xs in st.alternates.items()}
+                st.alternates = {g: xs for g, xs in alts.items() if xs}
+
+
+@dataclass(frozen=True, eq=False)
+class Removals:
+    """What the reference has and the font does not.
+
+    Attributes:
+        glyphs: Reference glyph ids that pair with no glyph of the font.
+        intended: Of them, those nothing that stays reached; the others
+            are lost.
+        codepoints: Code points only the reference maps; only the
+            private-use ones count as removals, the others are lost.
+        features: Feature tags only the reference has.
+        feature_names: The reference's names of those features
+            (`ssNN` names, `cvNN` labels).
+        gmap: The glyph map the removals were read off.
+        shortened: The `AGGREGATE` features, with the entries the
+            removals took out.
+        expected: The reference with exactly the removals applied, in
+            the reference's glyph ids (`expected_font`).
+        disagree: Per `AGGREGATE` tag, reference glyphs whose list in
+            the font is not the expected one.
+    """
+
+    glyphs: frozenset[int]
+    intended: frozenset[int]
+    codepoints: frozenset[int]
+    features: frozenset[str]
+    feature_names: frozenset[str] = frozenset()
+    gmap: GlyphMap | None = None
+    shortened: Shortened | None = None
+    expected: Font | None = None
+    disagree: dict[str, set[int]] = field(default_factory=dict)
+
+    @classmethod
+    def find(cls, font: Font, ref: Font, gmap: GlyphMap) -> Removals:
+        """Read the removals off two fonts and their glyph map."""
+
+        glyphs = frozenset(r for r in range(len(ref.glyph_order))
+                           if r not in gmap.r2f)
+        features = frozenset(layout_features(ref) - layout_features(font))
+        # `aalt` holds the removed features' outputs too: what it alone
+        # reached went with them.
+        kept = layout_features(ref) & layout_features(font) - AGGREGATE
+        intended = glyphs - kept_reach(ref, kept)
+        codepoints = frozenset(ref.cmap.keys() - font.cmap.keys())
+        private = {cp for cp in codepoints if is_private_use(cp)}
+        shortened = Shortened.build(font.tt, ref.tt, set(intended),
+                                    set(features))
+        shortened.classify(gmap.f2r, gmap.r2f)
+        return cls(
+            glyphs=glyphs,
+            intended=frozenset(intended),
+            codepoints=codepoints,
+            features=features,
+            feature_names=frozenset(_param_names(ref, features)),
+            gmap=gmap,
+            shortened=shortened,
+            expected=expected_font(ref, intended, private,
+                                   layout_features(ref) - features,
+                                   shortened.left),
+            disagree=shortened.disagree(gmap.f2r),
+        )
+
+    @property
+    def lost(self) -> frozenset[int]:
+        """Removed glyphs that something kept reached."""
+
+        return self.glyphs - self.intended
+
+    @property
+    def private_codepoints(self) -> frozenset[int]:
+        """Removed code points of the private-use areas: removals."""
+
+        return frozenset(cp for cp in self.codepoints if is_private_use(cp))
+
+    def touched(self, ref: Font, run: Run, lo: int, hi: int,
+                ref_out: RunResult) -> dict[str, list[str]]:
+        """Name the removals a unit touches, for a unit the expected font
+        sets as the font does; never empty.
+
+        ``features``: removed and set in the test; ``codepoints``:
+        removed private-use ones in the unit's text; ``neighbours``:
+        those right before or after it; ``glyphs``: removed glyphs the
+        reference put out; ``alternates``: `aalt` entries that left and
+        that the reference put out; else ``removals``.
+        """
+
+        found: dict[str, list[str]] = {}
+        features = sorted(t for t, v in run.features.items()
+                          if v and t in self.features)
+        if features:
+            found["features"] = features
+        codepoints = _labels(run.codepoints[lo:hi], self.private_codepoints)
+        if codepoints:
+            found["codepoints"] = codepoints
+        first, last = run.segment_of(lo), run.segment_of(hi - 1)
+        around = [cp for i in (first - 1, last + 1)
+                  if 0 <= i < len(run.segments) for cp in run.segments[i]]
+        neighbours = _labels(around, self.private_codepoints)
+        if neighbours:
+            found["neighbours"] = neighbours
+
+        names = [ref.glyph_order[g] for g in _slice(ref_out, lo, hi)]
+        glyphs = sorted({ref.glyph_order[g] for g in _slice(ref_out, lo, hi)
+                         if g in self.intended})
+        if glyphs:
+            found["glyphs"] = glyphs
+        if self.shortened is not None:
+            active = {t for t, v in run.features.items() if v} & AGGREGATE
+            alternates = sorted(
+                f"{tag} {g}: {x} ({self.shortened.why[(g, x)]}) left its "
+                "list"
+                for tag in active
+                for g, x in self.shortened.left.get(tag, set())
+                if x in names)
+            if alternates:
+                found["alternates"] = alternates
+        return found or {"removals": ["the reference less its removals "
+                                      "sets it so"]}
+
+    def explain_tables(self, font: Font, ref: Font, report: Report) -> None:
+        """Say what follows from the removals in table records.
+
+        Feature lists and FeatureParams of removed features, their names
+        in `name`, a reference lookup that only removed features used,
+        or that nothing used and the font does not have, and
+        `xAvgCharWidth`, which is the average advance of the glyphs
+        that stay.
+        """
+
+        dead = {(d.detail["table"], _lookup_xml(font.tt, d.detail["table"],
+                                                d.detail["lookup"]))
+                for d in report.differences
+                if d.check == "coverage" and d.detail.get("side") == "font"
+                and d.detail.get("dead")}
+        for diff in report.differences:
+            found = self._table_cause(diff, ref, dead)
+            if found:
+                diff.detail["follows_from"] = found
+
+    def _table_cause(self, diff: Difference, ref: Font,
+                     dead: set[tuple[str, str]]) -> dict[str, list[str]]:
+        """What a table record follows from; empty if no removal.
+
+        Args:
+            dead: ``(table, XML)`` of the font's dead lookups.
+        """
+
+        detail = diff.detail
+        if diff.check == "features":
+            return self._feature_cause(detail)
+        if diff.check == "name" and detail.get("side") == "reference" \
+                and detail.get("text") in self.feature_names:
+            return {"feature_names": [detail["text"]]}
+        if diff.check == "coverage" and detail.get("side") == "reference":
+            table, li = detail["table"], detail["lookup"]
+            used = set(detail.get("features", []))
+            if used and used <= self.features:
+                return {"lookups": [f"{table} {li} ({' '.join(sorted(used))}"
+                                    ", removed)"]}
+            if detail.get("dead") and (table, _lookup_xml(
+                    ref.tt, table, li)) not in dead:
+                return {"lookups": [f"{table} {li} (dead, not in the "
+                                    "font)"]}
+        if diff.id == "OS/2:xAvgCharWidth" and self.gmap is not None \
+                and _average_advance(ref, self.gmap.r2f) == detail.get(
+                    "font"):
+            return {"average": [f"advance of the {len(self.gmap.r2f)} "
+                                "glyphs that stay"]}
+        return {}
+
+    def _feature_cause(self, detail: dict[str, Any]) -> dict[str, list[str]]:
+        """A feature list, FeatureParams or their "no name" fields that
+        differ by removed features only."""
+
+        if "fields" in detail:  # ``features:<table> params null name ids``
+            tags = {key.split()[1] for key in detail["fields"]}
+            gone = all(v.get("font") is None
+                       for v in detail["fields"].values())
+        elif isinstance(detail.get("reference"), list):  # a feature list
+            tags = set(detail["reference"]) ^ set(detail.get("font") or [])
+            gone = bool(tags)
+        else:  # ``features:<table> <tag> params``
+            tags = set(detail.get("key", "").split()[1:2])
+            gone = detail.get("font") is None
+        return {"features": sorted(tags)} \
+            if gone and tags and tags <= self.features else {}
+
+    def to_json(self, ref: Font) -> dict[str, Any]:
+        """Counts for the report's summary."""
+
+        return {
+            "glyphs": len(self.glyphs),
+            "glyphs_lost": len(self.lost),
+            "codepoints": len(self.codepoints),
+            "private_use_codepoints": len(self.private_codepoints),
+            "features": sorted(self.features),
+            "alternates": {
+                tag: {"chained": _names(ref, s.chained.get(tag, ())),
+                      "past_end": _names(ref, s.past_end.get(tag, ()))}
+                for s in [self.shortened] if s is not None
+                for tag in sorted(set(s.chained) | set(s.past_end))
+            },
+        }
+
+
+def _lookup_xml(tt: TTFont, table: str, li: int) -> str:
+    """A lookup as XML, to tell equal lookups of two fonts apart from
+    others: glyph names, not ids."""
+
+    out = io.BytesIO()
+    writer = XMLWriter(out, newlinestr="\n")
+    tt[table].table.LookupList.Lookup[li].toXML(writer, tt)
+    return out.getvalue().decode()
+
+
+def _labels(cps: Iterable[int], gone: frozenset[int]) -> list[str]:
+    return sorted({f"U+{cp:04X}" for cp in cps if cp in gone})
+
+
+def _names(font: Font, gids: Iterable[int]) -> list[str]:
+    return sorted(font.glyph_order[g] for g in gids)
+
+
+def _slice(out: RunResult, lo: int, hi: int) -> list[int]:
+    a = bisect.bisect_left(out.clusters, lo)
+    b = bisect.bisect_left(out.clusters, hi)
+    return out.gids[a:b]
+
+
+def _param_names(font: Font, tags: Iterable[str]) -> set[str]:
+    """The names the FeatureParams of ``tags`` give in ``font``."""
+
+    out, wanted = set(), set(tags)
+    for table in ("GSUB", "GPOS"):
+        if table not in font.tt:
+            continue
+        for rec in font.tt[table].table.FeatureList.FeatureRecord:
+            params = rec.Feature.FeatureParams
+            if rec.FeatureTag not in wanted or params is None:
+                continue
+            for field_ in PARAM_NAME_FIELDS:
+                name_id = getattr(params, field_, None)
+                if name_id not in (None, 0, 0xFFFF):
+                    out.add(font.tt["name"].getDebugName(name_id))
+    return out - {None}
+
+
+def _average_advance(ref: Font, kept: dict[int, int]) -> int:
+    """`xAvgCharWidth` over the reference glyphs in ``kept``: the mean
+    of their nonzero default advances, rounded."""
+
+    metrics = ref.tt["hmtx"].metrics
+    widths = [w for g in kept
+              if (w := metrics[ref.glyph_order[g]][0])]
+    return round(sum(widths) / len(widths)) if widths else 0

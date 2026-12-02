@@ -22,6 +22,10 @@ def _checks(report) -> dict[str, list[str]]:
     return out
 
 
+def _by_id(report) -> dict[str, Difference]:
+    return {d.id: d for d in report.differences}
+
+
 def test_same_font_has_no_differences(make_font):
     font = make_font()
     report = run_diff(font, font)
@@ -42,6 +46,223 @@ def test_renamed_glyphs_only_change_names(make_font):
     assert _checks(report) == {"glyphset": ["glyphset:names"]}
     pairs = report.differences[0].detail["pairs"]
     assert sorted(pairs) == [["a.alt", "a.ss01"], ["vee", "V"]]
+
+
+def test_dropped_glyph_is_reported_dropped_not_changed(make_font):
+    """A feature that falls back to another alternate does not pair the
+    fallback with the dropped glyph: the drop and the new output show,
+    no outline of a glyph that exists on both sides (SW-150)."""
+
+    base = make_font("base", second_alt=True)
+    dropped = make_font("dropped", second_alt=True, drop_alt=True)
+    report = run_diff(dropped, base)
+
+    checks = _checks(report)
+    assert checks["glyphset"] == ["glyphset:reference-only:a.ss01"]
+    assert not {"outline", "advance"} & checks.keys()
+    shaped = [d for d in report.differences if d.check == "shaping"]
+    assert {d.detail["feature"] for d in shaped} == {"ss01", "cv01"}
+    assert {d.locations[0]["font"][0][0] for d in shaped} == {"a.ss02"}
+
+    # ss01 and cv01 now point at another glyph: no removal derives that
+    # (the shortened lists would give `a` itself), so it stays open.
+    assert report.explained == []
+    # `ss01` and `cv01` stay and gave it: a loss, not a removal.
+    assert report.removed == {
+        "glyphs": 1, "glyphs_lost": 1, "codepoints": 0,
+        "private_use_codepoints": 0, "features": [], "alternates": {},
+    }
+    (gone,) = [d for d in report.differences if d.check == "glyphset"]
+    assert gone.detail["lost"] is True
+
+
+def test_dropped_feature_explains_its_tests(make_font):
+    report = run_diff(make_font("base", second_alt=True),
+                      make_font("ss02", second_alt=True, drop_alt=True))
+
+    # Seen from the other side, the font has an a.ss01 the reference
+    # lacks: an addition, so nothing is dropped and nothing follows.
+    assert report.removed["features"] == []
+    assert report.explained == []
+
+    report = run_diff(make_font("base"), make_font("ss02", second_alt=True))
+    assert report.removed["features"] == ["ss02"]
+    assert report.removed["glyphs"] == 1
+    tests = [d for d in report.differences if d.check == "shaping"]
+    assert tests and all(d.detail["follows_from"]["features"] == ["ss02"]
+                         for d in tests)
+    # The feature lists too; only the removed glyph is the removal itself.
+    assert [d.id for d in report.differences
+            if not d.detail.get("follows_from")] == [
+        "glyphset:reference-only:a.ss02"]
+
+
+def test_a_neighbour_follows_only_where_the_expected_font_agrees(
+        make_font):
+    """`calt` keeps `A` plain before `V` and a private-use character;
+    with that character gone the font sets `A.alt`. The reference less
+    its removals does too: that follows. A kerning change of the same
+    pair does not."""
+
+    calt = """
+        feature calt { ignore sub A' V pua; sub A' V by A.alt; } calt;
+        feature kern { pos pua A -40; pos A.alt V -20; } kern;"""
+    ref = make_font("ref", extra=(("A.alt", None), ("pua", 0xE000)),
+                    fea=calt)
+    kept = calt.replace("ignore sub A' V pua; ", "").replace(
+        "pos pua A -40; ", "")
+    report = run_diff(make_font("ok", extra=(("A.alt", None),),
+                                fea=kept), ref)
+    assert _by_id(report)["kerning:AV"].detail["follows_from"] == {
+        "neighbours": ["U+E000"]}
+
+    report = run_diff(make_font("bad", extra=(("A.alt", None),),
+                                fea=kept.replace("-20", "-90")), ref)
+    assert "follows_from" not in _by_id(report)["kerning:AV"].detail
+
+
+def test_aalt_follows_only_from_the_glyphs_own_list(make_font):
+    """`aalt` lists `A.pn` (from `pnum`), `A.alt`, `A.p`. With `pnum`
+    gone, `aalt=1` gives `A.alt`: that follows. A font whose list lost
+    `A.alt` as well gives `A.p`: open, though `A.p` is in the list and
+    an entry did leave it."""
+
+    glyphs = (("A.alt", None), ("A.p", None), ("A.pn", None))
+    switches = """
+        feature ss09 { sub A by A.alt; } ss09;
+        feature tnum { sub A by A.p; } tnum;"""
+    ref = make_font("ref", extra=glyphs, fea="""
+        feature aalt { feature pnum; feature ss09; feature tnum; } aalt;
+        feature pnum { sub A by A.pn; } pnum;""" + switches)
+
+    def font(name, aalt):
+        return make_font(name, extra=glyphs[:2], fea=f"""
+            feature aalt {{ {aalt} }} aalt;""" + switches)
+
+    test = "shaping:aalt=on:A"
+    report = run_diff(font("ok", "feature ss09; feature tnum;"), ref)
+    assert _by_id(report)[test].detail["follows_from"] == {
+        "alternates": ["aalt A: A.pn (removed) left its list"],
+        "glyphs": ["A.pn"]}
+
+    report = run_diff(font("bad", "feature tnum;"), ref)
+    detail = _by_id(report)[test].detail
+    assert "follows_from" not in detail and "cause" not in detail
+
+
+def test_a_list_walked_otherwise_is_a_cause_for_glyphs_only(make_font):
+    """`aalt` lists the same alternates per glyph in both fonts, but the
+    reference walks `A` on to `A.alt`'s list through a second lookup:
+    the glyph test gets the cause. A kerning test of the same unit
+    moves too, and positions are not derived: open, no cause."""
+
+    glyphs = (("A.alt", None), ("A.x", None), ("A.y", None))
+    rest = """
+        feature ss09 { sub A by A.alt; } ss09;
+        feature ss10 { sub A.alt from [A.x A.y]; } ss10;
+        feature kern { pos A.alt V -30; pos A.x V -20; } kern;"""
+    ref = make_font("ref", extra=glyphs, fea="""
+        lookup one { sub A by A.alt; } one;
+        lookup many { sub A.alt from [A.x A.y]; } many;
+        feature aalt { lookup one; lookup many; } aalt;""" + rest)
+    font = make_font("font", extra=glyphs, fea="""
+        lookup both { sub A from [A.alt]; sub A.alt from [A.x A.y]; } both;
+        feature aalt { lookup both; } aalt;""" + rest)
+    report = _by_id(run_diff(font, ref))
+
+    assert report["shaping:aalt=on:A"].detail["cause"] == {
+        "alternates_order": ["A"], "features": ["aalt"]}
+    kerning = report["kerning:AV:aalt=1"].detail
+    assert "cause" not in kerning and "follows_from" not in kerning
+
+
+def test_removals_name_what_a_unit_touches():
+    """The names only: whether a unit follows is the expected font's
+    call (`ShapingComparison`)."""
+
+    from types import SimpleNamespace
+
+    from swinter.diff.corpus import Run
+    from swinter.diff.removals import Removals
+
+    class Ref:
+        glyph_order = ("notdef", "G", "asterisk", "four.alt")
+
+    # A kerning chain: "G*" then "*" and the gone U+E000, whose glyph
+    # went too; "*" lost its code point, not private use: no removal.
+    run = Run("kerning", None, None, {}, None, "dflt")
+    run.segments = [(0x47,), (0x2A,), (0xE000,)]
+    run.units = [(0, 2), (1, 3)]
+    removals = Removals(frozenset({3}), frozenset({3}),
+                        frozenset({0x2A, 0xE000}), frozenset({"ss01"}))
+    out = SimpleNamespace(gids=[1, 2, 3], clusters=[0, 1, 2])
+
+    assert removals.touched(Ref, run, 1, 3, out) == {
+        "codepoints": ["U+E000"], "glyphs": ["four.alt"]}
+    assert removals.touched(Ref, run, 0, 2, out) == {
+        "neighbours": ["U+E000"]}
+    run.features = {"ss01": 1}
+    assert removals.touched(Ref, run, 0, 2, out)["features"] == ["ss01"]
+
+
+# -- Faults a removal must not explain (the review of PR #28) ----------------
+
+
+def test_kept_switch_that_lost_a_mapping_stays_open(make_font):
+    """`salt` went, and `cv02` lost `A`, which `salt` offered too. Only
+    `aalt` holds other features' entries: `cv02`'s are its own."""
+
+    glyphs = (("A.alt", None), ("V.alt", None))
+    ref = make_font("ref", extra=glyphs, fea="""
+        feature cv02 { sub A by A.alt; sub V by V.alt; } cv02;
+        feature salt { sub A by A.alt; } salt;""")
+    font = make_font("font", extra=glyphs, fea="""
+        feature cv02 { sub V by V.alt; } cv02;""")
+    report = run_diff(font, ref)
+
+    assert report.removed["features"] == ["salt"]
+    cv02 = _by_id(report)["shaping:cv02=on:A"]
+    assert "follows_from" not in cv02.detail
+    assert _by_id(report)["shaping:salt=on:A"].detail[
+        "follows_from"] == {"features": ["salt"]}
+
+
+def test_removed_glyph_that_a_kept_feature_reached_is_lost(make_font):
+    """`numr` stays, so `V.numr`, which it gave, is a loss, not a
+    removal: the glyph and the `numr` test stay open."""
+
+    ref = make_font("ref", extra=(("A.numr", None), ("V.numr", None)),
+                    fea="feature numr { sub A by A.numr; sub V by V.numr; }"
+                        " numr;")
+    font = make_font("font", extra=(("A.numr", None),),
+                     fea="feature numr { sub A by A.numr; } numr;")
+    report = run_diff(font, ref)
+
+    assert report.removed["glyphs_lost"] == 1
+    gone = _by_id(report)["glyphset:reference-only:V.numr"]
+    assert gone.detail["lost"] is True
+    assert "reached by what stays" in gone.message
+    assert report.explained == []
+
+
+def test_kerning_change_beside_a_removed_code_point_stays_open(make_font):
+    """The chain sets "AV" before a removed private-use character: the
+    neighbour is no excuse, as "AV" alone kerns otherwise too."""
+
+    ref = make_font("ref", extra=(("pua", 0xE000),),
+                    fea="feature kern { pos pua A -40; } kern;")
+    report = run_diff(make_font("font", kern=-150), ref)
+
+    av = _by_id(report)["kerning:AV"]
+    assert "follows_from" not in av.detail
+    beside = [d for d in report.differences
+              if d.detail.get("follows_from")]
+    assert beside and all(d.detail["follows_from"]["codepoints"] == [
+        "U+E000"] for d in beside)
+
+    # Kerning kept: only the tests with the removed character differ.
+    report = run_diff(make_font("same"), ref)
+    assert "kerning:AV" not in _by_id(report)
 
 
 def test_kerning_change_is_found_at_every_location(make_font):
@@ -652,3 +873,77 @@ def test_the_summary_states_the_mode(make_font):
     assert exact.to_json()["exact"] is True
     assert "not a list of visual changes" in loose.summary_text()
     assert loose.to_json()["exact"] is False
+
+
+def _gsub_font(features: str,
+               glyphs=(".notdef", "a", "a.1", "a.2", "a.3")):
+    from fontTools.fontBuilder import FontBuilder
+
+    fb = FontBuilder(1000, isTTF=True)
+    fb.setupGlyphOrder(list(glyphs))
+    fb.addOpenTypeFeatures(features)
+    return fb.font
+
+
+ALTS = """
+    feature ss01 { sub a by a.1; } ss01;
+    feature ss02 { sub a by a.2; } ss02;
+    feature ss03 { sub a by a.3; } ss03;
+"""
+
+
+def test_a_shortened_alternate_list_names_what_left():
+    """`aalt` lists what other features offer; drop one of them and its
+    entry leaves the list, unless a kept feature offers it too."""
+
+    from swinter.diff.alternates import Shortened
+
+    aalt = "feature aalt { feature ss01; feature ss02; feature ss03; } aalt;"
+    ref = _gsub_font(aalt + ALTS)
+    font = _gsub_font(aalt.replace("feature ss01; ", "")
+                      + ALTS.split("\n", 2)[2])
+    same = {g: g for g in range(len(ref.getGlyphOrder()))}
+
+    shortened = Shortened.build(font, ref, set(), {"ss01"})
+    assert shortened.left == {"aalt": {("a", "a.1")}}
+    assert shortened.why == {("a", "a.1"): "from ss01, removed"}
+    assert shortened.disagree(same) == {}
+
+    # Nothing removed: the font's shorter list disagrees.
+    assert Shortened.build(font, ref, set(), set()).disagree(same) == {
+        "aalt": {ref.getGlyphOrder().index("a")}}
+
+
+def test_a_list_walked_otherwise_is_named_not_explained():
+    """SW-190, as `ş` in SW-150: `a` offers `a.1` (as `ş` offers `ș`
+    through `locl`), and `a.1` offers `.2` and `.3`. Two lookups let
+    `a` go on to `a.1`'s alternates. With `.2` removed, `a.1` keeps one
+    alternate and joins `a`'s lookup: the lists are right, the walk is
+    not. `a.1` itself now repeats its one alternate past the end."""
+
+    from swinter.diff.alternates import Shortened
+
+    ref = _gsub_font("""
+        feature locl { sub a by a.1; } locl;
+        feature ss03 { sub a.1 by a.2; } ss03;
+        feature ss07 { sub a.1 by a.3; } ss07;
+        lookup one { sub a by a.1; } one;
+        lookup many { sub a.1 from [a.2 a.3]; } many;
+        feature aalt { lookup one; lookup many; } aalt;
+    """)
+    font = _gsub_font("""
+        feature locl { sub a by a.1; } locl;
+        feature ss07 { sub a.1 by a.3; } ss07;
+        lookup one { sub a by a.1; sub a.1 by a.3; } one;
+        feature aalt { lookup one; } aalt;
+    """, glyphs=(".notdef", "a", "a.1", "a.3"))
+    rn, fn = ref.getGlyphOrder(), font.getGlyphOrder()
+    f2r = {i: rn.index(n) for i, n in enumerate(fn)}
+    r2f = {r: f for f, r in f2r.items()}
+
+    shortened = Shortened.build(font, ref, {rn.index("a.2")}, {"ss03"})
+    shortened.classify(f2r, r2f)
+    assert {rn[g] for g in shortened.chained["aalt"]} == {"a"}
+    assert {rn[g] for g in shortened.past_end["aalt"]} == {"a.1"}
+
+    assert shortened.disagree(f2r) == {}

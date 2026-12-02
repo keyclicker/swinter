@@ -18,11 +18,12 @@ from pathlib import Path
 from typing import Any
 
 from swinter.diff.report import describe_tolerances
+from swinter.known import KnownCause
 from swinter.page import write_assets, write_script
 
 from . import texts
 from .fontset import STYLES, FontFile
-from .groups import Grouped, group_differences
+from .groups import Grouped, group_differences, is_removal
 from .partner import PartnerFinder, to_bcp47
 
 SCHEMA = "swinter-proof/1"
@@ -66,6 +67,8 @@ class Proof:
             a missing side is named after its font's version.
         warnings: Filled by `write_site`: what the reader of the
             terminal should know.
+        known: How the project names the causes the diff knows
+            (`swinter.known`).
     """
 
     before: dict[str, FontFile]
@@ -75,6 +78,7 @@ class Proof:
     title: str = ""
     labels: dict[str, str] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
+    known: dict[str, KnownCause] = field(default_factory=dict)
 
     @property
     def styles(self) -> list[str]:
@@ -165,9 +169,15 @@ def static_row(report: dict[str, Any], path: Path) -> dict[str, Any]:
         "open"]
     only = ("before" if report["font"]["sha256"] is None else
             "after" if report["reference"]["sha256"] is None else None)
+    diffs = report.get("differences", [])
+    removals = sum(1 for d in diffs if not d.get("accepted")
+                   and is_removal(d))
+    known = sum(1 for d in diffs if not d.get("accepted")
+                and not is_removal(d) and d.get("detail", {}).get("cause"))
     return {"font": Path(report["font"]["path"]).name, "report": str(path),
             "differences": total, "open": open_, "accepted": total - open_,
-            "only": only}
+            "removals": removals, "known": known,
+            "unexplained": open_ - removals - known, "only": only}
 
 
 # ---------------------------------------------------------------------------
@@ -190,6 +200,8 @@ def _style_data(proof: Proof, style: str) -> dict[str, Any]:
             partner=PartnerFinder(before.path, after.path,
                                   set(before.cmap) & set(after.cmap)),
             to_bcp47=to_bcp47,
+            feature_names={f.tag: f.name for f in before.features},
+            known=proof.known,
         )
 
     features = {f.tag: f for f in before.features}
@@ -237,8 +249,11 @@ def _diff_data(report: dict[str, Any], grouped: Grouped) -> dict[str, Any]:
         "mode": describe_tolerances(report.get("tolerances", {})),
         "total": sum(len(g.items) for g in grouped.groups),
         "open": sum(g.open for g in grouped.groups),
+        "known": sum(1 for g in grouped.groups for i in g.items
+                     if i.open and i.known),
         "check": sum(len(g.items) for g in grouped.groups
                      if g.kind.tone == "check"),
+        "removals": sum(map(is_removal, report.get("differences", []))),
         "locations": [
             {"id": loc["id"], "coords": loc["coords"]}
             for loc in report.get("locations", [])

@@ -10,8 +10,9 @@ import pytest
 from fontTools.ttLib import TTFont
 
 from swinter.cli import main
+from swinter.known import KnownCause
 from swinter.proof.fontset import FontSetError, find_fonts
-from swinter.proof.groups import NO_PARTNER, group_differences
+from swinter.proof.groups import NO_PARTNER, group_differences, is_removal
 from swinter.proof.partner import PartnerFinder
 from swinter.proof.site import charset
 
@@ -486,6 +487,78 @@ def test_kerning_across_a_mark_is_named_after_the_mark():
 
     # Samples that cannot show the difference are not picked as examples.
     assert [group.items[i].id for i in group.examples] == ["marks:f\u0323"]
+
+
+def test_a_removed_switch_gets_its_own_group(make_font, tmp_path: Path):
+    """SW-150: the tests of a dropped feature show what it did, first;
+    other tests that touch a removal are one record; no character of
+    default text is marked as changed."""
+
+    before = make_font("before", second_alt=True)
+    after = make_font("after")
+    report = json.loads(_diff(after, before, tmp_path / "d.json")
+                        .read_text(encoding="utf-8"))
+
+    grouped = group_differences(report,
+                                feature_names={"ss02": "Other a"})
+    first = grouped.groups[0]
+    assert first.kind.id == "switch-removed-ss02"
+    assert first.title == "Switch ss02 removed: Other a"
+    (item,) = first.items
+    assert item.features == {"ss02": 1}
+    assert item.rows["before"][0][0] == "a.ss02"
+    assert item.rows["after"][0][0] == "a"
+    # Other glyphs at every location: the tile is never "the same".
+    assert item.to_json()["G"] == [1] * len(report["locations"])
+    assert grouped.changed == {}
+
+
+def test_alternates_walked_otherwise_say_why():
+    """SW-190: open, with the cause the diff knows; the lists of one
+    are named in the group's note."""
+
+    diff = _mark_diff("\u015f", [["uni0219.ss07", 0, 0, 0]],
+                      [["uni0219", 0, 0, 0]], kind="glyphs", delta=0)
+    diff.pop("accepted")
+    diff["detail"]["features"] = {"aalt": 2}
+    diff["detail"]["cause"] = {"alternates_order": ["\u015f"],
+                               "features": ["aalt"]}
+    report = _report(diff)
+    report["summary"] = {"removed": {"alternates": {"aalt": {
+        "chained": ["scedilla"], "past_end": ["uni0219"]}}}}
+
+    names = {"scedilla": 0x15F, "uni0219": 0x219}
+    grouped = group_differences(report, codepoint_of=names.get)
+    (group,) = grouped.groups
+    assert group.kind.id == "alternates-order"
+    assert group.title == "Alternates walked otherwise: \u015f"
+    assert group.note.startswith("1 glyph whose") and "\u0219" in group.note
+    data = group.to_json()
+    assert (data["open"], data["known"]) == (1, 1)
+    assert data["blurb"] == group.kind.blurb
+    assert group.items[0].known.startswith("aalt reaches")
+    assert grouped.changed == {}
+
+    # The project names it: its title, its text and its issue.
+    known = {"alternates_order": KnownCause("SW-1", "Numbers", "Why.")}
+    (group,) = group_differences(report, codepoint_of=names.get,
+                                 known=known).groups
+    assert group.title == "Numbers: \u015f"
+    assert group.to_json()["blurb"] == "Why. (SW-1)"
+    assert group.open == 1
+
+
+def test_lost_glyph_is_no_removal():
+    """A removed glyph that something kept reached stays open."""
+
+    def gone(lost):
+        return {"check": "glyphset", "id": "glyphset:reference-only:x",
+                "message": "x", "detail": {"glyph": "x",
+                                           "side": "reference",
+                                           "lost": lost}}
+
+    assert is_removal(gone(False))
+    assert not is_removal(gone(True))
 
 
 def test_unknown_checks_still_get_a_group():

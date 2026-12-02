@@ -307,7 +307,6 @@
       <string>Gacute</string>
       <string>Gmacron</string>
       <string>guarani</string>
-      <string>Gcommaaccent.ss03</string>
       <string>Gdotaccent.ss07</string>
       <string>Gcommaaccent.ss07</string>
     </array>
@@ -442,9 +441,6 @@
       <string>lowerHalfWhiteSquare</string>
       <string>topHalfWhiteSquare</string>
       <string>clear</string>
-      <string>Ncommaaccent.ss03</string>
-      <string>lcommaaccent.ss03</string>
-      <string>lcommaaccent.ss02.ss03</string>
       <string>Hdieresis.ss07</string>
       <string>Hdotaccent.ss07</string>
       <string>Hdotbelow.ss07</string>
@@ -566,7 +562,6 @@
       <string>Kappa</string>
       <string>Kacyr</string>
       <string>Kaverticalstrokecyrillic</string>
-      <string>Kcommaaccent.ss03</string>
       <string>Kdotbelow.ss07</string>
       <string>Kcommaaccent.ss07</string>
       <string>afii10061</string>
@@ -584,7 +579,6 @@
       <string>Lcircumflexbelow</string>
       <string>Lslash</string>
       <string>Lbar</string>
-      <string>Lcommaaccent.ss03</string>
       <string>Ldotbelow.ss07</string>
       <string>Ldotbelowmacron.ss07</string>
       <string>Lcommaaccent.ss07</string>
@@ -626,7 +620,6 @@
       <string>response</string>
       <string>Rx</string>
       <string>uni024C</string>
-      <string>Rcommaaccent.ss03</string>
       <string>Rdotaccent.ss07</string>
       <string>Rdotbelow.ss07</string>
       <string>Rdotbelowmacron.ss07</string>
@@ -648,13 +641,11 @@
       <string>afii10054</string>
       <string>Germandbls</string>
       <string>dollar</string>
-      <string>Scommaaccent.ss03</string>
       <string>Scarondotaccent.ss07</string>
       <string>Sdotaccent.ss07</string>
       <string>Sdotbelow.ss07</string>
       <string>Sdotbelowdotaccent.ss07</string>
       <string>Scommaaccent.ss07</string>
-      <string>Germandbls.1</string>
     </array>
     <key>public.kern1.T</key>
     <array>
@@ -878,7 +869,6 @@
       <string>shacyrillic</string>
       <string>iacyrillic</string>
       <string>blackleftbullet</string>
-      <string>ncommaaccent.ss03</string>
       <string>abrevedotbelow.ss07</string>
       <string>acircumflexdotbelow.ss07</string>
       <string>adieresis.ss07</string>
@@ -1014,8 +1004,6 @@
     <array>
       <string>colon</string>
       <string>semicolon</string>
-      <string>semicolon.ss03</string>
-      <string>reversedsemicolon.ss03</string>
       <string>colon.ss07</string>
       <string>semicolon.ss07</string>
       <string>reversedsemicolon.ss07</string>
@@ -1032,7 +1020,6 @@
       <string>comma</string>
       <string>period</string>
       <string>ellipsis</string>
-      <string>comma.ss03</string>
       <string>period.ss07</string>
       <string>comma.ss07</string>
       <string>ellipsis.ss07</string>
@@ -1082,7 +1069,6 @@
     <key>public.kern1.eight.dnom</key>
     <array>
       <string>three.dnom</string>
-      <string>three.dnom.ss01</string>
       <string>eight.dnom</string>
     </array>
     <key>public.kern1.eight.sups</key>
@@ -1150,7 +1136,6 @@
     <array>
       <string>f</string>
       <string>f.1</string>
-      <string>f.i</string>
       <string>fdotaccent.1</string>
       <string>fdotaccent</string>
       <string>ghook</string>
@@ -1167,23 +1152,19 @@
     </array>
     <key>public.kern1.five.subs</key>
     <array>
-      <string>three.subs.ss01</string>
       <string>five.subs</string>
     </array>
     <key>public.kern1.four</key>
     <array>
       <string>four</string>
-      <string>four.ss01</string>
     </array>
     <key>public.kern1.four.dnom</key>
     <array>
       <string>four.dnom</string>
-      <string>four.dnom.ss01</string>
     </array>
     <key>public.kern1.four.sups</key>
     <array>
       <string>four.sups</string>
-      <string>four.sups.ss01</string>
     </array>
     <key>public.kern1.fraction</key>
     <array>
@@ -1367,7 +1348,6 @@
       <string>kadescendercyrillic</string>
       <string>kaverticalstrokecyrillic</string>
       <string>kabashkircyrillic</string>
-      <string>kcommaaccent.ss03</string>
       <string>kdotbelow.ss07</string>
       <string>kcommaaccent.ss07</string>
       <string>kgreenlandic</string>
@@ -1401,22 +1381,6 @@
       <string>zero</string>
       <string>nine</string>
       <string>zero.slash</string>
-    </array>
-    <key>public.kern1.nine.1</key>
-    <array>
-      <string>nine.ss01</string>
-    </array>
-    <key>public.kern1.nine.1.dnom</key>
-    <array>
-      <string>nine.dnom.ss01</string>
-    </array>
-    <key>public.kern1.nine.1.numr</key>
-    <array>
-      <string>nine.numr.ss01</string>
-    </array>
-    <key>public.kern1.nine.1.sups</key>
-    <array>
-      <string>nine.sups.ss01</string>
     </array>
     <key>public.kern1.nine.dnom</key>
     <array>
@@ -1690,13 +1654,11 @@
     <array>
       <string>period.dnom</string>
       <string>comma.dnom</string>
-      <string>comma.dnom.ss03</string>
     </array>
     <key>public.kern1.period.numr</key>
     <array>
       <string>period.numr</string>
       <string>comma.numr</string>
-      <string>comma.numr.ss03</string>
     </array>
     <key>public.kern1.psigreek</key>
     <array>
@@ -1724,8 +1686,6 @@
     <array>
       <string>quotedblbase</string>
       <string>quotesinglbase</string>
-      <string>quotesinglbase.ss03</string>
-      <string>quotedblbase.ss03</string>
       <string>quotesinglbase.ss08</string>
       <string>quotedblbase.ss08</string>
     </array>
@@ -1733,16 +1693,12 @@
     <array>
       <string>quoteleft</string>
       <string>quotedblleft</string>
-      <string>quotedblleft.ss03</string>
-      <string>quoteleft.ss03</string>
     </array>
     <key>public.kern1.quotedblright</key>
     <array>
       <string>quoteright</string>
       <string>quotedblright</string>
       <string>tripleprime</string>
-      <string>quotedblright.ss03</string>
-      <string>quoteright.ss03</string>
     </array>
     <key>public.kern1.quoteleft.ss08</key>
     <array>
@@ -1779,7 +1735,6 @@
       <string>uni04FB</string>
       <string>enghecyrillic</string>
       <string>tecyrillic</string>
-      <string>rcommaaccent.ss03</string>
       <string>rdotaccent.ss07</string>
       <string>rdotbelow.ss07</string>
       <string>rdotbelowmacron.ss07</string>
@@ -1839,7 +1794,6 @@
       <string>epsilon</string>
       <string>vecyrillic</string>
       <string>rupee</string>
-      <string>scommaaccent.ss03</string>
       <string>sacutedotaccent.ss07</string>
       <string>scarondotaccent.ss07</string>
       <string>sdotaccent.ss07</string>
@@ -1867,23 +1821,6 @@
     <key>public.kern1.seven.sups</key>
     <array>
       <string>seven.sups</string>
-    </array>
-    <key>public.kern1.six.1</key>
-    <array>
-      <string>six.ss01</string>
-    </array>
-    <key>public.kern1.six.1.dnom</key>
-    <array>
-      <string>six.dnom.ss01</string>
-      <string>six.numr.ss01</string>
-    </array>
-    <key>public.kern1.six.subs.ss01</key>
-    <array>
-      <string>six.subs.ss01</string>
-    </array>
-    <key>public.kern1.six.sups.ss01</key>
-    <array>
-      <string>six.sups.ss01</string>
     </array>
     <key>public.kern1.slash</key>
     <array>
@@ -1954,8 +1891,6 @@
       <string>endescendercyrillic</string>
       <string>uni04CA</string>
       <string>chedescendercyrillic</string>
-      <string>tcommaaccent.ss03</string>
-      <string>tcommaaccent.1.ss03</string>
       <string>jstroke.ss07</string>
       <string>tdieresis.ss07</string>
       <string>tdotaccent.ss07</string>
@@ -2205,11 +2140,9 @@
       <string>two.subs</string>
       <string>three.subs</string>
       <string>four.subs</string>
-      <string>four.subs.ss01</string>
       <string>six.subs</string>
       <string>eight.subs</string>
       <string>nine.subs</string>
-      <string>nine.subs.ss01</string>
       <string>parenleft.subs</string>
       <string>parenright.subs</string>
       <string>plus.subs</string>
@@ -2221,7 +2154,6 @@
       <string>zero.sups</string>
       <string>zero.sups.slash</string>
       <string>three.sups</string>
-      <string>three.sups.ss01</string>
       <string>five.sups</string>
       <string>six.sups</string>
       <string>eight.sups</string>
@@ -2493,7 +2425,6 @@
       <string>thorn</string>
       <string>_part.f_base</string>
       <string>f.1</string>
-      <string>f.i.1</string>
       <string>fdotaccent.1</string>
       <string>feng.1</string>
       <string>longs</string>
@@ -2590,14 +2521,6 @@
       <string>lowerHalfWhiteSquare</string>
       <string>topHalfWhiteSquare</string>
       <string>clear</string>
-      <string>Kcommaaccent.ss03</string>
-      <string>Lcommaaccent.ss03</string>
-      <string>Ncommaaccent.ss03</string>
-      <string>Rcommaaccent.ss03</string>
-      <string>kcommaaccent.ss03</string>
-      <string>lcommaaccent.ss03</string>
-      <string>lcommaaccent.ss02.ss03</string>
-      <string>tcommaaccent.1.ss03</string>
       <string>Bdotaccent.ss07</string>
       <string>Bdotbelow.ss07</string>
       <string>Ddotaccent.ss07</string>
@@ -2650,7 +2573,6 @@
       <string>lcommaaccent.ss07</string>
       <string>lcommaaccent.ss02.ss07</string>
       <string>tcommaaccent.1.ss07</string>
-      <string>Germandbls.1</string>
       <string>finalkaf</string>
       <string>lyogh</string>
       <string>Ge-cy</string>
@@ -2775,7 +2697,6 @@
       <string>copyright</string>
       <string>circleblack</string>
       <string>circlewhite</string>
-      <string>Gcommaaccent.ss03</string>
       <string>Cdotaccent.ss07</string>
       <string>Gdotaccent.ss07</string>
       <string>Ocircumflexdotbelow.ss07</string>
@@ -2853,7 +2774,6 @@
       <string>afii10054</string>
       <string>Tonetwo</string>
       <string>dollar</string>
-      <string>Scommaaccent.ss03</string>
       <string>Scarondotaccent.ss07</string>
       <string>Sdotaccent.ss07</string>
       <string>Sdotbelow.ss07</string>
@@ -3145,8 +3065,6 @@
       <string>colon.case</string>
       <string>ratio</string>
       <string>semicolon</string>
-      <string>semicolon.ss03</string>
-      <string>reversedsemicolon.ss03</string>
       <string>colon.ss07</string>
       <string>semicolon.ss07</string>
       <string>reversedsemicolon.ss07</string>
@@ -3158,7 +3076,6 @@
       <string>comma</string>
       <string>period</string>
       <string>ellipsis</string>
-      <string>comma.ss03</string>
       <string>period.ss07</string>
       <string>comma.ss07</string>
       <string>ellipsis.ss07</string>
@@ -3229,7 +3146,6 @@
     <key>public.kern2.f</key>
     <array>
       <string>f</string>
-      <string>f.i</string>
       <string>fdotaccent</string>
       <string>feng</string>
       <string>fdotaccent.ss07</string>
@@ -3240,28 +3156,23 @@
     </array>
     <key>public.kern2.five.subs</key>
     <array>
-      <string>three.subs.ss01</string>
       <string>five.subs</string>
     </array>
     <key>public.kern2.four</key>
     <array>
       <string>four</string>
-      <string>four.ss01</string>
     </array>
     <key>public.kern2.four.dnom</key>
     <array>
       <string>four.dnom</string>
-      <string>four.dnom.ss01</string>
     </array>
     <key>public.kern2.four.subs</key>
     <array>
       <string>four.subs</string>
-      <string>four.subs.ss01</string>
     </array>
     <key>public.kern2.four.sups</key>
     <array>
       <string>four.sups</string>
-      <string>four.sups.ss01</string>
     </array>
     <key>public.kern2.fraction</key>
     <array>
@@ -3529,8 +3440,6 @@
       <string>ghemiddlehookcyrillic</string>
       <string>pemiddlehookcyrillic</string>
       <string>blackrightbullet</string>
-      <string>ncommaaccent.ss03</string>
-      <string>rcommaaccent.ss03</string>
       <string>mdotaccent.ss07</string>
       <string>mdotbelow.ss07</string>
       <string>ndotaccent.ss07</string>
@@ -3573,20 +3482,7 @@
     </array>
     <key>public.kern2.nine.1</key>
     <array>
-      <string>nine.ss01</string>
       <string>paragraph</string>
-    </array>
-    <key>public.kern2.nine.1.dnom</key>
-    <array>
-      <string>nine.dnom.ss01</string>
-    </array>
-    <key>public.kern2.nine.1.numr</key>
-    <array>
-      <string>nine.numr.ss01</string>
-    </array>
-    <key>public.kern2.nine.1.sups</key>
-    <array>
-      <string>nine.sups.ss01</string>
     </array>
     <key>public.kern2.o</key>
     <array>
@@ -3889,13 +3785,11 @@
     <array>
       <string>period.dnom</string>
       <string>comma.dnom</string>
-      <string>comma.dnom.ss03</string>
     </array>
     <key>public.kern2.period.numr</key>
     <array>
       <string>period.numr</string>
       <string>comma.numr</string>
-      <string>comma.numr.ss03</string>
     </array>
     <key>public.kern2.psigreek</key>
     <array>
@@ -3923,8 +3817,6 @@
     <array>
       <string>quotedblbase</string>
       <string>quotesinglbase</string>
-      <string>quotesinglbase.ss03</string>
-      <string>quotedblbase.ss03</string>
       <string>quotesinglbase.ss08</string>
       <string>quotedblbase.ss08</string>
     </array>
@@ -3932,16 +3824,12 @@
     <array>
       <string>quoteleft</string>
       <string>quotedblleft</string>
-      <string>quotedblleft.ss03</string>
-      <string>quoteleft.ss03</string>
     </array>
     <key>public.kern2.quotedblright</key>
     <array>
       <string>quoteright</string>
       <string>quotedblright</string>
       <string>tripleprime</string>
-      <string>quotedblright.ss03</string>
-      <string>quoteright.ss03</string>
     </array>
     <key>public.kern2.quoteleft.ss08</key>
     <array>
@@ -3983,7 +3871,6 @@
       <string>epsilon</string>
       <string>epsilonclosed</string>
       <string>iacyrillic</string>
-      <string>scommaaccent.ss03</string>
       <string>sacutedotaccent.ss07</string>
       <string>scarondotaccent.ss07</string>
       <string>sdotaccent.ss07</string>
@@ -4019,28 +3906,11 @@
       <string>six</string>
       <string>zero.slash</string>
     </array>
-    <key>public.kern2.six.1</key>
-    <array>
-      <string>six.ss01</string>
-    </array>
-    <key>public.kern2.six.1.dnom</key>
-    <array>
-      <string>six.dnom.ss01</string>
-      <string>six.numr.ss01</string>
-    </array>
     <key>public.kern2.six.dnom</key>
     <array>
       <string>zero.dnom</string>
       <string>zero.dnom.slash</string>
       <string>six.dnom</string>
-    </array>
-    <key>public.kern2.six.subs.ss01</key>
-    <array>
-      <string>six.subs.ss01</string>
-    </array>
-    <key>public.kern2.six.sups.ss01</key>
-    <array>
-      <string>six.sups.ss01</string>
     </array>
     <key>public.kern2.slash</key>
     <array>
@@ -4104,7 +3974,6 @@
       <string>cheabkhasiancyrillic</string>
       <string>dzeabkhasiancyrillic</string>
       <string>etTironian</string>
-      <string>tcommaaccent.ss03</string>
       <string>jstroke.ss07</string>
       <string>tdieresis.ss07</string>
       <string>tdotaccent.ss07</string>
@@ -4129,12 +3998,10 @@
     <key>public.kern2.three.dnom</key>
     <array>
       <string>three.dnom</string>
-      <string>three.dnom.ss01</string>
     </array>
     <key>public.kern2.three.sups</key>
     <array>
       <string>three.sups</string>
-      <string>three.sups.ss01</string>
     </array>
     <key>public.kern2.two</key>
     <array>
@@ -4340,7 +4207,6 @@
       <string>six.subs</string>
       <string>eight.subs</string>
       <string>nine.subs</string>
-      <string>nine.subs.ss01</string>
       <string>parenleft.subs</string>
       <string>parenright.subs</string>
       <string>plus.subs</string>

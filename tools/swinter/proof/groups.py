@@ -20,6 +20,9 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
+from swinter.diff.removals import is_private_use
+from swinter.known import KnownCause
+
 SCHEMA = "swinter-diff/1"
 
 NBSP = 0xA0
@@ -75,7 +78,19 @@ class Kind:
     strong: bool = False
 
 
+SWITCH_REMOVED = "switch-removed"
+"""Id prefix of the groups of removed switches, one per feature tag."""
+
+ALTERNATES_ORDER = "alternates-order"
+"""Id of the group of the ``alternates_order`` cause: alternate lists
+that are right, walked otherwise."""
+
 KINDS = (
+    Kind(ALTERNATES_ORDER, "Alternates walked otherwise",
+         "Open, with a cause: each letter's list of alternates is the "
+         "expected one, glyph by glyph, and with the feature off the text "
+         "is set as expected. Only which alternate a number reaches "
+         "differs.", tone="check"),
     Kind("mark-side", "Mark on the wrong side?",
          "A mark drawn to sit above its letter moved down, or one drawn "
          "to sit below moved up. Look at these first.", tone="check"),
@@ -109,6 +124,19 @@ KINDS = (
     Kind("glyph-names", "Glyph names",
          "Internal names differ. Nothing renders differently.",
          tone="record", samples=False),
+    Kind("alternates-shortened", "Alternate numbers shifted",
+         "A feature that picks alternate shapes by number (aalt) lost "
+         "some of them with the removed switches and glyphs. Its list "
+         "got shorter, so the same number now names the next shape, or "
+         "none. Each text, glyphs and positions, is set exactly as the "
+         "reference sets it without the removals."),
+    Kind("follows-removal", "Follows from the removals",
+         "Tests that touch a removed glyph, character or switch: a pair "
+         "or a mark beside a removed private-use character, a test whose "
+         "glyph is gone. Each text, glyphs and positions, is set exactly "
+         "as the reference sets it without the removals; each record "
+         "names what it touches.",
+         tone="record", samples=False),
 )
 
 TABLE_TITLES = {
@@ -123,6 +151,16 @@ TABLE_TITLES = {
 """Titles for checks on tables; others read "<check> table"."""
 
 SHAPING_CHECKS = ("shaping", "kerning", "marks")
+
+
+def _switch_kind(tag: str, name: str) -> Kind:
+    """Return the kind for the tests of one removed feature."""
+
+    return Kind(f"{SWITCH_REMOVED}-{tag}",
+                f"Switch {tag} removed" + (f": {name}" if name else ""),
+                "Before: the text with the switch on, as it was. After: "
+                "the switch is gone, and the text shows its default "
+                "glyphs.")
 
 
 def _table_kind(check: str) -> Kind:
@@ -156,11 +194,17 @@ class Item:
         rank: Sort key, largest first.
         per_location: Delta per location of the report, 0 where equal.
         worst: Index of the location with the largest difference.
+        other_glyphs: Per location of the report, 1 where the text
+            picks other glyphs: a change no position delta measures.
         rows: Shaping output at `worst`, ``{"before": [...], "after":
             [...]}``, each row ``[glyph, kern, dx, dy]``.
         paths: Outlines at `worst` for a glyph without a code point.
         chars: Code points to mark as changed in the character set.
         cause: Index into the causes of the style, None if open.
+        removal: What removal it is or follows from, in a line; such a
+            difference is explained, though no rule accepts it.
+        known: A cause the diff knows for an open difference, in a
+            line: open still, but not unexplained.
     """
 
     id: str
@@ -176,16 +220,19 @@ class Item:
     rank: float = 0.0
     per_location: list[float] = field(default_factory=list)
     worst: int | None = None
+    other_glyphs: list[int] = field(default_factory=list)
     rows: dict[str, list[list[Any]]] | None = None
     paths: dict[str, Any] | None = None
     chars: list[int] = field(default_factory=list)
     cause: int | None = None
+    removal: str = ""
+    known: str = ""
 
     @property
     def open(self) -> bool:
-        """True if no accept rule explains the difference."""
+        """True if neither an accept rule nor a removal explains it."""
 
-        return self.cause is None
+        return self.cause is None and not self.removal
 
     def to_json(self) -> dict[str, Any]:
         """Return the item as compact JSON data, empty fields left out."""
@@ -196,7 +243,9 @@ class Item:
             "x": self.partner, "n": self.note, "f": self.features,
             "l": self.lang,
             "d": self.delta, "L": self.per_location, "w": self.worst,
+            "G": self.other_glyphs if any(self.other_glyphs) else None,
             "rows": self.rows, "p": self.paths, "c": self.cause,
+            "r": self.removal, "k": self.known,
         }
         out.update({k: v for k, v in optional.items()
                     if v not in (None, "", [], {})})
@@ -213,12 +262,17 @@ class Group:
             e.g. "Kerning across a dot below".
         items: The differences, most visible first.
         examples: Indices into `items` of the ones to show large.
+        note: What the samples do not show, if anything, in a line.
+        blurb: What happened, if the project says it better than the
+            kind (`swinter.known`); empty for the kind's.
     """
 
     kind: Kind
     title: str
     items: list[Item] = field(default_factory=list)
     examples: list[int] = field(default_factory=list)
+    note: str = ""
+    blurb: str = ""
 
     @property
     def open(self) -> int:
@@ -236,11 +290,15 @@ class Group:
         return {
             "id": self.kind.id,
             "title": self.title,
-            "blurb": self.kind.blurb,
+            "blurb": self.blurb or self.kind.blurb,
             "tone": self.kind.tone,
             "samples": self.kind.samples,
             "count": len(self.items),
             "open": self.open,
+            "explained": sum(1 for item in self.items if item.removal),
+            "known": sum(1 for item in self.items
+                         if item.open and item.known),
+            "note": self.note,
             "causes": sorted({i.cause for i in self.items
                               if i.cause is not None}),
             "examples": self.examples,
@@ -277,8 +335,16 @@ def group_differences(
     codepoint_of: CodepointOf | None = None,
     partner: Partner | None = None,
     to_bcp47: Callable[[str], str | None] | None = None,
+    feature_names: dict[str, str] | None = None,
+    known: dict[str, KnownCause] | None = None,
 ) -> Grouped:
     """Sort every difference of ``report`` into a group.
+
+    A difference that follows from a removal (``follows_from`` of
+    `swinter.diff.removals`) leaves its kind: the test of a removed
+    feature, switched on, goes to that switch's group, drawn first; the
+    rest to one record, "Follows from the removals". Neither marks a
+    character as changed: its default glyph is the same.
 
     Args:
         report: The JSON of ``swinter diff``.
@@ -288,6 +354,10 @@ def group_differences(
         partner: Finds the next character for kerning samples. Without
             it they show the tested text alone.
         to_bcp47: Turns an OpenType language tag into BCP 47.
+        feature_names: Tag to a name for people, for the titles of
+            removed switches.
+        known: How the project names the causes the diff knows, by
+            mechanism: titles and texts of their groups.
 
     Raises:
         ValueError: The report has another schema.
@@ -306,6 +376,16 @@ def group_differences(
     causes: list[dict[str, str]] = []
     for diff in report.get("differences", []):
         kind, item = builder.build(diff)
+        follows = diff.get("detail", {}).get("follows_from")
+        if follows and diff["check"] in SHAPING_CHECKS:
+            kind = _removal_kind(diff["detail"], follows, feature_names or {})
+            item.chars = []
+        if is_removal(diff):
+            item.removal = removal_text(diff)
+        elif diff.get("detail", {}).get("cause", {}).get("alternates_order"):
+            kind = next(k for k in KINDS if k.id == ALTERNATES_ORDER)
+            item.known = _order_text(diff["detail"]["cause"])
+            item.chars = []
         counts = by_check.setdefault(diff["check"], {})
         counts[kind.id] = counts.get(kind.id, 0) + 1
         accepted = diff.get("accepted")
@@ -319,7 +399,8 @@ def group_differences(
 
     order = {kind.id: i for i, kind in enumerate(KINDS)}
     groups = sorted(by_kind.values(), key=lambda g: (
-        not g.kind.samples, order.get(g.kind.id, len(order)), g.kind.id,
+        not g.kind.samples, not g.kind.id.startswith(SWITCH_REMOVED),
+        order.get(g.kind.id, len(order)), g.kind.id,
     ))
 
     changed: dict[int, int] = {}
@@ -328,11 +409,98 @@ def group_differences(
         group.examples = _pick_examples(group)
         if group.kind.id == "kern-mark":
             group.title = _kern_mark_title(group)
+        if group.kind.id == ALTERNATES_ORDER:
+            _name_order_group(group, report, codepoint_of,
+                              (known or {}).get("alternates_order"))
         level = 2 if group.kind.strong else 1
         for item in group.items:
             for cp in item.chars:
                 changed[cp] = max(changed.get(cp, 0), level)
     return Grouped(groups, causes, changed, by_check)
+
+
+def _order_text(cause: dict[str, list[str]]) -> str:
+    """One line on a difference of the ``alternates_order`` cause."""
+
+    return (f"{' '.join(cause.get('features', []))} reaches other "
+            "alternates by number, the lists are as expected: "
+            + _shown_chars(cause["alternates_order"]))
+
+
+def _name_order_group(group: Group, report: dict[str, Any],
+                      codepoint_of: CodepointOf | None,
+                      known: KnownCause | None) -> None:
+    """Title the ``alternates_order`` group with its characters, say what
+    the project knows of it, and note the lists of one."""
+
+    chars = sorted({c for d in report.get("differences", [])
+                    for c in d.get("detail", {}).get("cause", {}).get(
+                        "alternates_order", [])})
+    title = known.title if known else group.kind.title
+    group.title = f"{title}: {_shown_chars(chars)}" if chars else title
+    if known:
+        group.blurb = f"{known.text} ({known.issue})"
+
+    lists = report.get("summary", {}).get("removed", {}).get(
+        "alternates", {})
+    ends = sorted({n for v in lists.values() for n in v["past_end"]})
+    if ends:
+        cps = [codepoint_of(n) if codepoint_of else None for n in ends]
+        shown = " ".join(chr(cp) if cp and not is_private_use(cp) else n
+                         for cp, n in zip(cps, ends, strict=True))
+        glyphs = "glyph" if len(ends) == 1 else "glyphs"
+        group.note = (f"{len(ends)} {glyphs} whose list shrank to one "
+                      "alternate give it at every number, also past the "
+                      f"end of the list: {shown}.")
+
+
+def _shown_chars(chars: list[str]) -> str:
+    """Characters as they are, private-use ones as ``U+XXXX``."""
+
+    return " ".join(f"U+{ord(c):04X}" if is_private_use(ord(c)) else c
+                    for c in chars)
+
+
+def is_removal(diff: dict[str, Any]) -> bool:
+    """True for a removal or what follows from one: explained.
+
+    A glyph that something kept reached (``lost``), or a character
+    outside the private-use areas, is a loss a reader sees: never
+    explained so.
+    """
+
+    detail = diff.get("detail", {})
+    if detail.get("follows_from"):
+        return True
+    if detail.get("side") != "reference":
+        return False
+    if diff["check"] == "glyphset":
+        return detail.get("lost") is False
+    return diff["check"] == "cmap" and is_private_use(
+        ord(detail.get("char") or "\0"))
+
+
+def removal_text(diff: dict[str, Any]) -> str:
+    """One line: what removal a difference is, or follows from."""
+
+    follows = diff.get("detail", {}).get("follows_from")
+    if not follows:
+        return "removed"
+    return "; ".join(f"{key.replace('_', ' ')}: {', '.join(values)}"
+                     for key, values in sorted(follows.items()))
+
+
+
+def _removal_kind(detail: dict[str, Any], follows: dict[str, list[str]],
+                  names: dict[str, str]) -> Kind:
+    """The group of a difference that follows from a removal."""
+
+    tag = detail.get("feature")
+    if detail.get("state") and tag in follows.get("features", []):
+        return _switch_kind(tag, names.get(tag, ""))
+    kind = "alternates-shortened" if "alternates" in follows \
+        else "follows-removal"
+    return next(k for k in KINDS if k.id == kind)
 
 
 class _Builder:
@@ -391,6 +559,11 @@ class _Builder:
             item.lang = self.to_bcp47(language)
         self._per_location(diff, item, lambda loc: loc.get("max_delta", 0))
         item.delta = detail.get("max_delta", item.delta)
+        item.other_glyphs = [0] * len(self.locations)
+        for loc in diff.get("locations", []):
+            i = self.index_of.get(loc.get("location"))
+            if i is not None and loc.get("kind") == "glyphs":
+                item.other_glyphs[i] = 1
         item.chars = [cp for cp in cps if not _is_mark(cp)]
 
         worst = diff["locations"][self._worst_position(diff)]

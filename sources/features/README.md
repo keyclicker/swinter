@@ -7,7 +7,7 @@ or regenerates anything here (SW-32).
 | ----------------------------- | ---------------------------------------- |
 | `Swinter-Roman.fea`           | the whole feature file of the Roman      |
 | `Swinter-Italic.fea`          | the same for the Italic                  |
-| the 26 they include           | one feature's rules each, no wrapper     |
+| the 14 they include           | one feature's rules each, no wrapper     |
 | `subs.fea`, `sups.fea`        | nothing the build reads (see below)      |
 
 ## How it is wired
@@ -21,12 +21,17 @@ or regenerates anything here (SW-32).
 - A style's file holds the glyph classes, the `languagesystem` lines
   and every feature block, in the order the font applies them. A block
   either includes a file from here or holds its rules itself.
-- A rule set in a file of its own can serve several features:
-  `cv01-one.fea` is in `cv01` and in `salt`, `cv02-four.fea` also in
-  `ss01`. That is why those files carry no `cvParameters`: a feature's
-  name is in the style's file.
-- Roman only: `cv11` and `cv16`, with their two files. The Italic `a`
-  is single-storey already.
+- A `cvNN` file holds rules only; its block in the style's file
+  carries the name (`cvParameters`).
+- Roman only: `cv16` and its file. The Italic `a` is single-storey
+  already.
+- The set is D-15's after Stage 1a (SW-150); SW-18, SW-19 and SW-113
+  still swap or rename some. `tests/test_features.py` pins the set,
+  `tests/test_switches.py` what each switch does to each character
+  and which features `aalt` names; a change on purpose rewrites the
+  snapshot with `--write-switches`. No feature names the 18 compact
+  `f` and `t` glyphs: the masters keep them,
+  `public.skipExportGlyphs` keeps them out of the fonts (SW-152).
 - Not here: `kern`, `mark` and `mkmk`. `fontc` writes them from each
   master's `kerning.plist`, `groups.plist` and anchors.
 
@@ -34,8 +39,8 @@ or regenerates anything here (SW-32).
 
 In Inter's Glyphs sources the app rebuilt these blocks from glyph
 names at every export: the classes `@Uppercase`, `@Lowercase` and
-`@All`, and 14 features (`aalt locl sinf numr dnom case subs sups pnum
-tnum ordn ss03 ss07 ss08`). The conversion wrote their code out once.
+`@All`, and 12 features (`aalt locl sinf numr dnom case subs sups tnum
+ordn ss07 ss08`). The conversion wrote their code out once.
 The marker now only says where the code came from: nothing rebuilds
 it. A new glyph (`X.tf`, `X.case`, `X.ss07`, a new capital) joins a
 feature or a class only when someone adds it by hand, and nothing
@@ -47,11 +52,5 @@ fails if they forget (SW-32).
   `subs` and `sups` features are `# automatic` code there, with other
   rules (`sub eight by eight.subs;`, where `subs.fea` has
   `sub [eight eight.tf] by eight.subs;`).
-- The lookup `sub_tt2` ("used by ss05") is used by no feature;
-  `accepted-base-differences.toml` accepts it in `swinter diff`.
 - `languagesystem` names `DFLT` and `latn` only, so `mark` and `mkmk`
   do not reach Cyrillic and Greek (SW-33).
-- Inter reused two tags: `cv06` and `ss03` once switched `r` to `r.1`,
-  an `r` with a curved tail. That glyph is gone; `cv06` is "Simplified
-  u" and `ss03` "Round quotes & commas". CSS written for an old Inter
-  gets these.

@@ -134,8 +134,6 @@
     <string>colon.ss07.glif</string>
     <key>comma</key>
     <string>comma.glif</string>
-    <key>comma.ss03</key>
-    <string>comma.ss03.glif</string>
     <key>comma.tf</key>
     <string>comma.tf.glif</string>
     <key>comma.tf.ss07</key>
@@ -178,14 +176,10 @@
     <string>eta.glif</string>
     <key>exclam.ss07</key>
     <string>exclam.ss07.glif</string>
-    <key>f.i</key>
-    <string>f.i.glif</string>
     <key>five</key>
     <string>five.glif</string>
     <key>florin</key>
     <string>florin.glif</string>
-    <key>four.ss01</key>
-    <string>four.ss01.glif</string>
     <key>g</key>
     <string>g.glif</string>
     <key>g.sc</key>
@@ -256,8 +250,6 @@
     <string>ogonek.e.glif</string>
     <key>ogonek.o</key>
     <string>ogonek.o.glif</string>
-    <key>ogonek.u.1</key>
-    <string>ogonek.u.1.glif</string>
     <key>ogonekcomb</key>
     <string>ogonekcomb.glif</string>
     <key>oi</key>
@@ -294,14 +286,10 @@
     <string>pisymbolgreek.glif</string>
     <key>quotedblbase</key>
     <string>quotedblbase.glif</string>
-    <key>quotedblbase.ss03</key>
-    <string>quotedblbase.ss03.glif</string>
     <key>quotedblreversed</key>
     <string>quotedblreversed.glif</string>
     <key>quotedblreversed.ss08</key>
     <string>quotedblreversed.ss08.glif</string>
-    <key>quoteright.ss03</key>
-    <string>quoteright.ss03.glif</string>
     <key>returnsymbol</key>
     <string>returnsymbol.glif</string>
     <key>rfishhook</key>
@@ -322,10 +310,6 @@
     <string>sigma.glif</string>
     <key>six.dnom</key>
     <string>six.dnom.glif</string>
-    <key>six.dnom.ss01</key>
-    <string>six.dnom.ss01.glif</string>
-    <key>six.ss01</key>
-    <string>six.ss01.glif</string>
     <key>t</key>
     <string>t.glif</string>
     <key>tccurl</key>

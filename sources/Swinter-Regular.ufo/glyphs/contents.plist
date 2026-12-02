@@ -358,12 +358,8 @@
     <string>G_commaaccent.glif</string>
     <key>Gcommaaccent.1</key>
     <string>G_commaaccent.1.glif</string>
-    <key>Gcommaaccent.1.ss03</key>
-    <string>G_commaaccent.1.ss03.glif</string>
     <key>Gcommaaccent.1.ss07</key>
     <string>G_commaaccent.1.ss07.glif</string>
-    <key>Gcommaaccent.ss03</key>
-    <string>G_commaaccent.ss03.glif</string>
     <key>Gcommaaccent.ss07</key>
     <string>G_commaaccent.ss07.glif</string>
     <key>Gdotaccent</key>
@@ -378,8 +374,6 @@
     <string>G_e-cy.glif</string>
     <key>Germandbls</key>
     <string>G_ermandbls.glif</string>
-    <key>Germandbls.1</key>
-    <string>G_ermandbls.1.glif</string>
     <key>Geupturn-cy</key>
     <string>G_eupturn-cy.glif</string>
     <key>Ghemiddlehookcyrillic</key>
@@ -576,8 +570,6 @@
     <string>K_caron.glif</string>
     <key>Kcommaaccent</key>
     <string>K_commaaccent.glif</string>
-    <key>Kcommaaccent.ss03</key>
-    <string>K_commaaccent.ss03.glif</string>
     <key>Kcommaaccent.ss07</key>
     <string>K_commaaccent.ss07.glif</string>
     <key>Kdotbelow</key>
@@ -612,8 +604,6 @@
     <string>L_circumflexbelow.glif</string>
     <key>Lcommaaccent</key>
     <string>L_commaaccent.glif</string>
-    <key>Lcommaaccent.ss03</key>
-    <string>L_commaaccent.ss03.glif</string>
     <key>Lcommaaccent.ss07</key>
     <string>L_commaaccent.ss07.glif</string>
     <key>Ldot</key>
@@ -666,8 +656,6 @@
     <string>N_circumflexbelow.glif</string>
     <key>Ncommaaccent</key>
     <string>N_commaaccent.glif</string>
-    <key>Ncommaaccent.ss03</key>
-    <string>N_commaaccent.ss03.glif</string>
     <key>Ncommaaccent.ss07</key>
     <string>N_commaaccent.ss07.glif</string>
     <key>Ndotaccent</key>
@@ -848,8 +836,6 @@
     <string>R_caron.glif</string>
     <key>Rcommaaccent</key>
     <string>R_commaaccent.glif</string>
-    <key>Rcommaaccent.ss03</key>
-    <string>R_commaaccent.ss03.glif</string>
     <key>Rcommaaccent.ss07</key>
     <string>R_commaaccent.ss07.glif</string>
     <key>Rdblgrave</key>
@@ -908,8 +894,6 @@
     <string>S_circumflex.glif</string>
     <key>Scommaaccent</key>
     <string>S_commaaccent.glif</string>
-    <key>Scommaaccent.ss03</key>
-    <string>S_commaaccent.ss03.glif</string>
     <key>Scommaaccent.ss07</key>
     <string>S_commaaccent.ss07.glif</string>
     <key>Sdotaccent</key>
@@ -1348,10 +1332,6 @@
     <string>a.glif</string>
     <key>a.1</key>
     <string>a.1.glif</string>
-    <key>a.1.subs</key>
-    <string>a.1.subs.glif</string>
-    <key>a.1.sups</key>
-    <string>a.1.sups.glif</string>
     <key>a.2</key>
     <string>a.2.glif</string>
     <key>a.2.subs</key>
@@ -1366,34 +1346,22 @@
     <string>a.sups.glif</string>
     <key>aacute</key>
     <string>aacute.glif</string>
-    <key>aacute.1</key>
-    <string>aacute.1.glif</string>
     <key>aacute.2</key>
     <string>aacute.2.glif</string>
     <key>abreve</key>
     <string>abreve.glif</string>
-    <key>abreve.1</key>
-    <string>abreve.1.glif</string>
     <key>abreve.2</key>
     <string>abreve.2.glif</string>
     <key>abreveacute</key>
     <string>abreveacute.glif</string>
-    <key>abreveacute.1</key>
-    <string>abreveacute.1.glif</string>
     <key>abreveacute.2</key>
     <string>abreveacute.2.glif</string>
     <key>abrevecyrillic</key>
     <string>abrevecyrillic.glif</string>
-    <key>abrevecyrillic.1</key>
-    <string>abrevecyrillic.1.glif</string>
     <key>abrevecyrillic.2</key>
     <string>abrevecyrillic.2.glif</string>
     <key>abrevedotbelow</key>
     <string>abrevedotbelow.glif</string>
-    <key>abrevedotbelow.1</key>
-    <string>abrevedotbelow.1.glif</string>
-    <key>abrevedotbelow.1.ss07</key>
-    <string>abrevedotbelow.1.ss07.glif</string>
     <key>abrevedotbelow.2</key>
     <string>abrevedotbelow.2.glif</string>
     <key>abrevedotbelow.2.ss07</key>
@@ -1402,48 +1370,32 @@
     <string>abrevedotbelow.ss07.glif</string>
     <key>abrevegrave</key>
     <string>abrevegrave.glif</string>
-    <key>abrevegrave.1</key>
-    <string>abrevegrave.1.glif</string>
     <key>abrevegrave.2</key>
     <string>abrevegrave.2.glif</string>
     <key>abrevehookabove</key>
     <string>abrevehookabove.glif</string>
-    <key>abrevehookabove.1</key>
-    <string>abrevehookabove.1.glif</string>
     <key>abrevehookabove.2</key>
     <string>abrevehookabove.2.glif</string>
     <key>abrevetilde</key>
     <string>abrevetilde.glif</string>
-    <key>abrevetilde.1</key>
-    <string>abrevetilde.1.glif</string>
     <key>abrevetilde.2</key>
     <string>abrevetilde.2.glif</string>
     <key>acaron</key>
     <string>acaron.glif</string>
-    <key>acaron.1</key>
-    <string>acaron.1.glif</string>
     <key>acaron.2</key>
     <string>acaron.2.glif</string>
     <key>accountof</key>
     <string>accountof.glif</string>
     <key>acircumflex</key>
     <string>acircumflex.glif</string>
-    <key>acircumflex.1</key>
-    <string>acircumflex.1.glif</string>
     <key>acircumflex.2</key>
     <string>acircumflex.2.glif</string>
     <key>acircumflexacute</key>
     <string>acircumflexacute.glif</string>
-    <key>acircumflexacute.1</key>
-    <string>acircumflexacute.1.glif</string>
     <key>acircumflexacute.2</key>
     <string>acircumflexacute.2.glif</string>
     <key>acircumflexdotbelow</key>
     <string>acircumflexdotbelow.glif</string>
-    <key>acircumflexdotbelow.1</key>
-    <string>acircumflexdotbelow.1.glif</string>
-    <key>acircumflexdotbelow.1.ss07</key>
-    <string>acircumflexdotbelow.1.ss07.glif</string>
     <key>acircumflexdotbelow.2</key>
     <string>acircumflexdotbelow.2.glif</string>
     <key>acircumflexdotbelow.2.ss07</key>
@@ -1452,20 +1404,14 @@
     <string>acircumflexdotbelow.ss07.glif</string>
     <key>acircumflexgrave</key>
     <string>acircumflexgrave.glif</string>
-    <key>acircumflexgrave.1</key>
-    <string>acircumflexgrave.1.glif</string>
     <key>acircumflexgrave.2</key>
     <string>acircumflexgrave.2.glif</string>
     <key>acircumflexhookabove</key>
     <string>acircumflexhookabove.glif</string>
-    <key>acircumflexhookabove.1</key>
-    <string>acircumflexhookabove.1.glif</string>
     <key>acircumflexhookabove.2</key>
     <string>acircumflexhookabove.2.glif</string>
     <key>acircumflextilde</key>
     <string>acircumflextilde.glif</string>
-    <key>acircumflextilde.1</key>
-    <string>acircumflextilde.1.glif</string>
     <key>acircumflextilde.2</key>
     <string>acircumflextilde.2.glif</string>
     <key>acute</key>
@@ -1490,24 +1436,16 @@
     <string>acutesubcomb.glif</string>
     <key>acyrillic</key>
     <string>acyrillic.glif</string>
-    <key>acyrillic.1</key>
-    <string>acyrillic.1.glif</string>
     <key>acyrillic.2</key>
     <string>acyrillic.2.glif</string>
     <key>adblgrave</key>
     <string>adblgrave.glif</string>
-    <key>adblgrave.1</key>
-    <string>adblgrave.1.glif</string>
     <key>adblgrave.2</key>
     <string>adblgrave.2.glif</string>
     <key>addresssubject</key>
     <string>addresssubject.glif</string>
     <key>adieresis</key>
     <string>adieresis.glif</string>
-    <key>adieresis.1</key>
-    <string>adieresis.1.glif</string>
-    <key>adieresis.1.ss07</key>
-    <string>adieresis.1.ss07.glif</string>
     <key>adieresis.2</key>
     <string>adieresis.2.glif</string>
     <key>adieresis.2.ss07</key>
@@ -1518,10 +1456,6 @@
     <string>adieresiscyrillic.glif</string>
     <key>adieresismacron</key>
     <string>adieresismacron.glif</string>
-    <key>adieresismacron.1</key>
-    <string>adieresismacron.1.glif</string>
-    <key>adieresismacron.1.ss07</key>
-    <string>adieresismacron.1.ss07.glif</string>
     <key>adieresismacron.2</key>
     <string>adieresismacron.2.glif</string>
     <key>adieresismacron.2.ss07</key>
@@ -1530,10 +1464,6 @@
     <string>adieresismacron.ss07.glif</string>
     <key>adotaccent</key>
     <string>adotaccent.glif</string>
-    <key>adotaccent.1</key>
-    <string>adotaccent.1.glif</string>
-    <key>adotaccent.1.ss07</key>
-    <string>adotaccent.1.ss07.glif</string>
     <key>adotaccent.2</key>
     <string>adotaccent.2.glif</string>
     <key>adotaccent.2.ss07</key>
@@ -1542,10 +1472,6 @@
     <string>adotaccent.ss07.glif</string>
     <key>adotbelow</key>
     <string>adotbelow.glif</string>
-    <key>adotbelow.1</key>
-    <string>adotbelow.1.glif</string>
-    <key>adotbelow.1.ss07</key>
-    <string>adotbelow.1.ss07.glif</string>
     <key>adotbelow.2</key>
     <string>adotbelow.2.glif</string>
     <key>adotbelow.2.ss07</key>
@@ -1554,8 +1480,6 @@
     <string>adotbelow.ss07.glif</string>
     <key>adotmacron</key>
     <string>adotmacron.glif</string>
-    <key>adotmacron.1</key>
-    <string>adotmacron.1.glif</string>
     <key>adotmacron.2</key>
     <string>adotmacron.2.glif</string>
     <key>ae</key>
@@ -1642,22 +1566,16 @@
     <string>afii57636.glif</string>
     <key>agrave</key>
     <string>agrave.glif</string>
-    <key>agrave.1</key>
-    <string>agrave.1.glif</string>
     <key>agrave.2</key>
     <string>agrave.2.glif</string>
     <key>ahookabove</key>
     <string>ahookabove.glif</string>
-    <key>ahookabove.1</key>
-    <string>ahookabove.1.glif</string>
     <key>ahookabove.2</key>
     <string>ahookabove.2.glif</string>
     <key>aiecyrillic</key>
     <string>aiecyrillic.glif</string>
     <key>ainvertedbreve</key>
     <string>ainvertedbreve.glif</string>
-    <key>ainvertedbreve.1</key>
-    <string>ainvertedbreve.1.glif</string>
     <key>ainvertedbreve.2</key>
     <string>ainvertedbreve.2.glif</string>
     <key>alpha</key>
@@ -1668,8 +1586,6 @@
     <string>alternativekeysymbol.glif</string>
     <key>amacron</key>
     <string>amacron.glif</string>
-    <key>amacron.1</key>
-    <string>amacron.1.glif</string>
     <key>amacron.2</key>
     <string>amacron.2.glif</string>
     <key>ampersand</key>
@@ -1686,8 +1602,6 @@
     <string>anticlockwiseO_penC_ircleA_rrow.glif</string>
     <key>aogonek</key>
     <string>aogonek.glif</string>
-    <key>aogonek.1</key>
-    <string>aogonek.1.glif</string>
     <key>aogonek.2</key>
     <string>aogonek.2.glif</string>
     <key>approxequal</key>
@@ -1702,26 +1616,18 @@
     <string>archdblsubcomb.glif</string>
     <key>arighthalfring</key>
     <string>arighthalfring.glif</string>
-    <key>arighthalfring.1</key>
-    <string>arighthalfring.1.glif</string>
     <key>arighthalfring.2</key>
     <string>arighthalfring.2.glif</string>
     <key>aring</key>
     <string>aring.glif</string>
-    <key>aring.1</key>
-    <string>aring.1.glif</string>
     <key>aring.2</key>
     <string>aring.2.glif</string>
     <key>aringacute</key>
     <string>aringacute.glif</string>
-    <key>aringacute.1</key>
-    <string>aringacute.1.glif</string>
     <key>aringacute.2</key>
     <string>aringacute.2.glif</string>
     <key>aringbelow</key>
     <string>aringbelow.glif</string>
-    <key>aringbelow.1</key>
-    <string>aringbelow.1.glif</string>
     <key>aringbelow.2</key>
     <string>aringbelow.2.glif</string>
     <key>aringogonek</key>
@@ -1772,14 +1678,10 @@
     <string>at.case.glif</string>
     <key>atilde</key>
     <string>atilde.glif</string>
-    <key>atilde.1</key>
-    <string>atilde.1.glif</string>
     <key>atilde.2</key>
     <string>atilde.2.glif</string>
     <key>aturn</key>
     <string>aturn.glif</string>
-    <key>aturn.1</key>
-    <string>aturn.1.glif</string>
     <key>aturn.2</key>
     <string>aturn.2.glif</string>
     <key>austral</key>
@@ -2052,18 +1954,12 @@
     <string>comma.glif</string>
     <key>comma.dnom</key>
     <string>comma.dnom.glif</string>
-    <key>comma.dnom.ss03</key>
-    <string>comma.dnom.ss03.glif</string>
     <key>comma.dnom.ss07</key>
     <string>comma.dnom.ss07.glif</string>
     <key>comma.numr</key>
     <string>comma.numr.glif</string>
-    <key>comma.numr.ss03</key>
-    <string>comma.numr.ss03.glif</string>
     <key>comma.numr.ss07</key>
     <string>comma.numr.ss07.glif</string>
-    <key>comma.ss03</key>
-    <string>comma.ss03.glif</string>
     <key>comma.ss07</key>
     <string>comma.ss07.glif</string>
     <key>comma.tf</key>
@@ -2076,8 +1972,6 @@
     <string>commaaboverightcmb.glif</string>
     <key>commaaccent</key>
     <string>commaaccent.glif</string>
-    <key>commaaccent.ss03</key>
-    <string>commaaccent.ss03.glif</string>
     <key>commaaccent.ss07</key>
     <string>commaaccent.ss07.glif</string>
     <key>commaaccentright.cn</key>
@@ -2590,10 +2484,6 @@
     <string>f.glif</string>
     <key>f.1</key>
     <string>f.1.glif</string>
-    <key>f.i</key>
-    <string>f.i.glif</string>
-    <key>f.i.1</key>
-    <string>f.i.1.glif</string>
     <key>f.subs</key>
     <string>f.subs.glif</string>
     <key>f.sups</key>
@@ -2656,32 +2546,16 @@
     <string>four.circled.glif</string>
     <key>four.dnom</key>
     <string>four.dnom.glif</string>
-    <key>four.dnom.ss01</key>
-    <string>four.dnom.ss01.glif</string>
     <key>four.numr</key>
     <string>four.numr.glif</string>
-    <key>four.numr.ss01</key>
-    <string>four.numr.ss01.glif</string>
     <key>four.squared</key>
     <string>four.squared.glif</string>
-    <key>four.ss01</key>
-    <string>four.ss01.glif</string>
-    <key>four.ss01.circled</key>
-    <string>four.ss01.circled.glif</string>
-    <key>four.ss01.squared</key>
-    <string>four.ss01.squared.glif</string>
     <key>four.subs</key>
     <string>four.subs.glif</string>
-    <key>four.subs.ss01</key>
-    <string>four.subs.ss01.glif</string>
     <key>four.sups</key>
     <string>four.sups.glif</string>
-    <key>four.sups.ss01</key>
-    <string>four.sups.ss01.glif</string>
     <key>four.tf</key>
     <string>four.tf.glif</string>
-    <key>four.tf.ss01</key>
-    <string>four.tf.ss01.glif</string>
     <key>fourdotsabovecomb</key>
     <string>fourdotsabovecomb.glif</string>
     <key>fourdotsabovecomb.ss07</key>
@@ -3082,8 +2956,6 @@
     <string>kcaron.glif</string>
     <key>kcommaaccent</key>
     <string>kcommaaccent.glif</string>
-    <key>kcommaaccent.ss03</key>
-    <string>kcommaaccent.ss03.glif</string>
     <key>kcommaaccent.ss07</key>
     <string>kcommaaccent.ss07.glif</string>
     <key>kdotbelow</key>
@@ -3158,12 +3030,8 @@
     <string>lcommaaccent.glif</string>
     <key>lcommaaccent.ss02</key>
     <string>lcommaaccent.ss02.glif</string>
-    <key>lcommaaccent.ss02.ss03</key>
-    <string>lcommaaccent.ss02.ss03.glif</string>
     <key>lcommaaccent.ss02.ss07</key>
     <string>lcommaaccent.ss02.ss07.glif</string>
-    <key>lcommaaccent.ss03</key>
-    <string>lcommaaccent.ss03.glif</string>
     <key>lcommaaccent.ss07</key>
     <string>lcommaaccent.ss07.glif</string>
     <key>lcurl</key>
@@ -3418,8 +3286,6 @@
     <string>ncircumflexbelow.glif</string>
     <key>ncommaaccent</key>
     <string>ncommaaccent.glif</string>
-    <key>ncommaaccent.ss03</key>
-    <string>ncommaaccent.ss03.glif</string>
     <key>ncommaaccent.ss07</key>
     <string>ncommaaccent.ss07.glif</string>
     <key>ncurl</key>
@@ -3438,32 +3304,16 @@
     <string>nine.circled.glif</string>
     <key>nine.dnom</key>
     <string>nine.dnom.glif</string>
-    <key>nine.dnom.ss01</key>
-    <string>nine.dnom.ss01.glif</string>
     <key>nine.numr</key>
     <string>nine.numr.glif</string>
-    <key>nine.numr.ss01</key>
-    <string>nine.numr.ss01.glif</string>
     <key>nine.squared</key>
     <string>nine.squared.glif</string>
-    <key>nine.ss01</key>
-    <string>nine.ss01.glif</string>
-    <key>nine.ss01.circled</key>
-    <string>nine.ss01.circled.glif</string>
-    <key>nine.ss01.squared</key>
-    <string>nine.ss01.squared.glif</string>
     <key>nine.subs</key>
     <string>nine.subs.glif</string>
-    <key>nine.subs.ss01</key>
-    <string>nine.subs.ss01.glif</string>
     <key>nine.sups</key>
     <string>nine.sups.glif</string>
-    <key>nine.sups.ss01</key>
-    <string>nine.sups.ss01.glif</string>
     <key>nine.tf</key>
     <string>nine.tf.glif</string>
-    <key>nine.tf.ss01</key>
-    <string>nine.tf.ss01.glif</string>
     <key>nineroman</key>
     <string>nineroman.glif</string>
     <key>nj</key>
@@ -3586,8 +3436,6 @@
     <string>ogonek.e.glif</string>
     <key>ogonek.o</key>
     <string>ogonek.o.glif</string>
-    <key>ogonek.u.1</key>
-    <string>ogonek.u.1.glif</string>
     <key>ogonek.y</key>
     <string>ogonek.y.glif</string>
     <key>ogonekcomb</key>
@@ -3936,50 +3784,34 @@
     <string>quotedbl.glif</string>
     <key>quotedblbase</key>
     <string>quotedblbase.glif</string>
-    <key>quotedblbase.ss03</key>
-    <string>quotedblbase.ss03.glif</string>
     <key>quotedblbase.ss08</key>
     <string>quotedblbase.ss08.glif</string>
     <key>quotedblleft</key>
     <string>quotedblleft.glif</string>
-    <key>quotedblleft.ss03</key>
-    <string>quotedblleft.ss03.glif</string>
     <key>quotedblleft.ss08</key>
     <string>quotedblleft.ss08.glif</string>
     <key>quotedblreversed</key>
     <string>quotedblreversed.glif</string>
-    <key>quotedblreversed.ss03</key>
-    <string>quotedblreversed.ss03.glif</string>
     <key>quotedblreversed.ss08</key>
     <string>quotedblreversed.ss08.glif</string>
     <key>quotedblright</key>
     <string>quotedblright.glif</string>
-    <key>quotedblright.ss03</key>
-    <string>quotedblright.ss03.glif</string>
     <key>quotedblright.ss08</key>
     <string>quotedblright.ss08.glif</string>
     <key>quoteleft</key>
     <string>quoteleft.glif</string>
-    <key>quoteleft.ss03</key>
-    <string>quoteleft.ss03.glif</string>
     <key>quoteleft.ss08</key>
     <string>quoteleft.ss08.glif</string>
     <key>quotereversed</key>
     <string>quotereversed.glif</string>
-    <key>quotereversed.ss03</key>
-    <string>quotereversed.ss03.glif</string>
     <key>quotereversed.ss08</key>
     <string>quotereversed.ss08.glif</string>
     <key>quoteright</key>
     <string>quoteright.glif</string>
-    <key>quoteright.ss03</key>
-    <string>quoteright.ss03.glif</string>
     <key>quoteright.ss08</key>
     <string>quoteright.ss08.glif</string>
     <key>quotesinglbase</key>
     <string>quotesinglbase.glif</string>
-    <key>quotesinglbase.ss03</key>
-    <string>quotesinglbase.ss03.glif</string>
     <key>quotesinglbase.ss08</key>
     <string>quotesinglbase.ss08.glif</string>
     <key>quotesingle</key>
@@ -4006,8 +3838,6 @@
     <string>rcaron.glif</string>
     <key>rcommaaccent</key>
     <string>rcommaaccent.glif</string>
-    <key>rcommaaccent.ss03</key>
-    <string>rcommaaccent.ss03.glif</string>
     <key>rcommaaccent.ss07</key>
     <string>rcommaaccent.ss07.glif</string>
     <key>rdblgrave</key>
@@ -4036,8 +3866,6 @@
     <string>returnsymbol.glif</string>
     <key>reversedsemicolon</key>
     <string>reversedsemicolon.glif</string>
-    <key>reversedsemicolon.ss03</key>
-    <string>reversedsemicolon.ss03.glif</string>
     <key>reversedsemicolon.ss07</key>
     <string>reversedsemicolon.ss07.glif</string>
     <key>rfishhook</key>
@@ -4190,8 +4018,6 @@
     <string>scircumflex.glif</string>
     <key>scommaaccent</key>
     <string>scommaaccent.glif</string>
-    <key>scommaaccent.ss03</key>
-    <string>scommaaccent.ss03.glif</string>
     <key>scommaaccent.ss07</key>
     <string>scommaaccent.ss07.glif</string>
     <key>sdotaccent</key>
@@ -4214,8 +4040,6 @@
     <string>section.glif</string>
     <key>semicolon</key>
     <string>semicolon.glif</string>
-    <key>semicolon.ss03</key>
-    <string>semicolon.ss03.glif</string>
     <key>semicolon.ss07</key>
     <string>semicolon.ss07.glif</string>
     <key>semicolon.tf</key>
@@ -4264,32 +4088,16 @@
     <string>six.circled.glif</string>
     <key>six.dnom</key>
     <string>six.dnom.glif</string>
-    <key>six.dnom.ss01</key>
-    <string>six.dnom.ss01.glif</string>
     <key>six.numr</key>
     <string>six.numr.glif</string>
-    <key>six.numr.ss01</key>
-    <string>six.numr.ss01.glif</string>
     <key>six.squared</key>
     <string>six.squared.glif</string>
-    <key>six.ss01</key>
-    <string>six.ss01.glif</string>
-    <key>six.ss01.circled</key>
-    <string>six.ss01.circled.glif</string>
-    <key>six.ss01.squared</key>
-    <string>six.ss01.squared.glif</string>
     <key>six.subs</key>
     <string>six.subs.glif</string>
-    <key>six.subs.ss01</key>
-    <string>six.subs.ss01.glif</string>
     <key>six.sups</key>
     <string>six.sups.glif</string>
-    <key>six.sups.ss01</key>
-    <string>six.sups.ss01.glif</string>
     <key>six.tf</key>
     <string>six.tf.glif</string>
-    <key>six.tf.ss01</key>
-    <string>six.tf.ss01.glif</string>
     <key>sixroman</key>
     <string>sixroman.glif</string>
     <key>sixthemspace</key>
@@ -4378,12 +4186,8 @@
     <string>tcommaaccent.glif</string>
     <key>tcommaaccent.1</key>
     <string>tcommaaccent.1.glif</string>
-    <key>tcommaaccent.1.ss03</key>
-    <string>tcommaaccent.1.ss03.glif</string>
     <key>tcommaaccent.1.ss07</key>
     <string>tcommaaccent.1.ss07.glif</string>
-    <key>tcommaaccent.ss03</key>
-    <string>tcommaaccent.ss03.glif</string>
     <key>tcommaaccent.ss07</key>
     <string>tcommaaccent.ss07.glif</string>
     <key>tcurl</key>
@@ -4444,32 +4248,18 @@
     <string>three.glif</string>
     <key>three.1</key>
     <string>three.1.glif</string>
-    <key>three.1.circled</key>
-    <string>three.1.circled.glif</string>
-    <key>three.1.squared</key>
-    <string>three.1.squared.glif</string>
-    <key>three.1.tf</key>
-    <string>three.1.tf.glif</string>
     <key>three.circled</key>
     <string>three.circled.glif</string>
     <key>three.dnom</key>
     <string>three.dnom.glif</string>
-    <key>three.dnom.ss01</key>
-    <string>three.dnom.ss01.glif</string>
     <key>three.numr</key>
     <string>three.numr.glif</string>
-    <key>three.numr.ss01</key>
-    <string>three.numr.ss01.glif</string>
     <key>three.squared</key>
     <string>three.squared.glif</string>
     <key>three.subs</key>
     <string>three.subs.glif</string>
-    <key>three.subs.ss01</key>
-    <string>three.subs.ss01.glif</string>
     <key>three.sups</key>
     <string>three.sups.glif</string>
-    <key>three.sups.ss01</key>
-    <string>three.sups.ss01.glif</string>
     <key>three.tf</key>
     <string>three.tf.glif</string>
     <key>threedotsabovecomb</key>
@@ -4616,152 +4406,82 @@
     <string>u.sups.glif</string>
     <key>uacute</key>
     <string>uacute.glif</string>
-    <key>uacute.1</key>
-    <string>uacute.1.glif</string>
     <key>ubar</key>
     <string>ubar.glif</string>
-    <key>ubar.1</key>
-    <string>ubar.1.glif</string>
     <key>ubreve</key>
     <string>ubreve.glif</string>
-    <key>ubreve.1</key>
-    <string>ubreve.1.glif</string>
     <key>ucaron</key>
     <string>ucaron.glif</string>
-    <key>ucaron.1</key>
-    <string>ucaron.1.glif</string>
     <key>ucircumflex</key>
     <string>ucircumflex.glif</string>
-    <key>ucircumflex.1</key>
-    <string>ucircumflex.1.glif</string>
     <key>ucircumflexbelow</key>
     <string>ucircumflexbelow.glif</string>
-    <key>ucircumflexbelow.1</key>
-    <string>ucircumflexbelow.1.glif</string>
     <key>ucyrillic</key>
     <string>ucyrillic.glif</string>
     <key>udblgrave</key>
     <string>udblgrave.glif</string>
-    <key>udblgrave.1</key>
-    <string>udblgrave.1.glif</string>
     <key>udieresis</key>
     <string>udieresis.glif</string>
-    <key>udieresis.1</key>
-    <string>udieresis.1.glif</string>
-    <key>udieresis.1.ss07</key>
-    <string>udieresis.1.ss07.glif</string>
     <key>udieresis.ss07</key>
     <string>udieresis.ss07.glif</string>
     <key>udieresisacute</key>
     <string>udieresisacute.glif</string>
-    <key>udieresisacute.1</key>
-    <string>udieresisacute.1.glif</string>
-    <key>udieresisacute.1.ss07</key>
-    <string>udieresisacute.1.ss07.glif</string>
     <key>udieresisacute.ss07</key>
     <string>udieresisacute.ss07.glif</string>
     <key>udieresisbelow</key>
     <string>udieresisbelow.glif</string>
-    <key>udieresisbelow.1</key>
-    <string>udieresisbelow.1.glif</string>
-    <key>udieresisbelow.1.ss07</key>
-    <string>udieresisbelow.1.ss07.glif</string>
     <key>udieresisbelow.ss07</key>
     <string>udieresisbelow.ss07.glif</string>
     <key>udieresiscaron</key>
     <string>udieresiscaron.glif</string>
-    <key>udieresiscaron.1</key>
-    <string>udieresiscaron.1.glif</string>
-    <key>udieresiscaron.1.ss07</key>
-    <string>udieresiscaron.1.ss07.glif</string>
     <key>udieresiscaron.ss07</key>
     <string>udieresiscaron.ss07.glif</string>
     <key>udieresiscyrillic</key>
     <string>udieresiscyrillic.glif</string>
     <key>udieresisgrave</key>
     <string>udieresisgrave.glif</string>
-    <key>udieresisgrave.1</key>
-    <string>udieresisgrave.1.glif</string>
-    <key>udieresisgrave.1.ss07</key>
-    <string>udieresisgrave.1.ss07.glif</string>
     <key>udieresisgrave.ss07</key>
     <string>udieresisgrave.ss07.glif</string>
     <key>udieresismacron</key>
     <string>udieresismacron.glif</string>
-    <key>udieresismacron.1</key>
-    <string>udieresismacron.1.glif</string>
-    <key>udieresismacron.1.ss07</key>
-    <string>udieresismacron.1.ss07.glif</string>
     <key>udieresismacron.ss07</key>
     <string>udieresismacron.ss07.glif</string>
     <key>udotbelow</key>
     <string>udotbelow.glif</string>
-    <key>udotbelow.1</key>
-    <string>udotbelow.1.glif</string>
-    <key>udotbelow.1.ss07</key>
-    <string>udotbelow.1.ss07.glif</string>
     <key>udotbelow.ss07</key>
     <string>udotbelow.ss07.glif</string>
     <key>ugrave</key>
     <string>ugrave.glif</string>
-    <key>ugrave.1</key>
-    <string>ugrave.1.glif</string>
     <key>uhookabove</key>
     <string>uhookabove.glif</string>
-    <key>uhookabove.1</key>
-    <string>uhookabove.1.glif</string>
     <key>uhorn</key>
     <string>uhorn.glif</string>
-    <key>uhorn.1</key>
-    <string>uhorn.1.glif</string>
     <key>uhornacute</key>
     <string>uhornacute.glif</string>
-    <key>uhornacute.1</key>
-    <string>uhornacute.1.glif</string>
     <key>uhorndotbelow</key>
     <string>uhorndotbelow.glif</string>
-    <key>uhorndotbelow.1</key>
-    <string>uhorndotbelow.1.glif</string>
-    <key>uhorndotbelow.1.ss07</key>
-    <string>uhorndotbelow.1.ss07.glif</string>
     <key>uhorndotbelow.ss07</key>
     <string>uhorndotbelow.ss07.glif</string>
     <key>uhorngrave</key>
     <string>uhorngrave.glif</string>
-    <key>uhorngrave.1</key>
-    <string>uhorngrave.1.glif</string>
     <key>uhornhookabove</key>
     <string>uhornhookabove.glif</string>
-    <key>uhornhookabove.1</key>
-    <string>uhornhookabove.1.glif</string>
     <key>uhorntilde</key>
     <string>uhorntilde.glif</string>
-    <key>uhorntilde.1</key>
-    <string>uhorntilde.1.glif</string>
     <key>uhungarumlaut</key>
     <string>uhungarumlaut.glif</string>
-    <key>uhungarumlaut.1</key>
-    <string>uhungarumlaut.1.glif</string>
     <key>uhungarumlautcyrillic</key>
     <string>uhungarumlautcyrillic.glif</string>
     <key>uinvertedbreve</key>
     <string>uinvertedbreve.glif</string>
-    <key>uinvertedbreve.1</key>
-    <string>uinvertedbreve.1.glif</string>
     <key>ukcyrillic</key>
     <string>ukcyrillic.glif</string>
     <key>umacron</key>
     <string>umacron.glif</string>
-    <key>umacron.1</key>
-    <string>umacron.1.glif</string>
     <key>umacroncyrillic</key>
     <string>umacroncyrillic.glif</string>
     <key>umacrondieresis</key>
     <string>umacrondieresis.glif</string>
-    <key>umacrondieresis.1</key>
-    <string>umacrondieresis.1.glif</string>
-    <key>umacrondieresis.1.ss07</key>
-    <string>umacrondieresis.1.ss07.glif</string>
     <key>umacrondieresis.ss07</key>
     <string>umacrondieresis.ss07.glif</string>
     <key>underscore</key>
@@ -5740,8 +5460,6 @@
     <string>uniA_92E_.glif</string>
     <key>uogonek</key>
     <string>uogonek.glif</string>
-    <key>uogonek.1</key>
-    <string>uogonek.1.glif</string>
     <key>upArrow</key>
     <string>upA_rrow.glif</string>
     <key>upArrow.circled</key>
@@ -5784,8 +5502,6 @@
     <string>uptackmod.glif</string>
     <key>uring</key>
     <string>uring.glif</string>
-    <key>uring.1</key>
-    <string>uring.1.glif</string>
     <key>ushortcyrillic</key>
     <string>ushortcyrillic.glif</string>
     <key>ustraightcyrillic</key>
@@ -5794,16 +5510,10 @@
     <string>ustraightstrokecyrillic.glif</string>
     <key>utilde</key>
     <string>utilde.glif</string>
-    <key>utilde.1</key>
-    <string>utilde.1.glif</string>
     <key>utildeacute</key>
     <string>utildeacute.glif</string>
-    <key>utildeacute.1</key>
-    <string>utildeacute.1.glif</string>
     <key>utildebelow</key>
     <string>utildebelow.glif</string>
-    <key>utildebelow.1</key>
-    <string>utildebelow.1.glif</string>
     <key>v</key>
     <string>v.glif</string>
     <key>v.subs</key>

@@ -12,8 +12,9 @@ The port is merged and accepted (2026-12-01). The order of work from
 here (D-28):
 
 1. Stage 1, D-15 decided: four PRs, one at a time, each merged
-   before the next starts: SW-150 (drop), SW-18 (letters), SW-19
-   (dots and quotes), SW-113 (the switches). Then the tag `v0.2`.
+   before the next starts: SW-150 (drop, done), SW-18 (letters, next),
+   SW-19 (dots and quotes), SW-113 (the switches). Then the tag
+   `v0.2`.
 2. Stage 2, SW-33 first (it brings `cpsp` to Cyrillic and Greek).
 
 Any time, on the maintainer's word only: SW-151 (the kerning that
@@ -572,7 +573,7 @@ approval of its visual list (D-18).
 
 | PR | Issue  | Does                                  | Default text |
 | -- | ------ | ------------------------------------- | ------------ |
-| 1a | SW-150 | drops 16 features and their glyphs    | unchanged    |
+| 1a | SW-150 | done: 16 features and their glyphs    | unchanged    |
 | 1b | SW-18  | `l G a 1`: the alternates by default  | changes      |
 | 1c | SW-19  | square dots and quotes by default     | changes      |
 | 1d | SW-113 | new tags, `calt` cut, arrows, `aalt`  | changes      |
@@ -591,52 +592,6 @@ final letters (`ŀ ļ Ģ`). 1d needs `cv01` and `ss01`-`ss03` free.
 that turns it on, `languagesystem cyrl` and `grek`, also turns on
 `mark` and `mkmk` there, and that needs SW-33's shaping tests first.
 
-### SW-130 The comparison with Inter's build after a design change (task)
-
-Since SW-100, `swinter diff --other-compiler --rename Inter=Swinter`
-against Inter's build of `4f5f496` pairs `Inter*` files with
-`Swinter*` ones and `accepted-differences.toml` accepts names and
-version by exact rules of kind `swinter`: it proves "the design is
-Inter's" while that holds. SW-150 (Stage 1a) is the first PR to
-break it. Decide there: freeze the comparison at the tag
-`inter-baseline`, move the file to `notes/inter/`, or delete both.
-
-### SW-150 Stage 1a: drop the dropped features and their glyphs (task)
-
-D-15. Default text must not change.
-
-- Scope: the feature blocks `cv02 cv03 cv04 cv06 cv09 cv11 cv12 cv13
-  cv14 ss01 ss02 ss03 ss04 salt dlig pnum` and their files; every
-  rule and class line of a kept feature that names a deleted glyph;
-  the glyphs only those features reach, with their kerning group
-  members and pairs. `aalt` loses the dropped tags (rebuilt in 1d).
-- Counts, Roman / Italic:
-  - rules dropped: 557 of 2,117 / 478 of 1,980 (`salt` 202 / 160,
-    `pnum` 61, `ss02` 50, `ss04` 46, `cv06` 41, `cv11` 37 / none);
-  - glyphs deleted: 145 / 104. By feature: `cv06` 40 (`u.1` stays,
-    `Ƕ` holds it), `cv11` 38 plus `acyrillic.1`, `abrevecyrillic.1`,
-    `aturn.1` that nothing reaches today (SW-48), `ss03` 29,
-    `cv02`-`cv04` 24, `cv09` 7 (`three.1` stays, `Ӡ` holds it),
-    `dlig` 2 (`f.i`, `f.i.1`), `cv14` 1, `ogonek.u.1`;
-  - of them with a PUA code point: 119 / 83, gone with them (D-15);
-  - held, not deleted: the 18 compact `f` and `t` glyphs (SW-152);
-  - lines of kept features naming a deleted glyph: `ss07` 20 / 14,
-    `ss05` 4, `ss06` 4, `tnum` 1, `sups` and `subs` 1 / none, and 19
-    lines of `@Numeral` and the other classes;
-  - kerning group members 159 / 89, kerning pairs 5 / 5.
-- A reader sees: 16 switches gone, 119 / 83 PUA code points empty;
-  no change in default text.
-- Prove unchanged: `swinter diff` against the base, `var` and
-  `static`, lists only the removed features, lookups, glyphs and
-  their code points; shaping of every character and of each kept
-  feature is identical.
-- Closes SW-110 (`pnum`). Settle SW-130 in this PR: it is the first
-  to break the comparison with Inter's build.
-- Risks: a glyph that a kept glyph holds as a component must stay
-  (checked by the closure above, redo it on the branch); the held
-  glyphs sit in kerning groups (36 members per style): check that
-  `fontc` drops skipped glyphs from them.
-
 ### SW-152 The compact `f` and `t` wait for the maintainer (task)
 
 Old `cv12` and `cv13`: their features go (SW-150), their drawings
@@ -646,10 +601,13 @@ tcedilla.1 tcaron.1 tcommaaccent.1 tdotaccent.1 tdotbelow.1
 tlinebelow.1 tcircumflexbelow.1 tdieresis.1` and five `.1.ss07`
 forms. Also in `dlig` (joined bars), dropped too.
 
-- SW-150 puts them into `public.skipExportGlyphs`, beside the 30
-  `_part.*` there: kept in the sources, in no font, reached by
-  nothing, so no "unreached glyph" cleanup sees them. A test names
-  them, so nothing deletes them by accident.
+- Since SW-150 they are in `public.skipExportGlyphs`, beside the 30
+  `_part.*` there: kept in the sources, in no font, named by no
+  feature, so no "unreached glyph" cleanup sees them.
+  `tests/test_features.py` names them, so nothing deletes them by
+  accident. Their kerning stays: 36 group members per style and the
+  pair `public.kern1.r` / `t.1` (0); `fontc` leaves skipped glyphs
+  out of `kern`.
 - SW-19 squares their dots with the rest.
 - Ends when he decides: a start for SW-153, or deleted.
 
@@ -752,10 +710,11 @@ D-15's new tags, after SW-150, SW-18, SW-19.
   words (`(Ukraine)`), the colon before a capital (`FAQ: Yes`), `*`
   dropping before a capital, the smiley, the unused `@Punctuation`,
   `Tonefive` twice in `@UC`.
-- `aalt`: today 13 features, no `cv`. Rebuild for the single and
+- `aalt`: today 11 features, no `cv`. Rebuild for the single and
   alternate substitutions that stay: `cv01`-`cv04`, `ss01`-`ss03`,
   `zero`, `case`, `tnum`, `sinf`, `numr`, `dnom`, `sups`, `subs`,
-  `ordn`, `locl`.
+  `ordn`, `locl`. Design it explicitly against SW-190 and test it at
+  the shaping level, at every number.
 - `case` is needed: with `calt` cut it is the only way to the raised
   signs. Measured: between capitals (`H?H`) `calt` alone gives 51 of
   the 52 `.case` glyphs, all but `exclamdown.case`; next to small
@@ -770,6 +729,66 @@ D-15's new tags, after SW-150, SW-18, SW-19.
   `3+4` `:-)`), arrows only with `ss03`; `12:30` unchanged.
 - Prove unchanged: each new tag shapes as its old tag on the base;
   `12:30`; every text without the cut contexts.
+
+### SW-190 `aalt` as HarfBuzz applies it is not its lists (bug)
+
+Found in SW-150 (#28). Per glyph, the compiled `aalt` is the features
+it names, joined in order (`tests/test_switches.py`). HarfBuzz walks
+it otherwise, measured on both variable fonts of #28 against the base:
+
+- Chained, 3 glyphs per style: `fontc` writes glyphs with one
+  alternate as a single substitution in one lookup, those with more
+  as an alternate one in the next, so a glyph's alternate feeds the
+  next lookup. In the base `ş`, whose own list is `ș` (`locl`),
+  reached `ș.ss03` at 1 and `ș.ss07` at 2. Since #28 `ș` has one
+  alternate and shares `ş`'s lookup: `ş ţ Ş` give plain `ș ț Ș` at
+  every number. Normal text and `ss07` are unaffected.
+- Lists of one, 31 glyphs per style: a single substitution applies
+  at every number, so they give their one alternate past the end of
+  the list too (`ș ț Ș`, quotes, `ģ ķ ļ ņ ŗ`, `.tf` punctuation).
+- `swinter diff` names both: `cause.alternates_order` on the records
+  where only glyphs differ from the base less its removals, 357 Roman
+  / 172 Italic, open; `removed.alternates` in the summary;
+  `known-causes.toml` gives the proof page's group its title and text.
+  Its table goes with this issue.
+- 13 Roman / 10 Italic records more are open without a cause: kerning
+  and mark tests of `ş ţ Ş` (and `ᵃ ₐ` with `cv11`) at `aalt=2`, where
+  the other glyph also kerns or carries its mark otherwise; the tool
+  does not derive positions of a glyph the expected font did not set.
+- Fix in SW-113: write `aalt` explicitly, decide what `ş ţ Ş` offer,
+  and test every number as HarfBuzz applies it.
+
+### SW-191 The Italic glyph order names 41 glyphs it lacks (bug)
+
+Found in SW-150 (#28), inherited from Inter. `public.glyphOrder` of
+the 6 Italic masters lists `a.1` and the 40 `.2` forms of the
+single-storey `a` (`aacute.2`, `adotbelow.2.ss07`), which exist in no
+master of either style (Glyphs kept one order for both). #28 removed
+the 39 `.1` names it deleted from the Roman. `tests/test_sources.py`
+allows these 41 (`DANGLING`) and no other. Fix: drop them, then
+`DANGLING`. `scripts/delete_glyphs.py` cleans its own style's order
+only.
+
+### SW-192 `swinter diff` misses kerning its recipes do not set (bug)
+
+Found in the review of #28, on `master` too. A kerning pair's two
+recipes are merged into one setting (`aalt` by its highest number),
+and the merged text need not set the pair the test was made for; a
+fault there gets no record. Mutant: `comma.numr.ss07` kerned -300
+against `seven.numr`, text `7,7` with `numr` and `ss07`: advances
+710 / 472 become 410 / 172, and the diff reports nothing.
+
+- Measured on #28's head: 3,305 of 70,392 pair tests and 2,013 of
+  43,958 mark tests do not set the glyphs they were made for. `aalt`
+  above 1 is shaped only where a recipe happens to use it.
+- Must be fixed before SW-18's proof is trusted: SW-18 changes what
+  `l G a 1` set by default, exactly the glyphs these tests pair.
+- Fix: check that each test sets its glyphs, and split recipes that
+  cannot be merged into tests of their own.
+- What both reviews of #28 used as the stronger proof, a candidate
+  second gate: every table compared by glyph name, the base less its
+  removed glyphs against the head (kerning, marks, `GDEF`, outlines,
+  metrics), besides the shaped corpus.
 
 ### SW-151 Remove the kerning that fuses `ff` and `ft` (task)
 
@@ -891,14 +910,6 @@ same in Roman and Italic.
   Kako, Marshallese and others. `latn` has `mark`, so these have
   another cause, not looked at: probably base letters without the
   anchor.
-
-### SW-110 `pnum` never fires (bug)
-
-Its 61 rules map `.tf` figures back (`one.tf` by `one`), but only
-`tnum` makes `.tf` glyphs, and its lookups come after `pnum`'s. So
-`pnum` alone changes nothing and `pnum,tnum` gives `one.tf`
-(`hb-shape`, variable fonts). Inherited from Inter. Fix the lookup
-order or drop the feature (D-15).
 
 ### SW-111 `cv08` skips plain Greek, `Ĳ`, `Ӏ` and roman numerals (bug)
 
@@ -1312,20 +1323,20 @@ language" goal; draw the missing partners.
 
 Found by `swinter lint` (#9), inherited from Inter. In Roman,
 `uni0430.1` (single-storey `а`), `uni04D1.1` (`ӑ`) and `aturn.1`
-exist but no feature maps to them. `cv11` does switch Cyrillic `а`,
-to the Latin `a.1`; `ӑ ӓ ɐ` stay two-storey. `cv16` maps `а ӑ ɐ` but
-misses `ӓ` (`hb-shape`, Roman).
+existed but no feature mapped to them: SW-150 deleted them with
+`cv11`, which switched Cyrillic `а` to the Latin `a.1`. `cv16` maps
+`а ӑ ɐ` but misses `ӓ` (`hb-shape`, Roman).
 Both styles carry five `.cn` marks no lookup uses (`uni1DC4.cn`,
 `uni1DC6.cn`, `koronisaccentleft.cn`, `macrondieresiscomb.cn`,
 `tildemacroncomb.cn`), and two parts no glyph uses as a component,
-`_part.t_base` and `_part.tcurl_base`: 10 glyphs in Roman, 7 in
-Italic, without a code point, a GSUB output or a composite using
-them (fontTools, variable fonts). No GSUB rule outputs any of the 21
+`_part.t_base` and `_part.tcurl_base`: 7 glyphs per style, without
+a code point, a GSUB output or a composite using them (fontTools,
+variable fonts). No GSUB rule outputs any of the 21
 `.cn` glyphs, so 24 of the 620 `sub` rules of `ccmp.fea`
 (`sub a circumflexacutecomb.cn by acircumflexacute;`) never match.
 Counting feature reach from Unicode text, 124 glyphs per style are
 reached by nothing (reported, not re-checked). Decide per glyph: join
-the feature (`ӑ ɐ` with `cv11`, like `а`) or drop it. Related: SW-32,
+a feature or drop it. Related: SW-32,
 D-15.
 
 ### SW-49 Windows clips tall stacks (bug)

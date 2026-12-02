@@ -1,3 +1,7 @@
+# Frozen at `v0.1` (SW-130, D-37): these rules hold for a build of
+# `v0.1`, Inter's design under Swinter's names. Later builds depart by
+# design (SW-150 on); their changes are in each PR's exact diff.
+#
 # Known differences between `swinter build` and Inter from its old
 # build at 4f5f496: the variable fonts (`make var`) and the 36 static
 # TTFs (`build/fonts/static/*.ttf`, unhinted). Read by

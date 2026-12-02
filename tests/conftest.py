@@ -47,6 +47,12 @@ class Options:
             of ``acutecomb``: same outline, component depth 2.
         dead_lookup: Add a GSUB lookup that no feature uses.
         overlap: Draw ``V`` as two overlapping boxes.
+        second_alt: Add ``a.ss02``, an alternate that `ss02` gives.
+        drop_alt: With ``second_alt``: delete ``a.ss01``, and `ss01` and
+            `cv01` give ``a.ss02`` instead, as `aalt` falls back to the
+            next alternate when one is deleted.
+        extra: More glyphs, each a box: ``(name, code point or None)``.
+        fea: More feature code, after the rest.
     """
 
     kern: int = -80
@@ -58,6 +64,18 @@ class Options:
     nested: bool = False
     dead_lookup: bool = False
     overlap: bool = False
+    second_alt: bool = False
+    drop_alt: bool = False
+    extra: tuple[tuple[str, int | None], ...] = ()
+    fea: str = ""
+
+
+def pytest_addoption(parser) -> None:
+    """``--write-switches``: rewrite `tests/switches/` from the built
+    fonts, for a change to a switch on purpose (`test_switches`)."""
+
+    parser.addoption("--write-switches", action="store_true",
+                     help="rewrite the switch snapshots of tests/switches")
 
 
 def _box(x0: int, y0: int, x1: int, y1: int, *more: tuple[int, ...]):
@@ -88,11 +106,21 @@ def _master(weight: int, opts: Options) -> TTFont:
     n = {k: renames.get(k, k) for k in NAMES}
     order = [".notdef", "space", n["A"], n["V"], n["a"], n["a.ss01"],
              n["acutecomb"], *COMPOSITES]
+    alts = [n["a.ss01"]]
+    if opts.second_alt:
+        order.insert(order.index(n["acutecomb"]), "a.ss02")
+        alts.append("a.ss02")
+    if opts.drop_alt:
+        order.remove(n["a.ss01"])
+        alts.remove(n["a.ss01"])
+    alt = alts[0]
+    order += [name for name, _ in opts.extra]
 
     fb = FontBuilder(UPEM, isTTF=True)
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap({0x20: "space", 0x41: n["A"], 0x56: n["V"],
-                          0x61: n["a"], 0x301: n["acutecomb"]})
+                          0x61: n["a"], 0x301: n["acutecomb"],
+                          **{cp: name for name, cp in opts.extra if cp}})
     glyphs = {
         ".notdef": _box(50, 0, 450, 700),
         "space": TTGlyphPen(None).glyph(),
@@ -105,6 +133,10 @@ def _master(weight: int, opts: Options) -> TTFont:
         ),
         n["acutecomb"]: _box(-150, 550, -50, 650),
     }
+    glyphs["a.ss02"] = _box(40, 0, 80 + stem * 2, 500)
+    for i, (name, _) in enumerate(opts.extra):
+        glyphs[name] = _box(40, 0, 100 + 10 * i + stem, 600)
+    glyphs = {g: glyphs[g] for g in order if g in glyphs}
     glyphs["acute.cmp"] = _composite(glyphs, (n["acutecomb"], 0, 0))
     glyphs["aacute"] = _composite(
         glyphs, (n["a"], 0, 0),
@@ -128,14 +160,16 @@ def _master(weight: int, opts: Options) -> TTFont:
         languagesystem DFLT dflt;
         languagesystem latn dflt;
         @MARKS = [{n["acutecomb"]}];
-        @BASES = [{n["A"]} {n["V"]} {n["a"]} {n["a.ss01"]}];
+        @BASES = [{n["A"]} {n["V"]} {n["a"]} {" ".join(alts)}];
         table GDEF {{ GlyphClassDef @BASES, , @MARKS, ; }} GDEF;
-        feature ss01 {{ sub {n["a"]} by {n["a.ss01"]}; }} ss01;
+        feature ss01 {{ sub {n["a"]} by {alt}; }} ss01;
+        {"feature ss02 { sub a by a.ss02; } ss02;" if opts.second_alt
+         else ""}
         feature cv01 {{
             cvParameters {{
                 FeatUILabelNameID {{ name "{opts.cv01_label}"; }};
             }};
-            sub {n["a"]} by {n["a.ss01"]};
+            sub {n["a"]} by {alt};
         }} cv01;
         {"lookup dead { sub a by a.ss01; } dead;" if opts.dead_lookup
          else ""}
@@ -145,6 +179,7 @@ def _master(weight: int, opts: Options) -> TTFont:
         feature mark {{
             pos base {n["a"]} <anchor {150 + stem} 500> mark @TOP;
         }} mark;
+        {opts.fea}
     """)
     return fb.font
 

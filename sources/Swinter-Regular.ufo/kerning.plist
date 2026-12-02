@@ -1187,8 +1187,6 @@
       <integer>-93</integer>
       <key>quotereversed</key>
       <integer>-93</integer>
-      <key>quoteright.ss03</key>
-      <integer>-80</integer>
       <key>tripleprime</key>
       <integer>-139</integer>
     </dict>
@@ -1356,8 +1354,6 @@
       <integer>-162</integer>
       <key>public.kern2.six</key>
       <integer>-69</integer>
-      <key>public.kern2.six.1</key>
-      <integer>-100</integer>
       <key>public.kern2.slash</key>
       <integer>-162</integer>
       <key>public.kern2.t</key>
@@ -1477,8 +1473,6 @@
       <integer>-93</integer>
       <key>public.kern2.six</key>
       <integer>-20</integer>
-      <key>public.kern2.six.1</key>
-      <integer>-100</integer>
       <key>public.kern2.slash</key>
       <integer>-100</integer>
       <key>public.kern2.zero.subs</key>
@@ -1869,8 +1863,6 @@
       <integer>0</integer>
       <key>public.kern2.six</key>
       <integer>-20</integer>
-      <key>public.kern2.six.1</key>
-      <integer>-30</integer>
       <key>public.kern2.space</key>
       <integer>-21</integer>
       <key>public.kern2.t</key>
@@ -1985,8 +1977,6 @@
       <integer>-29</integer>
       <key>public.kern2.six</key>
       <integer>-52</integer>
-      <key>public.kern2.six.1</key>
-      <integer>0</integer>
       <key>public.kern2.three</key>
       <integer>-55</integer>
       <key>public.kern2.two</key>
@@ -2624,8 +2614,6 @@
       <integer>-60</integer>
       <key>public.kern2.six</key>
       <integer>-20</integer>
-      <key>public.kern2.six.1</key>
-      <integer>-30</integer>
       <key>public.kern2.t</key>
       <integer>-50</integer>
       <key>public.kern2.v</key>
@@ -2657,33 +2645,6 @@
       <integer>30</integer>
       <key>underscore</key>
       <integer>-93</integer>
-    </dict>
-    <key>public.kern1.nine.1</key>
-    <dict>
-      <key>public.kern2.A</key>
-      <integer>-90</integer>
-      <key>public.kern2.comma</key>
-      <integer>-203</integer>
-      <key>public.kern2.four</key>
-      <integer>-90</integer>
-      <key>public.kern2.one</key>
-      <integer>0</integer>
-      <key>public.kern2.seven</key>
-      <integer>-81</integer>
-      <key>public.kern2.six.1</key>
-      <integer>-30</integer>
-    </dict>
-    <key>public.kern1.nine.1.dnom</key>
-    <dict>
-      <key>public.kern2.seven.dnom</key>
-      <integer>-45</integer>
-    </dict>
-    <key>public.kern1.nine.1.sups</key>
-    <dict>
-      <key>public.kern2.four.sups</key>
-      <integer>-50</integer>
-      <key>public.kern2.six.sups.ss01</key>
-      <integer>-40</integer>
     </dict>
     <key>public.kern1.nine.dnom</key>
     <dict>
@@ -3215,8 +3176,6 @@
       <integer>-58</integer>
       <key>public.kern2.s</key>
       <integer>-23</integer>
-      <key>public.kern2.six.1</key>
-      <integer>-34</integer>
     </dict>
     <key>public.kern1.rthook</key>
     <dict>
@@ -3267,8 +3226,6 @@
       <integer>-93</integer>
       <key>five</key>
       <integer>-20</integer>
-      <key>four.ss01</key>
-      <integer>-128</integer>
       <key>less</key>
       <integer>-186</integer>
       <key>nine</key>
@@ -3321,8 +3278,6 @@
       <integer>40</integer>
       <key>public.kern2.six</key>
       <integer>-32</integer>
-      <key>public.kern2.six.1</key>
-      <integer>-130</integer>
       <key>public.kern2.three</key>
       <integer>-34</integer>
       <key>theta</key>
@@ -3336,8 +3291,6 @@
     <dict>
       <key>five.dnom</key>
       <integer>-11</integer>
-      <key>four.dnom.ss01</key>
-      <integer>-70</integer>
       <key>nine.dnom</key>
       <integer>-11</integer>
       <key>public.kern2.eight.dnom</key>
@@ -3348,8 +3301,6 @@
       <integer>-80</integer>
       <key>public.kern2.seven.dnom</key>
       <integer>22</integer>
-      <key>public.kern2.six.1.dnom</key>
-      <integer>-38</integer>
       <key>public.kern2.six.dnom</key>
       <integer>-18</integer>
       <key>public.kern2.three.dnom</key>
@@ -3359,13 +3310,9 @@
     <dict>
       <key>public.kern2.four.subs</key>
       <integer>-100</integer>
-      <key>public.kern2.six.subs.ss01</key>
-      <integer>-90</integer>
     </dict>
     <key>public.kern1.seven.sups</key>
     <dict>
-      <key>four.sups.ss01</key>
-      <integer>-100</integer>
       <key>nine.sups</key>
       <integer>-13</integer>
       <key>public.kern2.eight.sups</key>
@@ -3380,50 +3327,8 @@
       <integer>-53</integer>
       <key>public.kern2.seven.sups</key>
       <integer>26</integer>
-      <key>public.kern2.six.sups.ss01</key>
-      <integer>-90</integer>
       <key>public.kern2.zero.sups</key>
       <integer>0</integer>
-    </dict>
-    <key>public.kern1.six.1</key>
-    <dict>
-      <key>percent</key>
-      <integer>-70</integer>
-      <key>public.kern2.T</key>
-      <integer>-70</integer>
-      <key>public.kern2.V</key>
-      <integer>-100</integer>
-      <key>public.kern2.asciicircum</key>
-      <integer>-60</integer>
-      <key>public.kern2.nine.1</key>
-      <integer>-80</integer>
-      <key>public.kern2.registered</key>
-      <integer>-34</integer>
-      <key>public.kern2.seven</key>
-      <integer>-80</integer>
-      <key>underscore</key>
-      <integer>-93</integer>
-    </dict>
-    <key>public.kern1.six.1.dnom</key>
-    <dict>
-      <key>public.kern2.seven.dnom</key>
-      <integer>-45</integer>
-    </dict>
-    <key>public.kern1.six.subs.ss01</key>
-    <dict>
-      <key>public.kern2.seven.subs</key>
-      <integer>-50</integer>
-    </dict>
-    <key>public.kern1.six.sups.ss01</key>
-    <dict>
-      <key>public.kern2.four.sups</key>
-      <integer>0</integer>
-      <key>public.kern2.nine.1.sups</key>
-      <integer>0</integer>
-      <key>public.kern2.seven.sups</key>
-      <integer>-50</integer>
-      <key>public.kern2.zero.sups</key>
-      <integer>-10</integer>
     </dict>
     <key>public.kern1.slash</key>
     <dict>
@@ -3813,11 +3718,6 @@
     <dict>
       <key>public.kern2.t</key>
       <integer>0</integer>
-    </dict>
-    <key>quoteright.ss03</key>
-    <dict>
-      <key>public.kern2.m</key>
-      <integer>-43</integer>
     </dict>
     <key>r.sups</key>
     <dict>

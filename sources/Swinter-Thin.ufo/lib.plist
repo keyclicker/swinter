@@ -567,39 +567,6 @@
       <string>aeacute</string>
       <string>aiecyrillic</string>
       <string>a.1</string>
-      <string>aacute.1</string>
-      <string>abreve.1</string>
-      <string>abreveacute.1</string>
-      <string>abrevedotbelow.1</string>
-      <string>abrevegrave.1</string>
-      <string>abrevehookabove.1</string>
-      <string>abrevetilde.1</string>
-      <string>acaron.1</string>
-      <string>acircumflex.1</string>
-      <string>acircumflexacute.1</string>
-      <string>acircumflexdotbelow.1</string>
-      <string>acircumflexgrave.1</string>
-      <string>acircumflexhookabove.1</string>
-      <string>acircumflextilde.1</string>
-      <string>adblgrave.1</string>
-      <string>adieresis.1</string>
-      <string>adieresismacron.1</string>
-      <string>adotaccent.1</string>
-      <string>adotbelow.1</string>
-      <string>adotmacron.1</string>
-      <string>agrave.1</string>
-      <string>ahookabove.1</string>
-      <string>ainvertedbreve.1</string>
-      <string>amacron.1</string>
-      <string>aogonek.1</string>
-      <string>arighthalfring.1</string>
-      <string>aring.1</string>
-      <string>aringacute.1</string>
-      <string>aringbelow.1</string>
-      <string>atilde.1</string>
-      <string>aturn.1</string>
-      <string>acyrillic.1</string>
-      <string>abrevecyrillic.1</string>
       <string>a.2</string>
       <string>aacute.2</string>
       <string>abreve.2</string>
@@ -705,8 +672,6 @@
       <string>_part.f_base</string>
       <string>f</string>
       <string>f.1</string>
-      <string>f.i</string>
-      <string>f.i.1</string>
       <string>fdotaccent.1</string>
       <string>feng.1</string>
       <string>longs</string>
@@ -1005,37 +970,6 @@
       <string>uhorntilde</string>
       <string>uhorndotbelow</string>
       <string>u.1</string>
-      <string>uacute.1</string>
-      <string>ubar.1</string>
-      <string>ubreve.1</string>
-      <string>ucaron.1</string>
-      <string>ucircumflex.1</string>
-      <string>ucircumflexbelow.1</string>
-      <string>udblgrave.1</string>
-      <string>udieresis.1</string>
-      <string>udieresisacute.1</string>
-      <string>udieresisbelow.1</string>
-      <string>udieresiscaron.1</string>
-      <string>udieresisgrave.1</string>
-      <string>udieresismacron.1</string>
-      <string>udotbelow.1</string>
-      <string>ugrave.1</string>
-      <string>uhookabove.1</string>
-      <string>uhorn.1</string>
-      <string>uhornacute.1</string>
-      <string>uhorndotbelow.1</string>
-      <string>uhorngrave.1</string>
-      <string>uhornhookabove.1</string>
-      <string>uhorntilde.1</string>
-      <string>uhungarumlaut.1</string>
-      <string>uinvertedbreve.1</string>
-      <string>umacron.1</string>
-      <string>umacrondieresis.1</string>
-      <string>uogonek.1</string>
-      <string>uring.1</string>
-      <string>utilde.1</string>
-      <string>utildeacute.1</string>
-      <string>utildebelow.1</string>
       <string>v</string>
       <string>vturn</string>
       <string>vtilde</string>
@@ -1412,9 +1346,6 @@
       <string>zero.slash</string>
       <string>one.ss01</string>
       <string>three.1</string>
-      <string>four.ss01</string>
-      <string>six.ss01</string>
-      <string>nine.ss01</string>
       <string>zero.tf</string>
       <string>one.tf</string>
       <string>one.tf.2</string>
@@ -1429,10 +1360,6 @@
       <string>zero.tf.slash</string>
       <string>one.tf.ss01</string>
       <string>one.tf.2.ss01</string>
-      <string>three.1.tf</string>
-      <string>four.tf.ss01</string>
-      <string>six.tf.ss01</string>
-      <string>nine.tf.ss01</string>
       <string>comma.tf</string>
       <string>period.tf</string>
       <string>colon.tf</string>
@@ -1665,16 +1592,12 @@
       <string>one.sups.ss01</string>
       <string>two.sups</string>
       <string>three.sups</string>
-      <string>three.sups.ss01</string>
       <string>four.sups</string>
-      <string>four.sups.ss01</string>
       <string>five.sups</string>
       <string>six.sups</string>
-      <string>six.sups.ss01</string>
       <string>seven.sups</string>
       <string>eight.sups</string>
       <string>nine.sups</string>
-      <string>nine.sups.ss01</string>
       <string>parenleft.sups</string>
       <string>parenright.sups</string>
       <string>bracketleft.sups</string>
@@ -1714,16 +1637,12 @@
       <string>one.subs.ss01</string>
       <string>two.subs</string>
       <string>three.subs</string>
-      <string>three.subs.ss01</string>
       <string>four.subs</string>
-      <string>four.subs.ss01</string>
       <string>five.subs</string>
       <string>six.subs</string>
-      <string>six.subs.ss01</string>
       <string>seven.subs</string>
       <string>eight.subs</string>
       <string>nine.subs</string>
-      <string>nine.subs.ss01</string>
       <string>parenleft.subs</string>
       <string>parenright.subs</string>
       <string>bracketleft.subs</string>
@@ -1738,16 +1657,12 @@
       <string>one.dnom.ss01</string>
       <string>two.dnom</string>
       <string>three.dnom</string>
-      <string>three.dnom.ss01</string>
       <string>four.dnom</string>
-      <string>four.dnom.ss01</string>
       <string>five.dnom</string>
       <string>six.dnom</string>
-      <string>six.dnom.ss01</string>
       <string>seven.dnom</string>
       <string>eight.dnom</string>
       <string>nine.dnom</string>
-      <string>nine.dnom.ss01</string>
       <string>plus.dnom</string>
       <string>minus.dnom</string>
       <string>equal.dnom</string>
@@ -1755,7 +1670,6 @@
       <string>parenright.dnom</string>
       <string>period.dnom</string>
       <string>comma.dnom</string>
-      <string>comma.dnom.ss03</string>
       <string>comma.dnom.ss07</string>
       <string>zero.numr</string>
       <string>zero.numr.slash</string>
@@ -1763,16 +1677,12 @@
       <string>one.numr.ss01</string>
       <string>two.numr</string>
       <string>three.numr</string>
-      <string>three.numr.ss01</string>
       <string>four.numr</string>
-      <string>four.numr.ss01</string>
       <string>five.numr</string>
       <string>six.numr</string>
-      <string>six.numr.ss01</string>
       <string>seven.numr</string>
       <string>eight.numr</string>
       <string>nine.numr</string>
-      <string>nine.numr.ss01</string>
       <string>plus.numr</string>
       <string>minus.numr</string>
       <string>equal.numr</string>
@@ -1780,7 +1690,6 @@
       <string>parenright.numr</string>
       <string>period.numr</string>
       <string>comma.numr</string>
-      <string>comma.numr.ss03</string>
       <string>comma.numr.ss07</string>
       <string>onefraction</string>
       <string>onehalf</string>
@@ -2001,10 +1910,6 @@
       <string>nine.circled</string>
       <string>zero.slash.circled</string>
       <string>one.ss01.circled</string>
-      <string>three.1.circled</string>
-      <string>four.ss01.circled</string>
-      <string>six.ss01.circled</string>
-      <string>nine.ss01.circled</string>
       <string>exclam.circled</string>
       <string>question.circled</string>
       <string>numbersign.circled</string>
@@ -2063,10 +1968,6 @@
       <string>nine.squared</string>
       <string>zero.slash.squared</string>
       <string>one.ss01.squared</string>
-      <string>three.1.squared</string>
-      <string>four.ss01.squared</string>
-      <string>six.ss01.squared</string>
-      <string>nine.ss01.squared</string>
       <string>exclam.squared</string>
       <string>question.squared</string>
       <string>numbersign.squared</string>
@@ -2086,33 +1987,6 @@
       <string>rightArrow.squared</string>
       <string>dngb_check.squared</string>
       <string>dngb_ballotx.squared</string>
-      <string>Gcommaaccent.ss03</string>
-      <string>Gcommaaccent.1.ss03</string>
-      <string>Kcommaaccent.ss03</string>
-      <string>Lcommaaccent.ss03</string>
-      <string>Ncommaaccent.ss03</string>
-      <string>Rcommaaccent.ss03</string>
-      <string>Scommaaccent.ss03</string>
-      <string>kcommaaccent.ss03</string>
-      <string>lcommaaccent.ss03</string>
-      <string>lcommaaccent.ss02.ss03</string>
-      <string>ncommaaccent.ss03</string>
-      <string>rcommaaccent.ss03</string>
-      <string>scommaaccent.ss03</string>
-      <string>tcommaaccent.ss03</string>
-      <string>tcommaaccent.1.ss03</string>
-      <string>commaaccent.ss03</string>
-      <string>comma.ss03</string>
-      <string>semicolon.ss03</string>
-      <string>reversedsemicolon.ss03</string>
-      <string>quotedblleft.ss03</string>
-      <string>quotedblright.ss03</string>
-      <string>quoteleft.ss03</string>
-      <string>quoteright.ss03</string>
-      <string>quotereversed.ss03</string>
-      <string>quotedblreversed.ss03</string>
-      <string>quotesinglbase.ss03</string>
-      <string>quotedblbase.ss03</string>
       <string>Abrevedotbelow.ss07</string>
       <string>Acircumflexdotbelow.ss07</string>
       <string>Adieresis.ss07</string>
@@ -2266,12 +2140,6 @@
       <string>ydotbelow.ss07</string>
       <string>zdotaccent.ss07</string>
       <string>zdotbelow.ss07</string>
-      <string>abrevedotbelow.1.ss07</string>
-      <string>acircumflexdotbelow.1.ss07</string>
-      <string>adieresis.1.ss07</string>
-      <string>adieresismacron.1.ss07</string>
-      <string>adotaccent.1.ss07</string>
-      <string>adotbelow.1.ss07</string>
       <string>idotbelow.ccmp.ss07</string>
       <string>fdotaccent.1.ss07</string>
       <string>ldot.ss02.ss07</string>
@@ -2280,15 +2148,6 @@
       <string>tdieresis.1.ss07</string>
       <string>tdotaccent.1.ss07</string>
       <string>tdotbelow.1.ss07</string>
-      <string>udieresis.1.ss07</string>
-      <string>udieresisacute.1.ss07</string>
-      <string>udieresisbelow.1.ss07</string>
-      <string>udieresiscaron.1.ss07</string>
-      <string>udieresisgrave.1.ss07</string>
-      <string>udieresismacron.1.ss07</string>
-      <string>udotbelow.1.ss07</string>
-      <string>uhorndotbelow.1.ss07</string>
-      <string>umacrondieresis.1.ss07</string>
       <string>Io-cy.ss07</string>
       <string>Yi-cy.ss07</string>
       <string>Schwadieresis-cy.ss07</string>
@@ -2424,7 +2283,6 @@
       <string>uni1EFA</string>
       <string>uni1EFC</string>
       <string>uni1EFE</string>
-      <string>Germandbls.1</string>
       <string>ascript</string>
       <string>ascriptturn</string>
       <string>babygamma</string>
@@ -2485,9 +2343,7 @@
       <string>h.sc</string>
       <string>m.sc</string>
       <string>t.sc</string>
-      <string>a.1.subs</string>
       <string>a.2.subs</string>
-      <string>a.1.sups</string>
       <string>a.2.sups</string>
       <string>uni2094</string>
       <string>exclam1</string>
@@ -3019,7 +2875,6 @@
       <string>ogonek.e</string>
       <string>ogonek.o</string>
       <string>ogonek.y</string>
-      <string>ogonek.u.1</string>
       <string>anglesupcomb</string>
       <string>barmidlongcomb</string>
       <string>crossbar</string>
@@ -3377,11 +3232,7 @@
       <string>base</string>
       <key>Gcommaaccent.1</key>
       <string>base</string>
-      <key>Gcommaaccent.1.ss03</key>
-      <string>base</string>
       <key>Gcommaaccent.1.ss07</key>
-      <string>base</string>
-      <key>Gcommaaccent.ss03</key>
       <string>base</string>
       <key>Gcommaaccent.ss07</key>
       <string>base</string>
@@ -3583,8 +3434,6 @@
       <string>base</string>
       <key>Kcommaaccent</key>
       <string>base</string>
-      <key>Kcommaaccent.ss03</key>
-      <string>base</string>
       <key>Kcommaaccent.ss07</key>
       <string>base</string>
       <key>Kdotbelow</key>
@@ -3614,8 +3463,6 @@
       <key>Lcircumflexbelow</key>
       <string>base</string>
       <key>Lcommaaccent</key>
-      <string>base</string>
-      <key>Lcommaaccent.ss03</key>
       <string>base</string>
       <key>Lcommaaccent.ss07</key>
       <string>base</string>
@@ -3668,8 +3515,6 @@
       <key>Ncircumflexbelow</key>
       <string>base</string>
       <key>Ncommaaccent</key>
-      <string>base</string>
-      <key>Ncommaaccent.ss03</key>
       <string>base</string>
       <key>Ncommaaccent.ss07</key>
       <string>base</string>
@@ -3835,8 +3680,6 @@
       <string>base</string>
       <key>Rcommaaccent</key>
       <string>base</string>
-      <key>Rcommaaccent.ss03</key>
-      <string>base</string>
       <key>Rcommaaccent.ss07</key>
       <string>base</string>
       <key>Rdblgrave</key>
@@ -3888,8 +3731,6 @@
       <key>Scircumflex</key>
       <string>base</string>
       <key>Scommaaccent</key>
-      <string>base</string>
-      <key>Scommaaccent.ss03</key>
       <string>base</string>
       <key>Scommaaccent.ss07</key>
       <string>base</string>
@@ -4223,10 +4064,6 @@
       <string>base</string>
       <key>a.1</key>
       <string>base</string>
-      <key>a.1.subs</key>
-      <string>base</string>
-      <key>a.1.sups</key>
-      <string>base</string>
       <key>a.2</key>
       <string>base</string>
       <key>a.2.subs</key>
@@ -4241,33 +4078,21 @@
       <string>base</string>
       <key>aacute</key>
       <string>base</string>
-      <key>aacute.1</key>
-      <string>base</string>
       <key>aacute.2</key>
       <string>base</string>
       <key>abreve</key>
-      <string>base</string>
-      <key>abreve.1</key>
       <string>base</string>
       <key>abreve.2</key>
       <string>base</string>
       <key>abreveacute</key>
       <string>base</string>
-      <key>abreveacute.1</key>
-      <string>base</string>
       <key>abreveacute.2</key>
       <string>base</string>
       <key>abrevecyrillic</key>
       <string>base</string>
-      <key>abrevecyrillic.1</key>
-      <string>base</string>
       <key>abrevecyrillic.2</key>
       <string>base</string>
       <key>abrevedotbelow</key>
-      <string>base</string>
-      <key>abrevedotbelow.1</key>
-      <string>base</string>
-      <key>abrevedotbelow.1.ss07</key>
       <string>base</string>
       <key>abrevedotbelow.2</key>
       <string>base</string>
@@ -4277,25 +4102,17 @@
       <string>base</string>
       <key>abrevegrave</key>
       <string>base</string>
-      <key>abrevegrave.1</key>
-      <string>base</string>
       <key>abrevegrave.2</key>
       <string>base</string>
       <key>abrevehookabove</key>
-      <string>base</string>
-      <key>abrevehookabove.1</key>
       <string>base</string>
       <key>abrevehookabove.2</key>
       <string>base</string>
       <key>abrevetilde</key>
       <string>base</string>
-      <key>abrevetilde.1</key>
-      <string>base</string>
       <key>abrevetilde.2</key>
       <string>base</string>
       <key>acaron</key>
-      <string>base</string>
-      <key>acaron.1</key>
       <string>base</string>
       <key>acaron.2</key>
       <string>base</string>
@@ -4303,21 +4120,13 @@
       <string>base</string>
       <key>acircumflex</key>
       <string>base</string>
-      <key>acircumflex.1</key>
-      <string>base</string>
       <key>acircumflex.2</key>
       <string>base</string>
       <key>acircumflexacute</key>
       <string>base</string>
-      <key>acircumflexacute.1</key>
-      <string>base</string>
       <key>acircumflexacute.2</key>
       <string>base</string>
       <key>acircumflexdotbelow</key>
-      <string>base</string>
-      <key>acircumflexdotbelow.1</key>
-      <string>base</string>
-      <key>acircumflexdotbelow.1.ss07</key>
       <string>base</string>
       <key>acircumflexdotbelow.2</key>
       <string>base</string>
@@ -4327,19 +4136,13 @@
       <string>base</string>
       <key>acircumflexgrave</key>
       <string>base</string>
-      <key>acircumflexgrave.1</key>
-      <string>base</string>
       <key>acircumflexgrave.2</key>
       <string>base</string>
       <key>acircumflexhookabove</key>
       <string>base</string>
-      <key>acircumflexhookabove.1</key>
-      <string>base</string>
       <key>acircumflexhookabove.2</key>
       <string>base</string>
       <key>acircumflextilde</key>
-      <string>base</string>
-      <key>acircumflextilde.1</key>
       <string>base</string>
       <key>acircumflextilde.2</key>
       <string>base</string>
@@ -4353,23 +4156,15 @@
       <string>base</string>
       <key>acyrillic</key>
       <string>base</string>
-      <key>acyrillic.1</key>
-      <string>base</string>
       <key>acyrillic.2</key>
       <string>base</string>
       <key>adblgrave</key>
-      <string>base</string>
-      <key>adblgrave.1</key>
       <string>base</string>
       <key>adblgrave.2</key>
       <string>base</string>
       <key>addresssubject</key>
       <string>base</string>
       <key>adieresis</key>
-      <string>base</string>
-      <key>adieresis.1</key>
-      <string>base</string>
-      <key>adieresis.1.ss07</key>
       <string>base</string>
       <key>adieresis.2</key>
       <string>base</string>
@@ -4381,10 +4176,6 @@
       <string>base</string>
       <key>adieresismacron</key>
       <string>base</string>
-      <key>adieresismacron.1</key>
-      <string>base</string>
-      <key>adieresismacron.1.ss07</key>
-      <string>base</string>
       <key>adieresismacron.2</key>
       <string>base</string>
       <key>adieresismacron.2.ss07</key>
@@ -4392,10 +4183,6 @@
       <key>adieresismacron.ss07</key>
       <string>base</string>
       <key>adotaccent</key>
-      <string>base</string>
-      <key>adotaccent.1</key>
-      <string>base</string>
-      <key>adotaccent.1.ss07</key>
       <string>base</string>
       <key>adotaccent.2</key>
       <string>base</string>
@@ -4405,10 +4192,6 @@
       <string>base</string>
       <key>adotbelow</key>
       <string>base</string>
-      <key>adotbelow.1</key>
-      <string>base</string>
-      <key>adotbelow.1.ss07</key>
-      <string>base</string>
       <key>adotbelow.2</key>
       <string>base</string>
       <key>adotbelow.2.ss07</key>
@@ -4416,8 +4199,6 @@
       <key>adotbelow.ss07</key>
       <string>base</string>
       <key>adotmacron</key>
-      <string>base</string>
-      <key>adotmacron.1</key>
       <string>base</string>
       <key>adotmacron.2</key>
       <string>base</string>
@@ -4497,21 +4278,15 @@
       <string>base</string>
       <key>agrave</key>
       <string>base</string>
-      <key>agrave.1</key>
-      <string>base</string>
       <key>agrave.2</key>
       <string>base</string>
       <key>ahookabove</key>
-      <string>base</string>
-      <key>ahookabove.1</key>
       <string>base</string>
       <key>ahookabove.2</key>
       <string>base</string>
       <key>aiecyrillic</key>
       <string>base</string>
       <key>ainvertedbreve</key>
-      <string>base</string>
-      <key>ainvertedbreve.1</key>
       <string>base</string>
       <key>ainvertedbreve.2</key>
       <string>base</string>
@@ -4521,39 +4296,27 @@
       <string>base</string>
       <key>amacron</key>
       <string>base</string>
-      <key>amacron.1</key>
-      <string>base</string>
       <key>amacron.2</key>
       <string>base</string>
       <key>angstrom</key>
       <string>base</string>
       <key>aogonek</key>
       <string>base</string>
-      <key>aogonek.1</key>
-      <string>base</string>
       <key>aogonek.2</key>
       <string>base</string>
       <key>arighthalfring</key>
-      <string>base</string>
-      <key>arighthalfring.1</key>
       <string>base</string>
       <key>arighthalfring.2</key>
       <string>base</string>
       <key>aring</key>
       <string>base</string>
-      <key>aring.1</key>
-      <string>base</string>
       <key>aring.2</key>
       <string>base</string>
       <key>aringacute</key>
       <string>base</string>
-      <key>aringacute.1</key>
-      <string>base</string>
       <key>aringacute.2</key>
       <string>base</string>
       <key>aringbelow</key>
-      <string>base</string>
-      <key>aringbelow.1</key>
       <string>base</string>
       <key>aringbelow.2</key>
       <string>base</string>
@@ -4569,13 +4332,9 @@
       <string>base</string>
       <key>atilde</key>
       <string>base</string>
-      <key>atilde.1</key>
-      <string>base</string>
       <key>atilde.2</key>
       <string>base</string>
       <key>aturn</key>
-      <string>base</string>
-      <key>aturn.1</key>
       <string>base</string>
       <key>aturn.2</key>
       <string>base</string>
@@ -4714,8 +4473,6 @@
       <key>commaaboverightcmb</key>
       <string>mark</string>
       <key>commaaccent</key>
-      <string>mark</string>
-      <key>commaaccent.ss03</key>
       <string>mark</string>
       <key>commaaccent.ss07</key>
       <string>mark</string>
@@ -4932,10 +4689,6 @@
       <key>f</key>
       <string>base</string>
       <key>f.1</key>
-      <string>base</string>
-      <key>f.i</key>
-      <string>base</string>
-      <key>f.i.1</key>
       <string>base</string>
       <key>f.subs</key>
       <string>base</string>
@@ -5195,8 +4948,6 @@
       <string>base</string>
       <key>kcommaaccent</key>
       <string>base</string>
-      <key>kcommaaccent.ss03</key>
-      <string>base</string>
       <key>kcommaaccent.ss07</key>
       <string>base</string>
       <key>kdotbelow</key>
@@ -5249,11 +5000,7 @@
       <string>base</string>
       <key>lcommaaccent.ss02</key>
       <string>base</string>
-      <key>lcommaaccent.ss02.ss03</key>
-      <string>base</string>
       <key>lcommaaccent.ss02.ss07</key>
-      <string>base</string>
-      <key>lcommaaccent.ss03</key>
       <string>base</string>
       <key>lcommaaccent.ss07</key>
       <string>base</string>
@@ -5354,8 +5101,6 @@
       <key>ncircumflexbelow</key>
       <string>base</string>
       <key>ncommaaccent</key>
-      <string>base</string>
-      <key>ncommaaccent.ss03</key>
       <string>base</string>
       <key>ncommaaccent.ss07</key>
       <string>base</string>
@@ -5561,8 +5306,6 @@
       <string>base</string>
       <key>rcommaaccent</key>
       <string>base</string>
-      <key>rcommaaccent.ss03</key>
-      <string>base</string>
       <key>rcommaaccent.ss07</key>
       <string>base</string>
       <key>rdblgrave</key>
@@ -5667,8 +5410,6 @@
       <string>base</string>
       <key>scommaaccent</key>
       <string>base</string>
-      <key>scommaaccent.ss03</key>
-      <string>base</string>
       <key>scommaaccent.ss07</key>
       <string>base</string>
       <key>sdotaccent</key>
@@ -5735,11 +5476,7 @@
       <string>base</string>
       <key>tcommaaccent.1</key>
       <string>base</string>
-      <key>tcommaaccent.1.ss03</key>
-      <string>base</string>
       <key>tcommaaccent.1.ss07</key>
-      <string>base</string>
-      <key>tcommaaccent.ss03</key>
       <string>base</string>
       <key>tcommaaccent.ss07</key>
       <string>base</string>
@@ -5783,31 +5520,17 @@
       <string>base</string>
       <key>three.1</key>
       <string>base</string>
-      <key>three.1.circled</key>
-      <string>base</string>
-      <key>three.1.squared</key>
-      <string>base</string>
-      <key>three.1.tf</key>
-      <string>base</string>
       <key>three.circled</key>
       <string>base</string>
       <key>three.dnom</key>
       <string>base</string>
-      <key>three.dnom.ss01</key>
-      <string>base</string>
       <key>three.numr</key>
-      <string>base</string>
-      <key>three.numr.ss01</key>
       <string>base</string>
       <key>three.squared</key>
       <string>base</string>
       <key>three.subs</key>
       <string>base</string>
-      <key>three.subs.ss01</key>
-      <string>base</string>
       <key>three.sups</key>
-      <string>base</string>
-      <key>three.sups.ss01</key>
       <string>base</string>
       <key>three.tf</key>
       <string>base</string>
@@ -5887,63 +5610,33 @@
       <string>base</string>
       <key>uacute</key>
       <string>base</string>
-      <key>uacute.1</key>
-      <string>base</string>
       <key>ubar</key>
-      <string>base</string>
-      <key>ubar.1</key>
       <string>base</string>
       <key>ubreve</key>
       <string>base</string>
-      <key>ubreve.1</key>
-      <string>base</string>
       <key>ucaron</key>
-      <string>base</string>
-      <key>ucaron.1</key>
       <string>base</string>
       <key>ucircumflex</key>
       <string>base</string>
-      <key>ucircumflex.1</key>
-      <string>base</string>
       <key>ucircumflexbelow</key>
-      <string>base</string>
-      <key>ucircumflexbelow.1</key>
       <string>base</string>
       <key>ucyrillic</key>
       <string>base</string>
       <key>udblgrave</key>
       <string>base</string>
-      <key>udblgrave.1</key>
-      <string>base</string>
       <key>udieresis</key>
-      <string>base</string>
-      <key>udieresis.1</key>
-      <string>base</string>
-      <key>udieresis.1.ss07</key>
       <string>base</string>
       <key>udieresis.ss07</key>
       <string>base</string>
       <key>udieresisacute</key>
       <string>base</string>
-      <key>udieresisacute.1</key>
-      <string>base</string>
-      <key>udieresisacute.1.ss07</key>
-      <string>base</string>
       <key>udieresisacute.ss07</key>
       <string>base</string>
       <key>udieresisbelow</key>
       <string>base</string>
-      <key>udieresisbelow.1</key>
-      <string>base</string>
-      <key>udieresisbelow.1.ss07</key>
-      <string>base</string>
       <key>udieresisbelow.ss07</key>
       <string>base</string>
       <key>udieresiscaron</key>
-      <string>base</string>
-      <key>udieresiscaron.1</key>
-      <string>base</string>
-      <key>udieresiscaron.1.ss07</key>
       <string>base</string>
       <key>udieresiscaron.ss07</key>
       <string>base</string>
@@ -5951,87 +5644,47 @@
       <string>base</string>
       <key>udieresisgrave</key>
       <string>base</string>
-      <key>udieresisgrave.1</key>
-      <string>base</string>
-      <key>udieresisgrave.1.ss07</key>
-      <string>base</string>
       <key>udieresisgrave.ss07</key>
       <string>base</string>
       <key>udieresismacron</key>
-      <string>base</string>
-      <key>udieresismacron.1</key>
-      <string>base</string>
-      <key>udieresismacron.1.ss07</key>
       <string>base</string>
       <key>udieresismacron.ss07</key>
       <string>base</string>
       <key>udotbelow</key>
       <string>base</string>
-      <key>udotbelow.1</key>
-      <string>base</string>
-      <key>udotbelow.1.ss07</key>
-      <string>base</string>
       <key>udotbelow.ss07</key>
       <string>base</string>
       <key>ugrave</key>
       <string>base</string>
-      <key>ugrave.1</key>
-      <string>base</string>
       <key>uhookabove</key>
-      <string>base</string>
-      <key>uhookabove.1</key>
       <string>base</string>
       <key>uhorn</key>
       <string>base</string>
-      <key>uhorn.1</key>
-      <string>base</string>
       <key>uhornacute</key>
       <string>base</string>
-      <key>uhornacute.1</key>
-      <string>base</string>
       <key>uhorndotbelow</key>
-      <string>base</string>
-      <key>uhorndotbelow.1</key>
-      <string>base</string>
-      <key>uhorndotbelow.1.ss07</key>
       <string>base</string>
       <key>uhorndotbelow.ss07</key>
       <string>base</string>
       <key>uhorngrave</key>
       <string>base</string>
-      <key>uhorngrave.1</key>
-      <string>base</string>
       <key>uhornhookabove</key>
-      <string>base</string>
-      <key>uhornhookabove.1</key>
       <string>base</string>
       <key>uhorntilde</key>
       <string>base</string>
-      <key>uhorntilde.1</key>
-      <string>base</string>
       <key>uhungarumlaut</key>
-      <string>base</string>
-      <key>uhungarumlaut.1</key>
       <string>base</string>
       <key>uhungarumlautcyrillic</key>
       <string>base</string>
       <key>uinvertedbreve</key>
       <string>base</string>
-      <key>uinvertedbreve.1</key>
-      <string>base</string>
       <key>ukcyrillic</key>
       <string>base</string>
       <key>umacron</key>
       <string>base</string>
-      <key>umacron.1</key>
-      <string>base</string>
       <key>umacroncyrillic</key>
       <string>base</string>
       <key>umacrondieresis</key>
-      <string>base</string>
-      <key>umacrondieresis.1</key>
-      <string>base</string>
-      <key>umacrondieresis.1.ss07</key>
       <string>base</string>
       <key>umacrondieresis.ss07</key>
       <string>base</string>
@@ -6831,8 +6484,6 @@
       <string>mark</string>
       <key>uogonek</key>
       <string>base</string>
-      <key>uogonek.1</key>
-      <string>base</string>
       <key>upsilon</key>
       <string>base</string>
       <key>upsilondialytikaoxia.ss07</key>
@@ -6853,8 +6504,6 @@
       <string>base</string>
       <key>uring</key>
       <string>base</string>
-      <key>uring.1</key>
-      <string>base</string>
       <key>ushortcyrillic</key>
       <string>base</string>
       <key>ustraightcyrillic</key>
@@ -6863,15 +6512,9 @@
       <string>base</string>
       <key>utilde</key>
       <string>base</string>
-      <key>utilde.1</key>
-      <string>base</string>
       <key>utildeacute</key>
       <string>base</string>
-      <key>utildeacute.1</key>
-      <string>base</string>
       <key>utildebelow</key>
-      <string>base</string>
-      <key>utildebelow.1</key>
       <string>base</string>
       <key>v</key>
       <string>base</string>
@@ -7258,20 +6901,14 @@
       <string>uni0122</string>
       <key>Gcommaaccent.1</key>
       <string>uni0122.1</string>
-      <key>Gcommaaccent.1.ss03</key>
-      <string>uni0122.1.ss03</string>
       <key>Gcommaaccent.1.ss07</key>
       <string>uni0122.1.ss07</string>
-      <key>Gcommaaccent.ss03</key>
-      <string>uni0122.ss03</string>
       <key>Gcommaaccent.ss07</key>
       <string>uni0122.ss07</string>
       <key>Ge-cy</key>
       <string>uni0413</string>
       <key>Germandbls</key>
       <string>uni1E9E</string>
-      <key>Germandbls.1</key>
-      <string>uni1E9E.1</string>
       <key>Geupturn-cy</key>
       <string>uni0490</string>
       <key>Ghemiddlehookcyrillic</key>
@@ -7384,8 +7021,6 @@
       <string>uni01E8</string>
       <key>Kcommaaccent</key>
       <string>uni0136</string>
-      <key>Kcommaaccent.ss03</key>
-      <string>uni0136.ss03</string>
       <key>Kcommaaccent.ss07</key>
       <string>uni0136.ss07</string>
       <key>Kdotbelow</key>
@@ -7410,8 +7045,6 @@
       <string>uni1E3C</string>
       <key>Lcommaaccent</key>
       <string>uni013B</string>
-      <key>Lcommaaccent.ss03</key>
-      <string>uni013B.ss03</string>
       <key>Lcommaaccent.ss07</key>
       <string>uni013B.ss07</string>
       <key>Ldotbelow</key>
@@ -7446,8 +7079,6 @@
       <string>uni1E4A</string>
       <key>Ncommaaccent</key>
       <string>uni0145</string>
-      <key>Ncommaaccent.ss03</key>
-      <string>uni0145.ss03</string>
       <key>Ncommaaccent.ss07</key>
       <string>uni0145.ss07</string>
       <key>Ndotaccent</key>
@@ -7558,8 +7189,6 @@
       <string>uni24C7</string>
       <key>Rcommaaccent</key>
       <string>uni0156</string>
-      <key>Rcommaaccent.ss03</key>
-      <string>uni0156.ss03</string>
       <key>Rcommaaccent.ss07</key>
       <string>uni0156.ss07</string>
       <key>Rdblgrave</key>
@@ -7600,8 +7229,6 @@
       <string>uni04DA</string>
       <key>Scommaaccent</key>
       <string>uni0218</string>
-      <key>Scommaaccent.ss03</key>
-      <string>uni0218.ss03</string>
       <key>Scommaaccent.ss07</key>
       <string>uni0218.ss07</string>
       <key>Sdotaccent</key>
@@ -7834,22 +7461,14 @@
       <string>_part.fitacy_bar</string>
       <key>abreveacute</key>
       <string>uni1EAF</string>
-      <key>abreveacute.1</key>
-      <string>uni1EAF.1</string>
       <key>abreveacute.2</key>
       <string>uni1EAF.2</string>
       <key>abrevecyrillic</key>
       <string>uni04D1</string>
-      <key>abrevecyrillic.1</key>
-      <string>uni04D1.1</string>
       <key>abrevecyrillic.2</key>
       <string>uni04D1.2</string>
       <key>abrevedotbelow</key>
       <string>uni1EB7</string>
-      <key>abrevedotbelow.1</key>
-      <string>uni1EB7.1</string>
-      <key>abrevedotbelow.1.ss07</key>
-      <string>uni1EB7.1.ss07</string>
       <key>abrevedotbelow.2</key>
       <string>uni1EB7.2</string>
       <key>abrevedotbelow.2.ss07</key>
@@ -7858,42 +7477,28 @@
       <string>uni1EB7.ss07</string>
       <key>abrevegrave</key>
       <string>uni1EB1</string>
-      <key>abrevegrave.1</key>
-      <string>uni1EB1.1</string>
       <key>abrevegrave.2</key>
       <string>uni1EB1.2</string>
       <key>abrevehookabove</key>
       <string>uni1EB3</string>
-      <key>abrevehookabove.1</key>
-      <string>uni1EB3.1</string>
       <key>abrevehookabove.2</key>
       <string>uni1EB3.2</string>
       <key>abrevetilde</key>
       <string>uni1EB5</string>
-      <key>abrevetilde.1</key>
-      <string>uni1EB5.1</string>
       <key>abrevetilde.2</key>
       <string>uni1EB5.2</string>
       <key>acaron</key>
       <string>uni01CE</string>
-      <key>acaron.1</key>
-      <string>uni01CE.1</string>
       <key>acaron.2</key>
       <string>uni01CE.2</string>
       <key>accountof</key>
       <string>uni2100</string>
       <key>acircumflexacute</key>
       <string>uni1EA5</string>
-      <key>acircumflexacute.1</key>
-      <string>uni1EA5.1</string>
       <key>acircumflexacute.2</key>
       <string>uni1EA5.2</string>
       <key>acircumflexdotbelow</key>
       <string>uni1EAD</string>
-      <key>acircumflexdotbelow.1</key>
-      <string>uni1EAD.1</string>
-      <key>acircumflexdotbelow.1.ss07</key>
-      <string>uni1EAD.1.ss07</string>
       <key>acircumflexdotbelow.2</key>
       <string>uni1EAD.2</string>
       <key>acircumflexdotbelow.2.ss07</key>
@@ -7902,44 +7507,30 @@
       <string>uni1EAD.ss07</string>
       <key>acircumflexgrave</key>
       <string>uni1EA7</string>
-      <key>acircumflexgrave.1</key>
-      <string>uni1EA7.1</string>
       <key>acircumflexgrave.2</key>
       <string>uni1EA7.2</string>
       <key>acircumflexhookabove</key>
       <string>uni1EA9</string>
-      <key>acircumflexhookabove.1</key>
-      <string>uni1EA9.1</string>
       <key>acircumflexhookabove.2</key>
       <string>uni1EA9.2</string>
       <key>acircumflextilde</key>
       <string>uni1EAB</string>
-      <key>acircumflextilde.1</key>
-      <string>uni1EAB.1</string>
       <key>acircumflextilde.2</key>
       <string>uni1EAB.2</string>
       <key>acutelowmod</key>
       <string>uni02CF</string>
       <key>acyrillic</key>
       <string>uni0430</string>
-      <key>acyrillic.1</key>
-      <string>uni0430.1</string>
       <key>acyrillic.2</key>
       <string>uni0430.2</string>
       <key>adblgrave</key>
       <string>uni0201</string>
-      <key>adblgrave.1</key>
-      <string>uni0201.1</string>
       <key>adblgrave.2</key>
       <string>uni0201.2</string>
       <key>adieresiscyrillic</key>
       <string>uni04D3</string>
       <key>adieresismacron</key>
       <string>uni01DF</string>
-      <key>adieresismacron.1</key>
-      <string>uni01DF.1</string>
-      <key>adieresismacron.1.ss07</key>
-      <string>uni01DF.1.ss07</string>
       <key>adieresismacron.2</key>
       <string>uni01DF.2</string>
       <key>adieresismacron.2.ss07</key>
@@ -7948,10 +7539,6 @@
       <string>uni01DF.ss07</string>
       <key>adotaccent</key>
       <string>uni0227</string>
-      <key>adotaccent.1</key>
-      <string>uni0227.1</string>
-      <key>adotaccent.1.ss07</key>
-      <string>uni0227.1.ss07</string>
       <key>adotaccent.2</key>
       <string>uni0227.2</string>
       <key>adotaccent.2.ss07</key>
@@ -7960,10 +7547,6 @@
       <string>uni0227.ss07</string>
       <key>adotbelow</key>
       <string>uni1EA1</string>
-      <key>adotbelow.1</key>
-      <string>uni1EA1.1</string>
-      <key>adotbelow.1.ss07</key>
-      <string>uni1EA1.1.ss07</string>
       <key>adotbelow.2</key>
       <string>uni1EA1.2</string>
       <key>adotbelow.2.ss07</key>
@@ -7972,8 +7555,6 @@
       <string>uni1EA1.ss07</string>
       <key>adotmacron</key>
       <string>uni01E1</string>
-      <key>adotmacron.1</key>
-      <string>uni01E1.1</string>
       <key>adotmacron.2</key>
       <string>uni01E1.2</string>
       <key>aemacron</key>
@@ -8056,16 +7637,12 @@
       <string>uni20AA</string>
       <key>ahookabove</key>
       <string>uni1EA3</string>
-      <key>ahookabove.1</key>
-      <string>uni1EA3.1</string>
       <key>ahookabove.2</key>
       <string>uni1EA3.2</string>
       <key>aiecyrillic</key>
       <string>uni04D5</string>
       <key>ainvertedbreve</key>
       <string>uni0203</string>
-      <key>ainvertedbreve.1</key>
-      <string>uni0203.1</string>
       <key>ainvertedbreve.2</key>
       <string>uni0203.2</string>
       <key>alternativekeysymbol</key>
@@ -8076,14 +7653,10 @@
       <string>uni21BA</string>
       <key>arighthalfring</key>
       <string>uni1E9A</string>
-      <key>arighthalfring.1</key>
-      <string>uni1E9A.1</string>
       <key>arighthalfring.2</key>
       <string>uni1E9A.2</string>
       <key>aringbelow</key>
       <string>uni1E01</string>
-      <key>aringbelow.1</key>
-      <string>uni1E01.1</string>
       <key>aringbelow.2</key>
       <string>uni1E01.2</string>
       <key>arrowheaddownmod</key>
@@ -8212,8 +7785,6 @@
       <string>uni0315</string>
       <key>commaaccent</key>
       <string>uni0326</string>
-      <key>commaaccent.ss03</key>
-      <string>uni0326.ss03</string>
       <key>commaaccent.ss07</key>
       <string>uni0326.ss07</string>
       <key>commareversedmod</key>
@@ -8656,8 +8227,6 @@
       <string>uni01E9</string>
       <key>kcommaaccent</key>
       <string>uni0137</string>
-      <key>kcommaaccent.ss03</key>
-      <string>uni0137.ss03</string>
       <key>kcommaaccent.ss07</key>
       <string>uni0137.ss07</string>
       <key>kdotbelow</key>
@@ -8702,12 +8271,8 @@
       <string>uni013C</string>
       <key>lcommaaccent.ss02</key>
       <string>uni013C.ss02</string>
-      <key>lcommaaccent.ss02.ss03</key>
-      <string>uni013C.ss02.ss03</string>
       <key>lcommaaccent.ss02.ss07</key>
       <string>uni013C.ss02.ss07</string>
-      <key>lcommaaccent.ss03</key>
-      <string>uni013C.ss03</string>
       <key>lcommaaccent.ss07</key>
       <string>uni013C.ss07</string>
       <key>lcurl</key>
@@ -8832,8 +8397,6 @@
       <string>uni1E4B</string>
       <key>ncommaaccent</key>
       <string>uni0146</string>
-      <key>ncommaaccent.ss03</key>
-      <string>uni0146.ss03</string>
       <key>ncommaaccent.ss07</key>
       <string>uni0146.ss07</string>
       <key>ncurl</key>
@@ -9040,8 +8603,6 @@
       <string>uni2236</string>
       <key>rcommaaccent</key>
       <string>uni0157</string>
-      <key>rcommaaccent.ss03</key>
-      <string>uni0157.ss03</string>
       <key>rcommaaccent.ss07</key>
       <string>uni0157.ss07</string>
       <key>rdblgrave</key>
@@ -9066,8 +8627,6 @@
       <string>uni23CE</string>
       <key>reversedsemicolon</key>
       <string>uni204F</string>
-      <key>reversedsemicolon.ss03</key>
-      <string>uni204F.ss03</string>
       <key>reversedsemicolon.ss07</key>
       <string>uni204F.ss07</string>
       <key>rfishhook</key>
@@ -9140,8 +8699,6 @@
       <string>uni025A</string>
       <key>scommaaccent</key>
       <string>uni0219</string>
-      <key>scommaaccent.ss03</key>
-      <string>uni0219.ss03</string>
       <key>scommaaccent.ss07</key>
       <string>uni0219.ss07</string>
       <key>sdotaccent</key>
@@ -9212,12 +8769,8 @@
       <string>uni021B</string>
       <key>tcommaaccent.1</key>
       <string>uni021B.1</string>
-      <key>tcommaaccent.1.ss03</key>
-      <string>uni021B.1.ss03</string>
       <key>tcommaaccent.1.ss07</key>
       <string>uni021B.1.ss07</string>
-      <key>tcommaaccent.ss03</key>
-      <string>uni021B.ss03</string>
       <key>tcommaaccent.ss07</key>
       <string>uni021B.ss07</string>
       <key>tcurl</key>
@@ -9334,116 +8887,64 @@
       <string>uni2154</string>
       <key>ubar</key>
       <string>uni0289</string>
-      <key>ubar.1</key>
-      <string>uni0289.1</string>
       <key>ucaron</key>
       <string>uni01D4</string>
-      <key>ucaron.1</key>
-      <string>uni01D4.1</string>
       <key>ucircumflexbelow</key>
       <string>uni1E77</string>
-      <key>ucircumflexbelow.1</key>
-      <string>uni1E77.1</string>
       <key>ucyrillic</key>
       <string>uni0443</string>
       <key>udblgrave</key>
       <string>uni0215</string>
-      <key>udblgrave.1</key>
-      <string>uni0215.1</string>
       <key>udieresisacute</key>
       <string>uni01D8</string>
-      <key>udieresisacute.1</key>
-      <string>uni01D8.1</string>
-      <key>udieresisacute.1.ss07</key>
-      <string>uni01D8.1.ss07</string>
       <key>udieresisacute.ss07</key>
       <string>uni01D8.ss07</string>
       <key>udieresisbelow</key>
       <string>uni1E73</string>
-      <key>udieresisbelow.1</key>
-      <string>uni1E73.1</string>
-      <key>udieresisbelow.1.ss07</key>
-      <string>uni1E73.1.ss07</string>
       <key>udieresisbelow.ss07</key>
       <string>uni1E73.ss07</string>
       <key>udieresiscaron</key>
       <string>uni01DA</string>
-      <key>udieresiscaron.1</key>
-      <string>uni01DA.1</string>
-      <key>udieresiscaron.1.ss07</key>
-      <string>uni01DA.1.ss07</string>
       <key>udieresiscaron.ss07</key>
       <string>uni01DA.ss07</string>
       <key>udieresiscyrillic</key>
       <string>uni04F1</string>
       <key>udieresisgrave</key>
       <string>uni01DC</string>
-      <key>udieresisgrave.1</key>
-      <string>uni01DC.1</string>
-      <key>udieresisgrave.1.ss07</key>
-      <string>uni01DC.1.ss07</string>
       <key>udieresisgrave.ss07</key>
       <string>uni01DC.ss07</string>
       <key>udieresismacron</key>
       <string>uni01D6</string>
-      <key>udieresismacron.1</key>
-      <string>uni01D6.1</string>
-      <key>udieresismacron.1.ss07</key>
-      <string>uni01D6.1.ss07</string>
       <key>udieresismacron.ss07</key>
       <string>uni01D6.ss07</string>
       <key>udotbelow</key>
       <string>uni1EE5</string>
-      <key>udotbelow.1</key>
-      <string>uni1EE5.1</string>
-      <key>udotbelow.1.ss07</key>
-      <string>uni1EE5.1.ss07</string>
       <key>udotbelow.ss07</key>
       <string>uni1EE5.ss07</string>
       <key>uhookabove</key>
       <string>uni1EE7</string>
-      <key>uhookabove.1</key>
-      <string>uni1EE7.1</string>
       <key>uhornacute</key>
       <string>uni1EE9</string>
-      <key>uhornacute.1</key>
-      <string>uni1EE9.1</string>
       <key>uhorndotbelow</key>
       <string>uni1EF1</string>
-      <key>uhorndotbelow.1</key>
-      <string>uni1EF1.1</string>
-      <key>uhorndotbelow.1.ss07</key>
-      <string>uni1EF1.1.ss07</string>
       <key>uhorndotbelow.ss07</key>
       <string>uni1EF1.ss07</string>
       <key>uhorngrave</key>
       <string>uni1EEB</string>
-      <key>uhorngrave.1</key>
-      <string>uni1EEB.1</string>
       <key>uhornhookabove</key>
       <string>uni1EED</string>
-      <key>uhornhookabove.1</key>
-      <string>uni1EED.1</string>
       <key>uhorntilde</key>
       <string>uni1EEF</string>
-      <key>uhorntilde.1</key>
-      <string>uni1EEF.1</string>
       <key>uhungarumlautcyrillic</key>
       <string>uni04F3</string>
       <key>uinvertedbreve</key>
       <string>uni0217</string>
-      <key>uinvertedbreve.1</key>
-      <string>uni0217.1</string>
       <key>ukcyrillic</key>
       <string>uni0479</string>
       <key>umacroncyrillic</key>
       <string>uni04EF</string>
       <key>umacrondieresis</key>
       <string>uni1E7B</string>
-      <key>umacrondieresis.1</key>
-      <string>uni1E7B.1</string>
-      <key>umacrondieresis.1.ss07</key>
-      <string>uni1E7B.1.ss07</string>
       <key>umacrondieresis.ss07</key>
       <string>uni1E7B.ss07</string>
       <key>undertie</key>
@@ -9482,12 +8983,8 @@
       <string>uni04B1</string>
       <key>utildeacute</key>
       <string>uni1E79</string>
-      <key>utildeacute.1</key>
-      <string>uni1E79.1</string>
       <key>utildebelow</key>
       <string>uni1E75</string>
-      <key>utildebelow.1</key>
-      <string>uni1E75.1</string>
       <key>varia</key>
       <string>uni1FEF</string>
       <key>vdotbelow</key>
@@ -9639,6 +9136,24 @@
       <string>_part.zeroslash</string>
       <string>_zero_percent</string>
       <string>_zero_percent1</string>
+      <string>f.1</string>
+      <string>fdotaccent.1</string>
+      <string>fdotaccent.1.ss07</string>
+      <string>feng.1</string>
+      <string>t.1</string>
+      <string>tcaron.1</string>
+      <string>tcedilla.1</string>
+      <string>tcircumflexbelow.1</string>
+      <string>tcommaaccent.1</string>
+      <string>tcommaaccent.1.ss07</string>
+      <string>tdieresis.1</string>
+      <string>tdieresis.1.ss07</string>
+      <string>tdotaccent.1</string>
+      <string>tdotaccent.1.ss07</string>
+      <string>tdotbelow.1</string>
+      <string>tdotbelow.1.ss07</string>
+      <string>tlinebelow.1</string>
+      <string>tpalatalhook.1</string>
     </array>
   </dict>
 </plist>

@@ -7,6 +7,7 @@ comparison sees what a renderer sees.
 from __future__ import annotations
 
 import hashlib
+import io
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
@@ -71,13 +72,14 @@ class Font:
     """A compiled font opened for comparison.
 
     Args:
-        path: The TTF to open.
+        path: The TTF to open; with ``data``, only its name.
+        data: The font's bytes, for a font made in memory.
     """
 
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: Path, data: bytes | None = None) -> None:
         self.path = path
-        self.data = path.read_bytes()
-        self.tt = TTFont(path, lazy=True)
+        self.data = path.read_bytes() if data is None else data
+        self.tt = TTFont(io.BytesIO(self.data), lazy=True)
         self.hb_face = hb.Face(self.data)
         self.hb_font = hb.Font(self.hb_face)
         self.glyph_order: list[str] = self.tt.getGlyphOrder()

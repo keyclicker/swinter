@@ -383,6 +383,9 @@ function headline(styles, statics) {
   }
   const sum = (key) => styles.reduce((n, s) => n + s.diff[key], 0);
   const [total, open, check] = [sum("total"), sum("open"), sum("check")];
+  const removals = sum("removals");
+  const known = sum("known");
+  const unexplained = open - known;
   const staticTotal = (statics || []).reduce(
     (n, r) => n + r.differences, 0);
   if (!total && statics && !staticTotal) {
@@ -393,9 +396,14 @@ function headline(styles, statics) {
   return [
     [`${plural(total, "difference")} in the variable fonts: `
       + `${counts.join(", ")}.`, ""],
-    total > 0 && (open ? [`${fmt(open)} unexplained.`, "bad"]
+    total > 0 && (unexplained ? [`${fmt(unexplained)} unexplained.`, "bad"]
+      : known ? ["Nothing unexplained.", "good"]
       : ["All explained.", "good"]),
-    check > 0 && [`${fmt(check)} to check by eye.`, "signal"],
+    known > 0 && [`${fmt(known)} open, each with its cause on the page: `
+      + "look at them.", "signal"],
+    removals > 0 && [`${fmt(removals)} of them are removed glyphs, `
+      + "characters and switches, or follow from them.", ""],
+    check > known && [`${fmt(check - known)} to check by eye.`, "signal"],
     staticLine,
   ].filter(Boolean);
 }
@@ -408,7 +416,16 @@ function staticHeadline(statics) {
   if (!changed.length) {
     return [`Static fonts: none unexplained in ${statics.length}.`, "good"];
   }
-  const open = changed.reduce((n, r) => n + r.open, 0);
+  const count = (key) => changed.reduce((n, r) => n + (r[key] || 0), 0);
+  const open = count("unexplained");
+  const removals = count("removals");
+  const known = count("known");
+  if (!open && !changed.some((r) => r.only)) {
+    return [`Static fonts: nothing unexplained in ${statics.length}; `
+      + `${fmt(removals)} removals or what follows from them`
+      + (known ? `, ${fmt(known)} open with a known cause` : "")
+      + "; listed in their reports, not drawn here.", "good"];
+  }
   // A whole font gone or new: named in the headline, not just counted.
   const named = (only) => changed.filter((r) => r.only === only)
     .map((r) => r.font).join(", ");
@@ -417,6 +434,8 @@ function staticHeadline(statics) {
     + `${plural(changed.length, "font")}`
     + (dropped ? `, dropped: ${dropped}` : "")
     + (added ? `, added: ${added}` : "")
+    + (removals ? `, besides ${fmt(removals)} removals or what follows `
+      + "from them" : "")
     + "; listed in their reports, not drawn here.", "bad"];
 }
 
@@ -544,12 +563,15 @@ function matches(item) {
   return state.q.toLowerCase().split(/\s+/).every((w) => item.hay.includes(w));
 }
 
+// Open with no accept rule, no removal and no known cause behind it.
+const unexplained = (item) => item.c == null && !item.r && !item.k;
+
 function tile(group, items, index, big) {
   const item = items[index];
   const drawable = item.t != null || item.p;
   const el = h("button", {
     type: "button", title: item.m,
-    class: `tile${big ? " big" : ""}${item.c == null ? " open" : ""}`,
+    class: `tile${big ? " big" : ""}${unexplained(item) ? " open" : ""}`,
     onclick: () => inspect({ title: group.title, items, index }),
   },
   drawable ? pair(item) : h("span", { class: "nosample" }, "no sample"),
@@ -557,7 +579,9 @@ function tile(group, items, index, big) {
     h("span", null,
       h("i", null, item.d > 0 ? inEm(item.d) : ""),
       item.n && h("i", null, item.n),
-      item.c == null && h("em", null, "unexplained"))));
+      item.k && item.c == null
+        ? h("em", { class: "known" }, "open, cause known")
+        : unexplained(item) && h("em", null, "unexplained"))));
   el.item = item;
   return el;
 }
@@ -591,11 +615,14 @@ function nearestLocation(el) {
 function markQuiet() {
   for (const el of document.querySelectorAll(".tile")) {
     const sample = el.querySelector(".pair");
-    const { L, d } = el.item;
+    const { L, G, d } = el.item;
     const here = sample && L ? nearestLocation(sample) : -1;
     if (here < 0) continue;
-    el.classList.toggle("quiet", L[here] === 0);
-    el.querySelector(".cap i").textContent = L[here] === 0 ? ""
+    // Other glyphs differ with no position delta: never quiet.
+    const other = Boolean(G && G[here]);
+    el.classList.toggle("quiet", L[here] === 0 && !other);
+    el.querySelector(".cap i").textContent = other ? "other glyphs"
+      : L[here] === 0 ? ""
       : inEm(L[here]) + (L[here] < 0.8 * d ? `, up to ${inEm(d)}` : "");
   }
 }
@@ -631,9 +658,9 @@ function groupCard(group) {
       h("h3", null, group.title),
       h("span", { class: "count" }, filtered
         ? `${fmt(items.length)} of ${fmt(group.count)}` : fmt(group.count)),
-      group.open > 0 && h("span", { class: "unexplained" },
-        `${fmt(group.open)} unexplained`)),
+      groupCounts(group)),
     h("p", { class: "blurb" }, group.blurb),
+    group.note && h("p", { class: "blurb note" }, group.note),
     h("div", { class: "tiles" },
       large.map((i) => tile(group, source, i, true))),
     h("footer", null, button, causes(group.causes)),
@@ -646,19 +673,33 @@ function causes(indices) {
     "p", { class: "cause" }, h("b", null, c.kind), " ", c.cause));
 }
 
+// How many of a group are open without a cause, open with one, and
+// explained by a removal: each in its own words.
+function groupCounts(group) {
+  const unexplained = group.open - (group.known || 0);
+  return [
+    unexplained > 0 && h("span", { class: "unexplained" },
+      `${fmt(unexplained)} unexplained`),
+    group.known > 0 && h("span", { class: "known" },
+      `${fmt(group.known)} open, cause below`),
+    group.explained > 0 && h("span", { class: "explained" },
+      `${fmt(group.explained)} follow from the removals`),
+  ];
+}
+
 function recordGroup(group) {
   const items = group.items.filter(matches);
   if (!items.length) return null;
   return h("details", { class: "record", id: "g-" + group.id },
     h("summary", null, h("b", null, group.title),
       h("span", { class: "count" }, fmt(items.length)),
-      group.open > 0 && h("span", { class: "unexplained" },
-        `${fmt(group.open)} unexplained`),
+      groupCounts(group),
       h("span", { class: "blurb" }, group.blurb)),
     causes(group.causes),
     h("ul", null, items.map((item) => h("li", {
-      class: item.c == null ? "open" : null,
-    }, item.m))));
+      class: unexplained(item) ? "open" : null,
+    }, item.m, item.r && ` — follows from ${item.r}`,
+    item.k && ` — ${item.k}`))));
 }
 
 function renderDifferences() {
@@ -762,6 +803,10 @@ function renderInspector() {
       rowsTable(item),
       h("p", { class: "msg" }, item.m),
       item.plain ? null : item.c != null ? causes([item.c])
+        : item.r ? h("p", { class: "explained" }, h("b", null,
+          "Follows from the removals: "), item.r)
+        : item.k ? h("p", { class: "known" }, h("b", null,
+          "Open, cause known: "), item.k)
         : h("p", { class: "unexplained" }, "No accept rule explains this.")),
   );
 }
@@ -782,24 +827,28 @@ function heat(item) {
   const rowKey = (l) => others.map((t) => `${t} ${l.coords[t]}`).join(", ");
   const rows = [...new Set(locations.map(rowKey))];
   const max = Math.max(...item.L, 1);
-  const differing = item.L.filter((d) => d > 0).length;
+  const other = (i) => Boolean(item.G && item.G[i]);
+  const differing = item.L.filter((d, i) => d > 0 || other(i)).length;
 
   const cell = (row, x) => {
     const i = locations.findIndex((l) => rowKey(l) === row
       && l.coords[across] === x);
     if (i < 0) return h("td");
     const d = item.L[i];
+    const hot = d > 0 || other(i);
     return h("td", null, h("button", {
-      type: "button", class: d > 0 ? "hot" : "cold",
-      style: `--heat: ${d > 0 ? 0.25 + 0.75 * d / max : 0}`,
-      title: `${locations[i].id}: ${d > 0 ? inEm(d) : "same"}. Go there.`,
+      type: "button", class: hot ? "hot" : "cold",
+      style: `--heat: ${other(i) ? 1 : d > 0 ? 0.25 + 0.75 * d / max : 0}`,
+      title: `${locations[i].id}: ${other(i) ? "other glyphs"
+        : d > 0 ? inEm(d) : "same"}. Go there.`,
       onclick: () => setLocation(locations[i].coords),
-    }, d > 0 ? Math.round(d) : "·"));
+    }, other(i) ? "g" : d > 0 ? Math.round(d) : "·"));
   };
   return h("div", { class: "heat" },
     h("p", null, h("b", null, "where "),
       `differs at ${differing} of ${plural(locations.length, "location")}`,
-      ", in units · click a cell to go there"),
+      ", in units", item.G ? ", g: other glyphs" : "",
+      " · click a cell to go there"),
     h("table", null,
       h("thead", null, h("tr", null, h("th", null, across),
         values(across).map((x) => h("th", null, x)))),

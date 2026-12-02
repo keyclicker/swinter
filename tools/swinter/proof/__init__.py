@@ -40,6 +40,8 @@ from typing import Any
 from fontTools.ttLib import TTFont
 
 from swinter.diff.report import not_a_list
+from swinter.known import FILE as KNOWN_FILE
+from swinter.known import KnownCause, load_known_causes
 from swinter.paths import build_dir, fonts_dir, repo_root
 
 from .fontset import FontFile, FontSetError, find_fonts
@@ -80,6 +82,11 @@ def add_parser(subparsers) -> None:
         "compared; never for a PR's list",
     )
     p.add_argument(
+        "--known", type=Path, metavar="TOML",
+        help="how the project names the causes the diff knows (default: "
+        f"{KNOWN_FILE} at the root of the checkout)",
+    )
+    p.add_argument(
         "-o", "--out", type=Path, metavar="DIR",
         help="where to write the site (default: build/proof)",
     )
@@ -109,9 +116,10 @@ def run(args: argparse.Namespace) -> int:
                 f"after has {sorted(after)}"
             )
         proof.reports = load_reports(args.diff, proof)
+        proof.known = load_known(args.known)
         if not args.variable_only:
             proof.static = load_static(args.static_diff, proof)
-    except (FontSetError, FileNotFoundError) as error:
+    except (FontSetError, FileNotFoundError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2
 
@@ -183,6 +191,27 @@ def load_reports(paths: list[Path] | None,
             continue
         reports[style] = report
     return reports
+
+
+def load_known(path: Path | None) -> dict[str, KnownCause]:
+    """The known causes (`swinter.known`): from ``path``, or, if None,
+    from `known-causes.toml` at the root of the checkout, if in one.
+
+    Raises:
+        FileNotFoundError: A given file is not there.
+        ValueError: The file is malformed.
+    """
+
+    if path is None:
+        try:
+            path = repo_root() / KNOWN_FILE
+        except FileNotFoundError:
+            return {}
+        if not path.is_file():
+            return {}
+    elif not path.is_file():
+        raise FileNotFoundError(f"no known-causes file: {path}")
+    return load_known_causes(path)
 
 
 def _style_of(report: dict[str, Any], proof: Proof) -> str:

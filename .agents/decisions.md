@@ -10,6 +10,33 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
+### D-37 Comparing with Inter once Swinter departs from it
+
+Needed before: nothing waits on it; SW-130 took option 1.
+
+`accepted-differences.toml` proves "the design is Inter's" for the
+build of `v0.1` (sources as `94749118`): `swinter diff
+--other-compiler --rename Inter=Swinter`, 38 of 38 fonts pass, 0 open.
+SW-150 is the first change of the design. Its build against Inter's,
+the same way: every new record follows from a removed glyph, code
+point or switch (the diff says so, `follows_from`), but `aalt`'s
+changed alternates (69 per font), `xAvgCharWidth`, the dropped names
+and feature lists, and the `sub_tt2` rule (1 hit of 2).
+
+1. Freeze it at `v0.1` (done): what still equals Inter is what no
+   exact base diff since `v0.1` lists. `swinter diff` of a build
+   against `v0.1`'s lists every change since, and names what follows
+   from a removal.
+2. Keep it live with exact rules: each PR adds its departures. Some
+   20,000 ids per variable font for SW-150 alone.
+3. A list of what Swinter removed on purpose (glyph names, tags),
+   which the Inter diff reads: a record that follows only from it
+   passes. Exact by glyph, new code, and it turns the attribution
+   into acceptance.
+
+Recommendation: 1. The base diffs, each approved, already are the
+record; 2 does not scale, 3 is a mechanism to accept by kind.
+
 ### D-36 The nine glyphs PR #10's list missed
 
 Needed before: nothing waits on it; #10 is merged.

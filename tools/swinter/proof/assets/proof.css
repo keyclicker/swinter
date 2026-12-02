@@ -272,6 +272,23 @@ h1 .signal {
   font-style: normal;
 }
 
+/* Open, with the cause the diff knows: look, not alarm. */
+.cap em.known,
+.known {
+  color: var(--signal);
+  font-style: normal;
+  font-weight: bold;
+}
+
+/* Follows from a removal: explained, quiet. */
+.explained {
+  color: var(--muted);
+}
+
+.blurb.note {
+  font-style: italic;
+}
+
 .nosample {
   flex: 1;
   padding: 20px;

@@ -18,10 +18,13 @@ for those only the zeroing itself is compared.
 from __future__ import annotations
 
 import bisect
-from dataclasses import dataclass
+from collections.abc import Sequence
+from dataclasses import dataclass, field, replace
 
+from .alternates import AGGREGATE
 from .corpus import Run
 from .font import Font, Shaped
+from .removals import Removals
 from .report import Difference
 
 CHECK_OF_KIND = {
@@ -44,7 +47,7 @@ class RunResult:
     dy: list[int]
 
 
-def shape_run(font: Font, run: Run, advances: list[int]) -> RunResult:
+def shape_run(font: Font, run: Run, advances: Sequence[int]) -> RunResult:
     """Shape ``run`` at the font's current location.
 
     Args:
@@ -95,20 +98,40 @@ class ShapingComparison:
         f2r: Glyph map, font glyph id to reference glyph id.
         tolerance: Largest position difference that still counts as
             equal, in font units.
+        removals: What the font dropped. A record follows from it
+            (``follows_from``, naming what the unit touches) when the
+            font sets the unit as the expected font does
+            (`removals.Removals.expected`) at every location it
+            differs at. Otherwise it may get a ``cause``: under `aalt`,
+            with the lists as expected, the unit set as expected once
+            `aalt` is off: the same lists walked otherwise.
     """
 
     def __init__(self, font: Font, ref: Font, f2r: dict[int, int],
-                 tolerance: float) -> None:
+                 tolerance: float, removals: Removals | None = None
+                 ) -> None:
         self.font = font
         self.ref = ref
         self.f2r = f2r
         self.tolerance = tolerance
+        self.removals = removals
         self.diffs: dict[str, Difference] = {}
+        self._verdicts: dict[str, _Verdict] = {}
+        self._shaped: dict[tuple, RunResult] = {}
+        self._mapped_of: dict[int, tuple[RunResult, list[int]]] = {}
+        self._location: str | None = None
 
     def compare(self, run: Run, location_id: str, sf: RunResult,
                 sr: RunResult) -> None:
-        """Compare one run at one location, recording differences."""
+        """Compare one run at one location, recording differences.
 
+        The fonts, the expected one too, are at that location already.
+        """
+
+        if location_id != self._location:
+            self._shaped.clear()
+            self._mapped_of.clear()
+            self._location = location_id
         f2r = self.f2r
         mapped = [f2r.get(g, -1 - g) for g in sf.gids]
         suspects = _suspect_clusters(sf, sr, mapped, self.tolerance)
@@ -163,6 +186,8 @@ class ShapingComparison:
             if kind == "glyphs":
                 diff.detail["kind"] = "glyphs"
             diff.detail["max_delta"] = max(diff.detail["max_delta"], delta)
+        if self.removals is not None and self.removals.expected is not None:
+            self._attribute(diff, run, lo, hi, sf, sr)
         diff.locations.append({
             "location": location_id,
             "kind": kind,
@@ -171,6 +196,130 @@ class ShapingComparison:
             "font": _report_rows(self.font, sf, lo, hi),
             "reference": _report_rows(self.ref, sr, lo, hi),
         })
+
+    def _attribute(self, diff: Difference, run: Run, lo: int, hi: int,
+                   sf: RunResult, sr: RunResult) -> None:
+        """Weigh one location of a record against the expected font, and
+        set its ``follows_from`` or ``cause`` from all locations so far.
+        """
+
+        verdict = self._verdicts.setdefault(diff.id, _Verdict())
+        expected = self.removals.expected
+        se = self._shape(expected, run)
+        same = self._same_unit(run, lo, hi, sf, se)
+        if same:
+            for key, values in self.removals.touched(
+                    self.ref, run, lo, hi, sr).items():
+                verdict.touched.setdefault(key, set()).update(values)
+        else:
+            verdict.explained = False
+            order = self._walked_otherwise(run, lo, hi, sf, se)
+            if order is None:
+                verdict.order = False
+            else:
+                verdict.chars |= order
+                verdict.features |= {t for t, v in run.features.items()
+                                     if v and t in AGGREGATE}
+
+        diff.detail.pop("follows_from", None)
+        diff.detail.pop("cause", None)
+        if verdict.explained:
+            diff.detail["follows_from"] = {
+                k: sorted(v) for k, v in sorted(verdict.touched.items())}
+        elif verdict.order and verdict.chars:
+            diff.detail["cause"] = {
+                "alternates_order": sorted(verdict.chars),
+                "features": sorted(verdict.features)}
+
+    def _walked_otherwise(self, run: Run, lo: int, hi: int,
+                          sf: RunResult, se: RunResult) -> set[str] | None:
+        """The characters whose glyphs differ from the expected font's,
+        if the difference is the `AGGREGATE` lists' order only: a set
+        feature whose lists, glyph by glyph, are the expected ones; with
+        that feature off the unit is set as expected; with it on, only
+        glyphs differ, every position is the expected one. Else None."""
+
+        active = {t for t, v in run.features.items() if v} & AGGREGATE
+        if not active or active & self.removals.disagree.keys():
+            return None
+        off = replace(run, features={**run.features,
+                                     **dict.fromkeys(active, 0)})
+        if not self._same_unit(run, lo, hi,
+                               self._shape(self.font, off),
+                               self._shape(self.removals.expected, off)):
+            return None
+
+        (f_rows, f_trail) = _rows(sf, self._mapped(sf), lo, hi)
+        (e_rows, e_trail) = _rows(se, se.gids, lo, hi)
+        unglyphed = [[(None, *row[1:]) for row in rows]
+                     for rows in (f_rows, e_rows)]
+        if _compare_unit((unglyphed[0], f_trail), (unglyphed[1], e_trail),
+                         self.tolerance,
+                         trailing=run.kind != "kerning") is not None:
+            return None
+        return {chr(run.codepoints[lo + a[1]])
+                for a, b in zip(f_rows, e_rows, strict=True)
+                if a[0] != b[0]}
+
+    def _same_unit(self, run: Run, lo: int, hi: int, sf: RunResult,
+                   se: RunResult) -> bool:
+        """True if the font's unit equals the expected font's."""
+
+        return _compare_unit(_rows(sf, self._mapped(sf), lo, hi),
+                             _rows(se, se.gids, lo, hi), self.tolerance,
+                             trailing=run.kind != "kerning") is None
+
+    def _mapped(self, s: RunResult) -> list[int]:
+        """The font's glyphs of ``s`` in reference ids, once per result:
+        a kerning chain has thousands of units."""
+
+        hit = self._mapped_of.get(id(s))
+        if hit is None or hit[0] is not s:
+            hit = (s, [self.f2r.get(g, -1 - g) for g in s.gids])
+            self._mapped_of[id(s)] = hit
+        return hit[1]
+
+    def _shape(self, font: Font, run: Run) -> RunResult:
+        """``run`` shaped in ``font`` at the current location, once."""
+
+        key = (id(font), id(run), tuple(sorted(run.features.items())))
+        if key not in self._shaped:
+            self._shaped[key] = shape_run(font, run, _Advances(font))
+        return self._shaped[key]
+
+
+@dataclass
+class _Verdict:
+    """What the locations of one record said so far.
+
+    Attributes:
+        explained: The font set the unit as expected at each.
+        touched: What the unit touches of the removals, by kind.
+        order: Where not as expected, the `AGGREGATE` lists' order
+            explained it each time (`_walked_otherwise`).
+        chars: The characters that order changed.
+        features: The `AGGREGATE` features that were set.
+    """
+
+    explained: bool = True
+    touched: dict[str, set[str]] = field(default_factory=dict)
+    order: bool = True
+    chars: set[str] = field(default_factory=set)
+    features: set[str] = field(default_factory=set)
+
+
+class _Advances(Sequence[int]):
+    """Nominal advances by glyph id at the font's current location, read
+    as asked: for a few glyphs, not the whole font."""
+
+    def __init__(self, font: Font) -> None:
+        self.font = font
+
+    def __len__(self) -> int:
+        return len(self.font.glyph_order)
+
+    def __getitem__(self, gid):
+        return self.font.advance(gid)
 
 
 def _suspect_clusters(sf: RunResult, sr: RunResult, mapped: list[int],

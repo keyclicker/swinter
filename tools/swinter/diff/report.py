@@ -124,6 +124,7 @@ class Report:
     differences: list[Difference] = field(default_factory=list)
     timings: dict[str, float] = field(default_factory=dict)
     rules: list[AcceptRule] = field(default_factory=list)
+    removed: dict[str, Any] = field(default_factory=dict)
 
     @property
     def exact(self) -> bool:
@@ -150,6 +151,14 @@ class Report:
         apply_rules(self.differences, rules)
 
     @property
+    def explained(self) -> list[Difference]:
+        """Records that follow from what the font dropped
+        (`shaping.ShapingComparison`, `removals.Removals.explain_tables`).
+        """
+
+        return [d for d in self.differences if d.detail.get("follows_from")]
+
+    @property
     def open_differences(self) -> list[Difference]:
         """Differences no accept rule explains."""
 
@@ -174,9 +183,12 @@ class Report:
 
         by_check: dict[str, dict[str, int]] = {}
         for d in self.differences:
-            entry = by_check.setdefault(d.check, {"total": 0, "open": 0})
+            entry = by_check.setdefault(
+                d.check, {"total": 0, "open": 0, "follow_from_removals": 0})
             entry["total"] += 1
             entry["open"] += 0 if d.accepted else 1
+            entry["follow_from_removals"] += bool(
+                d.detail.get("follows_from"))
 
         return {
             "schema": SCHEMA,
@@ -198,6 +210,7 @@ class Report:
                 "differences": len(self.differences),
                 "open": len(self.open_differences),
                 "by_check": by_check,
+                "removed": self.removed,
             },
             "accepted": [
                 {"ids": list(r.ids), "detail": r.detail, "kind": r.kind,
@@ -239,14 +252,41 @@ class Report:
         for check in checks:
             group = [d for d in self.differences if d.check == check]
             open_ = [d for d in group if not d.accepted]
+            follow = sum(bool(d.detail.get("follows_from")) for d in group)
+            known = sum(bool(d.detail.get("cause")) for d in group)
             lines.append(
                 f"  {check:<10} {len(group):>6} total, {len(open_)} open"
+                + (f", {follow} follow from removals" if follow else "")
+                + (f", {known} with a known cause" if known else "")
             )
+            # What nothing explains first: that needs the eyes.
+            open_.sort(key=lambda d: (bool(d.detail.get("follows_from")),
+                                      bool(d.detail.get("cause"))))
             for d in (open_ or group)[:examples]:
                 mark = " " if d.accepted else "!"
                 lines.append(f"    {mark} {d.message}")
             if len(open_ or group) > examples:
                 lines.append(f"      ... {len(open_ or group) - examples} more")
+
+        removed = self.removed
+        if removed.get("glyphs") or removed.get("codepoints") or \
+                removed.get("features"):
+            lines += [
+                "",
+                "removed (in the reference only):",
+                f"  glyphs      {removed['glyphs']:>6}, "
+                f"{removed['glyphs_lost']} of them reached by what stays",
+                f"  code points {removed['codepoints']:>6}, "
+                f"{removed['private_use_codepoints']} of them private use",
+                f"  features    {len(removed['features']):>6}"
+                + (f": {' '.join(removed['features'])}"
+                   if removed["features"] else ""),
+            ]
+            for tag, lists in removed.get("alternates", {}).items():
+                lines.append(
+                    f"  {tag} lists walked otherwise: "
+                    f"{len(lists['chained'])} chained, "
+                    f"{len(lists['past_end'])} past the end")
 
         if self.rules:
             lines += ["", "accepted, by rule (hits/expected):"]

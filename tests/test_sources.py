@@ -23,6 +23,7 @@ from fontTools.designspaceLib import DesignSpaceDocument
 from fontTools.ufoLib import fontInfoAttributesVersion3
 
 from swinter.build import TARGETS
+from swinter.notes import note_refs
 from swinter.paths import repo_root
 from swinter.version import read_version
 
@@ -211,11 +212,6 @@ def test_features_live_in_one_file(masters):
     assert included.is_file()
 
 
-# A glyph a note names: `/name` at a line start or after a space or `(`.
-# Skips URLs, `HTML/XML`, `x=120/y=86` and bare names (`acute`).
-NOTE_REF = re.compile(r"(?<![^\s(])/([A-Za-z_][\w.\-]*)")
-
-
 def test_glyph_notes_agree(masters):
     """A note holds design intent: the same in every master, or in none."""
 
@@ -232,10 +228,8 @@ def test_glyph_notes_name_real_glyphs(masters):
     missing = set()
     for font in masters:
         for glyph in font:
-            # A sentence may end on the name: "Match /dblgravecmb."
-            refs = NOTE_REF.findall(glyph.note or "")
-            missing |= {(glyph.name, "/" + ref) for ref in refs
-                        if ref.rstrip(".") not in font}
+            missing |= {(glyph.name, "/" + ref)
+                        for ref in note_refs(glyph.note) if ref not in font}
     assert sorted(missing) == []
 
 
@@ -303,3 +297,21 @@ def test_masters_are_compatible(masters):
         if len(shapes) > 1:
             broken.append(name)
     assert broken == []
+
+
+# The Italic masters list Inter's single-storey `a` alternates of the
+# Roman (`a.1`, `a.2` and its accented forms), which the Italic never
+# had. Their cleanup is SW-191; no other name may dangle.
+DANGLING = re.compile(r"a\.1|a[a-z]*\.2(\.ss07)?")
+
+
+def test_glyph_order_names_glyphs(masters):
+    """`public.glyphOrder` names glyphs of the master, but SW-191's in
+    the Italic."""
+
+    for font in masters:
+        allowed = DANGLING if "Italic" in Path(font.path).name else None
+        dangling = [n for n in font.lib["public.glyphOrder"]
+                    if n not in font]
+        assert [n for n in dangling
+                if not (allowed and allowed.fullmatch(n))] == [], font.path

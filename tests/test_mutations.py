@@ -90,12 +90,12 @@ def swap_slashed_zero(font: TTFont) -> None:
 
 
 def relabel_cv01(font: TTFont) -> None:
-    """Give `cv01` the UI label of `ss01`."""
+    """Give `cv01` the UI label of `ss07`."""
 
     records = {r.FeatureTag: r.Feature
                for r in font["GSUB"].table.FeatureList.FeatureRecord}
-    ss01 = records["ss01"].FeatureParams.UINameID
-    records["cv01"].FeatureParams.FeatUILabelNameID = ss01
+    ss07 = records["ss07"].FeatureParams.UINameID
+    records["cv01"].FeatureParams.FeatUILabelNameID = ss07
 
 
 MUTATIONS = (shift_cpsp, raise_top_anchor_of_o, loosen_T_o,
@@ -156,13 +156,11 @@ def test_feature_param_change_is_found(report: Report):
 
 
 def test_nothing_else_differs(report: Report):
-    """The mutations stay where they were made, and every lookup is hit."""
+    """The mutations stay where they were made, and every lookup is hit:
+    no `coverage` record (the dead `sub_tt2` went in SW-150)."""
 
     checks = {d.check for d in report.differences}
-    assert checks == {"shaping", "marks", "kerning", "features",
-                      "coverage"}
-    coverage = _ids(report, "coverage")
-    assert all(d["dead"] for d in coverage.values()), coverage
+    assert checks == {"shaping", "marks", "kerning", "features"}
 
 
 # ---------------------------------------------------------------------------
@@ -382,4 +380,4 @@ def test_static_mutations_stay_where_they_were_made(static_report: Report,
 
     assert outline == expected
     assert {d.check for d in static_report.differences} == {
-        "outline", "head", "glyf", "hinting", "coverage"}
+        "outline", "head", "glyf", "hinting"}
