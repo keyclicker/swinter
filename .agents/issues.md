@@ -11,8 +11,13 @@ Kinds: `task`, `bug`.
 The port is merged and accepted (2026-12-01). The order of work from
 here (D-28):
 
-1. Stage 1: the page of all alternates (D-15), then SW-18, SW-19.
-2. Stage 2.
+1. Stage 1, D-15 decided: four PRs, one at a time, each merged
+   before the next starts: SW-150 (drop), SW-18 (letters), SW-19
+   (dots and quotes), SW-113 (the switches). Then the tag `v0.2`.
+2. Stage 2, SW-33 first (it brings `cpsp` to Cyrillic and Greek).
+
+Any time, on the maintainer's word only: SW-151 (the kerning that
+fuses `ff`, `ft`).
 
 Stage 0 leftovers, fitted in without moving that order: SW-6
 (hinted static TTFs, D-12), SW-60 (Thin zones), SW-61 and SW-62
@@ -262,6 +267,13 @@ the build (nothing sets them now: a step after `fontc` for every
 glyph with an overlap), then `swinter diff` must show no change and the rules of
 SW-45 go.
 
+Inter's notes marked 9 glyphs `!post:RemoveOverlap`, a directive of
+its old pipeline, dropped in #20 (`e39970a5`): `D`, `Enghecyrillic`
+(`Ҥ`), `Kabashkircyrillic` (`Ҡ`), `Yhook` (`Ƴ`), `Zhook` (`Ȥ`),
+`btopbar` (`ƃ`), `tsecyrillic` (`ц`) in both styles, `Phook` (`Ƥ`)
+and `Thook` (`Ƭ`) in Italic only: 16 per style, 96 `.glif` files at
+`e39970a5^`. Check that the flags reach them.
+
 ### SW-54 The reference fonts are not fetched by the tools (task)
 
 `notes/reference-fonts.md` lists 11 open families (35 font files,
@@ -315,6 +327,29 @@ the glyphs that follow it.
 Seed: Inter's glyph notes "based on /x", "mirror of /x", "/x + /y"
 (123: 81 Roman glyphs, 42 Italic; by keyword, then by hand); move them
 into the list once it exists.
+
+### SW-157 Typos and Glyphs recipes in Inter's glyph notes (task)
+
+#20 cleaned the stale notes. Left, counted 2026-12-01 in Regular and
+Italic (a note is the same in every master of a style, tested):
+
+- 7 misspelled words in 6 notes: "effectiv" (`Istroke`,
+  `afii10146`), "Rougly" (`Softsign-cy`), "somtimes" (`dyogh`),
+  "brining" (`h`, both styles), "basline" and ".dnomf" (`fraction`,
+  both styles).
+- 3 slips of grammar: "Historically origin" (`commercialMinusSign`),
+  "based of off" (`upWhiteArrow`, both), "yet is must"
+  (`dblgravecmb`).
+- 3 notes name a Glyphs plugin (RMX): `Koppacyrillic`, `m.sc`,
+  `section` (both styles).
+- About 20 per style are recipes for the Glyphs app (offset curve
+  and round corner filters, metric keys, "Update Metrics"). Decide
+  whether they stay as history or become steps in FOSS tools.
+- The Italic `X` carries `tcurl`'s recipe ("offset curve 32, no
+  auto"): misplaced.
+
+Text only, no font changes. Glyphs that Stage 1 deletes take their
+notes along.
 
 ### SW-57 Commit Inter's reference fonts through Git LFS (task)
 
@@ -515,6 +550,9 @@ library that commands share, and no command imports another. As of
   by default; `proof.fontset.find_fonts(paths)` returns one font per
   style, of four file types. `diff.run_folders` globs `*.ttf` a third
   way. One finder, or two names.
+- The tools may become a project of their own later (2026-12-01).
+  So their code reaches into `sources/` only through declared paths
+  (`paths.py`), never by a path spelled in a command.
 
 No font changes: `swinter diff` against the base shows none.
 
@@ -527,72 +565,235 @@ design change are still ahead", but the 36 static fonts build since
 
 ## Stage 1: make it Swinter
 
+D-15 is decided. Four PRs, one at a time, each merged before the
+next starts; then the tag `v0.2`. All four change what text looks
+like or which switches exist, so each needs the maintainer's
+approval of its visual list (D-18).
+
+| PR | Issue  | Does                                  | Default text |
+| -- | ------ | ------------------------------------- | ------------ |
+| 1a | SW-150 | drops 16 features and their glyphs    | unchanged    |
+| 1b | SW-18  | `l G a 1`: the alternates by default  | changes      |
+| 1c | SW-19  | square dots and quotes by default     | changes      |
+| 1d | SW-113 | new tags, `calt` cut, arrows, `aalt`  | changes      |
+
+Counts below: measured on `17d6cf74`. Glyphs reached: the fontTools
+subsetter's closure of the variable fonts from every code point
+outside the PUA, with the listed features, plus components in the
+sources (`ufoLib2`). Rules: statements of the feature code, parsed
+with feaLib (a class rule counts once).
+
+Order: 1a frees the old tags `ss01`-`ss03` and drops the twins of
+dropped glyphs (`udieresis.1.ss07`), which 1b and 1c would
+otherwise carry. 1b before 1c: 1c's composites then sit on the
+final letters (`ŀ ļ Ģ`). 1d needs `cv01` and `ss01`-`ss03` free.
+`cpsp` for Cyrillic and Greek moved to SW-33 (Stage 2): the change
+that turns it on, `languagesystem cyrl` and `grek`, also turns on
+`mark` and `mkmk` there, and that needs SW-33's shaping tests first.
+
 ### SW-130 The comparison with Inter's build after a design change (task)
 
 Since SW-100, `swinter diff --other-compiler --rename Inter=Swinter`
 against Inter's build of `4f5f496` pairs `Inter*` files with
 `Swinter*` ones and `accepted-differences.toml` accepts names and
 version by exact rules of kind `swinter`: it proves "the design is
-Inter's" while that holds. The first design change (SW-18) breaks it
-for every glyph it touches. Decide then: freeze the comparison at the
-tag `inter-baseline`, move the file to `notes/inter/`, or delete both.
+Inter's" while that holds. SW-150 (Stage 1a) is the first PR to
+break it. Decide there: freeze the comparison at the tag
+`inter-baseline`, move the file to `notes/inter/`, or delete both.
 
-### SW-18 Make the fork's default alternates the default glyphs (task)
+### SW-150 Stage 1a: drop the dropped features and their glyphs (task)
 
-`cv01` (alternate one), `cv05` (l with tail), `cv10` (G with spur),
-`ss07` (square punctuation), `ss08` (square quotes).
+D-15. Default text must not change.
 
-The fork added those features' lookups to `ccmp` at build time
-(`misc/tools/default-features.py`). Do not port that: swap the glyphs
-in the source. Check: default text renders like the fork's build.
+- Scope: the feature blocks `cv02 cv03 cv04 cv06 cv09 cv11 cv12 cv13
+  cv14 ss01 ss02 ss03 ss04 salt dlig pnum` and their files; every
+  rule and class line of a kept feature that names a deleted glyph;
+  the glyphs only those features reach, with their kerning group
+  members and pairs. `aalt` loses the dropped tags (rebuilt in 1d).
+- Counts, Roman / Italic:
+  - rules dropped: 557 of 2,117 / 478 of 1,980 (`salt` 202 / 160,
+    `pnum` 61, `ss02` 50, `ss04` 46, `cv06` 41, `cv11` 37 / none);
+  - glyphs deleted: 145 / 104. By feature: `cv06` 40 (`u.1` stays,
+    `Ƕ` holds it), `cv11` 38 plus `acyrillic.1`, `abrevecyrillic.1`,
+    `aturn.1` that nothing reaches today (SW-48), `ss03` 29,
+    `cv02`-`cv04` 24, `cv09` 7 (`three.1` stays, `Ӡ` holds it),
+    `dlig` 2 (`f.i`, `f.i.1`), `cv14` 1, `ogonek.u.1`;
+  - of them with a PUA code point: 119 / 83, gone with them (D-15);
+  - held, not deleted: the 18 compact `f` and `t` glyphs (SW-152);
+  - lines of kept features naming a deleted glyph: `ss07` 20 / 14,
+    `ss05` 4, `ss06` 4, `tnum` 1, `sups` and `subs` 1 / none, and 19
+    lines of `@Numeral` and the other classes;
+  - kerning group members 159 / 89, kerning pairs 5 / 5.
+- A reader sees: 16 switches gone, 119 / 83 PUA code points empty;
+  no change in default text.
+- Prove unchanged: `swinter diff` against the base, `var` and
+  `static`, lists only the removed features, lookups, glyphs and
+  their code points; shaping of every character and of each kept
+  feature is identical.
+- Closes SW-110 (`pnum`). Settle SW-130 in this PR: it is the first
+  to break the comparison with Inter's build.
+- Risks: a glyph that a kept glyph holds as a component must stay
+  (checked by the closure above, redo it on the branch); the held
+  glyphs sit in kerning groups (36 members per style): check that
+  `fontc` drops skipped glyphs from them.
 
-`rsms/inter#797` (bad kerning between the `G` spur and round letters)
-then hits the default `G`.
+### SW-152 The compact `f` and `t` wait for the maintainer (task)
 
-The five clash where a letter has two of them; no glyph has both
-(`hb-shape`, variable fonts): `cv05,ss07` gives `ŀ ļ` square
-accents but no tail (`ldot.ss07`, `uni013C.ss07`, `l` is `l.ss02`);
-`cv10,ss07` gives `Ģ` without the spur (`uni0122.ss07`). Draw the
-combined glyphs. `ss08` is built from `comma.ss07`
-(`quoteright.ss08`, `quotedblright.ss08`).
+Old `cv12` and `cv13`: their features go (SW-150), their drawings
+stay until the maintainer has looked at them as a start for SW-153.
+18 glyphs per style: `f.1 fdotaccent.1 feng.1 t.1 tpalatalhook.1
+tcedilla.1 tcaron.1 tcommaaccent.1 tdotaccent.1 tdotbelow.1
+tlinebelow.1 tcircumflexbelow.1 tdieresis.1` and five `.1.ss07`
+forms. Also in `dlig` (joined bars), dropped too.
 
-### SW-19 Redo the `ss07` coverage fix (task)
+- SW-150 puts them into `public.skipExportGlyphs`, beside the 30
+  `_part.*` there: kept in the sources, in no font, reached by
+  nothing, so no "unreached glyph" cleanup sees them. A test names
+  them, so nothing deletes them by accident.
+- SW-19 squares their dots with the rest.
+- Ends when he decides: a start for SW-153, or deleted.
 
-In Inter, 50 glyphs keep round dots with `ss07` on, e.g. `Ёёіїј¡¿`.
-That undercounts: in the variable fonts, 81 encoded characters per
-style (the same in both) have no `ss07` rule but a component that
-`ss07` squares (`period`, `exclam`, `question`, `uni0307`, `uni0308`,
-`uni0326`, `dieresistonos`, 10 `*.lc` marks), e.g. `ĳ Ŀ Ț Ё і ї ј
-Ӓ Ӧ ‼ ⅰ ∶` and 8 PUA glyphs. Counted with fontTools over composite
-components, so dots drawn as contours (`¡ ¿`) are not in it; another
-count of the same kind gave 82. Causes, from
-`keyclicker/inter@c567373f1`:
+### SW-18 Stage 1b: `l G a 1` as the default glyphs (task)
 
-- 31 `.ss07` glyphs are named after a glyph that does not exist
-  (`Io-cy.ss07`, but the base is `afii10023`), so nothing maps to them.
-  Still 31 in each built style (no `ss07` rule outputs them).
-- 16 alias glyphs have no twin (`icyrillic` is `i`).
-- `questiondown`, `exclamdown`, `exclamdown.case` have none.
+D-15: tailed `l` (old `cv05`), spurred `G` (`cv10`), tailed `a`
+(`cv16`, Roman only), alternate `1` (`cv01`). The fork added the
+features' lookups to `ccmp` at build time
+(`misc/tools/default-features.py`); not ported: the sources swap.
 
-Still without a twin in the fork: composites of several parts (`ij`,
-`‼`, `Ldot`, roman numerals). Moot for every glyph whose `ss07` form
-becomes the default in SW-18.
+- How: each default glyph takes its alternate's outline or
+  components, offsets, width, anchors and kerning groups, keeps its
+  name and code points; the alternate is deleted with its PUA code
+  point. The old `l` drawings move to new names and `cv05` is
+  inverted to reach them (it becomes `cv01` in SW-113).
+- Counts, Roman / Italic, after SW-150: rules 76 / 34 (`cv16` 42
+  Roman only); own outlines swapped 9 / 7 (`G a a.sups l lbelt one
+  one.dnom one.sups one.tf`; Italic without the two `a`);
+  alternates merged 61 / 19, PUA code points freed 30 / 30;
+  straight `l` forms kept under new names 15 / 15.
+- Encoded glyphs that change with no rule today, through a
+  component: 22 / 18. Most should follow: the fractions `½ ⅓ ¼ …`
+  and `⅟` (on `one.dnom`), `Ⓖ`, `₲`, `ǉ`, `ӓ` (Roman: SW-48 found
+  `cv16` misses it), `℀ ℁`. Look at each before it follows: `ӏ`
+  (U+04CF), `ⅼ` (U+217C) and the hooked `ȴ`, `ɭ` may want the
+  straight `l` as their base.
+- Kerning follows the drawing: `G` joins `G.1`'s left group
+  `public.kern1.R` (the cause of `rsms/inter#797`: check `GO GC GG`),
+  `l` the group `ltail`, `a` `atail`, `1` `one`. Widths change, in
+  Regular: `l` 496 to 564, `G` 1528 to 1550, `a` 1150 to 1171, `1`
+  833 to 816; composites without a twin keep the old width and
+  offsets: fix them.
+- A reader sees: every `l G 1` and the Roman `a` in default text,
+  and the 22 / 18 above; the switches `cv01 cv05 cv10 cv16` gone,
+  `cv05` reaching the straight `l`.
+- Prove unchanged: shaping of the base with `cv01,cv05,cv10,cv16` on
+  equals the PR's default shaping, but for the glyphs above; the
+  Italic `a`; every text without these letters.
+- The note of `pi` names `/l.ss02` (tested): point it at `/l`.
 
-### SW-113 Tidy the feature list after D-15 (task)
+### SW-19 Stage 1c: square dots and quotes as the default (task)
 
-Once D-15 says which features stay. Read from the feature code and
-the variable fonts (`hb-shape`, fontTools):
+D-15: square dots (old `ss07`), square quotes (`ss08`), done as in
+SW-18. Includes Inter's coverage gap of `ss07`: 81 encoded
+characters per style have no `ss07` rule but a component that
+`ss07` squares (`ĳ Ŀ Ț Ё і ї ј Ӓ Ӧ ‼ ⅰ ∶`; counted in the variable
+fonts, and again from the sources: 81 / 81). They follow once the
+components are swapped.
 
-- `aalt` lists 13 features (`locl` to `ss08`), no `cv`; `salt`
-  holds 14 of the 16 `cv` rule sets in Roman, not `cv11` and `cv15`
-  (13 in Italic, which has no `cv11`, `cv16`). Make both match the
-  features that stay.
-- `case` is nearly redundant with `calt`: of the 52 glyphs `case`
-  maps, 51 come out the same with `calt` alone between capitals
-  (`H?H`); only `¡` becomes `exclamdown.case`.
-- Features share glyphs, so a dropped feature's glyphs may still be
-  needed: `ss08` is built from `comma.ss07`; `dlig` outputs `cv12`
-  and `cv13` glyphs (`f.1`, `t.1`).
+- Counts, Roman / Italic, after SW-150 and SW-18: rules 232 / 226;
+  own outlines swapped 7 / 11 (`period comma exclam question
+  dotaccentcomb dieresistonos acutedotcomb.lc`; Italic also
+  `dieresiscomb dialytikavaria quotereversed reversedsemicolon`);
+  `.ss07` and `.ss08` glyphs merged 263 / 257, PUA code points freed
+  232 / 232.
+- 33 of the merged per style are reached by nothing today: 31 named
+  after a glyph that does not exist (`Io-cy.ss07`, the glyph is
+  `afii10023`), 2 without a rule. They hold the right square form
+  of their character: merge them by character, as the others.
+- The 81 / 81 without a rule (the 33 above serve some of them)
+  change through a component, but their anchors are written out
+  (SW-31) and their offsets were set for round marks; square marks
+  sit lower (`dotaccentcomb` top anchor 1539, square 1490, Regular).
+  Fix offsets and anchors, so a mark stacked above lands where the
+  `.ss07` twins put it.
+- Dots drawn as contours, with no twin: `¡`, `exclamdown.case`,
+  `‽`, `dieresistonos_narrow`, `acutedotcomb.cn`: redraw, or build
+  from components as `¿` is (`question` turned). `÷` keeps round
+  dots in Inter's `ss07`: ask the maintainer.
+- The clashes of two defaults, `ŀ ļ Ģ`: no combined drawing is
+  needed. `ldot` is `l` + `periodcentered`, `lcommaaccent` `l` +
+  `commaaccent`, `Gcommaaccent` `G` + `commaaccent`: after SW-18
+  the letter is final; swap the mark, keep the letter's offsets.
+- Kerning: quotes join their `.ss08` groups (`quoteright.ss08`,
+  `quoteleft.ss08`); `period` and `comma` share theirs already.
+- The SW-152 glyphs get square dots too, though skipped.
+- A reader sees: every dot, comma, colon, `! ?` and quote of default
+  text; the switches `ss07 ss08` gone.
+- Prove unchanged: the base with `ss07,ss08` on equals the PR's
+  default, but for the 81 / 81 glyphs above, which change on
+  purpose.
+
+### SW-113 Stage 1d: rebuild the switches (task)
+
+D-15's new tags, after SW-150, SW-18, SW-19.
+
+- Renamed, rules as left by 1a to 1c: `cv05` (inverted) to
+  `cv01`, 15; `cv08` to `cv02`, 34; `cv07` to `cv03`, 1; `cv15` to
+  `cv04`, 2; `ss05` to `ss01`, 67; `ss06` to `ss02`, 68. Each gets
+  its name (`cvParameters`, `featureNames`).
+- `ss03`, arrows: the 36 arrow statements of `calt.fea` (34 rules,
+  2 `ignore`), 0 glyphs of their own. They read `hyphen.case` and
+  `greater.case`, so `ss03` with `case` still works: test it.
+- `calt`: 97 statements to one rule, the colon between figures. The
+  colon of `12:30` rises today only by the general rule `sub @UC
+  @CASE_L' @UC`; write it anew on a class of figures only (default
+  and `.tf`): `@Numeral` holds `Tonefive` and alternates. Tests:
+  `12:30` rises; `FAQ: no`, `HTTP://`, `C:\`, `1: a` do not. Gone
+  with the rest of `calt`: the raised brackets that fail across
+  words (`(Ukraine)`), the colon before a capital (`FAQ: Yes`), `*`
+  dropping before a capital, the smiley, the unused `@Punctuation`,
+  `Tonefive` twice in `@UC`.
+- `aalt`: today 13 features, no `cv`. Rebuild for the single and
+  alternate substitutions that stay: `cv01`-`cv04`, `ss01`-`ss03`,
+  `zero`, `case`, `tnum`, `sinf`, `numr`, `dnom`, `sups`, `subs`,
+  `ordn`, `locl`.
+- `case` is needed: with `calt` cut it is the only way to the raised
+  signs. Measured: between capitals (`H?H`) `calt` alone gives 51 of
+  the 52 `.case` glyphs, all but `exclamdown.case`; next to small
+  letters it gives none, and `case` all 52.
+- Glyph suffixes may follow the new tags (`I.1` to `I.cv02`): no
+  font changes but `post` names. The agent decides and says so.
+- `sources/features/README.md` follows.
+- May take in SW-111 (the serif `I` misses `Ι Ί Ϊ Ĳ Ӏ Ⅰ`), or leave
+  it for later.
+- A reader sees: the switches under new tags; in default text,
+  signs no longer rise beside capitals and figures (`(HH)` `H-H`
+  `3+4` `:-)`), arrows only with `ss03`; `12:30` unchanged.
+- Prove unchanged: each new tag shapes as its old tag on the base;
+  `12:30`; every text without the cut contexts.
+
+### SW-151 Remove the kerning that fuses `ff` and `ft` (task)
+
+The maintainer, 2026-12-01: "i don't like this effect at all,
+honestly. i would remove it completely", and on order, "kernings is
+a quick fix". On his word only, "not now, but soon". No ligature
+and no fused option either (D-15 drops `dlig`). Width and side
+space are later: SW-153.
+
+- No ligature is involved: the bar pairs are kerned. On the build
+  of `babc1f19`, Regular: `f` has side bearings 20 and 32; `ff` is
+  kerned -80 (ink gap 20), `ft` -70 (gap 30), `tt` not at all (gap
+  92).
+- Group pairs `public.kern1.f`, `.t` with `public.kern2.f`, `.t`
+  (`ff ft tf tt`), sources at `17d6cf74`: Thin -30 0 -40 0, Regular
+  -80 -70 -50 0, Black -90 -90 -80 -40, Display -60 -70 -20 -70;
+  Italic as Roman. Measure every master.
+- Every pair where two bars meet, other scripts too: the `t` groups
+  also hold `ŧ`, `ʇ`, `τ`, `π`, `ӻ` and the tailed `ł`; find each
+  pair of bar glyphs, not only `f` and `t`.
+- Show him the gap at two or three sizes to choose from, in every
+  master.
+- Meets SW-150 only in `groups.plist` and `kerning.plist`.
+
 
 ## Stage 2: shaping
 
@@ -671,6 +872,11 @@ attaches. Same in Inter and the port. Check with `hb-shape`, fix the
 `languagesystem` lines of the feature code, test first. Related:
 `rsms/inter#871`.
 
+The same lines bring `cpsp` to Cyrillic and Greek (D-15): `cpsp`
+is registered for `DFLT` and `latn` only. Naming `cyrl` and `grek`
+in the feature code turns it on there (feaLib on a copy, 2026-12-01;
+not tried with `fontc`). So `cpsp` ships in this PR, not in Stage 1.
+
 Measured 2026-12-01 with Hyperglot 0.8.2 on Inter's fonts (living
 languages, primary orthography, base characters): of 605 languages
 that have all their letters, 29 fail its mark attachment check, the
@@ -708,6 +914,24 @@ collide: `Tcommaaccent` is built as `uni021A`, the real U+021A as
 `uni021A.1` (cmap of the variable fonts). `locl` for `ROM` and `MOL`
 maps `Scedilla`, `scedilla`, `tcedilla`, not the capital `Ţ`. Rename
 the glyph (`Tcedilla`), then add `sub Tcedilla by uni021A;`.
+
+### SW-154 `@Uppercase` misses four capitals (bug)
+
+Found 2026-12-01 in the feature audit (variable fonts of
+`babc1f19`). The class lacks U+021A `Ț`, U+212A (Kelvin sign),
+U+212B `Å` (Angstrom sign) and U+2183 `Ↄ`. `cpsp` reads it, so they
+get no capital spacing (`calt`'s use goes with SW-113). It is frozen
+code from Glyphs (SW-32): check it against every capital of the font
+in a test.
+
+### SW-156 `cpsp` widens capitals in mixed case too (task)
+
+`cpsp` is one rule, `pos @Uppercase <16 0 32 0>`: +32 units per
+capital, 1.6% of the size, with no context, so in "Hand" the `H`
+gets +32 too. The application decides when to turn it on (InDesign's
+All Caps is reported to; Chromium does not for `text-transform:
+uppercase`); a context would be our own choice. Decide with SW-33,
+which brings `cpsp` to Cyrillic and Greek.
 
 ## Stage 3: outlines
 
@@ -809,12 +1033,35 @@ are one contour (the `contour_count` rule of SW-10). Invisible at text
 sizes; a speck under hinting and at large sizes. Fix in the sources:
 close or open them for good.
 
+## Stage 4: Latin
+
 ### SW-22 Redraw `R`, `a`, `Q` (task)
 
+The tail of `a` and the leg of `R` are one job and one PR, their
+curves in one rhythm (the maintainer, 2026-12-01). `Q` may follow on
+its own.
+
+- Research first, then draw. The classic Swiss fonts have two kinds
+  of tail: kind 1, as in Nimbus Sans and TeX Gyre Heros; kind 2,
+  subtler, which he sees in Roboto's `a` and Geist's `R`. Show both
+  kinds over ours across the weights (`swinter compare`), let him
+  choose, then draw. Outlines from open fonts only.
+- Light weights keep the tailed `a` of Inter's `cv16`, the default
+  after SW-18: "'a' that inter has in cv16 tail is fine for lighter
+  widths, i would keep it." Bolder weights get another tail, "and it
+  should rythme with R tail curvature".
+- `Я` is drawn as its own shape in the same job, never a mirrored
+  `R`: "i wouldn't do Я as R, it's a diferent letter. when we write
+  it with a pen leg has different curvature than R, so it's not just
+  mirror letter".
+- Inter's own `R` (straight leg) stays as an option, a new `cvNN`
+  (D-15): "R should have feature that makes it like in normal
+  Inter".
+
 References: Nimbus Sans, TeX Gyre Heros (both installed on the build
-machine), for looking only. Dependents to carry along: `Я`, `æ`,
-accented forms, `ª`, superscripts, small caps, the `cv11` and `cv16`
-forms of `a` if they survive D-15.
+machine), for looking only. Dependents to carry along: `Я` (in
+rhythm, not mirrored), `æ`, accented forms, `ª`, superscripts, small
+caps.
 
 Measured 2026-11-30 (#8): the Regular master against Nimbus Sans
 Regular scaled by 2.048 to our 2,048 units per em, with `swinter
@@ -907,6 +1154,45 @@ to the dot, "Top - cap" the dot's top minus the cap height.
 - Relative to the x-height our dot is not higher: its bottom is at
   1.16 x-heights, Nimbus Sans' at 1.19. It looks high because our
   x-height is 4.2% taller and the dot larger.
+
+### SW-153 Width and side space of `f` and `t` (task)
+
+Later, after SW-151, and it starts with a detailed measurement. The
+maintainer: "spacing and width for them should be revisited, let's
+settle on that"; "width - later". Nothing is fixed beyond D-15: no
+fused pairs, no ligatures.
+
+Ink width, `wght` 400, at a cap height of 1490, and as a share of
+the width of `n` (sources at `babc1f19`):
+
+- Ours, `f`: 706 at `opsz` 14 (0.79; side bearings 20 and 32), 661
+  at 20 (0.75), 572 at 32 (0.66; 15 and 40). `t`: 609 at 14 (0.68).
+- Nimbus Sans and TeX Gyre Heros, one design for every size: `f`
+  491, `t` 491 (0.58).
+- Inter's compact `f.1` 486 (0.54) and `t.1` 441 (0.49) cut the bar
+  on the left (side bearing 158): held by SW-152.
+
+His view: "display size width of f and probably t is very much
+swiss". So the Display `f` keeps its width, and the wider text `f`
+is an optical-size choice, not an error: no wholesale narrowing.
+What to look at in every size is the room beside the bars, ours 15
+to 20 units on the left and 32 to 40 on the right, minus the kerning
+(SW-151). The job: measure against references at a matching optical
+size, then side bearings and the text master's bar length by eye,
+on a proof page, in every master.
+
+### SW-155 A lower hyphen (task)
+
+A candidate for the punctuation work. Regular, centre of the ink
+box: `:` 526, `-` 636 (`–` and `—` too), `)` 651; their `.case`
+forms 743 to 745. The old `calt` raised all three in `:-)`; D-15
+drops that rule. Nimbus Sans has a lower hyphen, and the face lines
+up by itself. The maintainer: "why not alighing those characters
+that way by default? without calt".
+
+A lower hyphen takes its dashes along, and every glyph built from
+them; the arrows of `ss03` (SW-113) read the hyphen too. A visual
+change for his approval.
 
 ## Stage 5: Cyrillic
 

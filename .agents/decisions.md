@@ -10,16 +10,30 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
-### D-15 Which features stay (was SW-16)
+### D-36 The nine glyphs PR #10's list missed
 
-Needed before: Stage 1.
+Needed before: nothing waits on it; #10 is merged.
 
-Inter has `cv01`-`cv16` and `ss01`-`ss08`, plus `calt`, `case`,
-`dlig`, `frac`, `zero`, `tnum`, `sups`, `subs` and more. To prepare:
-a page showing every alternate for the maintainer to tick.
+#10 (SW-44, static overlap removal) listed "198 glyphs in 21 static
+fonts" as its visual changes. Measured again 2026-12-01: `swinter
+diff` (exact) of the static builds of `381a040c^` and `381a040c`,
+each built with its own tools: 207 outline differences in 18 fonts,
+nothing else. The PR's own per-font list has 18 fonts; "21" was a
+slip.
 
-2026-12-01, the maintainer: the page of all alternates is built when
-Stage 1 starts (D-28).
+The nine more are composites of `s.sups` (ˢ), whose stray speck #10
+removed in five bold Italic fonts: each holds `s.sups` and so loses
+the same speck. The PR listed 6 of these 15; missing: `ₛ` (`s.subs`)
+in Bold Italic, and `⅍` (U+214D) and `℁` (U+2101) in Bold
+Italic, ExtraBold Italic, Display Bold Italic and Display ExtraBold
+Italic. Each moves as `ˢ` does in that font (0.00 to 1.00 unit).
+
+The maintainer, asked to approve them: "what is that?". Not approved.
+
+1. Approve them: the same change as the 198, through a component.
+2. Ask for them on a proof page first.
+
+Recommendation: 1.
 
 ### D-35 Names over the recommended lengths
 
@@ -48,6 +62,81 @@ Recommendation: 1, and revisit only if Word breaks.
 ## Decided
 
 All by the maintainer, unless the entry says otherwise.
+
+### D-15 Which features stay (was SW-16)
+
+2026-12-01: his "go" on the final list, after two decision pages and
+a discussion. The work: Stage 1 in `issues.md`.
+
+The principle, his words: "It's a hard-fork, not a drop-in".
+Standard tags keep their standard meaning; our own switches are
+renumbered from 01 (`cvNN` changes one letter, `ssNN` many glyphs);
+nothing stays compatible with Inter's numbers. His view that guides
+later choices: "all calt and symbols alighment looks to me like a
+dirty hack": prefer the design, or an explicit option, over an
+automatic context rule.
+
+Default: the alternate becomes the glyph, its feature goes.
+
+- Tailed `l` (old `cv05`), spurred `G` (`cv10`), tailed `a`
+  (`cv16`'s drawing, Roman only: the Italic `a` is single-storey;
+  its redraw is SW-22), alternate `1` (`cv01`), square dots
+  (`ss07`), square quotes (`ss08`).
+
+Automatic: `calt` keeps one rule, the colon between figures
+(`12:30`). `ccmp` and `locl` as today; `kern`, `mark`, `mkmk` stay.
+
+Options, renumbered:
+
+| Tag    | Switches to                         | Was           |
+| ------ | ----------------------------------- | ------------- |
+| `cv01` | straight `l`                        | the default   |
+| `cv02` | `I` with serifs; plain `I` default  | `cv08`        |
+| `cv03` | alternate `ß`                       | `cv07`        |
+| `cv04` | tabular `1` without foot            | `cv15`        |
+| `ss01` | circled characters                  | `ss05`        |
+| `ss02` | squared characters                  | `ss06`        |
+| `ss03` | arrows from `->`, `<=>`, ...        | part of `calt`|
+
+Later one more `cvNN`: Inter's own `R`, once SW-22 draws the Swiss
+leg.
+
+Standard tags kept: `zero`, `case`, `cpsp` (finished for Cyrillic
+and Greek: SW-33), `tnum`, `frac`, `numr`, `dnom`, `sups`, `subs`,
+`sinf`, `ordn`, `aalt` (rebuilt for what stays).
+
+Dropped, by old tag: `cv11` (single-storey `a`), `cv06` (simplified
+`u`), `cv12` (compact `f`), `cv13` (compact `t`), `cv14` (alternate
+`ẞ`), `cv09` (flat-top `3`), `cv02`, `cv03`, `cv04` (open `4 6 9`),
+`ss01` (open digits), `ss02` and `ss04` (disambiguation: the single
+options replace them), `ss03` (round quotes and commas), `salt`,
+all of `dlig` (`fi`, `ffi`, joined bars, interrobang), `pnum` (never
+fired, SW-110). From `calt`: signs raised beside capitals and
+figures (still reachable with `case`), and the smiley `:-)` (a lower
+hyphen is to line it up by design, SW-155). The compact `f` and `t`
+drawings stay in the sources until he has looked at them (SW-152).
+
+Why `calt` shrinks, measured 2026-12-01: HarfBuzz, one upright font
+per family, default features against `calt` and `liga` off and
+against `case` on, texts `(HH)` `H-H` `3+4` `12:30` `->` `:-)`
+`H:H`. Inter does all seven by itself. Nimbus Sans and Roboto: none,
+and no `case`. Geist and Hanken Grotesk: `->` only, a ligature.
+Golos Text: `->`; `(HH)` through `case`. Fixel: none by itself;
+`(HH)` `H-H` `12:30` `H:H` through `case`. Onest: `H-H` `12:30`
+`H:H`. Also: Chromium turns `calt` off under non-zero letter-spacing
+unless the page asks for it by name, and `text-transform: uppercase`
+turns on neither `case` nor `cpsp`.
+
+Agent's readings, to confirm in passing:
+
+- Plain `I` default, serif `I` the option: his note on old `cv08`
+  ("keep original as an option") was ambiguous.
+- A deleted or merged glyph takes its private-use code point with it
+  (Inter gave most alternates one): no PUA code point counts as a
+  use. SW-150, SW-18 and SW-19 count them.
+
+The decision page of all alternates (D-28) was built locally for him
+and answered there.
 
 ### D-34 The designer credit
 
