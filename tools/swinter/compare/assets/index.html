@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Compare</title>
+<link rel="stylesheet" href="sheet.css">
+<link rel="stylesheet" href="compare.css">
+</head>
+<body>
+
+<!-- Everything below is filled by compare.js from data.js. -->
+<header id="bar" class="bar"></header>
+
+<div class="frame">
+  <nav id="refs" class="refs" aria-label="References"></nav>
+  <main id="page"></main>
+</div>
+
+<dialog id="marks" class="marks"></dialog>
+<dialog id="keys" class="keys"></dialog>
+<p id="toast" class="toast" role="status" hidden></p>
+
+<noscript><p class="noscript">This page needs JavaScript to lay out the
+comparison. Nothing is loaded from the network.</p></noscript>
+
+<script src="data.js"></script>
+<script src="sheet.js"></script>
+<script src="compare.js"></script>
+</body>
+</html>

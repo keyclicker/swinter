@@ -1,0 +1,1018 @@
+/* The compare page: what it adds to the sheet (`sheet.css`).
+ *
+ * The fonts under test appear only inside `.layer`. Teal is ours,
+ * vermilion the reference, as "after" and "before" on the proof page:
+ * teal is always the font we build.
+ *
+ * A reference is another design, so its layer has its own font size:
+ * `--k` times ours, set by compare.js so that both agree in cap height
+ * or x-height. Every pair aligns its two layers on the baseline.
+ */
+
+/* -- Tokens ---------------------------------------------------------------- */
+
+:root {
+  --ours: var(--after);
+  --ref: var(--before);
+
+  /* Set by compare.js from the controls. */
+  --ff-ours: var(--ui);
+  --ff-ref: var(--ui);
+  --ff-missing: var(--ui);
+  --fvs-ours: normal;
+  --fvs-ref: normal;
+  --ffs-ours: normal;
+  --ffs-ref: normal;
+  --k: 1;
+  --pin: center;
+  --size: 64px;
+
+  /* Height of the sticky bar; compare.js measures it. */
+  --bar-h: 92px;
+}
+
+/* -- Frame: the rail of references, then the tab --------------------------- */
+
+.frame {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+main {
+  max-width: none;
+  margin: 0;
+  padding: 20px 24px 64px;
+}
+
+.bar-main,
+.bar-knobs,
+.feat-panel {
+  max-width: 1432px;
+}
+
+.bar-end {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.tag.ours {
+  background: var(--ours);
+}
+
+.tag.ref,
+.flipper[data-side="ref"] {
+  background: var(--ref);
+}
+
+/* As wide for either side: a flip must not move the bar. */
+.flipper {
+  min-width: 6ch;
+}
+
+/* The knobs: ours and the reference in two rows that mirror each
+   other, axis under axis; beside them what both share, and the text
+   of the samples. */
+.bar-knobs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 28px;
+}
+
+.knob-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-width: 0;
+}
+
+.knob-row > .tag {
+  min-width: 46px;
+  margin-right: -4px;
+  text-align: center;
+}
+
+.knob-row .menu {
+  width: 172px;
+}
+
+.knob-row.text {
+  flex-wrap: nowrap;
+}
+
+.text-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.text-field .field {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 3px 8px;
+}
+
+/* No sample text on this tab. */
+.text-field.idle {
+  opacity: 0.4;
+}
+
+/* A sample the reader can type over. */
+.flow.own {
+  cursor: text;
+}
+
+.ink.ours {
+  color: var(--ours);
+}
+
+.ink.ref {
+  color: var(--ref);
+}
+
+/* Narrower than a proof's: there are two fonts to set. A slider keeps
+   its own width as a minimum unless told otherwise. */
+.bar-knobs .knob {
+  flex: 0 1 172px;
+  min-width: 0;
+}
+
+.knob.idle {
+  opacity: 0.4;
+}
+
+.menu {
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.btn[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* The match asked for cannot be measured in one of the fonts. */
+.btn.fallback {
+  border-color: var(--signal);
+  background: var(--signal-bg);
+}
+
+.feat-head {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+}
+
+.banner,
+.absent {
+  margin: 0 0 14px;
+  padding: 6px 12px;
+  border-left: 6px solid var(--ref);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ref) 12%, var(--surface));
+}
+
+.absent.ours {
+  border-color: var(--ours);
+  background: color-mix(in srgb, var(--ours) 12%, var(--surface));
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 9;
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateX(-50%);
+}
+
+/* -- Rail ------------------------------------------------------------------ */
+
+.refs {
+  position: sticky;
+  top: var(--bar-h);
+  align-self: start;
+  max-height: calc(100vh - var(--bar-h));
+  padding: 20px 0 24px 24px;
+  overflow-y: auto;
+}
+
+.rail-ours,
+.rail-head {
+  margin: 0 0 10px;
+}
+
+.rail-ours b,
+.rail-ours small {
+  display: block;
+}
+
+.rail-ours b {
+  margin-top: 4px;
+}
+
+.rail-ours small,
+.entry small {
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.rail-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rail-head .key:first-of-type {
+  margin-left: auto;
+}
+
+.rail-list {
+  display: grid;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  padding: 5px 8px 5px 12px;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0 4px 4px 0;
+  background: none;
+  text-align: left;
+}
+
+.entry b {
+  font-weight: normal;
+}
+
+.entry:hover {
+  background: var(--surface);
+}
+
+.entry[aria-current="true"] {
+  border-left-color: var(--ref);
+  background: var(--surface);
+}
+
+.entry[aria-current="true"] b {
+  font-weight: bold;
+}
+
+/* The reference has no such glyph: say so before the click. */
+.entry.lacks b {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.entry[data-mark]:not([data-mark=""])::after,
+.cell[class*="mark-"]::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.entry[data-mark="ours"]::after,
+.cell.mark-ours::after {
+  background: var(--ours);
+}
+
+.entry[data-mark="ref"]::after,
+.cell.mark-ref::after {
+  background: var(--ref);
+}
+
+/* -- Pairs: the type under test -------------------------------------------- */
+
+.pair {
+  display: grid;
+  min-width: 0;
+  align-items: baseline;
+
+  /* A length, so both layers get the same line height in pixels
+     whatever their own font size. */
+  line-height: calc(var(--lead, 1.2) * 1em);
+}
+
+.layer {
+  min-width: 0;
+  font-family: var(--ff-ours), var(--ff-missing);
+  font-variation-settings: var(--fvs-ours);
+  font-feature-settings: var(--ffs-ours);
+  font-synthesis: none;
+}
+
+.layer.ref {
+  font-family: var(--ff-ref), var(--ff-missing);
+  font-size: calc(1em * var(--k));
+  font-variation-settings: var(--fvs-ref);
+  font-feature-settings: var(--ffs-ref);
+}
+
+:root[data-noref] .layer.ref {
+  display: none;
+}
+
+/* Side by side: two columns; long text stacks on a narrow screen. */
+.v-side .pair.wide {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 28px;
+}
+
+/* Overlay, flip and outline: both layers in one cell. */
+main:not(.v-side) .pair > .layer {
+  grid-area: 1 / 1;
+}
+
+.v-overlay .pair {
+  isolation: isolate;
+}
+
+.v-overlay .layer.ours {
+  color: var(--ours);
+}
+
+.v-overlay .layer.ref {
+  color: var(--ref);
+  mix-blend-mode: var(--blend);
+}
+
+:root[data-flip="ours"] .v-flip .layer.ref,
+:root[data-flip="ref"] .v-flip .layer.ours {
+  visibility: hidden;
+}
+
+/* Outline: the reference's contour over ours in grey. */
+.v-outline .layer.ours {
+  color: color-mix(in srgb, var(--ink) 26%, transparent);
+}
+
+.v-outline .layer.ref {
+  color: transparent;
+  -webkit-text-stroke: 1.25px var(--ref);
+}
+
+/* What is compared, above every tab. */
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin: 0 0 14px;
+}
+
+.caption .ink::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.v-side .caption .ours::after {
+  content: " · left";
+}
+
+.v-side .caption .ref::after {
+  content: " · right";
+}
+
+/* Text that wraps, see `flow` in compare.js: stacked, a pair per word. */
+.flow {
+  font-family: var(--ff-ours), var(--ff-missing);
+  font-variation-settings: var(--fvs-ours);
+  line-height: calc(var(--lead, 1.2) * 1em);
+}
+
+.pair.word {
+  display: inline-grid;
+  white-space: pre;
+}
+
+.hero {
+  --lead: 1.15;
+}
+
+.sample {
+  --lead: 1.25;
+  font-size: var(--size);
+}
+
+.para {
+  --lead: 1.45;
+  max-width: 38em;
+}
+
+.v-side .para {
+  max-width: 78em;
+}
+
+.para .layer {
+  max-width: none;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 18px;
+}
+
+.filters .gap {
+  flex: 1;
+}
+
+.own-reading {
+  margin-bottom: 18px;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--ink);
+}
+
+/* -- Tab: one glyph -------------------------------------------------------- */
+
+.glyph-tab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 14px 24px;
+  align-items: start;
+}
+
+.stage {
+  --h: clamp(300px, calc(100vh - var(--bar-h) - 236px), 660px);
+
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: var(--h);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  container-type: inline-size;
+  overflow: clip;
+}
+
+/* One of the fonts has no such glyph. */
+.stage.lacking {
+  background-image: repeating-linear-gradient(
+    135deg, transparent 0 11px, var(--line) 11px 12px);
+}
+
+.stage .absent {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.stage .absent.ours {
+  bottom: 52px;
+}
+
+/* The glyphs stand in the middle column, as wide as the wider one;
+   `--pin` says where the narrower one stands in it. */
+.pair.big {
+  /* The glyph's size: what the stage's height allows, or its width. */
+  --S: min(calc(var(--h) * 0.78), 60cqw);
+
+  grid-template-columns: 1fr max-content 1fr;
+  font-size: var(--S);
+  isolation: isolate;
+  white-space: pre;
+}
+
+main .pair.big > .layer {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: var(--pin);
+}
+
+.v-side .pair.big {
+  --S: min(calc(var(--h) * 0.78), 44cqw);
+
+  grid-template-columns: 1fr max-content max-content 1fr;
+  column-gap: 0.2em;
+}
+
+main.v-side .pair.big > .layer.ref {
+  grid-column: 3;
+}
+
+/* Where each advance starts and ends. */
+.tick {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+
+.tick::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--S) * -0.27);
+  height: calc(var(--S) * 1.27);
+  border-left: 1px solid currentColor;
+  opacity: 0.45;
+}
+
+/* The metric lines: a box of no height on the shared baseline, the
+   lines `--y` em of ours above it. */
+.rule {
+  position: relative;
+  z-index: -1;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  height: 0;
+  font-size: 0;
+  line-height: 0;
+}
+
+.rule::before {
+  content: "\200b";
+}
+
+.rule i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--y) * var(--S));
+  border-top: 1px dashed color-mix(in srgb, var(--muted) 60%, transparent);
+}
+
+.rule i:first-child {
+  border-top-style: solid;
+}
+
+.rule i.ours {
+  border-top-color: var(--ours);
+}
+
+.rule i.ref {
+  border-top-color: var(--ref);
+}
+
+.rule i::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 10px;
+  bottom: 2px;
+  color: var(--muted);
+  font: 10px/1.2 var(--ui);
+  letter-spacing: 0.04em;
+}
+
+.rule i.ours::after {
+  color: var(--ours);
+}
+
+.rule i.ref::after {
+  left: auto;
+  right: 10px;
+  color: var(--ref);
+}
+
+.panel {
+  display: grid;
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  gap: 14px;
+}
+
+.panel .field {
+  margin: 0;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.who-name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.who-name b {
+  font-size: 15px;
+}
+
+.who-name small {
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.verdicts,
+.verdict {
+  display: grid;
+  gap: 6px;
+}
+
+.verdicts .btn {
+  border-left: 6px solid var(--signal);
+  text-align: left;
+}
+
+.verdicts .verdict-ours {
+  border-left-color: var(--ours);
+}
+
+.verdicts .verdict-ref {
+  border-left-color: var(--ref);
+}
+
+.verdicts .btn[aria-pressed="true"] {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
+.verdicts .verdict-ours[aria-pressed="true"] {
+  border-color: var(--ours);
+  background: var(--ours);
+}
+
+.verdicts .verdict-ref[aria-pressed="true"] {
+  border-color: var(--ref);
+  background: var(--ref);
+}
+
+.btn.copy {
+  justify-self: start;
+}
+
+.numbers table {
+  width: 100%;
+  margin-bottom: 10px;
+  border-collapse: collapse;
+}
+
+.numbers th,
+.numbers td {
+  padding: 2px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: normal;
+  text-align: right;
+}
+
+.numbers th:first-child {
+  color: var(--muted);
+  text-align: left;
+}
+
+.numbers thead th {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.numbers .fine {
+  margin: 0;
+  font-size: 12px;
+}
+
+.context {
+  font-size: 44px;
+}
+
+.glyph-tab .legend {
+  margin: 0;
+}
+
+/* -- Tab: all glyphs ------------------------------------------------------- */
+
+.cell .pair {
+  justify-items: center;
+}
+
+.v-side .cells {
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+}
+
+.v-side .cell .pair {
+  grid-template-columns: 1fr 1fr;
+}
+
+.v-side .cell .layer.ref {
+  grid-column: 2;
+}
+
+/* Hatched in the colour of the font that has no such glyph. */
+.cell.no-ref,
+.cell.no-ours {
+  background-image: repeating-linear-gradient(
+    135deg, transparent 0 5px,
+    color-mix(in srgb, var(--ref) 30%, transparent) 5px 6px);
+}
+
+.cell.no-ours {
+  background-image: repeating-linear-gradient(
+    135deg, transparent 0 5px,
+    color-mix(in srgb, var(--ours) 34%, transparent) 5px 6px);
+}
+
+/* -- Tab: kerning and weights ---------------------------------------------- */
+
+.tile .pair {
+  align-items: baseline;
+  justify-items: var(--pin);
+  line-height: 1.2em;
+}
+
+/* Left half ours, right half the reference: a coloured rule says so. */
+.v-side .tile .pair {
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  background: linear-gradient(
+    to right, var(--ours) 50%, var(--ref) 50%) top / 100% 2px no-repeat;
+}
+
+.v-side .tile .layer.ref {
+  border-left: 1px dashed var(--line);
+}
+
+.tile:hover {
+  background: var(--surface);
+}
+
+/* The reader's words: wider tiles than a pair needs. */
+.tiles.own {
+  grid-template-columns: repeat(
+    auto-fill, minmax(min(100%, calc(var(--size) * 6.4)), 1fr));
+}
+
+.tiles.own .pair {
+  overflow: hidden;
+}
+
+.cap > span {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.cap i {
+  min-width: 5ch;
+  opacity: 1;
+}
+
+.weights-tab .row {
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+}
+
+.weight {
+  display: grid;
+  padding: 0 8px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  text-align: left;
+}
+
+.weight b {
+  font-size: 15px;
+}
+
+.weight small {
+  font-size: 11px;
+}
+
+.row.current .weight {
+  border-left-color: var(--ours);
+}
+
+/* -- Dialogs --------------------------------------------------------------- */
+
+.marks,
+.keys {
+  width: min(720px, 94vw);
+  max-height: 92vh;
+}
+
+dialog > header b {
+  margin-right: auto;
+}
+
+.marks-body {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.marks textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.marks textarea + textarea {
+  min-height: 4em;
+}
+
+.keys table {
+  margin: 12px 16px 16px;
+  border-collapse: collapse;
+}
+
+.keys th,
+.keys td {
+  padding: 4px 16px 4px 0;
+  font-weight: normal;
+  text-align: left;
+  vertical-align: top;
+}
+
+.keys th {
+  white-space: nowrap;
+}
+
+.keys .key {
+  margin-right: 4px;
+}
+
+/* -- Narrow screens -------------------------------------------------------- */
+
+/* One column: the reference's row stays right under ours. */
+@media (max-width: 1100px) {
+  .bar-knobs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .knob-row.shared {
+    order: 1;
+  }
+
+  .knob-row.text {
+    order: 2;
+  }
+}
+
+@media (max-width: 900px) {
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The rail becomes a strip to swipe. */
+  .refs {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-height: none;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+  }
+
+  .rail-ours,
+  .rail-head,
+  .entry small {
+    display: none;
+  }
+
+  .rail-list {
+    display: flex;
+    gap: 4px;
+  }
+
+  .entry {
+    flex: none;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  .entry[aria-current="true"] {
+    border-color: var(--ref);
+  }
+
+  main {
+    padding: 14px 14px 48px;
+  }
+
+  .glyph-tab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    --h: clamp(240px, 46vh, 420px);
+  }
+
+  .panel {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .v-side .pair.wide {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .v-side .caption .ours::after {
+    content: " · first";
+  }
+
+  .v-side .caption .ref::after {
+    content: " · second";
+  }
+
+  .weights-tab .row {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  /* Four rows of controls must not stay over a small picture. */
+  .bar {
+    position: static;
+  }
+
+  .glyph-tab .legend {
+    display: none;
+  }
+
+  /* The sliders fold away behind "controls"; the text stays. */
+  .bar-knobs,
+  .bar.open .bar-knobs {
+    display: grid;
+  }
+
+  .knob-row:not(.text) {
+    display: none;
+  }
+
+  .bar.open .knob-row {
+    display: flex;
+  }
+
+  .knob-row.text {
+    order: -1;
+  }
+
+  .bar-knobs .knob {
+    flex: 1 1 100%;
+  }
+
+  .bar-end {
+    margin-left: 0;
+  }
+
+  .bar-main .seg {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .bar-main .seg button {
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+
+  /* No keyboard, no list of keys. */
+  .bar-end .btn:nth-child(2) {
+    display: none;
+  }
+}

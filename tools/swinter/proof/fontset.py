@@ -158,12 +158,19 @@ def read_font(path: Path) -> FontFile:
 
 
 def _is_italic(tt: TTFont) -> bool:
-    """True if the font says it is italic or oblique."""
+    """True if the font says it is italic or oblique.
 
+    By its tables, else by its style name: some fonts set no bit and
+    no angle, and say it in the name only.
+    """
+
+    name = tt["name"]
+    style = name.getDebugName(17) or name.getDebugName(2) or ""
     return bool(
         tt["post"].italicAngle
         or tt["OS/2"].fsSelection & 0x201  # ITALIC, OBLIQUE
         or tt["head"].macStyle & 0x2
+        or any(word in style.lower() for word in ("italic", "oblique"))
     )
 
 
@@ -226,29 +233,15 @@ def find_fonts(paths: list[Path]) -> dict[str, FontFile]:
     """Return the fonts under ``paths``, by style.
 
     Args:
-        paths: Font files, or directories searched (not recursively)
-            for font files. Of two files with one stem, e.g. a TTF and
-            its WOFF2, the directory search keeps one, see `SUFFIXES`.
+        paths: Font files or directories, see `font_files`.
 
     Raises:
         FontSetError: A path is missing, holds no font, or two fonts
             have the same style.
     """
 
-    files: list[Path] = []
-    for path in paths:
-        if path.is_dir():
-            found = _fonts_in(path)
-            if not found:
-                raise FontSetError(f"no font files in {path}")
-            files += found
-        elif path.is_file():
-            files.append(path)
-        else:
-            raise FontSetError(f"no such font or directory: {path}")
-
     fonts: dict[str, FontFile] = {}
-    for file in files:
+    for file in font_files(paths):
         font = read_font(file)
         other = fonts.get(font.style)
         if other is not None:
@@ -260,11 +253,41 @@ def find_fonts(paths: list[Path]) -> dict[str, FontFile]:
     return fonts
 
 
-def _fonts_in(folder: Path) -> list[Path]:
+def font_files(paths: list[Path],
+               suffixes: tuple[str, ...] = SUFFIXES) -> list[Path]:
+    """Return the font files under ``paths``, in the order given.
+
+    Args:
+        paths: Font files, or directories searched (not recursively)
+            for font files. Of two files with one stem, e.g. a TTF and
+            its WOFF2, the directory search keeps one: the first in
+            the order of ``suffixes``.
+        suffixes: What a directory is searched for, most preferred
+            first.
+
+    Raises:
+        FontSetError: A path is missing or holds no font.
+    """
+
+    files: list[Path] = []
+    for path in paths:
+        if path.is_dir():
+            found = _fonts_in(path, suffixes)
+            if not found:
+                raise FontSetError(f"no font files in {path}")
+            files += found
+        elif path.is_file():
+            files.append(path)
+        else:
+            raise FontSetError(f"no such font or directory: {path}")
+    return files
+
+
+def _fonts_in(folder: Path, suffixes: tuple[str, ...]) -> list[Path]:
     """Return one font file per stem in ``folder``, sorted by name."""
 
     by_stem: dict[str, Path] = {}
-    for suffix in reversed(SUFFIXES):
+    for suffix in reversed(suffixes):
         for file in folder.iterdir():
             if file.is_file() and file.suffix.lower() == suffix:
                 by_stem[file.stem] = file

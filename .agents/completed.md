@@ -42,5 +42,7 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   every variation region; proof refuses tolerant or mixed builds.
 - SW-82, 2026-12-01, #23: sources renamed `Inter-*` to `Swinter-*`; fonts
   unchanged (`swinter diff`: none).
+- SW-90, 2026-12-01, #22: `swinter compare` lays reference fonts over
+  ours on one page; the maintainer marks glyphs and copies the marks.
 - SW-100, 2026-12-01, #25: `swinter diff --rename` pairs renamed fonts;
   the comparison with Inter's build stays, names by exact rules; SW-130.

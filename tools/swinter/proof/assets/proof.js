@@ -91,47 +91,17 @@ function writeHash() {
 // ---------------------------------------------------------------------------
 // Small helpers
 
-function clamp(value, lo, hi) {
-  return Math.min(hi, Math.max(lo, Number.isFinite(value) ? value : lo));
-}
+const { clamp, h, fill, fmt, hex, plural, featureCss, segment, press }
+  = window.SHEET;
 
-// Create an element: h("div", {class: "x", onclick: f}, child, ...).
-function h(tag, props, ...kids) {
-  const el = document.createElement(tag);
-  for (const [key, value] of Object.entries(props || {})) {
-    if (value == null || value === false) continue;
-    if (key === "class") el.className = value;
-    else if (key.startsWith("on")) el.addEventListener(key.slice(2), value);
-    else el.setAttribute(key, value === true ? "" : value);
-  }
-  fill(el, ...kids);
-  return el;
-}
-
-// Replace the children of `el`; arrays are flattened, null and false
-// are skipped, as in `h`.
-function fill(el, ...kids) {
-  el.replaceChildren(
-    ...kids.flat(Infinity).filter((k) => k != null && k !== false));
-}
-
-const fmt = (n) => Number(n).toLocaleString("en-US");
-const hex = (cp) => "U+" + cp.toString(16).toUpperCase().padStart(4, "0");
 const nameOf = (cp) => D.names[cp] || (isPrivate(cp) ? "private use" : "");
 const isPrivate = (cp) => cp >= 0xe000 && cp <= 0xf8ff;
-const plural = (n, word) => `${fmt(n)} ${word}${n === 1 ? "" : "s"}`;
 
 // A difference in em: what a reader can relate to the size on screen.
 function inEm(units) {
   const em = units / upem();
   const text = em >= 0.1 ? em.toFixed(2) : em.toPrecision(1);
   return `${text.replace(/^0\./, ".")} em`;
-}
-
-// CSS value of font-feature-settings for {tag: value}.
-function featureCss(feats) {
-  const parts = Object.entries(feats).map(([tag, v]) => `"${tag}" ${v}`);
-  return parts.length ? parts.join(", ") : "normal";
 }
 
 // ---------------------------------------------------------------------------
@@ -242,18 +212,9 @@ function renderBar() {
   const bar = document.getElementById("bar");
   barRefs = { axes: {}, feats: {} };
 
-  const segment = (label, options, current, pick) => h(
-    "div", { class: "seg", role: "group", "aria-label": label },
-    options.map(([id, text]) => h("button", {
-      type: "button", "data-id": id, "aria-pressed": String(id === current()),
-      onclick: () => pick(id),
-    }, text)),
-  );
-
   barRefs.style = segment(
-    "Style", D.styles.map((s) => [s.id, s.name]), () => state.style, setStyle,
-  );
-  barRefs.view = segment("View", VIEWS, () => state.view, (id) => {
+    "Style", D.styles.map((s) => [s.id, s.name]), setStyle);
+  barRefs.view = segment("View", VIEWS, (id) => {
     state.view = id;
     apply();
   });
@@ -365,13 +326,8 @@ function flip() {
 
 // Make the controls show the state.
 function syncBar() {
-  for (const [ref, current] of [[barRefs.style, state.style],
-    [barRefs.view, state.view]]) {
-    for (const button of ref.children) {
-      button.setAttribute("aria-pressed", String(
-        button.dataset.id === current));
-    }
-  }
+  press(barRefs.style, state.style);
+  press(barRefs.view, state.view);
   barRefs.flip.textContent = D.sides[state.flip].label
     ? `${state.flip}: ${D.sides[state.flip].label}` : state.flip;
   barRefs.flip.dataset.side = state.flip;

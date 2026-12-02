@@ -51,6 +51,9 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 # Sample text for the proof page: Ukrainian letters and typographic
 # quotes that look like Latin ones are the point.
 "tools/swinter/proof/texts.py" = ["RUF001", "RUF002"]
+# The same for the compare page, and the letters heights are read from.
+"tools/swinter/compare/samples.py" = ["RUF001", "RUF002"]
+"tools/swinter/compare/facts.py" = ["RUF001"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

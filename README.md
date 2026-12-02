@@ -60,6 +60,10 @@ uv run swinter shape "зʼїзд" --at wght=700   # text in the built font
 
 Both write a PNG and a JSON into `build/`; `--help` has the rest.
 
+To judge it against other fonts by eye, `uv run swinter compare --ref
+FONT` writes a page, `build/compare/index.html`: each reference over
+ours, glyph by glyph, in text, in kerning pairs and across the weights.
+
 ## Credits and licence
 
 Swinter is a derivative of [Inter](https://rsms.me/inter/) by Rasmus

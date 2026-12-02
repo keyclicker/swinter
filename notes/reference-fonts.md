@@ -37,7 +37,8 @@ may be taken.
   (SW-54). Keep them outside, a folder per family with its licence
   text, and pass a file by path: `swinter render R --ref FONT
   --ref-fit caps`, `swinter shape TEXT --font FONT`; a variable one
-  takes `--ref-at wght=900`.
+  takes `--ref-at wght=900`. For the eye: `swinter compare --ref
+  FILES --ref FOLDER` lays each family over ours on one page.
 - Versions and upstreams: Nimbus Sans 1.00,
   `ArtifexSoftware/urw-base35-fonts` tag `20200910`; TeX Gyre Heros
   2.609, `tg_heros-otf-2_609-31_03_2026.zip` from gust.org.pl; FreeSans
@@ -127,6 +128,10 @@ own glyph, `mark` for `cyrl`, `grek`, `latn`.
   a ligature of four even dots; `locl` has the Serbian `б`.
 - Judgement: beyond Latin it is uneven (`Ђ ђ`, `Ж`): for coverage,
   not design.
+- Defect: browsers refuse `FreeSans.otf`, the Regular. The OpenType
+  Sanitizer 9.3.0 says `CFF: Failed validating CharStrings INDEX`;
+  fontTools and HarfBuzz read it. On a `swinter compare` page it shows
+  only as a copy with the charstrings redrawn (SW-92).
 
 **Liberation Sans.** Four styles. Cyrillic 256 of 256 and 24 of
 U+0500-052F, polytonic Greek 233 of 233, 112 marks, U+02BC as its own

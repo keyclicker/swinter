@@ -112,7 +112,8 @@ def test_cli_writes_a_self_contained_site(make_font, tmp_path: Path):
     # Everything the page loads is a file next to it.
     html = (site / "index.html").read_text(encoding="utf-8")
     links = re.findall(r'(?:src|href)="([^"]+)"', html)
-    assert sorted(links) == ["data.js", "proof.css", "proof.js"]
+    assert sorted(links) == ["data.js", "proof.css", "proof.js",
+                             "sheet.css", "sheet.js"]
     assert all((site / link).is_file() for link in links)
 
     data = _data(site)
@@ -121,8 +122,11 @@ def test_cli_writes_a_self_contained_site(make_font, tmp_path: Path):
             assert (site / style[side]["file"]).is_file()
 
     # Nothing reaches for the network or another file.
-    css = (site / "proof.css").read_text(encoding="utf-8")
-    script = (site / "proof.js").read_text(encoding="utf-8")
+    css, script = (
+        "".join((site / f"{name}.{kind}").read_text(encoding="utf-8")
+                for name in ("sheet", "proof"))
+        for kind in ("css", "js")
+    )
     assert "url(" not in css and "@import" not in css
     assert not re.search(r"\bfetch\(|XMLHttpRequest|\bimport\(", script)
     urls = re.findall(r"https?://[^\s\"'`)]+", html + css + script)

@@ -1,167 +1,20 @@
-/* The proof page: a sheet for looking at type.
+/* The proof page: what it adds to the sheet (`sheet.css`).
  *
- * The chrome is set in the system's monospace, so it can never be taken
- * for the fonts under test. Those appear only inside `.layer`.
- *
- * Colours: vermilion is "before", teal is "after". They are picked to
- * blend to near black (multiply, on paper) and near white (screen, in
- * the dark), so an overlay is neutral where the fonts agree and
- * coloured where they do not. Amber means "look here".
+ * The fonts under test appear only inside `.layer`. Vermilion is
+ * "before", teal is "after".
  */
 
 /* -- Tokens --------------------------------------------------------------- */
 
 :root {
-  color-scheme: light dark;
-
-  --paper: #f3f0e8;
-  --surface: #fbfaf6;
-  --ink: #17191b;
-  --muted: #666a70;
-  --line: #d6d1c4;
-  --before: #d5432e;
-  --after: #0b7f8c;
-  --signal: #8a5200;
-  --signal-bg: #ffe7a3;
-  --bad: #b3261e;
-  --blend: multiply;
-
-  --ui: ui-monospace, "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono",
-    "Liberation Mono", Menlo, Consolas, monospace;
-
   /* Set by proof.js from the controls. */
   --ff-before: var(--ui);
   --ff-after: var(--ui);
   --fvs: normal;
   --ffs: normal;
-  --size: 88px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0e1012;
-    --surface: #15181b;
-    --ink: #edebe5;
-    --muted: #8f949b;
-    --line: #2c3136;
-    --before: #ff6b57;
-    --after: #2fd6e2;
-    --signal: #ffc94d;
-    --signal-bg: #3b2d08;
-    --bad: #ff7b72;
-    --blend: screen;
-  }
-}
-
-:root[data-theme="dark"] {
-  --paper: #0e1012;
-  --surface: #15181b;
-  --ink: #edebe5;
-  --muted: #8f949b;
-  --line: #2c3136;
-  --before: #ff6b57;
-  --after: #2fd6e2;
-  --signal: #ffc94d;
-  --signal-bg: #3b2d08;
-  --bad: #ff7b72;
-  --blend: screen;
-}
-
-/* -- Base ----------------------------------------------------------------- */
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-padding-top: 7rem;
-}
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 13px/1.5 var(--ui);
-  -webkit-text-size-adjust: 100%;
-}
-
-button,
-input {
-  font: inherit;
-  color: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-:focus-visible {
-  outline: 2px solid var(--after);
-  outline-offset: 2px;
-}
-
-main,
-.foot {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* Ink may hang over the edge of its box; it must not widen the page. */
-main {
-  overflow-x: clip;
-}
-
-section {
-  padding: 28px 0 12px;
-}
-
-h2 {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin: 0 0 16px;
-  padding-top: 10px;
-  border-top: 2px solid var(--ink);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-h2 .num,
-h2 .note {
-  color: var(--muted);
-  font-weight: normal;
-}
-
-h2 .note {
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-h3 {
-  margin: 0;
-  font-size: 13px;
-}
-
-code,
-.key {
-  padding: 1px 5px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--surface);
-}
-
-.tag {
-  display: inline-block;
-  margin-right: 6px;
-  padding: 0 6px;
-  border-radius: 3px;
-  color: var(--paper);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
+/* -- Sides ---------------------------------------------------------------- */
 
 .tag.before,
 .swatch.c2 {
@@ -172,22 +25,8 @@ code,
   background: var(--after);
 }
 
-.count {
-  padding: 0 7px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  color: var(--muted);
-}
-
-.unexplained,
-.bad {
-  color: var(--bad);
-  font-weight: bold;
-}
-
-.dim,
-.fine {
-  color: var(--muted);
+.flipper[data-side="before"] {
+  background: var(--before);
 }
 
 /* -- Pairs: the type under test -------------------------------------------- */
@@ -265,190 +104,6 @@ code,
 :root[data-flip="after"] .v-flip .layer.before,
 :root[data-flip="before"] .v-flip .layer.after {
   visibility: hidden;
-}
-
-/* -- Bar ------------------------------------------------------------------- */
-
-.bar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  padding: 8px 24px;
-  border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
-  backdrop-filter: blur(10px);
-}
-
-.bar-main,
-.bar-knobs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  max-width: 1232px;
-  margin: 0 auto;
-}
-
-.bar-knobs {
-  margin-top: 8px;
-}
-
-.seg {
-  display: inline-flex;
-  border: 1px solid var(--ink);
-  border-radius: 5px;
-  overflow: hidden;
-}
-
-.seg button {
-  padding: 4px 10px;
-  border: 0;
-  background: none;
-}
-
-.seg button + button {
-  border-left: 1px solid var(--ink);
-}
-
-.seg button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.btn,
-.flipper {
-  padding: 4px 10px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: var(--surface);
-}
-
-.btn:hover,
-.chip:hover {
-  border-color: var(--ink);
-}
-
-.flip-box {
-  display: none;
-  align-items: center;
-  gap: 10px;
-}
-
-:root[data-view="flip"] .flip-box {
-  display: inline-flex;
-}
-
-.flipper {
-  border-color: transparent;
-  background: var(--after);
-  color: var(--paper);
-  font-weight: bold;
-}
-
-.flipper[data-side="before"] {
-  background: var(--before);
-}
-
-.nav {
-  display: flex;
-  gap: 2px;
-  margin-left: auto;
-}
-
-.nav button {
-  padding: 4px 8px;
-  border: 0;
-  background: none;
-  color: var(--muted);
-}
-
-.nav button:hover {
-  color: var(--ink);
-}
-
-.more {
-  display: none;
-}
-
-.knob {
-  display: inline-flex;
-  flex: 1 1 190px;
-  align-items: center;
-  gap: 8px;
-  max-width: 320px;
-}
-
-.knob-name {
-  color: var(--muted);
-}
-
-.knob input[type="range"] {
-  flex: 1;
-  min-width: 60px;
-  accent-color: var(--ink);
-}
-
-.knob input.idle {
-  opacity: 0.45;
-}
-
-.knob output {
-  min-width: 4ch;
-  text-align: right;
-}
-
-.check {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--muted);
-}
-
-.check input {
-  margin: 0;
-  accent-color: var(--ink);
-}
-
-.feat-panel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-width: 1232px;
-  max-height: 40vh;
-  margin: 10px auto 2px;
-  overflow: auto;
-}
-
-.feat-panel[hidden] {
-  display: none;
-}
-
-.chip {
-  display: inline-flex;
-  gap: 6px;
-  padding: 2px 8px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  background: none;
-  color: var(--muted);
-}
-
-.chip[aria-pressed="true"] {
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.chip.changed {
-  border-color: var(--signal);
-  background: var(--signal-bg);
-  color: var(--ink);
-}
-
-.chip span {
-  max-width: 22ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* -- Verdict --------------------------------------------------------------- */
@@ -557,34 +212,6 @@ h1 .signal {
   text-align: left;
 }
 
-/* -- Compare --------------------------------------------------------------- */
-
-.field {
-  width: 100%;
-  max-width: 720px;
-  margin-bottom: 14px;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: var(--surface);
-}
-
-.hero {
-  padding: 8px 0 14px;
-  font-size: var(--size);
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-  margin: 0 0 12px;
-  color: var(--muted);
-}
-
 /* -- Differences ----------------------------------------------------------- */
 
 .group {
@@ -614,33 +241,6 @@ h1 .signal {
   color: var(--muted);
 }
 
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fill, minmax(min(100%, calc(var(--size) * 3.2)), 1fr));
-  padding: 0 1px 1px 0;
-}
-
-.tiles:empty {
-  display: none;
-}
-
-.tiles.small {
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  margin-top: 10px;
-}
-
-.tile {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  margin: 0 -1px -1px 0;
-  padding: 0;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  text-align: center;
-}
-
 .group.tone-check .tile {
   background: color-mix(in srgb, var(--signal-bg) 22%, var(--surface));
 }
@@ -655,19 +255,6 @@ h1 .signal {
   color: var(--signal);
 }
 
-.tile:hover {
-  background: var(--paper);
-}
-
-.tile .pair {
-  flex: 1;
-  align-items: center;
-  padding: 0.5em 0.1em 0.42em;
-  font-size: var(--size);
-  line-height: 1.2;
-  white-space: pre;
-}
-
 /* Left half before, right half after: a coloured rule says which. */
 .v-side .tile .pair {
   column-gap: 0;
@@ -677,32 +264,6 @@ h1 .signal {
 
 .v-side .tile .layer.after {
   border-left: 1px dashed var(--line);
-}
-
-.tiles.small .tile .pair {
-  font-size: 38px;
-}
-
-/* Two lines, always: what it is, how much it differs. */
-.cap {
-  display: grid;
-  padding: 5px 6px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.cap > span {
-  min-height: 1.5em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cap i {
-  margin: 0 4px;
-  font-style: normal;
-  opacity: 0.8;
 }
 
 .cap em,
@@ -796,28 +357,6 @@ h1 .signal {
 .inspector {
   width: min(1120px, 96vw);
   max-height: 94vh;
-  padding: 0;
-  border: 1px solid var(--ink);
-  border-radius: 6px;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.inspector::backdrop {
-  background: rgb(0 0 0 / 0.55);
-}
-
-.inspector > header {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
 }
 
 .inspector > header .count {
@@ -929,102 +468,7 @@ h1 .signal {
   outline: 1px solid var(--ink);
 }
 
-/* -- Text and sizes -------------------------------------------------------- */
-
-.reading {
-  margin-bottom: 26px;
-}
-
-.reading h3 {
-  margin-bottom: 8px;
-  color: var(--muted);
-  font-weight: normal;
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  align-items: baseline;
-  margin-bottom: 14px;
-}
-
-.px {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.para {
-  line-height: 1.45;
-}
-
-.para .layer {
-  max-width: 38em;
-}
-
-.fall {
-  margin-bottom: 4px;
-}
-
-.line {
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.line .layer {
-  overflow: hidden;
-}
-
 /* -- Glyphs ---------------------------------------------------------------- */
-
-.swatch {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-left: 10px;
-  border-radius: 2px;
-  background: var(--signal);
-}
-
-.chars-section {
-  margin-bottom: 20px;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 400px;
-}
-
-.chars-section h3 {
-  margin-bottom: 6px;
-  color: var(--muted);
-  font-weight: normal;
-}
-
-.chars-section h3 span {
-  margin-left: 8px;
-  opacity: 0.7;
-}
-
-.cells {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
-  gap: 1px;
-  border: 1px solid var(--line);
-  background: var(--line);
-}
-
-.cell {
-  position: relative;
-  height: 50px;
-  padding: 0;
-  border: 0;
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.cell .pair {
-  font-size: 24px;
-  line-height: 50px;
-  text-align: center;
-  white-space: pre;
-}
 
 .v-side .cell .pair {
   grid-template-columns: 1fr;
@@ -1055,80 +499,14 @@ h1 .signal {
   background: var(--before);
 }
 
-.cell:hover {
-  outline: 2px solid var(--ink);
-  outline-offset: -2px;
-}
-
 .charset.only .cell:not(.c1, .c2),
 .charset.only .chars-section:not(:has(.c1, .c2)) {
   display: none;
 }
 
-/* -- Footer ---------------------------------------------------------------- */
-
-.foot {
-  margin-top: 30px;
-  padding-top: 14px;
-  padding-bottom: 40px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.foot ul {
-  margin: 0 0 10px;
-  padding: 0;
-  list-style: none;
-  overflow-wrap: anywhere;
-}
-
-.foot b {
-  color: var(--ink);
-  font-weight: normal;
-}
-
-.noscript {
-  padding: 24px;
-}
-
 /* -- Narrow screens -------------------------------------------------------- */
 
-@media (max-width: 900px) {
-  .nav {
-    display: none;
-  }
-}
-
 @media (max-width: 720px) {
-  main,
-  .foot {
-    padding: 0 14px;
-  }
-
-  .bar {
-    padding: 8px 14px;
-  }
-
-  /* The sliders fold away behind one button. */
-  .more {
-    display: inline-block;
-    margin-left: auto;
-  }
-
-  .bar-knobs {
-    display: none;
-  }
-
-  .bar.open .bar-knobs {
-    display: flex;
-  }
-
-  .knob {
-    flex-basis: 100%;
-    max-width: none;
-  }
-
   .v-side .pair.wide {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 10px;

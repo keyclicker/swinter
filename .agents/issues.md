@@ -370,16 +370,81 @@ the agent that finishes the PR sends it to the maintainer (D-21).
   JSON; the job summary links it. A base without the uv project (such
   as `master` before the port) is skipped with a notice. CI runs on
   demand only since D-20, and the page is not meant for the PR (D-21).
-- Left: overlays of the reference fonts (Nimbus Sans, TeX Gyre Heros)
-  for Stage 4; a third font set would do.
+- Done (#22, SW-90): overlays of the reference fonts are a page of
+  their own, `swinter compare`, not a third font set of this one.
 - Left: glyphs without a code point appear only when their outline
   differs, drawn from the diff's paths; the character set lists
   `cmap` only. Stage 1 and D-15 need every alternate on a page.
 - Left: design variants side by side (two or three "after" sets), as
-  Stages 4 and 5 work.
+  Stages 4 and 5 work. Until then `swinter compare --ref` takes a
+  variant build as a reference: one variant over ours at a time.
 - Known limit: a kerning difference after a private-use character
   shows only next to a digit or punctuation; browsers put a letter
   into another script run. The page says so on the sample.
+
+### SW-91 Compare page: glyphs without a code point (task)
+
+`swinter compare` lists characters, as the proof page does (SW-12):
+the grid and the Glyph tab take a glyph by its code point. An
+alternate shows only through its feature (the page's "features" panel),
+is not in the grid and cannot be marked: of our 2,987 glyphs the page
+shows 2,834. A reference names its glyphs its own way, so a pair
+needs the feature that reaches each: `swinter.diff.layout` finds such
+recipes. Stage 1's page of all alternates (D-15) may settle it for
+both pages.
+
+### SW-92 A reference font the browser refuses (bug)
+
+A browser checks a font more strictly than fontTools and HarfBuzz do.
+`FreeSans.otf` 0412.2268 fails the OpenType Sanitizer 9.3.0 (`CFF:
+Failed validating CharStrings INDEX`): Chromium 158 does not load it,
+so `swinter compare` measures it and the page cannot draw it.
+
+- Now: the page says "This browser refuses FILE" and shows its text as
+  missing glyphs; the build says nothing.
+- Used for the maintainer's page (2026-12-01): a copy with every
+  charstring redrawn through fontTools' `T2CharStringPen`, kept
+  outside the repo; hints go, 1 of 6,272 ink boxes differs.
+- Ways out, none tried: check each face at build time with the
+  sanitizer (`opentype-sanitizer` on PyPI, one more dependency) and
+  warn; repair on the way into the site.
+
+### SW-93 The pages' scripts have no tests (task)
+
+pytest covers what `swinter proof` and `swinter compare` write, not
+what `proof.js` and `compare.js` do with it. `compare.js` holds logic
+a wrong number would hide in: `matchWeight` (the reference's weight by
+stem), `scaleOf`, `metricsAt` (heights between measured locations).
+
+- Checked by hand, 2026-12-01, Chromium 158, screenshots of the Glyph
+  tab measured in pixels: with cap heights matched, `H` and `R` of
+  Nimbus Sans, Geist and two more start and end on the same rows as
+  ours; with x-heights matched, `x` does.
+- `metricsAt` interpolates between the locations of
+  `swinter.compare.facts.grid_of`. They include the masters of `H`,
+  `x`, `d`, `p` read from `gvar` (Roboto has one near `wght` 710, at
+  no named weight), so heights are exact there; a `CFF2` variable
+  font's masters are not read.
+- A way: Node's test runner on the functions that touch no DOM, run
+  from pytest when `node` is there.
+
+### SW-94 Compare page: few measured locations for a large font (task)
+
+Every glyph's box and the kerning pairs are measured at no more than
+64 locations and 120,000 boxes per font (`swinter.compare.facts`,
+`BULK_LIMIT`, `BULK_BOXES`), or the page's data would not load: a
+reference of 10,318 characters and three axes has 476 locations where
+its heights are measured, and 350,000 boxes at only 34 of them
+made a file of 18 MB.
+
+- Now: such a font gets the numbers of 10 weights at its default
+  width and optical size (4.9 MB); the page takes the nearest and says
+  which. Heights, stems and the rendering follow every axis.
+- Ours and the other references are under both limits: nothing
+  thinned.
+- Ways out, none tried: boxes for one glyph at a time, loaded when it
+  is shown; leaving private-use characters (8,576 of that font's) out
+  of the measured set.
 
 ### SW-63 What Fontra writes, not measured yet (task)
 

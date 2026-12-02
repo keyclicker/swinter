@@ -58,6 +58,8 @@ it.
   --static` first) against its baseline, `accepted-lint.toml`
 - `swinter proof --before DIR` (<1 s): the page the maintainer judges
   a change on
+- `swinter compare --ref FONT...` (3 s): the page he lays reference
+  fonts over ours on, marks what he prefers and copies the marks
 - `pytest` (30 s) and `ruff check`: before every push. CI runs on
   demand only until the first release (D-20), so these two are the
   only gate

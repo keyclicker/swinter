@@ -1,9 +1,9 @@
 """Write the proof site: the page's data, its assets and the fonts.
 
 The site is static and self-contained. `index.html`, `proof.css` and
-`proof.js` are copied as they are from `assets/`; everything a proof
-says comes from `data.js`, which sets ``window.PROOF``. A script, not
-a JSON file: a page opened from the file system may not fetch one.
+`proof.js` are copied as they are from `assets/`, the sheet from
+`swinter.page`; everything a proof says comes from `data.js`, which
+sets ``window.PROOF``.
 
 The page builds its DOM from that data, see `assets/proof.js`.
 """
@@ -11,15 +11,14 @@ The page builds its DOM from that data, see `assets/proof.js`.
 from __future__ import annotations
 
 import datetime
-import json
 import shutil
 import unicodedata
 from dataclasses import dataclass, field
-from importlib import resources
 from pathlib import Path
 from typing import Any
 
 from swinter.diff.report import describe_tolerances
+from swinter.page import write_assets, write_script
 
 from . import texts
 from .fontset import STYLES, FontFile
@@ -95,7 +94,7 @@ def write_site(proof: Proof, out: Path) -> Path:
     ``out`` is touched.
     """
 
-    out.mkdir(parents=True, exist_ok=True)
+    index = write_assets(out, "swinter.proof", ASSETS)
     (out / "fonts").mkdir(exist_ok=True)
 
     data = page_data(proof)
@@ -103,16 +102,8 @@ def write_site(proof: Proof, out: Path) -> Path:
         for side, fonts in (("before", proof.before), ("after", proof.after)):
             shutil.copyfile(fonts[style["id"]].path, out / style[side]["file"])
 
-    package = resources.files("swinter.proof") / "assets"
-    for name in ASSETS:
-        (out / name).write_bytes((package / name).read_bytes())
-
-    # ASCII only: a static server without a charset header cannot
-    # garble it.
-    text = json.dumps(data, ensure_ascii=True, separators=(",", ":"))
-    (out / "data.js").write_text(f"window.PROOF = {text};\n",
-                                 encoding="ascii")
-    return out / "index.html"
+    write_script(out / "data.js", "window.PROOF = {};", data)
+    return index
 
 
 def page_data(proof: Proof) -> dict[str, Any]:
