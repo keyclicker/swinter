@@ -2,9 +2,10 @@
 
 What exists only at build time, so no source can hold it.
 
-`version.txt` is still Inter's 4.2, and every master repeats it as
-`versionMajor` and `versionMinor` (`tests/test_sources.py` keeps them
-equal). Swinter's own numbers: SW-56.
+`version.txt` still holds Inter's 4.2: Swinter has no numbers of its
+own yet (SW-56). Change it together with `versionMajor` and
+`versionMinor` of all 12 masters: `tests/test_sources.py` fails when
+they differ.
 """
 
 from __future__ import annotations
