@@ -96,6 +96,8 @@ it.
   a change on; `--lead TEXT` shows lines before over after, first
 - `swinter compare --ref FONT...` (3 s): the page he lays reference
   fonts over ours on, marks what he prefers and copies the marks
+- `swinter lab` (<1 s): Inter's lab page on the built fonts, to try
+  any text, size, weight, `opsz` and feature by hand
 - `pytest` (30 s) and `ruff check`: before every push. CI runs on
   demand only until the first release (D-20), so these two are the
   only gate

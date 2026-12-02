@@ -18,20 +18,24 @@ SHEET = ("sheet.css", "sheet.js")
 """Shared files of every page, copied from this package."""
 
 
-def write_assets(out: Path, package: str, names: Iterable[str]) -> Path:
+def write_assets(out: Path, package: str, names: Iterable[str],
+                 sheet: bool = True) -> Path:
     """Copy the sheet and a page's own static files into ``out``.
 
     Args:
         out: The site folder; created if missing.
         package: The page's package; its files are in `assets/` there.
         names: The page's files; `index.html` is one of them.
+        sheet: Copy the sheet too; False for a page with its own, as
+            Inter's lab (`swinter.lab`).
 
     Returns:
         `index.html` of the site.
     """
 
     out.mkdir(parents=True, exist_ok=True)
-    for owner, files in (("swinter.page", SHEET), (package, names)):
+    sources = [("swinter.page", SHEET)] if sheet else []
+    for owner, files in [*sources, (package, names)]:
         folder = resources.files(owner) / "assets"
         for name in files:
             (out / name).write_bytes((folder / name).read_bytes())

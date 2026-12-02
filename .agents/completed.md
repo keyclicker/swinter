@@ -68,6 +68,8 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   `a` of the Roman: 41 glyphs back, `ӓ ą̊` new; default text unchanged.
 - SW-260, 2026-12-02, #34: the 8 dotted single-storey `a` are square,
   each with a round twin under `ss03`; `ӓ.1 ǡ.1` square by rule.
+- SW-262, 2026-12-02, #33: Inter's lab, dropped with `docs/` by SW-9,
+  is back as `swinter lab`: the built fonts, their own feature list.
 - SW-272, 2026-12-02, #35: `aalt` stays first, `¡` offers `¡.case` and
   `¡.round` as its features give them; open for his call as D-47.
 - SW-274, 2026-12-02, #34: closed in its PR: `Ǡ ǡ Ȱ ȱ` take the 0.8

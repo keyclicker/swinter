@@ -30,10 +30,11 @@ them to the UFOs.
 ## `texts/`, test text
 
 From `docs/`. For proof pages (SW-12) and the feature page of D-15.
+The sample texts of Inter's lab page are the lab's own again:
+`tools/swinter/lab/assets/samples.js` (`swinter lab`).
 
 | File | What |
 | ---- | ---- |
-| `lab-samples.js` | the sample texts of Inter's lab page: UI words, kerning, features, marks, symbols, a few languages (Russian the only Cyrillic) |
 | `feature-samples.yml` | per OpenType feature: a title, a description, sample strings |
 | `languages.yml` | the languages Inter claims to support, by script |
 
