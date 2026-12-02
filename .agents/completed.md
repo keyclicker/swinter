@@ -2,6 +2,63 @@
 
 Finished issues, newest first. Moved here from `issues.md`.
 
+## SW-72 What the exact diff still missed (review of #16)
+
+Done 2026-12-01, #18. Each case from the review, a mutated copy of
+the built fonts, 0 differences before:
+
+- Hinting and flags: `gasp` added, a glyph program on `o`,
+  `OVERLAP_SIMPLE` on `a`. Now `hinting:gasp`, `hinting:instructions`,
+  `glyf:overlap_simple`: glyph programs, `fpgm`, `prep`, `cvt `,
+  `cvar`, `gasp` and the `maxp` limits, the rendering flags of `glyf`
+  per glyph and component; any table `tables.TABLES` does not know,
+  byte for byte. Against Inter's hinted Regular: 11 `hinting`
+  differences. `Adieresis` component 1 losing ROUND_XY_TO_GRID: 1.
+- Locations: a `gvar` region on `a` peaking at `wght` 0.27, or at
+  `opsz` 0.5: 41 glyphs each now. The grid holds the start, peak and
+  end of every region (`gvar`, `cvar`, `HVAR`, `VVAR`, `MVAR`, `GDEF`)
+  and every `FeatureVariations` bound with the F2Dot14 step outside
+  it, as HarfBuzz lands on them. A swap for `wght` 0.2-0.5 against
+  the same in 0.2-0.3 and 0.35-0.5: 1,554 differences, only coverage
+  before. Inter: still 18 locations.
+- Not read, reported as a `locations` difference instead of passing:
+  `avar` version 2 and condition formats other than 1. Tested on a
+  font changed in memory only; `fontc` writes neither.
+- `cmap` format 14: targets compared, not only presence.
+- Mode: a report says "exact" or its tolerances (summary, JSON
+  `exact`, proof page). `swinter proof` and CI's summary refuse a
+  report whose tolerances are not 0, read from the tolerances, not
+  the `exact` field: kerning -1 is 147 differences exact, 2 with
+  `--other-compiler`.
+- Static fonts on the page: `swinter proof` needs a report for every
+  static font of both sides (by hash) or `--variable-only`, and states
+  their open counts. #10 run as the README says: "Static fonts: 207
+  unexplained in 18 fonts".
+- One build per side: `swinter build` empties `build/fonts` first
+  (`paths.fonts_dir`), and `swinter proof` refuses a side whose fonts
+  carry two build stamps (name id 5). #10's new variable fonts beside
+  its base's static fonts: "0 open" before, refused now. Two builds of
+  one dirty checkout share a stamp; the empty tree covers those.
+- A static font on one side only: a report of its own from the folder
+  diff (`font:only-in-font` or `-reference`), named on the page as
+  added or dropped.
+- One skia fallback (`swinter.skia.robust`) for overlaps and diff.
+- Tests: a 0.25-unit move fails if points or deltas are rounded; the
+  real-font static mutations run exact.
+
+Time: variable fonts 7.2 to 7.9 s, 36 statics 14.1 to 14.2 s; Inter's
+statics `--other-compiler` 35.8 s and 523 accepted, as before.
+`pytest` 35 s. Not changed: the corpus is still built per font
+(SW-38).
+
+## SW-71 CI's base diff covers the variable fonts only
+
+Done 2026-12-01, #18. Found in SW-52. The `Proof` job builds
+`--static` on both sides and diffs both folders, `var` and `static`
+(reports in `build/diff/` and `build/diff/static/`); README and
+`AGENTS.md` say the same. Cost on 24 threads: 7 s more build per side
+and 14 s more diff (260 CPU s).
+
 ## SW-13 Fontra for hand edits
 
 Done 2026-12-01, #17. Measured on Roman and Italic through Fontra's
@@ -70,6 +127,9 @@ Done 2026-12-01, #16.
   96,760 open differences.
 - Folder diff of 36 statics: 14.8 s, as before; against Inter's 35.8
   s, as before. `pytest` 35.3 to 35.7 s.
+- Still blind after #16, closed in #18 (SW-72): hinting, `glyf` flags,
+  variations between the sampled locations, variation sequence
+  targets, tolerant reports taken for lists, the static fonts in CI.
 
 ## SW-44 Overlap removal leaves slivers and overlaps in static fonts
 

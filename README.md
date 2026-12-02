@@ -27,21 +27,25 @@ uv run pytest
 uv run ruff check
 ```
 
-To see what a change does to the fonts, compare against a build of the
-old state (a folder with its Roman and Italic):
+To see what a change does to the fonts, build both states with
+`--static` and compare the whole build, variable and static (OLD is
+the old state's `build/fonts`; both diffs 23 s on 24 threads):
 
 ```sh
-uv run swinter diff build/fonts/var/InterVariable.ttf OLD/InterVariable.ttf
-uv run swinter diff build/fonts/var/InterVariable-Italic.ttf \
-  OLD/InterVariable-Italic.ttf
-uv run swinter proof --before OLD   # build/proof/index.html
+uv run swinter build --static
+uv run swinter diff build/fonts/var OLD/var --json build/diff
+uv run swinter diff build/fonts/static OLD/static --json build/diff/static
+uv run swinter proof --before OLD/var   # build/proof/index.html
 ```
 
 `swinter diff` compares by behaviour (shaping, kerning, marks,
-outlines, tables), exactly: a point moved by one unit is a difference.
-`--other-compiler` is only for Inter's own build. `swinter proof`
-writes a page to judge the change by eye. Until the first release CI
-runs only when started by hand, so run them yourself.
+outlines, hinting, tables), exactly: a point moved by one unit is a
+difference. `--other-compiler` is only for Inter's own build; a
+report made with it says so, and `swinter proof` refuses it.
+`swinter proof` writes a page to judge the change by eye: it draws
+the variable fonts and counts the static reports, which it requires.
+Until the first release CI runs only when started by hand, so run
+them yourself.
 
 To look at the design itself, as pictures and as numbers:
 

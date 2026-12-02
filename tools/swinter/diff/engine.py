@@ -13,7 +13,7 @@ from .corpus import Corpus, build_corpus
 from .font import Font
 from .glyphmap import GlyphMap, build_glyph_map
 from .layout import Layout
-from .locations import compare_locations
+from .locations import compare_locations, unsupported
 from .outlines import (
     SHAPE_GRID_UNITS,
     compare_outlines,
@@ -99,10 +99,8 @@ def run_diff(font_path: Path, ref_path: Path,
         The report; nothing is printed or written.
     """
 
-    report = Report(font={}, reference={}, tolerances={
-        "coordinate_units": tolerances.coordinate,
-        "position_units": tolerances.position,
-    })
+    report = Report(font={}, reference={},
+                    tolerances=_tolerance_record(tolerances))
     start = time.perf_counter()
 
     with _timed(report, "load"):
@@ -126,12 +124,21 @@ def run_diff(font_path: Path, ref_path: Path,
         tables.check_metric_tables(font, ref, report, bbox_tolerance=shapes)
         tables.check_mvar_tags(font, ref, report)
         tables.check_layout_features(font, ref, report)
+        tables.check_table_set(font, ref, report)
 
     with _timed(report, "corpus"):
         layouts = [Layout(font), Layout(ref)]
         corpus = build_corpus(font, ref, layouts)
         _check_lookup_coverage(layouts, corpus, report)
         locations = compare_locations(font, ref)
+        for side, f in (("font", font), ("reference", ref)):
+            for what in unsupported(f):
+                report.add(Difference(
+                    check="locations", id=f"locations:{side}:{what}",
+                    message=f"{side}: {what}; the diff may miss changes "
+                            "between the sampled locations",
+                    detail={"side": side, "unsupported": what},
+                ))
         report.locations = [loc.to_json() for loc in locations]
 
     # -- Glyph map, from shaping at the default location ---------------------
@@ -147,6 +154,7 @@ def run_diff(font_path: Path, ref_path: Path,
         _check_cmap(font, ref, gmap, report)
         tables.check_gdef(font, ref, gmap, report)
         tables.check_glyf(font, ref, gmap, report)
+        tables.check_hinting(font, ref, gmap, report)
 
     # -- Per location: outlines, metrics, shaping ----------------------------
     outline_diffs: dict[str, Difference] = {}
@@ -218,6 +226,43 @@ def run_diff(font_path: Path, ref_path: Path,
     )
     report.timings["total"] = time.perf_counter() - start
     return report
+
+
+def lonely_report(present: Path, missing: Path, side: str,
+                  tolerances: Tolerances = EXACT) -> Report:
+    """Report a font that one of two folders lacks: a whole font
+    added or dropped.
+
+    Args:
+        present: The font that exists.
+        missing: Where its partner would be.
+        side: ``font`` when only the font under test has it (added),
+            ``reference`` when only the reference does (dropped).
+        tolerances: Those of the folder's other reports.
+    """
+
+    report = Report(font={}, reference={},
+                    tolerances=_tolerance_record(tolerances))
+    here = Font(present).describe()
+    gone = {"path": str(missing), "sha256": None}
+    report.font, report.reference = ((here, gone) if side == "font"
+                                     else (gone, here))
+    change = "added" if side == "font" else "dropped"
+    report.add(Difference(
+        check="font", id=f"font:only-in-{side}",
+        message=f"{present.name} only in the {side}: the whole font "
+                f"{change}",
+        detail={"side": side, "font": present.name},
+    ))
+    return report
+
+
+def _tolerance_record(tolerances: Tolerances) -> dict[str, float]:
+    """The tolerances as a report records them; the shape one is added
+    for static fonts."""
+
+    return {"coordinate_units": tolerances.coordinate,
+            "position_units": tolerances.position}
 
 
 # ---------------------------------------------------------------------------
@@ -424,23 +469,37 @@ def _check_cmap(font: Font, ref: Font, gmap: GlyphMap,
                         "reference": ref.glyph_order[r]},
             ))
 
-    def uvs(f: Font) -> dict:
+    # Variation sequences: each maps to its own glyph or, with None, to
+    # the base character's default glyph.
+    def uvs(f: Font) -> dict[tuple[int, int], int | None]:
         out = {}
         for st in f.tt["cmap"].tables:
             if st.format == 14:
                 for vs, entries in st.uvsDict.items():
                     for cp, g in entries:
-                        out[(cp, vs)] = g
+                        out[(cp, vs)] = f.gid_of[g] if g else f.cmap.get(cp)
         return out
 
     uf, ur = uvs(font), uvs(ref)
     for key in sorted(set(uf) | set(ur)):
+        label = f"U+{key[0]:04X}+U+{key[1]:04X}"
+        detail = {"codepoint": f"U+{key[0]:04X}",
+                  "selector": f"U+{key[1]:04X}"}
         if (key in uf) != (key in ur):
             report.add(Difference(
-                check="cmap", id=f"cmap:U+{key[0]:04X}+U+{key[1]:04X}",
+                check="cmap", id=f"cmap:{label}",
                 message="variation sequence in one font only",
-                detail={"codepoint": f"U+{key[0]:04X}",
-                        "selector": f"U+{key[1]:04X}"},
+                detail=detail,
+            ))
+        elif gmap.f2r.get(uf[key]) != ur[key]:
+            names = [f.glyph_order[g] if g is not None else None
+                     for f, g in ((font, uf[key]), (ref, ur[key]))]
+            report.add(Difference(
+                check="cmap", id=f"cmap:{label}",
+                message=f"variation sequence {label} maps to unpaired "
+                        "glyphs",
+                detail={**detail, "font": names[0],
+                        "reference": names[1]},
             ))
     report.cover("cmap", len(cps), "code points",
                  variation_sequences=len(set(uf) | set(ur)))

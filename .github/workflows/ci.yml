@@ -89,11 +89,13 @@ jobs:
           enable-cache: true
           cache-dependency-glob: "*/uv.lock"
 
+      # The whole build: a change to the static step alone (#10)
+      # changes no variable font.
       - name: Build the PR
         working-directory: pr
         run: |
           uv sync --locked
-          uv run swinter build
+          uv run swinter build --static
 
       # A base from before the port (no pyproject.toml) or with a broken
       # build is not this PR's fault: report it, do not fail.
@@ -104,28 +106,27 @@ jobs:
           if [ ! -f pyproject.toml ] || [ ! -f uv.lock ]; then
             echo "skip=\`$BASE_REF\` has no uv project, it cannot" \
               "be built with the new toolchain" >> "$GITHUB_OUTPUT"
-          elif ! { uv sync --locked && uv run swinter build; }; then
+          elif ! { uv sync --locked && uv run swinter build --static; }; then
             echo "skip=\`swinter build\` failed on \`$BASE_REF\`" \
               >> "$GITHUB_OUTPUT"
           fi
 
-      # Exit code 1 means open differences: a report, not a failure.
-      # Anything else (2: bad input, a crash) breaks the job.
+      # Exact, per folder: every font of both builds. Exit code 1 means
+      # open differences or a font on one side only: a report, not a
+      # failure. Anything else (2: bad input, a crash) breaks the job.
       - name: Diff
         if: steps.base.outputs.skip == ''
         working-directory: pr
         run: |
-          for font in build/fonts/var/*.ttf; do
-            before="../base/build/fonts/var/$(basename "$font")"
-            if [ ! -f "$before" ]; then
-              echo "::notice::$(basename "$font") is new in this PR"
-              continue
-            fi
+          diff() {
             status=0
-            uv run swinter diff "$font" "$before" \
-              --accept accepted-base-differences.toml || status=$?
+            uv run swinter diff "build/fonts/$1" "../base/build/fonts/$1" \
+              --accept accepted-base-differences.toml --json "$2" \
+              || status=$?
             if [ "$status" -gt 1 ]; then exit "$status"; fi
-          done
+          }
+          diff var build/diff
+          diff static build/diff/static
 
       - name: Proof page
         if: steps.base.outputs.skip == ''
@@ -160,4 +161,5 @@ jobs:
           shopt -s nullglob
           uv run python .github/scripts/proof_summary.py \
             --summary "$GITHUB_STEP_SUMMARY" --base "$BASE_REF" \
-            --artifact "$ARTIFACT" --skip "$SKIP" build/diff/*.json
+            --artifact "$ARTIFACT" --skip "$SKIP" \
+            build/diff/*.json build/diff/static/*.json

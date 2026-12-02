@@ -11,7 +11,14 @@ from collections import Counter
 from typing import Any
 
 import uharfbuzz as hb
-from fontTools.ttLib.tables._g_l_y_f import USE_MY_METRICS
+from fontTools.ttLib.tables._g_l_y_f import (
+    OVERLAP_COMPOUND,
+    ROUND_XY_TO_GRID,
+    SCALED_COMPONENT_OFFSET,
+    UNSCALED_COMPONENT_OFFSET,
+    USE_MY_METRICS,
+    flagOverlapSimple,
+)
 
 from .font import Font
 from .glyphmap import GlyphMap
@@ -27,10 +34,35 @@ SKIP_FIELDS = {
     "OS/2": {"tableTag"},
 }
 
+TABLES = {
+    "name": "records below 256 by id; from 256 through their users",
+    "fvar": "axes and named instances",
+    "avar": "axis maps, F2Dot14",
+    "STAT": "axes and axis values",
+    "head": "field by field", "hhea": "field by field",
+    "OS/2": "field by field", "post": "field by field",
+    "MVAR": "which metrics vary; the values at every location",
+    "HVAR": "advances at every location",
+    "hmtx": "advances at every location; side bearings by outlines",
+    "cmap": "code points and variation sequences, by glyph",
+    "GDEF": "glyph classes, mark classes and sets, carets; the rest by "
+            "shaping",
+    "GSUB": "by shaping; every lookup must be reached by a test",
+    "GPOS": "by shaping, kerning and marks",
+    "glyf": "outlines at every location, component depth, flags and "
+            "instructions per glyph",
+    "gvar": "outlines at every location",
+    "maxp": "the hinting limits; the rest follows from `glyf`",
+    "loca": "offsets into `glyf`: packing",
+    "fpgm": "bytes", "prep": "bytes", "cvt ": "bytes", "cvar": "bytes",
+    "gasp": "bytes",
+}
+"""How the diff compares each table it knows. Any other table, in
+either font, is compared byte for byte (`check_table_set`)."""
+
 NOT_COMPARED = [
-    "maxp, loca, glyf/gvar/hmtx/HVAR bytes: packing; outlines, advances "
-    "and shaping are compared instead, component depth and "
-    "USE_MY_METRICS by the glyf check",
+    "loca, maxp counts, glyf/gvar/hmtx/HVAR bytes: packing; outlines, "
+    "advances and shaping are compared instead",
     "glyph order and glyph names: compilers name glyphs differently; "
     "glyphs are paired by behaviour",
     "GSUB/GPOS lookup structure: compared by shaping; every lookup must "
@@ -455,11 +487,11 @@ def check_gdef(font: Font, ref: Font, gmap: GlyphMap,
 
 def check_glyf(font: Font, ref: Font, gmap: GlyphMap,
                report: Report) -> None:
-    """Compare component depth per glyph and the USE_MY_METRICS flags.
+    """Compare component depth and the `GLYPH_FLAGS` per glyph.
 
-    HarfBuzz draws composites already resolved, so outlines cannot show
-    either. Depth matters to rasterizers and hinting; USE_MY_METRICS to
-    software that takes advances from FreeType's glyph loader.
+    HarfBuzz draws composites already resolved and ignores the flags,
+    so outlines show none of them. Depth matters to rasterizers and
+    hinting; the flags are in `GLYPH_FLAGS`.
     """
 
     if "glyf" not in font.tt or "glyf" not in ref.tt:
@@ -475,14 +507,23 @@ def check_glyf(font: Font, ref: Font, gmap: GlyphMap,
                  f"{dr[nr]}", glyph={"font": nf, "reference": nr},
                  font=df[nf], reference=dr[nr])
 
-    uf, ur = _use_my_metrics(font), _use_my_metrics(ref)
-    only_f = sorted(nr for nf, nr in pairs if nf in uf and nr not in ur)
-    only_r = sorted(nr for nf, nr in pairs if nf not in uf and nr in ur)
-    if only_f or only_r:
-        _add(report, "glyf", "use_my_metrics",
-             f"USE_MY_METRICS on {len(uf)} composites, reference "
-             f"{len(ur)}", font=len(uf), reference=len(ur),
-             only_in_font=only_f, only_in_reference=only_r)
+    ff, fr = _glyph_flags(font), _glyph_flags(ref)
+    for flag in GLYPH_FLAGS:
+        # Per glyph: which of its components (or itself) carry the flag.
+        wf = {n: tuple(flag in part for part in p) for n, p in ff.items()}
+        wr = {n: tuple(flag in part for part in p) for n, p in fr.items()}
+        uf = {n for n, on in wf.items() if any(on)}
+        ur = {n for n, on in wr.items() if any(on)}
+        differ = sorted(nr for nf, nr in pairs if wf[nf] != wr[nr])
+        if differ:
+            _add(report, "glyf", flag.lower(),
+                 f"{flag} differs on {len(differ)} glyphs; on {len(uf)}, "
+                 f"reference {len(ur)}",
+                 font=len(uf), reference=len(ur), glyphs=differ,
+                 only_in_font=sorted(nr for nf, nr in pairs
+                                     if nf in uf and nr not in ur),
+                 only_in_reference=sorted(nr for nf, nr in pairs
+                                          if nf not in uf and nr in ur))
     report.cover("glyf", len(pairs), "glyphs",
                  max_component_depth={"font": max(df.values(), default=0),
                                       "reference": max(dr.values(),
@@ -508,12 +549,157 @@ def _component_depths(font: Font) -> dict[str, int]:
     return depth
 
 
-def _use_my_metrics(font: Font) -> set[str]:
-    """Glyphs with a component that sets USE_MY_METRICS."""
+GLYPH_FLAGS = {
+    "OVERLAP_SIMPLE": flagOverlapSimple,
+    "OVERLAP_COMPOUND": OVERLAP_COMPOUND,
+    "USE_MY_METRICS": USE_MY_METRICS,
+    "ROUND_XY_TO_GRID": ROUND_XY_TO_GRID,
+    "SCALED_COMPONENT_OFFSET": SCALED_COMPONENT_OFFSET,
+    "UNSCALED_COMPONENT_OFFSET": UNSCALED_COMPONENT_OFFSET,
+}
+"""`glyf` flags that steer rendering, compared per glyph.
+
+The overlap flags tell a rasterizer that contours or components
+overlap (macOS renders such glyphs with seams without them, SW-45);
+USE_MY_METRICS gives a composite a component's advance in FreeType's
+glyph loader; the rest place components on the pixel grid or scale
+their offsets. The other flags only encode the points.
+"""
+
+
+def _glyph_flags(font: Font) -> dict[str, tuple[set[str], ...]]:
+    """Glyph name -> the `GLYPH_FLAGS` of each component, in order.
+
+    A simple glyph is one part, with OVERLAP_SIMPLE or nothing; an empty
+    glyph has no part.
+    """
 
     glyf = font.tt["glyf"]
-    return {
-        name for name in font.glyph_order
-        if glyf[name].isComposite()
-        and any(c.flags & USE_MY_METRICS for c in glyf[name].components)
-    }
+    out = {}
+    for name in font.glyph_order:
+        glyph = glyf[name]
+        if glyph.isComposite():
+            out[name] = tuple(
+                {f for f, bit in GLYPH_FLAGS.items()
+                 if f != "OVERLAP_SIMPLE" and c.flags & bit}
+                for c in glyph.components)
+        elif glyph.numberOfContours > 0:
+            # The overlap bit is defined on the first point only.
+            simple = glyph.flags[0] & flagOverlapSimple
+            out[name] = ({"OVERLAP_SIMPLE"} if simple else set(),)
+        else:
+            out[name] = ()
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Hinting
+
+HINTING_TABLES = ("fpgm", "prep", "cvt ", "cvar", "gasp")
+
+MAXP_HINTING_FIELDS = ("maxZones", "maxTwilightPoints", "maxStorage",
+                       "maxFunctionDefs", "maxInstructionDefs",
+                       "maxStackElements", "maxSizeOfInstructions")
+"""`maxp` fields the TrueType interpreter runs with; the others count
+points and contours of `glyf`."""
+
+
+def check_hinting(font: Font, ref: Font, gmap: GlyphMap,
+                  report: Report) -> None:
+    """Compare everything that steers a hinting rasterizer.
+
+    The font programs and control values byte for byte, `gasp`, the
+    interpreter limits in `maxp`, and each glyph's own program. Their
+    effect shows only on a hinting rasterizer at small sizes, which
+    the outline check does not run, so any change is a difference.
+    """
+
+    for tag in HINTING_TABLES:
+        a, b = _table_bytes(font, tag), _table_bytes(ref, tag)
+        if a != b:
+            _add(report, "hinting", tag.strip(),
+                 _bytes_message(tag, a, b),
+                 font=_hinting_detail(font, tag),
+                 reference=_hinting_detail(ref, tag))
+
+    if "maxp" in font.tt and "maxp" in ref.tt:
+        for field_ in MAXP_HINTING_FIELDS:
+            a = getattr(font.tt["maxp"], field_, None)
+            b = getattr(ref.tt["maxp"], field_, None)
+            if a != b:
+                _add(report, "hinting", f"maxp.{field_}",
+                     f"maxp {field_}: {a!r} != reference {b!r}",
+                     font=a, reference=b)
+
+    pairs = [(font.glyph_order[f], ref.glyph_order[r])
+             for f, r in gmap.f2r.items()]
+    if "glyf" in font.tt and "glyf" in ref.tt:
+        pf, pr = _glyph_programs(font), _glyph_programs(ref)
+        differ = sorted(nr for nf, nr in pairs
+                        if pf.get(nf, b"") != pr.get(nr, b""))
+        if differ:
+            _add(report, "hinting", "instructions",
+                 f"glyph programs of {len(differ)} glyphs differ",
+                 glyphs=differ, font=len(pf), reference=len(pr))
+    report.cover("hinting", len(HINTING_TABLES) + len(MAXP_HINTING_FIELDS)
+                 + len(pairs), "tables, maxp fields and glyph programs")
+
+
+def _glyph_programs(font: Font) -> dict[str, bytes]:
+    """Glyph name -> its TrueType program, for glyphs that have one."""
+
+    glyf = font.tt["glyf"]
+    out = {}
+    for name in font.glyph_order:
+        program = getattr(glyf[name], "program", None)
+        code = program.getBytecode() if program is not None else b""
+        if code:
+            out[name] = code
+    return out
+
+
+def _hinting_detail(font: Font, tag: str) -> Any:
+    """What a reader wants to see of a hinting table: `gasp` decoded."""
+
+    if tag not in font.tt:
+        return None
+    if tag == "gasp":
+        return {str(k): v for k, v in font.tt["gasp"].gaspRange.items()}
+    return {"bytes": len(_table_bytes(font, tag))}
+
+
+# ---------------------------------------------------------------------------
+# Every other table
+
+
+def check_table_set(font: Font, ref: Font, report: Report) -> None:
+    """Compare, byte for byte, every table `TABLES` does not know.
+
+    A table nothing reads would otherwise change unseen: device metrics
+    (`hdmx`, `LTSH`, `VDMX`), a legacy `kern`, colour or bitmaps.
+    """
+
+    tags = (set(font.tt.keys()) | set(ref.tt.keys())) - {"GlyphOrder"}
+    other = sorted(tags - TABLES.keys())
+    for tag in other:
+        a, b = _table_bytes(font, tag), _table_bytes(ref, tag)
+        if a != b:
+            _add(report, "table", tag.strip(), _bytes_message(tag, a, b))
+    report.cover("table set", len(tags), "tables",
+                 how={tag: TABLES[tag] for tag in sorted(tags)
+                      if tag in TABLES},
+                 byte_for_byte=other)
+
+
+def _table_bytes(font: Font, tag: str) -> bytes | None:
+    """The table as stored, None when the font has none."""
+
+    return font.tt.getTableData(tag) if tag in font.tt else None
+
+
+def _bytes_message(tag: str, a: bytes | None, b: bytes | None) -> str:
+    """One line for a table that differs, or is in one font only."""
+
+    if a is None or b is None:
+        return f"{tag.strip()} only in {'reference' if a is None else 'font'}"
+    return f"{tag.strip()} differs: {len(a)} bytes, reference {len(b)}"

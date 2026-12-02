@@ -26,3 +26,14 @@ def build_dir(root: Path) -> Path:
     """Return the build output folder."""
 
     return root / "build"
+
+
+def fonts_dir(root: Path) -> Path:
+    """Return the fonts of the last build: `var/` and `static/`.
+
+    One build, never a mix: `swinter build` empties it before it writes,
+    so a static font left from an earlier run cannot sit beside newer
+    variable fonts.
+    """
+
+    return build_dir(root) / "fonts"

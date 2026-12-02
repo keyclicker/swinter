@@ -36,7 +36,7 @@ from fontTools.designspaceLib import DesignSpaceDocument
 from fontTools.ttLib import TTFont
 from fontTools.varLib.stat import buildVFStatTable
 
-from swinter.paths import build_dir, repo_root
+from swinter.paths import build_dir, fonts_dir, repo_root
 from swinter.static import StaticInstance, build_static, read_instances
 from swinter.version import git_commit, read_version, stamp_version
 
@@ -123,7 +123,8 @@ def add_parser(subparsers) -> None:
         help="compile the variable fonts, cut the static ones",
         description="Compile the variable fonts into build/fonts/var; "
         "with --static or by name, cut static fonts into "
-        "build/fonts/static.",
+        "build/fonts/static. Each run empties build/fonts first: it holds "
+        "one build, never fonts of two.",
     )
     p.add_argument(
         "fonts", nargs="*", metavar="NAME",
@@ -182,9 +183,11 @@ def build(root: Path, plan: Plan, version: tuple[int, int], commit: str,
     the running threads.
     """
 
-    out_var = build_dir(root) / "fonts" / "var"
-    out_static = build_dir(root) / "fonts" / "static"
-    out_var.mkdir(parents=True, exist_ok=True)
+    # A fresh tree: what is there afterwards is this run, all of it.
+    shutil.rmtree(fonts_dir(root), ignore_errors=True)
+    out_var = fonts_dir(root) / "var"
+    out_static = fonts_dir(root) / "static"
+    out_var.mkdir(parents=True)
     n_static = sum(len(v) for v in plan.statics.values())
     if n_static:
         out_static.mkdir(parents=True, exist_ok=True)
@@ -239,8 +242,7 @@ def compile_variable(root: Path, target: Target, version: tuple[int, int],
                      commit: str) -> tuple[Path, dict[str, float]]:
     """Compile and stamp one variable font; return its path and times."""
 
-    out_dir = build_dir(root) / "fonts" / "var"
-    ttf = out_dir / f"{target.name}.ttf"
+    ttf = fonts_dir(root) / "var" / f"{target.name}.ttf"
     timings: dict[str, float] = {}
 
     t = time.perf_counter()

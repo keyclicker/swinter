@@ -45,13 +45,14 @@ it.
 - `swinter render GLYPH...` (0.3 s): see glyphs of the sources, no
   build: points, metrics, every master, over a reference font or a
   git revision; numbers as JSON
-- `swinter build` (2.5 s): the variable fonts; `--static` (6 s) when
-  the 36 static fonts matter
+- `swinter build` (2.5 s): the variable fonts, in a fresh
+  `build/fonts`; `--static` (6 s) when the 36 static fonts matter
 - `swinter shape TEXT...` (0.2 s): see how a built font sets a text:
   glyphs, positions, gaps; two fonts on one text
 - `swinter diff FONT REFERENCE` (7 s): prove what a change did, and
   did not do, to the font's behaviour; exact, `--other-compiler`
-  against Inter's own build only
+  against Inter's own build only. Against the base, diff both
+  folders of a `--static` build, `var` and `static` (23 s)
 - `swinter lint` (2 s): `fontspector` on the built fonts (`build
   --static` first) against its baseline, `accepted-lint.toml`
 - `swinter proof --before DIR` (<1 s): the page the maintainer judges

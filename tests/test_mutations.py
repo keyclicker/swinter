@@ -12,8 +12,9 @@ from pathlib import Path
 
 import pytest
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables._g_l_y_f import flagOnCurve, flagOverlapSimple
 
-from swinter.diff.engine import OTHER_COMPILER, run_diff
+from swinter.diff.engine import run_diff
 from swinter.diff.report import Report
 
 # ---------------------------------------------------------------------------
@@ -165,7 +166,8 @@ def test_nothing_else_differs(report: Report):
 
 
 # ---------------------------------------------------------------------------
-# Static fonts: outlines compare by shape, so break shapes
+# Static fonts, exact: every change, however small, and what steers
+# rasterizing without changing the outline
 
 
 def _redraw(font: TTFont, name: str, edit) -> None:
@@ -243,24 +245,66 @@ def widen_head_bbox(font: TTFont) -> None:
     font["head"].xMax += 10
 
 
+def _move_point(font: TTFont, name: str, on_curve: bool) -> None:
+    """Move the first on- or off-curve point of ``name`` 1 unit right."""
+
+    glyf = font["glyf"]
+    glyph = glyf[name]
+    i = next(i for i, flag in enumerate(glyph.flags)
+             if bool(flag & flagOnCurve) == on_curve)
+    x, y = glyph.coordinates[i]
+    glyph.coordinates[i] = (x + 1, y)
+    glyph.recalcBounds(glyf)
+
+
+def move_point_of_n(font: TTFont) -> None:
+    """Move an on-curve point of `n` by one unit."""
+
+    _move_point(font, "n", on_curve=True)
+
+
+def bend_curve_of_c(font: TTFont) -> None:
+    """Move an off-curve point of `c` by one unit: the curve, by less."""
+
+    _move_point(font, "c", on_curve=False)
+
+
+def flag_overlap_of_e(font: TTFont) -> None:
+    """Set OVERLAP_SIMPLE on `e`: no point moves."""
+
+    font["glyf"]["e"].flags[0] |= flagOverlapSimple
+
+
+def hint_x(font: TTFont) -> None:
+    """Give `x` a glyph program and the font a `gasp` table."""
+
+    from fontTools.ttLib import newTable
+    from fontTools.ttLib.tables import ttProgram
+
+    program = ttProgram.Program()
+    program.fromAssembly(["SVTCA[0]", "PUSHB[ ] 0 64", "SHPIX[ ]"])
+    font["glyf"]["x"].program = program
+    gasp = newTable("gasp")
+    gasp.version, gasp.gaspRange = 1, {0xFFFF: 0x000F}
+    font["gasp"] = gasp
+
+
 STATIC_MUTATIONS = (fill_counter_of_o, raise_crossbar_of_H, split_stem_of_l,
-                    widen_head_bbox)
+                    widen_head_bbox, move_point_of_n, bend_curve_of_c,
+                    flag_overlap_of_e, hint_x)
 
 
 @pytest.fixture(scope="module")
 def static_report(inter_bold: Path) -> Report:
-    """The diff of a mutated Inter Bold against the static build.
-
-    With the tolerances of another compiler: these tests are about the
-    shape check, which only a shape tolerance turns on.
-    """
+    """The diff of a mutated Inter Bold against the static build, exact:
+    the way a PR's list compares."""
 
     font = TTFont(inter_bold, recalcBBoxes=False)
     for mutate in STATIC_MUTATIONS:
         mutate(font)
     mutated = inter_bold.with_name("mutated.ttf")
     font.save(mutated)
-    return run_diff(mutated, inter_bold, OTHER_COMPILER)
+    return run_diff(mutated, inter_bold)
 
 
 def _users_of(font: Path, *bases: str) -> set[str]:
@@ -277,41 +321,65 @@ def _users_of(font: Path, *bases: str) -> set[str]:
     return {n for n in font.getGlyphOrder() if n in bases or uses(n)}
 
 
+def _outline(report: Report, glyph: str) -> dict:
+    """The one location of a static outline difference."""
+
+    (where,) = next(d for d in report.differences
+                    if d.id == f"outline:{glyph}").locations
+    return where
+
+
 def test_filled_counter_is_found(static_report: Report):
-    outline = {d.id: d for d in static_report.differences
-               if d.check == "outline"}
-    (where,) = outline["outline:o"].locations
-    assert where["shape_mismatch_units"] >= 64
+    assert _outline(static_report, "o")["ink_difference_units2"] > 10_000
 
 
-def test_moved_edge_is_found_by_its_thickness(static_report: Report):
-    outline = {d.id: d for d in static_report.differences
-               if d.check == "outline"}
-    (where,) = outline["outline:H"].locations
-    assert 4 < where["shape_mismatch_units"] <= 10
+def test_moved_edge_is_found(static_report: Report):
+    assert _outline(static_report, "H")["max_point_delta"] == 10
 
 
-def test_same_shape_of_other_points_is_no_difference(static_report: Report,
-                                                     inter_bold: Path):
-    users = _users_of(inter_bold, "l")
-    ids = {d.id for d in static_report.differences}
-    assert not {f"outline:{g}" for g in users} & ids
-    assert static_report.coverage["outlines"].extra["same_shape"] == len(
-        users)
+def test_one_unit_move_is_found(static_report: Report):
+    assert _outline(static_report, "n")["max_point_delta"] == 1
 
 
-def test_bounding_box_beyond_the_shape_tolerance_is_found(
-        static_report: Report):
+def test_sub_unit_bend_is_found(static_report: Report):
+    # The curve moves by half a unit at most: thinner than the old
+    # raster's pixel, which saw nothing.
+    where = _outline(static_report, "c")
+    assert where["max_point_delta"] == 1
+    assert 0 < where["ink_difference_units2"] < 200
+
+
+def test_same_shape_of_other_points_shows_as_zero_ink(
+        static_report: Report, inter_bold: Path):
+    for glyph in _users_of(inter_bold, "l"):
+        where = _outline(static_report, glyph)
+        assert where["structure"] == "differs"
+        assert where["ink_difference_units2"] == 0
+
+
+def test_bounding_box_is_found(static_report: Report):
     head = [d for d in static_report.differences if d.check == "head"]
     assert [d.id for d in head] == ["head:xMax"]
 
 
+def test_overlap_flag_is_found(static_report: Report):
+    flags = _ids(static_report, "glyf")
+    assert flags["glyf:overlap_simple"]["only_in_font"] == ["e"]
+
+
+def test_hinting_is_found(static_report: Report):
+    hinting = _ids(static_report, "hinting")
+    assert set(hinting) == {"hinting:gasp", "hinting:instructions"}
+    assert hinting["hinting:instructions"]["glyphs"] == ["x"]
+
+
 def test_static_mutations_stay_where_they_were_made(static_report: Report,
                                                     inter_bold: Path):
-    expected = {f"outline:{g}" for g in _users_of(inter_bold, "o", "H")}
+    expected = {f"outline:{g}" for g in _users_of(
+        inter_bold, "o", "H", "l", "n", "c")}
     outline = {d.id for d in static_report.differences
                if d.check == "outline"}
 
     assert outline == expected
     assert {d.check for d in static_report.differences} == {
-        "outline", "head", "coverage"}
+        "outline", "head", "glyf", "hinting", "coverage"}

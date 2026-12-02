@@ -23,6 +23,11 @@ COLUMNS = ["glyph", "cluster", "zeroed", "kern", "dx", "dy"]
 # Helpers
 
 
+PROOF = ["proof", "--variable-only"]
+"""The command for tests about the variable fonts' page: no static
+reports, which the page then says."""
+
+
 def _diff(font: Path, reference: Path, out: Path) -> Path:
     """Run ``swinter diff`` and return the JSON it wrote."""
 
@@ -100,7 +105,7 @@ def test_cli_writes_a_self_contained_site(make_font, tmp_path: Path):
     report = _diff(changed, base, tmp_path / "diff.json")
     site = tmp_path / "site"
 
-    args = ["proof", "--before", str(base), "--after", str(changed),
+    args = [*PROOF, "--before", str(base), "--after", str(changed),
             "--diff", str(report), "-o", str(site)]
     assert main(args) == 0
 
@@ -127,7 +132,7 @@ def test_cli_writes_a_self_contained_site(make_font, tmp_path: Path):
 def test_the_copied_fonts_are_the_given_bytes(make_font, tmp_path: Path):
     base, changed = make_font("base"), make_font("changed", kern=-160)
     site = tmp_path / "site"
-    main(["proof", "--before", str(base), "--after", str(changed),
+    main([*PROOF, "--before", str(base), "--after", str(changed),
           "-o", str(site)])
 
     style = _data(site)["styles"][0]
@@ -144,7 +149,7 @@ def test_every_difference_lands_in_one_group(make_font, tmp_path: Path):
                         names={"V": "vee"})
     report = json.loads(_diff(changed, base, tmp_path / "d.json").read_text())
     site = tmp_path / "site"
-    main(["proof", "--before", str(base), "--after", str(changed),
+    main([*PROOF, "--before", str(base), "--after", str(changed),
           "--diff", str(tmp_path / "d.json"), "-o", str(site)])
 
     diff = _data(site)["styles"][0]["diff"]
@@ -167,7 +172,7 @@ def test_changed_glyphs_are_marked_in_the_charset(make_font, tmp_path: Path):
     changed = make_font("changed", kern=-160, wide_a=60, wide_alt=90)
     _diff(changed, base, tmp_path / "d.json")
     site = tmp_path / "site"
-    main(["proof", "--before", str(base), "--after", str(changed),
+    main([*PROOF, "--before", str(base), "--after", str(changed),
           "--diff", str(tmp_path / "d.json"), "-o", str(site)])
 
     style = _data(site)["styles"][0]
@@ -197,7 +202,7 @@ def test_roman_and_italic_are_paired_by_the_fonts(make_font, tmp_path: Path):
         _italic_copy(folder / "Toy.ttf", folder / "Toy-Slanted.ttf")
     site = tmp_path / "site"
 
-    assert main(["proof", "--before", str(before), "--after", str(after),
+    assert main([*PROOF, "--before", str(before), "--after", str(after),
                  "-o", str(site)]) == 0
     styles = _data(site)["styles"]
     assert [s["id"] for s in styles] == ["roman", "italic"]
@@ -214,7 +219,7 @@ def test_two_fonts_of_one_style_are_refused(make_font, tmp_path: Path):
 
     with pytest.raises(FontSetError, match="two roman fonts"):
         find_fonts([folder])
-    assert main(["proof", "--before", str(folder), "--after", str(folder),
+    assert main([*PROOF, "--before", str(folder), "--after", str(folder),
                  "-o", str(tmp_path / "site")]) == 2
 
 
@@ -224,10 +229,177 @@ def test_a_diff_of_other_bytes_is_refused(make_font, tmp_path: Path, capsys):
     rebuilt = make_font("rebuilt", kern=-200)
     report = _diff(changed, base, tmp_path / "diff.json")
 
-    assert main(["proof", "--before", str(base), "--after", str(rebuilt),
+    assert main([*PROOF, "--before", str(base), "--after", str(rebuilt),
                  "--diff", str(report), "-o", str(tmp_path / "site")]) == 2
     assert "run `swinter diff` again" in capsys.readouterr().err
     assert not (tmp_path / "site").exists()
+
+
+def test_a_diff_with_tolerances_is_refused(make_font, tmp_path: Path,
+                                          capsys):
+    base = make_font("base")
+    changed = make_font("changed", kern=-81)
+    report = tmp_path / "diff.json"
+    main(["diff", str(changed), str(base), "--json", str(report),
+          "--other-compiler"])
+
+    assert main([*PROOF, "--before", str(base), "--after", str(changed),
+                 "--diff", str(report), "-o", str(tmp_path / "site")]) == 2
+    assert "not a list of visual changes" in capsys.readouterr().err
+
+
+def test_the_page_states_the_mode(make_font, tmp_path: Path):
+    base = make_font("base")
+    changed = make_font("changed", kern=-81)
+    report = _diff(changed, base, tmp_path / "diff.json")
+    site = tmp_path / "site"
+
+    assert main([*PROOF, "--before", str(base),
+                 "--after", str(changed), "--diff", str(report), "-o",
+                 str(site)]) == 0
+    (style,) = _data(site)["styles"]
+    assert style["diff"]["mode"] == "exact: every difference counts"
+    assert _data(site)["static"] is None
+
+
+def test_exact_is_read_from_the_tolerances(make_font, tmp_path: Path,
+                                           capsys):
+    base = make_font("base")
+    changed = make_font("changed", kern=-81)
+    report = tmp_path / "diff.json"
+    main(["diff", str(changed), str(base), "--json", str(report),
+          "--other-compiler"])
+    data = json.loads(report.read_text())
+    args = [*PROOF, "--before", str(base), "--after",
+            str(changed), "--diff", str(report), "-o", str(tmp_path / "s")]
+
+    # A report that claims to be exact, with tolerances of 1.
+    report.write_text(json.dumps({**data, "exact": True}))
+    assert main(args) == 2
+    assert "with tolerances (coordinate 1" in capsys.readouterr().err
+
+    # A report from before tolerances were recorded.
+    del data["tolerances"]
+    report.write_text(json.dumps(data))
+    assert main(args) == 2
+    assert "records no tolerances" in capsys.readouterr().err
+
+
+def _builds(make_font, tmp_path: Path, stamps: dict[str, tuple[str, str]],
+            statics: dict[str, tuple[str, ...]]) -> dict[str, Path]:
+    """Two builds as `swinter build --static` lays them out.
+
+    Args:
+        stamps: Per side, the name id 5 of its variable and its static
+            fonts.
+        statics: Per side, the names of its static fonts.
+    """
+
+    from fontTools.ttLib import TTFont
+
+    def stamped(path: Path, out: Path, stamp: str) -> None:
+        font = TTFont(path)
+        font["name"].setName(stamp, 5, 3, 1, 0x409)
+        font.save(out)
+
+    sides = {}
+    for side, kern in (("before", -80), ("after", -81)):
+        fonts = tmp_path / side / "fonts"
+        for kind in ("var", "static"):
+            (fonts / kind).mkdir(parents=True)
+        var_stamp, static_stamp = stamps[side]
+        stamped(make_font(side, kern=kern), fonts / "var" / "T.ttf",
+                var_stamp)
+        for alt, name in enumerate(statics[side]):
+            stamped(make_font(f"{side}-{name}", kern=kern, wide_alt=alt),
+                    fonts / "static" / f"{name}.ttf", static_stamp)
+        sides[side] = fonts
+    return sides
+
+
+def _proof_args(sides: dict[str, Path], report: Path, statics: Path,
+                site: Path) -> list[str]:
+    return ["proof", "--before", str(sides["before"] / "var"), "--after",
+            str(sides["after"] / "var"), "--diff", str(report), "-o",
+            str(site), "--static-diff", str(statics)]
+
+
+def test_static_reports_are_required_and_counted(make_font, tmp_path: Path,
+                                                 capsys):
+    stamps = {"before": ("v;git-a", "v;git-a"),
+              "after": ("v;git-b", "v;git-b")}
+    sides = _builds(make_font, tmp_path, stamps, {
+        "before": ("T-Bold", "T-Thin"), "after": ("T-Bold", "T-Thin")})
+    before, after = sides["before"], sides["after"]
+    report = _diff(after / "var/T.ttf", before / "var/T.ttf",
+                   tmp_path / "diff.json")
+    statics = tmp_path / "static"
+    site = tmp_path / "site"
+    args = _proof_args(sides, report, statics, site)
+
+    _diff(after / "static/T-Bold.ttf", before / "static/T-Bold.ttf",
+          statics / "T-Bold.json")
+    assert main(args) == 2
+    assert "no static report for 2 fonts (T-Thin.ttf" in (
+        capsys.readouterr().err)
+
+    _diff(after / "static/T-Thin.ttf", before / "static/T-Thin.ttf",
+          statics / "T-Thin.json")
+    assert main(args) == 0
+    # Each: the kerning and the build stamp.
+    rows = {r["font"]: r for r in _data(site)["static"]}
+    assert (rows["T-Bold.ttf"]["open"], rows["T-Thin.ttf"]["open"]) == (
+        2, 2)
+
+    # A report of other fonts, such as a stale one left in the folder.
+    _diff(before / "static/T-Thin.ttf", after / "static/T-Thin.ttf",
+          statics / "T-Thin.json")
+    assert main(args) == 2
+    assert "made for other fonts" in capsys.readouterr().err
+
+
+def test_static_fonts_of_another_build_are_refused(make_font,
+                                                   tmp_path: Path, capsys):
+    # The reviewer's case: `swinter build` without --static left the
+    # static fonts of the change's base beside its new variable fonts.
+    # Diffed, they match the base: "nothing changed".
+    stamps = {"before": ("v;git-f3491fbc", "v;git-f3491fbc"),
+              "after": ("v;git-381a040c", "v;git-f3491fbc")}
+    sides = _builds(make_font, tmp_path, stamps, {
+        "before": ("T-Bold",), "after": ("T-Bold",)})
+    report = _diff(sides["after"] / "var/T.ttf",
+                   sides["before"] / "var/T.ttf", tmp_path / "diff.json")
+    statics = tmp_path / "static"
+    main(["diff", str(sides["after"] / "static"),
+          str(sides["before"] / "static"), "--json", str(statics)])
+
+    assert main(_proof_args(sides, report, statics,
+                            tmp_path / "site")) == 2
+    assert "the after side mixes builds" in capsys.readouterr().err
+
+
+def test_a_static_font_on_one_side_is_named(make_font, tmp_path: Path):
+    stamps = {"before": ("v;git-a", "v;git-a"),
+              "after": ("v;git-b", "v;git-b")}
+    sides = _builds(make_font, tmp_path, stamps, {
+        "before": ("T-Bold", "T-Thin"), "after": ("T-Bold", "T-Black")})
+    report = _diff(sides["after"] / "var/T.ttf",
+                   sides["before"] / "var/T.ttf", tmp_path / "diff.json")
+    statics = tmp_path / "static"
+
+    # The folder diff writes a report for each lonely font.
+    assert main(["diff", str(sides["after"] / "static"),
+                 str(sides["before"] / "static"), "--json",
+                 str(statics)]) == 1
+    site = tmp_path / "site"
+    assert main(_proof_args(sides, report, statics, site)) == 0
+
+    only = {r["font"]: r["only"] for r in _data(site)["static"]}
+    assert only == {"T-Bold.ttf": None, "T-Black.ttf": "after",
+                    "T-Thin.ttf": "before"}
+    dropped = json.loads((statics / "T-Thin.json").read_text())
+    assert [d["id"] for d in dropped["differences"]] == [
+        "font:only-in-reference"]
 
 
 # ---------------------------------------------------------------------------

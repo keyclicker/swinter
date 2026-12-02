@@ -180,6 +180,17 @@ def test_contour_order_and_start_do_not_matter():
     assert not compare_outlines(square, shifted, 1.0).equal
 
 
+def test_a_quarter_unit_is_a_difference():
+    square = [("M", ((0, 0),)), ("L", ((0, 10),)), ("L", ((10, 10),)),
+              ("L", ((10, 0),)), ("Z", ())]
+    nudged = [(op, tuple((x + 0.25, y) for x, y in pts))
+              for op, pts in square]
+
+    verdict = compare_outlines(nudged, square, 0)
+    assert not verdict.equal
+    assert verdict.max_delta == 0.25
+
+
 def test_cli_writes_json_and_sets_exit_code(make_font, tmp_path: Path):
     base = make_font("base")
     tight = make_font("tight", kern=-120)
@@ -408,3 +419,197 @@ def test_cli_diffs_folders_by_file_name(make_font, tmp_path: Path):
 
     shutil.copy(make_font("three"), refs / "three.ttf")
     assert main(args) == 1
+
+
+# ---------------------------------------------------------------------------
+# Variations, cmap, hinting and tables the outlines do not show
+
+
+def _edited(path: Path, out: Path, edit) -> Path:
+    """Save ``path`` as ``out`` after ``edit(TTFont)``."""
+
+    from fontTools.ttLib import TTFont
+
+    font = TTFont(path)
+    edit(font)
+    font.save(out)
+    return out
+
+
+def _add_instance(font, weight: float) -> None:
+    """Add a named instance at ``wght`` = ``weight``."""
+
+    from fontTools.ttLib.tables._f_v_a_r import NamedInstance
+
+    instance = NamedInstance()
+    instance.coordinates = {"wght": weight}
+    instance.subfamilyNameID = font["name"].addName(f"W{weight:g}")
+    font["fvar"].instances.append(instance)
+
+
+def _nudge_bold_a(font) -> None:
+    """Move one point of `a` by 1 unit in the Bold master only."""
+
+    (tv,) = font["gvar"].variations["a"]
+    i = next(i for i, d in enumerate(tv.coordinates) if d is not None)
+    dx, dy = tv.coordinates[i]
+    tv.coordinates[i] = (dx + 1, dy)
+
+
+def test_sub_unit_move_between_masters_is_found(make_font, tmp_path):
+    # At `wght` 475, a quarter of the way to Bold: 0.25 units.
+    base = _edited(make_font("base"), tmp_path / "b.ttf",
+                   lambda f: _add_instance(f, 475))
+    moved = _edited(base, tmp_path / "m.ttf", _nudge_bold_a)
+
+    report = run_diff(moved, base)
+
+    deltas = {loc["location"]: loc["max_point_delta"]
+              for loc in _outline_diffs(report)["outline:a"].locations}
+    assert deltas == {"wght=475": 0.25, "wght=700": 1.0}
+
+
+def test_every_variation_region_is_sampled(make_font, tmp_path):
+    from fontTools.ttLib.tables.TupleVariation import TupleVariation
+
+    def bump(font) -> None:
+        # 50 units up, only between `wght` 454 and 508, peak at 481.
+        n = len(font["gvar"].variations["a"][0].coordinates)
+        font["gvar"].variations["a"].append(TupleVariation(
+            {"wght": (0.18, 0.27, 0.36)}, [(0, 50)] * (n - 4)
+            + [(0, 0)] * 4))
+
+    base = make_font("base")
+    report = run_diff(_edited(base, tmp_path / "bump.ttf", bump), base)
+
+    (where,) = _outline_diffs(report)["outline:a"].locations
+    assert (where["location"], where["max_point_delta"]) == ("wght=481",
+                                                             50.0)
+
+
+def test_a_gap_between_feature_variations_is_found(make_font, tmp_path):
+    from fontTools.varLib.featureVars import addFeatureVariations
+
+    def swap(*ranges: tuple[float, float]):
+        return lambda font: addFeatureVariations(font, [
+            ([{"wght": r}], {"a": "a.ss01"}) for r in ranges])
+
+    # One swaps `a` for `wght` 460..550; the other leaves 490..505 out.
+    base = make_font("base")
+    whole = _edited(base, tmp_path / "whole.ttf", swap((0.2, 0.5)))
+    gap = _edited(base, tmp_path / "gap.ttf", swap((0.2, 0.3),
+                                                   (0.35, 0.5)))
+
+    report = run_diff(gap, whole)
+
+    # No bound of either font lies inside the gap: only the steps next
+    # to 490 and 505 do.
+    (shaping,) = [d for d in report.differences if d.id == "shaping:a"]
+    where = [float(loc["location"].removeprefix("wght="))
+             for loc in shaping.locations]
+    assert len(where) == 2
+    assert all(490 < w < 505 for w in where)
+
+
+def test_what_locations_cannot_sample_is_named(make_font):
+    from fontTools.ttLib import newTable
+    from fontTools.varLib.featureVars import addFeatureVariations
+
+    from swinter.diff.font import Font
+    from swinter.diff.locations import unsupported
+
+    font = Font(make_font("base"))
+    font.tt["avar"] = newTable("avar")
+    font.tt["avar"].majorVersion, font.tt["avar"].segments = 2, {}
+    addFeatureVariations(font.tt, [([{"wght": (0.2, 0.5)}],
+                                    {"a": "a.ss01"})])
+    record = font.tt["GSUB"].table.FeatureVariations.FeatureVariationRecord
+    record[0].ConditionSet.ConditionTable[0].Format = 3
+
+    assert unsupported(font) == [
+        "avar version 2: its mappings are not read",
+        "GSUB FeatureVariations condition format 3: its bounds are not "
+        "sampled",
+    ]
+
+
+def test_variation_sequence_target_is_compared(make_font, tmp_path):
+    from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
+
+    def sequence(glyph: str):
+        def add(font) -> None:
+            table = CmapSubtable.newSubtable(14)
+            table.platformID, table.platEncID, table.language = 0, 5, 0xFF
+            table.cmap, table.uvsDict = {}, {0xFE00: [(0x41, glyph)]}
+            font["cmap"].tables.append(table)
+        return add
+
+    base = make_font("base")
+    to_a = _edited(base, tmp_path / "a.ttf", sequence("A"))
+    to_v = _edited(base, tmp_path / "v.ttf", sequence("V"))
+
+    report = run_diff(to_v, to_a)
+
+    assert [d.id for d in report.differences] == ["cmap:U+0041+U+FE00"]
+    assert report.differences[0].detail["font"] == "V"
+
+
+@pytest.mark.parametrize("edit, expected", [
+    (lambda f: f["glyf"]["A"].flags.__setitem__(0, f["glyf"]["A"].flags[0]
+                                                | 0x40),
+     "glyf:overlap_simple"),
+    (lambda f: f.__setitem__("prep", _program_table("prep")),
+     "hinting:prep"),
+    (lambda f: f["maxp"].__setattr__("maxStackElements", 64),
+     "hinting:maxp.maxStackElements"),
+    (lambda f: f.__setitem__("TEST", _raw_table("TEST")), "table:TEST"),
+    (lambda f: _round_xy(f, (True, False)), "glyf:round_xy_to_grid"),
+])
+def test_what_steers_rasterizing_is_compared(make_font, tmp_path, edit,
+                                             expected):
+    base = make_font("base")
+    report = run_diff(_edited(base, tmp_path / "e.ttf", edit), base)
+
+    assert [d.id for d in report.differences] == [expected]
+
+
+def _round_xy(font, on: tuple[bool, ...]) -> None:
+    """Set ROUND_XY_TO_GRID on the components of `aacute` as ``on``."""
+
+    from fontTools.ttLib.tables._g_l_y_f import ROUND_XY_TO_GRID
+
+    for component, flag in zip(font["glyf"]["aacute"].components, on,
+                               strict=True):
+        component.flags &= ~ROUND_XY_TO_GRID
+        component.flags |= ROUND_XY_TO_GRID if flag else 0
+
+
+def _program_table(tag: str):
+    from fontTools.ttLib import newTable
+    from fontTools.ttLib.tables import ttProgram
+
+    table = newTable(tag)
+    table.program = ttProgram.Program()
+    table.program.fromAssembly(["SVTCA[0]"])
+    return table
+
+
+def _raw_table(tag: str):
+    from fontTools.ttLib.tables.DefaultTable import DefaultTable
+
+    table = DefaultTable(tag)
+    table.data = b"\x00\x01"
+    return table
+
+
+def test_the_summary_states_the_mode(make_font):
+    base = make_font("base")
+
+    exact = run_diff(base, base)
+    loose = run_diff(base, base, OTHER_COMPILER)
+
+    assert "mode:      exact: every difference counts" in (
+        exact.summary_text())
+    assert exact.to_json()["exact"] is True
+    assert "not a list of visual changes" in loose.summary_text()
+    assert loose.to_json()["exact"] is False

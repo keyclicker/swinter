@@ -21,6 +21,8 @@ from dataclasses import dataclass
 import pathops
 import uharfbuzz as hb
 
+from swinter import skia
+
 from .font import Font
 
 Contour = list[tuple[str, tuple[tuple[float, float], ...]]]
@@ -155,30 +157,22 @@ def ink_difference(ops_f, ops_r) -> float:
     Exact up to skia's floating point: the XOR of both filled shapes,
     nonzero winding as TrueType fills. 0 means the same shape drawn
     with other points, such as a split edge, a merged overlap or a
-    dropped contour without area.
+    dropped contour without area. Where skia needs rounded points
+    (`skia.robust`), only this measure loses the half unit: the
+    verdict is by points.
     """
 
-    try:
-        xor = pathops.op(_skia_path(ops_f), _skia_path(ops_r),
-                         pathops.PathOp.XOR)
-    except pathops.PathOpsError:
-        # skia bug 11958, as in `swinter.overlaps`: rounding first
-        # works around it. Only the measure loses the half unit, the
-        # verdict is by points.
-        xor = pathops.op(_skia_path(ops_f, rounded=True),
-                         _skia_path(ops_r, rounded=True),
-                         pathops.PathOp.XOR)
+    xor = skia.robust(pathops.op, _skia_path(ops_f), _skia_path(ops_r),
+                      operator=pathops.PathOp.XOR)
     return abs(xor.area)
 
 
-def _skia_path(ops, rounded: bool = False) -> pathops.Path:
+def _skia_path(ops) -> pathops.Path:
     """Return `OutlinePen` operations as a skia path."""
 
     path = pathops.Path(fillType=pathops.FillType.WINDING)
     pen = path.getPen()
     for op, pts in ops:
-        if rounded:
-            pts = tuple((round(x), round(y)) for x, y in pts)
         if op == "M":
             pen.moveTo(pts[0])
         elif op == "L":

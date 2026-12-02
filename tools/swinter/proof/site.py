@@ -19,6 +19,8 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
+from swinter.diff.report import describe_tolerances
+
 from . import texts
 from .fontset import STYLES, FontFile
 from .groups import Grouped, group_differences
@@ -58,6 +60,8 @@ class Proof:
         after: The "after" fonts by style.
         reports: ``swinter diff`` JSON by style, for styles that have
             one.
+        static: The static fonts' reports, reduced to `static_row`;
+            None when they were not compared, which the page says.
         title: The page title.
         labels: Names of the two sides, ``{"before": ..., "after": ...}``;
             a missing side is named after its font's version.
@@ -68,6 +72,7 @@ class Proof:
     before: dict[str, FontFile]
     after: dict[str, FontFile]
     reports: dict[str, dict[str, Any]] = field(default_factory=dict)
+    static: list[dict[str, Any]] | None = None
     title: str = ""
     labels: dict[str, str] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
@@ -144,6 +149,7 @@ def page_data(proof: Proof) -> dict[str, Any]:
                                 ("after", proof.after))
         },
         "styles": styles,
+        "static": proof.static,
         "names": names,
         "texts": {
             "hero": texts.HERO,
@@ -154,6 +160,23 @@ def page_data(proof: Proof) -> dict[str, Any]:
             "lines": texts.LINES,
         },
     }
+
+
+def static_row(report: dict[str, Any], path: Path) -> dict[str, Any]:
+    """Reduce a static font's report to what the page lists of it.
+
+    The page draws no static glyph (SW-73): it says how many
+    differences each report holds and where they are listed, and names
+    a font one side lacks (``only``: the side that has it).
+    """
+
+    total, open_ = report["summary"]["differences"], report["summary"][
+        "open"]
+    only = ("before" if report["font"]["sha256"] is None else
+            "after" if report["reference"]["sha256"] is None else None)
+    return {"font": Path(report["font"]["path"]).name, "report": str(path),
+            "differences": total, "open": open_, "accepted": total - open_,
+            "only": only}
 
 
 # ---------------------------------------------------------------------------
@@ -220,6 +243,7 @@ def _diff_data(report: dict[str, Any], grouped: Grouped) -> dict[str, Any]:
     """Return the differences of one style, grouped, with the verdict."""
 
     return {
+        "mode": describe_tolerances(report.get("tolerances", {})),
         "total": sum(len(g.items) for g in grouped.groups),
         "open": sum(g.open for g in grouped.groups),
         "check": sum(len(g.items) for g in grouped.groups

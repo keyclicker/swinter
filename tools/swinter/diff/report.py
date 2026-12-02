@@ -16,6 +16,44 @@ from swinter.accept import AcceptRule, apply_rules, rule_problems
 
 SCHEMA = "swinter-diff/1"
 
+TOLERANCE_KEYS = ("coordinate_units", "position_units", "shape_units")
+"""The tolerances of a report; ``shape_grid_units`` is a resolution."""
+
+
+def describe_tolerances(tolerances: dict[str, float]) -> str:
+    """Say how a report compared: exactly, or with which tolerances."""
+
+    loose = [f"{key.removesuffix('_units')} {tolerances[key]:g}"
+             for key in TOLERANCE_KEYS if tolerances.get(key)]
+    if not loose:
+        return "exact: every difference counts"
+    return (f"with tolerances ({', '.join(loose)} units): not a list of "
+            "visual changes")
+
+
+def is_exact(tolerances: dict[str, float]) -> bool:
+    """True when no tolerance can have hidden a difference."""
+
+    return not any(tolerances.get(k) for k in TOLERANCE_KEYS)
+
+
+def not_a_list(report: dict[str, Any]) -> str | None:
+    """Why a report's JSON is no list of visual changes; None if it is.
+
+    Read from the tolerances it records, never from its ``exact``
+    field: a list is what an exact diff found.
+    """
+
+    tolerances = report.get("tolerances")
+    if not isinstance(tolerances, dict) or not {
+            "coordinate_units", "position_units"} <= tolerances.keys():
+        return ("it records no tolerances, so nothing says it is exact; "
+                "run `swinter diff` again")
+    if not is_exact(tolerances):
+        return (f"made {describe_tolerances(tolerances)}; run `swinter "
+                "diff` without `--other-compiler` or tolerances")
+    return None
+
 
 # ---------------------------------------------------------------------------
 # Records
@@ -87,6 +125,12 @@ class Report:
     timings: dict[str, float] = field(default_factory=dict)
     rules: list[AcceptRule] = field(default_factory=list)
 
+    @property
+    def exact(self) -> bool:
+        """True when no tolerance hid a difference: a PR's list."""
+
+        return is_exact(self.tolerances)
+
     def add(self, diff: Difference) -> None:
         """Record one difference."""
 
@@ -139,6 +183,7 @@ class Report:
             "font": self.font,
             "reference": self.reference,
             "tolerances": self.tolerances,
+            "exact": self.exact,
             "locations": self.locations,
             "coverage": {
                 name: {
@@ -178,6 +223,7 @@ class Report:
         lines = [
             f"font:      {self.font['path']}",
             f"reference: {self.reference['path']}",
+            f"mode:      {describe_tolerances(self.tolerances)}",
             f"locations: {len(self.locations)} "
             f"({', '.join(loc['id'] for loc in self.locations)})",
             "",
