@@ -10,22 +10,46 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
-### D-49 The names of the switches (SW-113)
+### D-50 Automatic casing (SW-297)
 
-Needed before: SW-290. What a font menu shows for each switch
-(`cvParameters`, `featureNames`). SW-113 keeps Inter's labels as they
-were under the old tags: "Lower-case L without tail" (`cv01`),
-"Upper-case i with serif" (`cv02`), "Alternate sharp s" (`cv03`),
-"Simplified tabular one" (`cv04`), "Single-story a" (`cv05`, Roman),
-"Circled characters" (`ss01`), "Squared characters" (`ss02`), "Round
-punctuation" (`ss04`); `ss03` is new: "Arrows". The text moved to other
-name ids (275 to 283, by tag); no other text in `name` or `STAT`
-changed (all 38 fonts, by text; the variable fonts' `STAT` labels moved
-up one id). Option: labels of our own, in one voice ("Straight l",
-"Serif I", "Single-storey a", ...).
+Needed before: SW-297; D-48 waits for it. The maintainer reconsidered
+the cut of `calt` (D-15, SW-113), his words: "Inter handles it very
+cool". He may bring Inter's raised signs back, fixed, on by default;
+2026-12-02: "will be decided later". Until then `calt` raises only the
+colon of `12:30`, and `case` raises any sign on request.
 
-Recommendation: as taken until the first release; new labels are one
-line each in the style's feature file.
+Facts, HarfBuzz with default features, one upright font per family
+(2026-12-02):
+
+- Inter's rules (`inter-baseline`, `sources/features/calt.fea`): 51
+  signs rise beside any capital or figure, one side is enough; besides,
+  the smiley `:-)` and 13 arrows.
+- A comparison found 23 problems in them: 13 wrong results, 5 gaps, 5
+  matters of taste. The main one: one side is enough, so `(Tuesday)`,
+  `(in 2020)`, `f(1)`, `a[0]` get one bracket up and one down.
+  Upstream: `rsms/inter#826`, `#737`, `#828`.
+- Open fonts by default: Onest raises the hyphen, the dashes and the
+  colon after a capital or figure; Geist, Hanken Grotesk and Golos Text
+  make arrows only; Nimbus Sans, TeX Gyre Heros, Liberation Sans and
+  Roboto do nothing. The classic Swiss fonts raise little or nothing.
+- Shapers turn on by default only these substitution features: `calt
+  liga clig rlig rclt ccmp locl`. A feature of our own (`ssNN`) cannot
+  be on by default, so the rules would live in `calt`. Chromium drops
+  `calt` under non-zero letter-spacing unless the page names it.
+- Our plain signs sit high already: on a scale from the x-height middle
+  (0) to the capital middle (100), the hyphen at 41, the brackets at
+  49; Nimbus Sans' hyphen at 14. A lower hyphen (SW-155) makes the
+  rule more needed.
+
+Options:
+
+1. Keep the cut (D-15): only `12:30`.
+2. Restore Inter's rules as they were, their faults included.
+3. Rewrite them on two rules: a sign rises only between two capitals
+   or figures; brackets rise as a pair or not at all.
+
+Recommendation: 3, in `calt`; the arrows stay in `ss03`, no smiley.
+D-48 then follows from it.
 
 ### D-48 Which colon rises (SW-113)
 
@@ -56,72 +80,8 @@ Options: also `12 : 30` (spaced ratios); also `12:` and `:30`.
 Recommendation: as taken: the one context D-15 names; `case` raises
 any colon on request.
 
-### D-47 What `aalt` does beside a mark, and `¡` (SW-272)
-
-Needed before: SW-290. `aalt` stays first in the lookup order, as in
-the base and in Inter: a palette applies it to a glyph alone, and in
-running text it acts before `ccmp`. So `і` with `aalt` before a
-combining mark sets the round `і` and the mark, where `master`
-composed the dotless form with it (`igrave`); Inter's `aalt` does the
-same to `j`. One consequence of D-46: `і̀` with `aalt=2` and above
-gives `igrave` now, as `ccmp` composes it past the end of `і`'s list;
-the base gave the round `і` and the grave there. `¡`
-offers what its features give, as in the base: `¡.case` (`case`) at
-1, `¡.round` (`ss04`) at 2, nothing at 3; `master` gave `¡.case` at
-every number (SW-272). Options: `aalt` after `ccmp` (every text with a
-mark after an alternate changes); `¡` without its round twin.
-
-Recommendation: as taken: the lists say what the features give, the
-lookup order is Inter's.
-
-### D-46 Each glyph its own list (SW-190)
-
-Needed before: SW-290. A new choice, SW-190's question "what `ş ţ Ş`
-offer", HarfBuzz on the variable fonts:
-
-- Base: `ş` gave `ș` at every number (its `locl` form, packed as a
-  single substitution); the build before #28 gave `ș.ss03` at 1. Past
-  the end of their lists 360 of the 423 characters with a list (each
-  style) gave their last or only alternate again (`A` with `aalt=2`
-  gave `ª`). Within the lists every encoded character gave the listed
-  glyph.
-- Head: each glyph offers what the features `aalt` names give it,
-  never an alternate of an alternate, and nothing past the end. `ş ţ
-  Ş` offer only their `locl` form, at 1; at 2, nothing.
-- Subscript and superscript forms come before the design alternates:
-  `a` offers `a.subs`, `a.sups`, `ª`, then the single-storey `a`.
-- Size: those 360 characters per style, at the number past their list
-  (`aalt` only; default text unchanged).
-
-Option: list the alternates of a glyph's alternates too (`ş`: `ș`,
-then the round `ș`).
-
-Recommendation: as taken: what the font says a glyph offers is the
-glyph's own list.
-
-### D-45 What `aalt` lists, in which order (SW-113)
-
-Needed before: SW-290. A new choice: SW-113's sketch named the
-switches first.
-
-- Base: `aalt` named `locl sinf numr dnom case subs sups tnum ordn
-  ss03` (the round family), no `cvNN`, `zero`, circled or squared.
-- Head: the base's features in its order (`ss03` as `ss04`), then the
-  switches it left out: `zero cv01 cv02 cv03 cv04 cv05 ss01 ss02`.
-  Every list of the base is the start of the new one, so a number that
-  named an alternate still names it. `ss03` gives ligatures only, so
-  `aalt` names it not. Kept from the base: what `ordn` offers through
-  its context, `A` `ª`, `O` `º`.
-- Size: in the Roman 51 lists grow and 123 glyphs get a first one
-  (Italic 42 and 86); new entries: `ss01` 66, `ss02` 66, `cv05` 46,
-  `cv02` 37, `cv01` 17, `zero` 8, `cv03` 1, `cv04` 1.
-- So `1` does not offer the footless tabular `1` (only `one.tf` does).
-
-Option: the sketch's order, switches first (`cv01`-`cv05`,
-`ss01`-`ss04`, `zero case tnum sinf numr dnom sups subs ordn locl`):
-the first alternate of 64 glyphs changes against head (Italic 54).
-
-Recommendation: as taken: no number changes its glyph.
+2026-12-02: waits for D-50. Inter's rules, restored or rewritten,
+would decide which colon rises with the other signs.
 
 ### D-44 Kerning of the square and round families (SW-19)
 
@@ -160,117 +120,14 @@ Recommendation: as taken: 1 to 3 keep the kerning of `master`'s
 default text; 4 is old `ss03` as Inter set it; SW-270 measures them
 with the rest.
 
-### D-43 How SW-19 drew and set what Inter's switches did not
+2026-12-02, not accepted as taken: the maintainer judges this kerning
+only once it is measured against the same pairs in well-made fonts
+(D-51); by eye he finds `Yä` too tight. The measurement and the call:
+the dot job's kerning PR (SW-296, D-52).
 
-Needed before: SW-270. Inter's `ss07` and `ss08` square 220 glyphs
-per style by rule and leave the ones built on them (`‼ ĳ Ț Ё`) round;
-old `ss03` missed `Ḑ ḑ Ț`, the koronis, Greek `;` and the tabular
-`, ;`. SW-19 drew 63 square forms in the Roman, 61 in the Italic, and
-7 round ones per style, by rule, from existing drawings only
-(`scripts/complete_twins.py`); every part, advance and anchor is
-pinned in `tests/refits/`. The rule, checked on Inter's own twins
-(`complete_twins.py --check`): it gives the offset of every mark of
-1,946 of 1,946, and every part of 1,293 of 1,500 composite twins
-(Roman, all masters); the others differ by 1 to 5 units, Inter's
-hand corrections, or are spacing punctuation. One call per kind:
-
-1. A mark sits where Glyphs' automatic alignment puts it: its base's
-   anchor less its own `_anchor`; a stacked mark follows. Square marks
-   sit lower (`dotaccentcomb` top 1539, square 1490, Regular).
-2. A new choice. Inter's `ss07` has no rule for `‼ ⁇ ⁈ ⁉ ǃ`: they
-   stay round with it on. SW-19 squares them, the parts side by side
-   moving by the change of the advances before them, the advance
-   taking the sum: `‼` 0 to -70 units across the 12 masters, `⁈ ⁉ ǃ`
-   0 to -35, `⁇` 0 to -2 (the square `!` is up to 35 narrower).
-3. A new choice. A part inside the first one keeps its ink centred:
-   the circled and squared `!` move 0 to 18 units right, `?` 0 to 1,
-   their frames unchanged (D-42); `Ŀ` keeps its dot's centre, not an
-   anchor (no anchor holds it). Inter's `ss07` left all of them round.
-4. `Ǡ ǡ Ȱ ȱ` move their dot and macron as Inter's square `ǟ`
-   (`dieresismacroncomb.lc`) moved its dieresis and macron, scale
-   included: in Black the square dieresis is squashed to 0.8 and
-   raised, so is the dot. In every master the dot sits at `ǟ`'s
-   dots, 110 to 208 units below the macron.
-5. The square U+0323 (combining dot below) stays a mark: zero
-   advance, attached under its base, as the round one is in
-   `master`'s default text. Inter's `dotbelow.ss07` has no `GDEF`
-   class: with `ss07` on, `master` sets U+0323 as a 496-unit spacing
-   dot after the letter (Regular), in 579 of 52,140 letter + mark
-   pairs (HarfBuzz, each of the 38 fonts); the precomposed `ạ ḍ ṣ`
-   are composites and do not change. `swinter diff` keeps them open:
-   in the Roman variable font 1,396 `GPOS` records (the bases that
-   carry it, and the marks stacked over it), 1,224 mark and 5
-   shaping records, 3 `GDEF`.
-
-Option for 1 to 4: none drawn, the glyph stays round in the square
-family (as Inter's switches have it); or drawn by hand. For 5:
-Inter's spacing dot.
-
-Recommendation: as taken; SW-270 looks at each.
-
-### D-42 Circled and squared `! ?` square by default
-
-Needed before: SW-270. A new choice. Inter's `ss07` has no rule for
-the circled and squared `! ?` (`ss05`, `ss06`): they stay round with
-it on. SW-19 squares them by default, 4 new round twins per style
-(`exclam.circled exclam.squared question.circled question.squared`).
-The square `!` is up to 35 units narrower: it moves 0 to 18 units
-right to keep its ink centred in the frame, `?` 0 to 1 (D-43 call
-3); frames, advances and baseline unchanged. Option: round in both
-families, as Inter's switch has them.
-
-Recommendation: as taken: no mixed families (D-15).
-
-### D-41 `¡` is `!` turned
-
-Needed before: SW-270. A new choice. Inter drew `¡` as contours, and
-its `ss07` has no rule for it: it stays round with the switch on.
-SW-19 builds the square `¡` from components, the square `!` turned, as
-`¿` is `?` turned, placed as today's `¡` fits the round `!` turned
-(`complete_twins.py --turned exclamdown=exclam`); today's drawing is
-the round twin. Today's `¡` is not exactly `!` turned everywhere (3 of
-12 masters), so the square one differs beyond its dot. Its advance
-changes as the square `!`'s does: 589 to 554 Regular, 462 to 428
-Display (`!` 450 to 416), 0 to -35 across the masters; in the Display
-ExtraLight static it tips `xAvgCharWidth` (1176 to 1174: the advances
-stated give 1175, `¡` the last unit). In the Display Regular master
-`¡` sits 12 units off-centre: advance 428 against `!`'s 416, side
-bearings 100 and 112, as today's `¡` is 12 wider than its `!`; the
-other Roman masters are symmetric (`ufoLib2`). Option: keep `¡` round in both
-families (as D-40) until it is drawn.
-
-Recommendation: as taken: the rule SW-19 names, from drawings only.
-
-### D-40 Round dots that have no square form
-
-Needed before: SW-271. Round dots drawn as contours, with no square
-form in Inter, found by a search of every master's outlines
-(`_round_dots` in `tests/test_features.py`: near-circular ink
-contours of dot size; `⚠`'s dot, a hole, by eye): `÷` (and its
-`.case`, `.tf`, circled `⨸` and squared forms), `⁒ ※ ⚠ ͼ ͽ`, the
-combining `͒ ᷀ ᷁ ͋ ͥ ᷲ ᷳ ᷴ`, the tittles of `ⁱ ᵢ ʲ ⱼ` and of the
-numerator `i`, the candrabindu above, `¡` in capitals
-(`exclamdown.case`), the dots of `ΐ ΐ` (`dieresistonos_narrow`) and
-of `Ṥ` (`acutedotcomb.cn`). Inter's `ss07` left all of them round.
-SW-19 leaves them round in both families: no rule, no twin
-(`ROUND_IN_BOTH`; the test fails on any other round dot), and draws
-nothing: none can be had by rule from an existing drawing. So default
-text mixes the families in 22 characters (`÷ ⨸ ⁒ ※ ⚠ ͼ ͽ ͒ ᷀ ᷁ ͋ ͥ
-ᷲ ᷳ ᷴ ⁱ ᵢ ʲ ⱼ ΐ ΐ Ṥ`) and 8 private-use ones (the forms of `÷`,
-capital `¡`, the dots of `ΐ`, the numerator `i`, the candrabindu),
-counted in the sources' `cmap`. Two of the private-use forms come
-with standard features, not by code point: `case` sets the round
-capital `¡` beside square `! ?` (`¡HOLA!`), and `sups`, `subs` and
-`numr` give `i` and `j` a round tittle.
-
-How often a reader meets the mix, most often first (the review's
-ranking): Greek `ΐ` (U+0390) beside square `ΰ ϊ ϋ`, in everyday
-words; `÷` beside square `. : ;`; `¡` under `case`; `i j` under
-`sups subs numr`, and `ⁱ ʲ ᵢ ⱼ`; `⚠ ※ ⁒ ⨸`; `Ṥ`, `ͼ ͽ`, the
-combining marks.
-Option: square forms drawn by hand (SW-271).
-
-Recommendation: draw them (SW-271); until then, as Inter.
+His direction on the families: one kerning for the square and the round
+family, unless a pair has a reason to differ; dig first (what
+differs, by how much, why Inter had it), then decide.
 
 ### D-39 Calls of taste in SW-251
 
@@ -313,6 +170,11 @@ Inter's `cv10` with `cv11`, which gave them no kerning (D-38 call 3).
 Recommendation: as taken. 1 and 3 give one `a` one spacing in both
 scripts; 2 is Inter's data for a glyph whose sides fit its groups
 (a stem on the left as `m`, a bowl on the right).
+
+2026-12-02, not accepted as taken: the maintainer judges this kerning
+only once it is measured against the same pairs in well-made fonts
+(D-51); by eye he finds `Yä` too tight. The measurement and the call:
+the dot job's kerning PR (SW-296, D-52).
 
 ### D-38 Calls of taste in SW-18
 
@@ -373,6 +235,11 @@ Recommendation: as taken. 2, 3, 6 and 8 come back in SW-210, with
 measured kerning, together with SW-22's tail; 5 there with a look at
 each refit.
 
+2026-12-02, not accepted as taken: the maintainer judges this kerning
+only once it is measured against the same pairs in well-made fonts
+(D-51); by eye he finds `Yä` too tight. The measurement and the call:
+the dot job's kerning PR (SW-296, D-52).
+
 ### D-37 Comparing with Inter once Swinter departs from it
 
 Needed before: nothing waits on it; SW-130 took option 1.
@@ -427,6 +294,248 @@ Recommendation: 1, and revisit only if Word breaks.
 ## Decided
 
 All by the maintainer, unless the entry says otherwise.
+
+### D-52 In the dot job the chief agent decides, the maintainer reviews
+
+2026-12-02, his words: "you decide the best from your research. i just
+review".
+
+- In the dot job (SW-296), its measurement, its dot geometry and its
+  kerning, the chief agent picks the answers from the research and has
+  them built: no menu of options for the maintainer on the way.
+- He reviews the PRs: each states the choice made and its reason, a
+  line each, with the comparison.
+- The rule stands: nothing visual merges without his approval of its
+  list (D-18).
+- 2026-12-02, asked how the dot job's PRs land: "Land, I judge at the
+  end". So in the dot job, and only there, a PR lands after an
+  independent review; he judges all of it from the final brief, and
+  what he rejects is reverted or fixed after.
+
+### D-51 Reference fonts are weighed by how well they are made
+
+2026-12-02, his words: "some fonts just poorly made, weight font
+quality/budget when make descisions".
+
+- A reference font is evidence only as far as it is well made; fonts
+  are not counted as equal votes. A report names the fonts and says
+  how much each counts, never "7 of 11 fonts do X".
+- A font earns its weight by what a measurement finds in it: kerning
+  coverage, rules that hold across weights, a hard case (`зʼї`)
+  handled on purpose, not by accident. Not by its name, and not by its
+  origin.
+- For Cyrillic, Fixel and the PT family (PT Sans, PT Root) are
+  benchmarks. A well-made Russian Cyrillic font counts for Ukrainian
+  where it has `ґ є і ї` and `ʼ`.
+- Briefs for measuring agents say so.
+
+### D-49 The names of the switches (SW-113)
+
+2026-12-02: as taken, his words: "D-45 D-46 D-47 D-49 The glyph palette
+list and the labels - good".
+
+What a font menu shows for each switch (`cvParameters`, `featureNames`).
+SW-113 keeps Inter's labels as they were under the old tags: "Lower-case
+L without tail" (`cv01`), "Upper-case i with serif" (`cv02`), "Alternate
+sharp s" (`cv03`), "Simplified tabular one" (`cv04`), "Single-story a"
+(`cv05`, Roman), "Circled characters" (`ss01`), "Squared characters"
+(`ss02`), "Round punctuation" (`ss04`); `ss03` is new: "Arrows". The
+text moved to other name ids (275 to 283, by tag); no other text in
+`name` or `STAT` changed (all 38 fonts, by text; the variable fonts'
+`STAT` labels moved up one id). Option: labels of our own, in one voice
+("Straight l", "Serif I", "Single-storey a", ...).
+
+The reason: Inter's labels serve until the first release; new labels
+are one line each in the style's feature file.
+
+### D-47 What `aalt` does beside a mark, and `¡` (SW-272)
+
+2026-12-02: as taken, with D-45, D-46, D-49.
+
+`aalt` stays first in the lookup order, as in the base and in Inter: a
+palette applies it to a glyph alone, and in running text it acts before
+`ccmp`. So `і` with `aalt` before a combining mark sets the round `і`
+and the mark, where `master` composed the dotless form with it
+(`igrave`); Inter's `aalt` does the same to `j`. One consequence of
+D-46: `і̀` with `aalt=2` and above gives `igrave` now, as `ccmp`
+composes it past the end of `і`'s list; the base gave the round `і` and
+the grave there. `¡` offers what its features give, as in the base:
+`¡.case` (`case`) at 1, `¡.round` (`ss04`) at 2, nothing at 3; `master`
+gave `¡.case` at every number (SW-272). Options: `aalt` after `ccmp`
+(every text with a mark after an alternate changes); `¡` without its
+round twin.
+
+The reason: the lists say what the features give, the lookup order
+is Inter's.
+
+### D-46 Each glyph its own list (SW-190)
+
+2026-12-02: as taken, with D-45, D-47, D-49.
+
+A new choice, SW-190's question "what `ş ţ Ş` offer", HarfBuzz on the
+variable fonts:
+
+- Base: `ş` gave `ș` at every number (its `locl` form, packed as a
+  single substitution); the build before #28 gave `ș.ss03` at 1. Past
+  the end of their lists 360 of the 423 characters with a list (each
+  style) gave their last or only alternate again (`A` with `aalt=2`
+  gave `ª`). Within the lists every encoded character gave the listed
+  glyph.
+- Head: each glyph offers what the features `aalt` names give it,
+  never an alternate of an alternate, and nothing past the end. `ş ţ
+  Ş` offer only their `locl` form, at 1; at 2, nothing.
+- Subscript and superscript forms come before the design alternates:
+  `a` offers `a.subs`, `a.sups`, `ª`, then the single-storey `a`.
+- Size: those 360 characters per style, at the number past their list
+  (`aalt` only; default text unchanged).
+
+Option: list the alternates of a glyph's alternates too (`ş`: `ș`,
+then the round `ș`).
+
+The reason: what the font says a glyph offers is the glyph's own
+list.
+
+### D-45 What `aalt` lists, in which order (SW-113)
+
+2026-12-02: as taken, with D-46, D-47, D-49.
+
+A new choice: SW-113's sketch named the switches first.
+
+- Base: `aalt` named `locl sinf numr dnom case subs sups tnum ordn
+  ss03` (the round family), no `cvNN`, `zero`, circled or squared.
+- Head: the base's features in its order (`ss03` as `ss04`), then the
+  switches it left out: `zero cv01 cv02 cv03 cv04 cv05 ss01 ss02`.
+  Every list of the base is the start of the new one, so a number that
+  named an alternate still names it. `ss03` gives ligatures only, so
+  `aalt` names it not. Kept from the base: what `ordn` offers through
+  its context, `A` `ª`, `O` `º`.
+- Size: in the Roman 51 lists grow and 123 glyphs get a first one
+  (Italic 42 and 86); new entries: `ss01` 66, `ss02` 66, `cv05` 46,
+  `cv02` 37, `cv01` 17, `zero` 8, `cv03` 1, `cv04` 1.
+- So `1` does not offer the footless tabular `1` (only `one.tf` does).
+
+Option: the sketch's order, switches first (`cv01`-`cv05`,
+`ss01`-`ss04`, `zero case tnum sinf numr dnom sups subs ordn locl`):
+the first alternate of 64 glyphs changes against head (Italic 54).
+
+The reason: no number changes its glyph.
+
+### D-43 How SW-19 drew and set what Inter's switches did not
+
+2026-12-02: as taken, his words: "D-41 D-42 D-43 - good".
+
+Inter's `ss07` and `ss08` square 220 glyphs per style by rule and leave
+the ones built on them (`‼ ĳ Ț Ё`) round; old `ss03` missed `Ḑ ḑ Ț`, the
+koronis, Greek `;` and the tabular `, ;`. SW-19 drew 63 square forms in
+the Roman, 61 in the Italic, and 7 round ones per style, by rule, from
+existing drawings only (`scripts/complete_twins.py`); every part,
+advance and anchor is pinned in `tests/refits/`. The rule, checked on
+Inter's own twins (`complete_twins.py --check`): it gives the offset of
+every mark of 1,946 of 1,946, and every part of 1,293 of 1,500 composite
+twins (Roman, all masters); the others differ by 1 to 5 units, Inter's
+hand corrections, or are spacing punctuation. One call per kind:
+
+1. A mark sits where Glyphs' automatic alignment puts it: its base's
+   anchor less its own `_anchor`; a stacked mark follows. Square marks
+   sit lower (`dotaccentcomb` top 1539, square 1490, Regular).
+2. A new choice. Inter's `ss07` has no rule for `‼ ⁇ ⁈ ⁉ ǃ`: they
+   stay round with it on. SW-19 squares them, the parts side by side
+   moving by the change of the advances before them, the advance
+   taking the sum: `‼` 0 to -70 units across the 12 masters, `⁈ ⁉ ǃ`
+   0 to -35, `⁇` 0 to -2 (the square `!` is up to 35 narrower).
+3. A new choice. A part inside the first one keeps its ink centred:
+   the circled and squared `!` move 0 to 18 units right, `?` 0 to 1,
+   their frames unchanged (D-42); `Ŀ` keeps its dot's centre, not an
+   anchor (no anchor holds it). Inter's `ss07` left all of them round.
+4. `Ǡ ǡ Ȱ ȱ` move their dot and macron as Inter's square `ǟ`
+   (`dieresismacroncomb.lc`) moved its dieresis and macron, scale
+   included: in Black the square dieresis is squashed to 0.8 and
+   raised, so is the dot. In every master the dot sits at `ǟ`'s
+   dots, 110 to 208 units below the macron.
+5. The square U+0323 (combining dot below) stays a mark: zero
+   advance, attached under its base, as the round one is in
+   `master`'s default text. Inter's `dotbelow.ss07` has no `GDEF`
+   class: with `ss07` on, `master` sets U+0323 as a 496-unit spacing
+   dot after the letter (Regular), in 579 of 52,140 letter + mark
+   pairs (HarfBuzz, each of the 38 fonts); the precomposed `ạ ḍ ṣ`
+   are composites and do not change. `swinter diff` keeps them open:
+   in the Roman variable font 1,396 `GPOS` records (the bases that
+   carry it, and the marks stacked over it), 1,224 mark and 5
+   shaping records, 3 `GDEF`.
+
+Option for 1 to 4: none drawn, the glyph stays round in the square
+family (as Inter's switches have it); or drawn by hand. For 5:
+Inter's spacing dot.
+
+### D-42 Circled and squared `! ?` square by default
+
+2026-12-02: as taken, with D-41 and D-43.
+
+A new choice. Inter's `ss07` has no rule for the circled and squared `!
+?` (`ss05`, `ss06`): they stay round with it on. SW-19 squares them by
+default, 4 new round twins per style (`exclam.circled exclam.squared
+question.circled question.squared`). The square `!` is up to 35 units
+narrower: it moves 0 to 18 units right to keep its ink centred in the
+frame, `?` 0 to 1 (D-43 call 3); frames, advances and baseline
+unchanged. Option: round in both families, as Inter's switch has them.
+
+The reason: no mixed families (D-15).
+
+### D-41 `¡` is `!` turned
+
+2026-12-02: as taken, with D-42 and D-43.
+
+A new choice. Inter drew `¡` as contours, and its `ss07` has no rule for
+it: it stays round with the switch on. SW-19 builds the square `¡` from
+components, the square `!` turned, as `¿` is `?` turned, placed as
+today's `¡` fits the round `!` turned (`complete_twins.py --turned
+exclamdown=exclam`); today's drawing is the round twin. Today's `¡` is
+not exactly `!` turned everywhere (3 of 12 masters), so the square one
+differs beyond its dot. Its advance changes as the square `!`'s does:
+589 to 554 Regular, 462 to 428 Display (`!` 450 to 416), 0 to -35 across
+the masters; in the Display ExtraLight static it tips `xAvgCharWidth`
+(1176 to 1174: the advances stated give 1175, `¡` the last unit). In the
+Display Regular master `¡` sits 12 units off-centre: advance 428 against
+`!`'s 416, side bearings 100 and 112, as today's `¡` is 12 wider than
+its `!`; the other Roman masters are symmetric (`ufoLib2`). Option: keep
+`¡` round in both families (as D-40) until it is drawn.
+
+The reason: the rule SW-19 names, from drawings only.
+
+### D-40 Round dots that have no square form
+
+2026-12-02: not as taken: the characters left round get square
+forms, his words: "d40 should be fixed soon". The work: SW-271,
+with SW-278's capital `¿` beside the square capital `¡`; both in
+the dot job (SW-296).
+
+Round dots drawn as contours, with no square form in Inter, found by a
+search of every master's outlines (`_round_dots` in
+`tests/test_features.py`: near-circular ink contours of dot size; `⚠`'s
+dot, a hole, by eye): `÷` (and its `.case`, `.tf`, circled `⨸` and
+squared forms), `⁒ ※ ⚠ ͼ ͽ`, the combining `͒ ᷀ ᷁ ͋ ͥ ᷲ ᷳ ᷴ`, the
+tittles of `ⁱ ᵢ ʲ ⱼ` and of the numerator `i`, the candrabindu above,
+`¡` in capitals (`exclamdown.case`), the dots of `ΐ ΐ`
+(`dieresistonos_narrow`) and of `Ṥ` (`acutedotcomb.cn`). Inter's `ss07`
+left all of them round. SW-19 leaves them round in both families: no
+rule, no twin (`ROUND_IN_BOTH`; the test fails on any other round dot),
+and draws nothing: none can be had by rule from an existing drawing. So
+default text mixes the families in 22 characters (`÷ ⨸ ⁒ ※ ⚠ ͼ ͽ ͒ ᷀ ᷁ ͋
+ͥ ᷲ ᷳ ᷴ ⁱ ᵢ ʲ ⱼ ΐ ΐ Ṥ`) and 8 private-use ones (the forms of `÷`,
+capital `¡`, the dots of `ΐ`, the numerator `i`, the candrabindu),
+counted in the sources' `cmap`. Two of the private-use forms come with
+standard features, not by code point: `case` sets the round capital `¡`
+beside square `! ?` (`¡HOLA!`), and `sups`, `subs` and `numr` give `i`
+and `j` a round tittle.
+
+How often a reader meets the mix, most often first (the review's
+ranking): Greek `ΐ` (U+0390) beside square `ΰ ϊ ϋ`, in everyday
+words; `÷` beside square `. : ;`; `¡` under `case`; `i j` under
+`sups subs numr`, and `ⁱ ʲ ᵢ ⱼ`; `⚠ ※ ⁒ ⨸`; `Ṥ`, `ͼ ͽ`, the
+combining marks.
+Option: square forms drawn by hand (SW-271).
+
+The agent's recommendation was the same: draw them (SW-271).
 
 ### D-36 The nine glyphs PR #10's list missed
 
