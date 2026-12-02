@@ -852,6 +852,8 @@
     <string>S_acute.glif</string>
     <key>Sacutedotaccent</key>
     <string>S_acutedotaccent.glif</string>
+    <key>Sacutedotaccent.round</key>
+    <string>S_acutedotaccent.round.glif</string>
     <key>San</key>
     <string>S_an.glif</string>
     <key>Scaron</key>
@@ -1404,6 +1406,8 @@
     <string>acutedblcomb.glif</string>
     <key>acutedotcomb.cn</key>
     <string>acutedotcomb.cn.glif</string>
+    <key>acutedotcomb.cn.round</key>
+    <string>acutedotcomb.cn.round.glif</string>
     <key>acutedotcomb.lc</key>
     <string>acutedotcomb.lc.glif</string>
     <key>acutedotcomb.lc.round</key>
@@ -1834,6 +1838,8 @@
     <string>cadauna.glif</string>
     <key>candrabinducomb</key>
     <string>candrabinducomb.glif</string>
+    <key>candrabinducomb.round</key>
+    <string>candrabinducomb.round.glif</string>
     <key>capslock</key>
     <string>capslock.glif</string>
     <key>careof</key>
@@ -1986,6 +1992,8 @@
     <string>commaturnsupcomb.glif</string>
     <key>commercialMinusSign</key>
     <string>commercialM_inusS_ign.glif</string>
+    <key>commercialMinusSign.round</key>
+    <string>commercialM_inusS_ign.round.glif</string>
     <key>control</key>
     <string>control.glif</string>
     <key>copyleft</key>
@@ -2120,6 +2128,10 @@
     <string>dieresiscaroncomb.uc.round.glif</string>
     <key>dieresiscomb</key>
     <string>dieresiscomb.glif</string>
+    <key>dieresiscomb.narrow</key>
+    <string>dieresiscomb.narrow.glif</string>
+    <key>dieresiscomb.narrow.round</key>
+    <string>dieresiscomb.narrow.round.glif</string>
     <key>dieresiscomb.round</key>
     <string>dieresiscomb.round.glif</string>
     <key>dieresisgravecomb.lc</key>
@@ -2144,20 +2156,34 @@
     <string>dieresistonos.round.glif</string>
     <key>dieresistonos_narrow</key>
     <string>dieresistonos_narrow.glif</string>
+    <key>dieresistonos_narrow.round</key>
+    <string>dieresistonos_narrow.round.glif</string>
     <key>digamma</key>
     <string>digamma.glif</string>
     <key>divide</key>
     <string>divide.glif</string>
     <key>divide.case</key>
     <string>divide.case.glif</string>
+    <key>divide.case.round</key>
+    <string>divide.case.round.glif</string>
     <key>divide.case.tf</key>
     <string>divide.case.tf.glif</string>
+    <key>divide.case.tf.round</key>
+    <string>divide.case.tf.round.glif</string>
     <key>divide.circled</key>
     <string>divide.circled.glif</string>
+    <key>divide.circled.round</key>
+    <string>divide.circled.round.glif</string>
+    <key>divide.round</key>
+    <string>divide.round.glif</string>
     <key>divide.squared</key>
     <string>divide.squared.glif</string>
+    <key>divide.squared.round</key>
+    <string>divide.squared.round.glif</string>
     <key>divide.tf</key>
     <string>divide.tf.glif</string>
+    <key>divide.tf.round</key>
+    <string>divide.tf.round.glif</string>
     <key>djecyrillic</key>
     <string>djecyrillic.glif</string>
     <key>dlinebelow</key>
@@ -2484,6 +2510,8 @@
     <string>exclamdown.glif</string>
     <key>exclamdown.case</key>
     <string>exclamdown.case.glif</string>
+    <key>exclamdown.case.round</key>
+    <string>exclamdown.case.round.glif</string>
     <key>exclamdown.round</key>
     <string>exclamdown.round.glif</string>
     <key>ezh</key>
@@ -2810,14 +2838,20 @@
     <string>i.glif</string>
     <key>i.numr</key>
     <string>i.numr.glif</string>
+    <key>i.numr.round</key>
+    <string>i.numr.round.glif</string>
     <key>i.round</key>
     <string>i.round.glif</string>
     <key>i.sc</key>
     <string>i.sc.glif</string>
     <key>i.subs</key>
     <string>i.subs.glif</string>
+    <key>i.subs.round</key>
+    <string>i.subs.round.glif</string>
     <key>i.sups</key>
     <string>i.sups.glif</string>
+    <key>i.sups.round</key>
+    <string>i.sups.round.glif</string>
     <key>iacute</key>
     <string>iacute.glif</string>
     <key>iacyrillic</key>
@@ -2910,6 +2944,8 @@
     <string>iotadieresis.round.glif</string>
     <key>iotadieresistonos</key>
     <string>iotadieresistonos.glif</string>
+    <key>iotadieresistonos.round</key>
+    <string>iotadieresistonos.round.glif</string>
     <key>iotasubcomb</key>
     <string>iotasubcomb.glif</string>
     <key>iotatonos</key>
@@ -2932,8 +2968,12 @@
     <string>j.round.glif</string>
     <key>j.subs</key>
     <string>j.subs.glif</string>
+    <key>j.subs.round</key>
+    <string>j.subs.round.glif</string>
     <key>j.sups</key>
     <string>j.sups.glif</string>
+    <key>j.sups.round</key>
+    <string>j.sups.round.glif</string>
     <key>jcaron</key>
     <string>jcaron.glif</string>
     <key>jcircumflex</key>
@@ -3804,6 +3844,10 @@
     <string>question.squared.round.glif</string>
     <key>questiondown</key>
     <string>questiondown.glif</string>
+    <key>questiondown.case</key>
+    <string>questiondown.case.glif</string>
+    <key>questiondown.case.round</key>
+    <string>questiondown.case.round.glif</string>
     <key>questiondown.round</key>
     <string>questiondown.round.glif</string>
     <key>questiongreek</key>
@@ -3890,6 +3934,8 @@
     <string>rdotbelowmacron.round.glif</string>
     <key>referencemark</key>
     <string>referencemark.glif</string>
+    <key>referencemark.round</key>
+    <string>referencemark.round.glif</string>
     <key>registered</key>
     <string>registered.glif</string>
     <key>response</key>
@@ -4706,6 +4752,8 @@
     <string>uni034A_.glif</string>
     <key>uni034B</key>
     <string>uni034B_.glif</string>
+    <key>uni034B.round</key>
+    <string>uni034B_.round.glif</string>
     <key>uni034C</key>
     <string>uni034C_.glif</string>
     <key>uni034D</key>
@@ -4718,6 +4766,8 @@
     <string>uni0351.glif</string>
     <key>uni0352</key>
     <string>uni0352.glif</string>
+    <key>uni0352.round</key>
+    <string>uni0352.round.glif</string>
     <key>uni0353</key>
     <string>uni0353.glif</string>
     <key>uni0354</key>
@@ -4748,6 +4798,8 @@
     <string>uni0364.glif</string>
     <key>uni0365</key>
     <string>uni0365.glif</string>
+    <key>uni0365.round</key>
+    <string>uni0365.round.glif</string>
     <key>uni0366</key>
     <string>uni0366.glif</string>
     <key>uni0367</key>
@@ -4772,8 +4824,12 @@
     <string>uni037B_.glif</string>
     <key>uni037C</key>
     <string>uni037C_.glif</string>
+    <key>uni037C.round</key>
+    <string>uni037C_.round.glif</string>
     <key>uni037D</key>
     <string>uni037D_.glif</string>
+    <key>uni037D.round</key>
+    <string>uni037D_.round.glif</string>
     <key>uni037F</key>
     <string>uni037F_.glif</string>
     <key>uni03F4</key>
@@ -4850,8 +4906,12 @@
     <string>uni1D_B_F_.glif</string>
     <key>uni1DC0</key>
     <string>uni1D_C_0.glif</string>
+    <key>uni1DC0.round</key>
+    <string>uni1D_C_0.round.glif</string>
     <key>uni1DC1</key>
     <string>uni1D_C_1.glif</string>
+    <key>uni1DC1.round</key>
+    <string>uni1D_C_1.round.glif</string>
     <key>uni1DC2</key>
     <string>uni1D_C_2.glif</string>
     <key>uni1DC3</key>
@@ -4948,10 +5008,16 @@
     <string>uni1D_F_1.glif</string>
     <key>uni1DF2</key>
     <string>uni1D_F_2.glif</string>
+    <key>uni1DF2.round</key>
+    <string>uni1D_F_2.round.glif</string>
     <key>uni1DF3</key>
     <string>uni1D_F_3.glif</string>
+    <key>uni1DF3.round</key>
+    <string>uni1D_F_3.round.glif</string>
     <key>uni1DF4</key>
     <string>uni1D_F_4.glif</string>
+    <key>uni1DF4.round</key>
+    <string>uni1D_F_4.round.glif</string>
     <key>uni1DF5</key>
     <string>uni1D_F_5.glif</string>
     <key>uni1DFC</key>
@@ -5392,6 +5458,8 @@
     <string>uni1F_D_2.round.glif</string>
     <key>uni1FD3</key>
     <string>uni1F_D_3.glif</string>
+    <key>uni1FD3.round</key>
+    <string>uni1F_D_3.round.glif</string>
     <key>uni1FD6</key>
     <string>uni1F_D_6.glif</string>
     <key>uni1FD7</key>
@@ -5628,6 +5696,8 @@
     <string>wacute.glif</string>
     <key>warningSign</key>
     <string>warningS_ign.glif</string>
+    <key>warningSign.round</key>
+    <string>warningS_ign.round.glif</string>
     <key>wcircumflex</key>
     <string>wcircumflex.glif</string>
     <key>wdieresis</key>

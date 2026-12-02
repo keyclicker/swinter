@@ -9,18 +9,10 @@
   <anchor x="1150" y="618" name="topr"/>
   <outline>
     <contour>
-      <point x="618" y="407" type="curve" smooth="yes"/>
-      <point x="685" y="407"/>
-      <point x="739" y="461"/>
-      <point x="739" y="528" type="curve" smooth="yes"/>
-      <point x="739" y="595"/>
-      <point x="685" y="649"/>
-      <point x="618" y="649" type="curve" smooth="yes"/>
-      <point x="551" y="649"/>
-      <point x="497" y="595"/>
-      <point x="497" y="528" type="curve" smooth="yes"/>
-      <point x="497" y="461"/>
-      <point x="551" y="407"/>
+      <point x="510" y="424" type="line"/>
+      <point x="726" y="424" type="line"/>
+      <point x="726" y="632" type="line"/>
+      <point x="510" y="632" type="line"/>
     </contour>
     <component base="c"/>
   </outline>

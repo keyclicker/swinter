@@ -10,7 +10,7 @@
   <anchor x="384" y="1806" name="top"/>
   <outline>
     <component base="I.1"/>
-    <component base="dieresiscomb" xOffset="-214" yOffset="372"/>
+    <component base="dieresiscomb.narrow" xOffset="-214" yOffset="372"/>
   </outline>
   <lib>
     <dict>

@@ -12,18 +12,10 @@ Intentionally larger than triagup
       <point x="1010" y="1676" type="line"/>
     </contour>
     <contour>
-      <point x="1010" y="248" type="curve" smooth="yes"/>
-      <point x="970" y="249"/>
-      <point x="938" y="281"/>
-      <point x="938" y="322" type="curve" smooth="yes"/>
-      <point x="938" y="362"/>
-      <point x="970" y="394"/>
-      <point x="1010" y="394" type="curve" smooth="yes"/>
-      <point x="1051" y="394"/>
-      <point x="1084" y="362"/>
-      <point x="1084" y="322" type="curve" smooth="yes"/>
-      <point x="1084" y="281"/>
-      <point x="1051" y="249"/>
+      <point x="957" y="267" type="line"/>
+      <point x="957" y="375" type="line"/>
+      <point x="1065" y="375" type="line"/>
+      <point x="1065" y="267" type="line"/>
     </contour>
     <contour>
       <point x="968" y="584" type="line"/>

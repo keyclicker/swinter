@@ -4,7 +4,7 @@
   <anchor x="221" y="1467" name="top"/>
   <outline>
     <component base="iota"/>
-    <component base="dieresiscomb.round" xOffset="-377"/>
+    <component base="dieresiscomb.narrow.round" xOffset="-377"/>
   </outline>
   <lib>
     <dict>

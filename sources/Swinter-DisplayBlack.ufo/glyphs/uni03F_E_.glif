@@ -8,6 +8,6 @@
   <anchor x="1456" y="928" name="topr"/>
   <outline>
     <component base="C"/>
-    <component base="period" xOffset="493" yOffset="556"/>
+    <component base="period" xScale="0.95" yScale="0.95" xOffset="507" yOffset="566"/>
   </outline>
 </glyph>

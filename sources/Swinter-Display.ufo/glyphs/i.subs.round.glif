@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="i.subs.round" format="2">
+  <advance width="355"/>
+  <anchor x="178" y="-326" name="bottom"/>
+  <anchor x="178" y="-2" name="cross"/>
+  <anchor x="261" y="-326" name="ogonek"/>
+  <anchor x="178" y="500" name="top"/>
+  <outline>
+    <component base="i.sups.round" yOffset="-1200"/>
+  </outline>
+</glyph>

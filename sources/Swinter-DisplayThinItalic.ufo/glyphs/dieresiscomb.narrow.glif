@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresiscomb.narrow" format="2">
+  <note>
+The dieresis of the letters one stem wide (/yi-cy /Yi-cy /iotadieresis /Iotadieresis): its dots are closer than those of /dieresiscomb. Redraw together with /dieresiscomb.
+</note>
+  <anchor x="621" y="1056" name="_top"/>
+  <anchor x="672" y="1362" name="top"/>
+  <outline>
+    <contour>
+      <point x="556" y="1289" type="line"/>
+      <point x="610" y="1289" type="line"/>
+      <point x="622" y="1362" type="line"/>
+      <point x="568" y="1362" type="line"/>
+    </contour>
+    <contour>
+      <point x="710" y="1289" type="line"/>
+      <point x="764" y="1289" type="line"/>
+      <point x="776" y="1362" type="line"/>
+      <point x="722" y="1362" type="line"/>
+    </contour>
+  </outline>
+</glyph>

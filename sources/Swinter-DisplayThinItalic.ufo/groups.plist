@@ -81,6 +81,7 @@
       <string>yuslittlecyrillic</string>
       <string>_part.A_frac</string>
       <string>Adotmacron</string>
+      <string>warningSign.round</string>
     </array>
     <key>public.kern1.B</key>
     <array>
@@ -467,6 +468,11 @@
       <string>Pe-cy.turn</string>
       <string>ldot.round</string>
       <string>ldot</string>
+      <string>Yi-cy</string>
+      <string>Yi-cy.round</string>
+      <string>Iotadieresis</string>
+      <string>Iotadieresis.round</string>
+      <string>exclamdown.case.round</string>
     </array>
     <key>public.kern1.H.sups</key>
     <array>
@@ -484,14 +490,10 @@
       <string>Ibreve</string>
       <string>Idblgrave</string>
       <string>Iinvertedbreve</string>
-      <string>Iotadieresis.round</string>
       <string>uni1FD8</string>
       <string>uni1FD9</string>
-      <string>Yi-cy.round</string>
       <string>Idieresis</string>
       <string>Idieresisacute</string>
-      <string>Yi-cy</string>
-      <string>Iotadieresis</string>
     </array>
     <key>public.kern1.J</key>
     <array>
@@ -645,6 +647,7 @@
       <string>afii10054</string>
       <string>Germandbls</string>
       <string>dollar</string>
+      <string>Sacutedotaccent.round</string>
     </array>
     <key>public.kern1.T</key>
     <array>
@@ -1037,6 +1040,7 @@
       <string>ordmasculine</string>
       <string>i.numr</string>
       <string>n.numr</string>
+      <string>i.numr.round</string>
     </array>
     <key>public.kern1.dcaron</key>
     <array>
@@ -1244,6 +1248,9 @@
       <string>leftLongArrow.case</string>
       <string>leftLongArrow2.case</string>
       <string>periodcentered</string>
+      <string>divide.round</string>
+      <string>divide.case.round</string>
+      <string>divide.case.tf.round</string>
     </array>
     <key>public.kern1.hyphen.dnom</key>
     <array>
@@ -1302,6 +1309,8 @@
       <string>lj</string>
       <string>nj</string>
       <string>yotgreek</string>
+      <string>yi-cy</string>
+      <string>yi-cy.round</string>
     </array>
     <key>public.kern1.idieresis</key>
     <array>
@@ -1311,15 +1320,15 @@
       <string>imacron</string>
       <string>ibreve</string>
       <string>iinvertedbreve</string>
-      <string>yi-cy.round</string>
       <string>idieresis</string>
       <string>idieresisacute</string>
-      <string>yi-cy</string>
     </array>
     <key>public.kern1.idotless.sups</key>
     <array>
       <string>i.sups</string>
       <string>j.sups</string>
+      <string>i.sups.round</string>
+      <string>j.sups.round</string>
     </array>
     <key>public.kern1.iota</key>
     <array>
@@ -1328,11 +1337,12 @@
       <string>uni1F30</string>
       <string>uni1F31</string>
       <string>uni1F76</string>
+      <string>iotadieresis</string>
+      <string>iotadieresis.round</string>
     </array>
     <key>public.kern1.iotadieresisgreek</key>
     <array>
       <string>iotadieresistonos</string>
-      <string>iotadieresis.round</string>
       <string>uni1F32</string>
       <string>uni1F33</string>
       <string>uni1F34</string>
@@ -1344,9 +1354,9 @@
       <string>uni1FD2.round</string>
       <string>uni1FD6</string>
       <string>uni1FD7.round</string>
-      <string>iotadieresis</string>
       <string>uni1FD2</string>
       <string>uni1FD7</string>
+      <string>iotadieresistonos.round</string>
     </array>
     <key>public.kern1.k</key>
     <array>
@@ -2172,6 +2182,8 @@
       <string>plus.subs</string>
       <string>minus.subs</string>
       <string>equal.subs</string>
+      <string>i.subs.round</string>
+      <string>j.subs.round</string>
     </array>
     <key>public.kern1.zero.sups</key>
     <array>
@@ -2266,6 +2278,7 @@
       <string>note-musical</string>
       <string>notedbl-musical</string>
       <string>_part.A_frac</string>
+      <string>warningSign.round</string>
     </array>
     <key>public.kern2.B</key>
     <array>
@@ -2626,6 +2639,11 @@
       <string>lcommaaccent.1.round</string>
       <string>lcommaaccent.round</string>
       <string>tcommaaccent.1.round</string>
+      <string>Yi-cy</string>
+      <string>Yi-cy.round</string>
+      <string>Iotadieresis</string>
+      <string>Iotadieresis.round</string>
+      <string>exclamdown.case.round</string>
     </array>
     <key>public.kern2.B.sups</key>
     <array>
@@ -2771,12 +2789,8 @@
       <string>Ibreve</string>
       <string>Idblgrave</string>
       <string>Iinvertedbreve</string>
-      <string>Iotadieresis.round</string>
-      <string>Iotadieresis</string>
       <string>uni1FD8</string>
       <string>uni1FD9</string>
-      <string>Yi-cy.round</string>
-      <string>Yi-cy</string>
     </array>
     <key>public.kern2.J</key>
     <array>
@@ -2811,6 +2825,7 @@
       <string>afii10054</string>
       <string>Tonetwo</string>
       <string>dollar</string>
+      <string>Sacutedotaccent.round</string>
     </array>
     <key>public.kern2.T</key>
     <array>
@@ -3126,6 +3141,7 @@
       <string>ordmasculine</string>
       <string>i.numr</string>
       <string>n.numr</string>
+      <string>i.numr.round</string>
     </array>
     <key>public.kern2.deltagreek</key>
     <array>
@@ -3252,6 +3268,9 @@
       <string>rightLongArrow</string>
       <string>rightLongArrow2</string>
       <string>periodcentered</string>
+      <string>divide.round</string>
+      <string>divide.case.round</string>
+      <string>divide.case.tf.round</string>
     </array>
     <key>public.kern2.hyphen.dnom</key>
     <array>
@@ -3289,6 +3308,8 @@
       <string>yericyrillic</string>
       <string>idotbelow</string>
       <string>uni1ECB.ccmp</string>
+      <string>yi-cy</string>
+      <string>yi-cy.round</string>
     </array>
     <key>public.kern2.idblgrave</key>
     <array>
@@ -3302,14 +3323,13 @@
       <string>imacron</string>
       <string>ibreve</string>
       <string>iinvertedbreve</string>
-      <string>yi-cy.round</string>
       <string>idieresis</string>
       <string>idieresisacute</string>
-      <string>yi-cy</string>
     </array>
     <key>public.kern2.idotless.sups</key>
     <array>
       <string>i.sups</string>
+      <string>i.sups.round</string>
     </array>
     <key>public.kern2.iota</key>
     <array>
@@ -3318,11 +3338,12 @@
       <string>uni1F30</string>
       <string>uni1F31</string>
       <string>uni1F76</string>
+      <string>iotadieresis</string>
+      <string>iotadieresis.round</string>
     </array>
     <key>public.kern2.iotadieresisgreek</key>
     <array>
       <string>iotadieresistonos</string>
-      <string>iotadieresis.round</string>
       <string>uni1F32</string>
       <string>uni1F33</string>
       <string>uni1F34</string>
@@ -3334,9 +3355,9 @@
       <string>uni1FD2.round</string>
       <string>uni1FD6</string>
       <string>uni1FD7.round</string>
-      <string>iotadieresis</string>
       <string>uni1FD2</string>
       <string>uni1FD7</string>
+      <string>iotadieresistonos.round</string>
     </array>
     <key>public.kern2.j</key>
     <array>
@@ -3359,6 +3380,7 @@
     <key>public.kern2.jdotless.sups</key>
     <array>
       <string>j.sups</string>
+      <string>j.sups.round</string>
     </array>
     <key>public.kern2.lambda</key>
     <array>
@@ -4264,6 +4286,8 @@
       <string>plus.subs</string>
       <string>minus.subs</string>
       <string>equal.subs</string>
+      <string>i.subs.round</string>
+      <string>j.subs.round</string>
     </array>
     <key>public.kern2.zero.sups</key>
     <array>

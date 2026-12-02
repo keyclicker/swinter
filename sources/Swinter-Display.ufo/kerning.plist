@@ -1008,6 +1008,10 @@
     </dict>
     <key>public.kern1.E</key>
     <dict>
+      <key>iotadieresis</key>
+      <integer>0</integer>
+      <key>iotadieresis.round</key>
+      <integer>0</integer>
       <key>public.kern2.idblgrave</key>
       <integer>270</integer>
       <key>public.kern2.idieresis</key>
@@ -1721,6 +1725,10 @@
       <integer>93</integer>
       <key>infinity</key>
       <integer>-69</integer>
+      <key>iotadieresis</key>
+      <integer>46</integer>
+      <key>iotadieresis.round</key>
+      <integer>46</integer>
       <key>less</key>
       <integer>-209</integer>
       <key>logicalnot</key>
@@ -1791,6 +1799,10 @@
       <integer>-116</integer>
       <key>uni0248</key>
       <integer>-244</integer>
+      <key>yi-cy</key>
+      <integer>14</integer>
+      <key>yi-cy.round</key>
+      <integer>14</integer>
     </dict>
     <key>public.kern1.Z</key>
     <dict>

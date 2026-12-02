@@ -1,14 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Yi-cy" format="2">
-  <advance width="577"/>
+  <advance width="677"/>
   <unicode hex="0407"/>
-  <anchor x="201" y="0" name="bottom"/>
-  <anchor x="332" y="788" name="cross"/>
-  <anchor x="409" y="0" name="ogonek"/>
-  <anchor x="435" y="0" name="right"/>
-  <anchor x="240" y="1490" name="tonos"/>
-  <anchor x="520" y="1924" name="top"/>
+  <anchor x="251" y="0" name="bottom"/>
+  <anchor x="382" y="788" name="cross"/>
+  <anchor x="459" y="0" name="ogonek"/>
+  <anchor x="485" y="0" name="right"/>
+  <anchor x="290" y="1490" name="tonos"/>
+  <anchor x="570" y="1924" name="top"/>
   <outline>
-    <component base="Idieresis"/>
+    <component base="I" xOffset="50"/>
+    <component base="dieresiscomb.narrow" xOffset="-222" yOffset="434"/>
   </outline>
 </glyph>

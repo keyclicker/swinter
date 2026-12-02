@@ -4,7 +4,8 @@ Pins the tags, no other, and the name of each switch; the compact `f`
 and `t` (old `cv12`, `cv13`) are held in the sources but reach no font
 (SW-152). `cv05`, the single-storey `a` (SW-251), reaches every `a`;
 `test_sources` pins its twins. `ss04`, the round family (SW-19), has a
-twin for every dot, comma and quote.
+twin for every dot, comma and quote, and no default glyph draws a round
+dot (SW-271).
 """
 
 from __future__ import annotations
@@ -171,33 +172,35 @@ def test_every_a_has_a_single_storey_twin(ufo: Path, single_storey_rules):
 # ---------------------------------------------------------------------------
 # The round punctuation (SW-19)
 
+SQUARED_DOTS = (
+    "dieresiscomb.narrow", "divide", "commercialMinusSign", "referencemark",
+    "warningSign", "uni037C", "uni037D", "uni0352", "uni1DC0", "uni1DC1",
+    "uni034B", "uni0365", "uni1DF2", "uni1DF3", "uni1DF4", "i.sups",
+    "i.numr", "j.sups", "candrabinducomb", "acutedotcomb.cn",
+    "dieresistonos_narrow",
+)
+"""Square dots SW-296 drew: the narrow dieresis of `ї ϊ` and the
+dots D-40 had left round (SW-271): `÷ ⁒ ※ ⚠ ͼ ͽ`, the combining
+`͒ ᷀ ᷁ ͋ ͥ ᷲ ᷳ ᷴ`, the tittles of `ⁱ ʲ` and of the numerator `i`,
+the candrabindu above, the dots of `Ṥ` and of `ΐ`."""
+
 SQUARE_PARTS = {
     "Roman": ("period", "comma", "exclam", "question", "interrobang",
-              "dotaccentcomb", "dieresistonos", "acutedotcomb.lc"),
+              "dotaccentcomb", "dieresistonos", "acutedotcomb.lc",
+              *SQUARED_DOTS),
     "Italic": ("period", "comma", "exclam", "question", "interrobang",
                "dotaccentcomb", "dieresistonos", "acutedotcomb.lc",
                "dieresiscomb", "dialytikavaria", "quotereversed",
-               "reversedsemicolon"),
+               "reversedsemicolon", *SQUARED_DOTS),
 }
 """The square dots, commas and quotes drawn as contours: every other
 default glyph that carries one is built on one of them."""
 
-ROUND_IN_BOTH = (
-    "divide", "divide.case", "divide.case.tf", "divide.circled",
-    "divide.squared", "divide.tf", "commercialMinusSign", "referencemark",
-    "warningSign", "uni037C", "uni037D", "uni0352", "uni1DC0", "uni1DC1",
-    "uni034B", "uni0365", "uni1DF2", "uni1DF3", "uni1DF4",
-    "i.sups", "i.subs", "i.numr", "j.sups", "j.subs", "candrabinducomb",
-    "exclamdown.case", "dieresistonos_narrow", "iotadieresistonos",
-    "uni1FD3", "acutedotcomb.cn", "Sacutedotaccent",
-)
+ROUND_IN_BOTH = ()
 """Round dots drawn as contours with no square form, round in both
-families, as Inter's `ss07` left them (D-40): `÷ ⨸ ⁒ ※ ⚠ ͼ ͽ`, the
-combining `͒ ᷀ ᷁ ͋ ͥ ᷲ ᷳ ᷴ`, the tittles of `ⁱ ᵢ ʲ ⱼ` and of the
-numerator `i`, the candrabindu above, `¡` in capitals, the dots of `ΐ
-ΐ` and of `Ṥ`, and what is built on them. The contour search
-(`_round_dots`) finds all but `⚠`, whose dot is a hole in the
-triangle."""
+families: none since SW-271 squared the 31 glyphs D-40 had listed. A
+glyph named here may have no `ss04` rule; the contour search
+(`_round_dots`) fails on any other round dot in default text."""
 
 NOT_DOTS = ("blackSunWithRays", "sunWithRays", "currency", "emptyset",
             "philatin", "uni1DC3")
@@ -287,13 +290,15 @@ def test_every_dot_comma_and_quote_has_a_round_twin(ufo: Path):
     and quotes (a rule to another letter's twin fails); a skipped glyph
     (SW-152), which no feature names, has its twin `X.round` all the
     same. No default glyph holds a round part, and none but those of
-    `ROUND_IN_BOTH` draws a round dot."""
+    `ROUND_IN_BOTH`, empty today, draws a round dot."""
 
     style = "Italic" if "Italic" in ufo.stem else "Roman"
     font = ufoLib2.Font.open(ufo)
     rules = _ss04(style)
-    square, round_ = set(SQUARE_PARTS[style]), set(rules.values())
+    square = set(SQUARE_PARTS[style])
     skipped = set(font.lib["public.skipExportGlyphs"])
+    # a part no font holds has its round twin by name, as any skipped glyph
+    round_ = set(rules.values()) | {p + ".round" for p in square & skipped}
     assert all(font[p].contours for p in square)
 
     def holds(name: str, parts: set[str]) -> bool:

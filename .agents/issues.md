@@ -10,18 +10,16 @@ Kinds: `task`, `bug`.
 
 Stage 1 is done and tagged `v0.2` (2026-12-02). From here:
 
-1. The dot job (SW-296), before Stage 2: one measurement of the dot
-   system against well-made fonts (D-51), then two PRs. Dot geometry:
-   size per weight against the stem, gaps between dots, the dots of
-   `ї`, the tight spots at Black, square forms for what D-40 left
-   round, a capital `¿`. Then kerning on top of it: `Yä`, the calls of
-   D-38, D-39 and D-44, `зʼї`, the stress mark on `ї`, one kerning for
-   the round and the square family. The chief agent picks the
-   answers, the maintainer reviews the PRs (D-52). His bar, a
-   suggestion to weigh: keep it simple, keep Inter's drawing where it
-   is fine, only real fixes and ideas that make reading better. It
-   takes in SW-23, SW-55, SW-41, SW-293, SW-250, SW-271, SW-275,
-   SW-277, SW-278, SW-20, SW-210.
+1. The dot job (SW-296), before Stage 2. Measured, and its first
+   PR, the dot geometry, is built (#38, D-53 to D-60). Left: the
+   kerning PR, on the new geometry: a round glyph takes its square
+   twin's advance, one set of kerning groups for both families, the
+   pairs the square quotes lost in SW-19, a floor between a capital
+   and a dot (`Yö Yë Тё Tü Vö`); with it SW-210, SW-301, SW-302,
+   SW-305. The chief agent picks the answers, the maintainer reviews
+   the PRs (D-52). His bar, a suggestion to weigh: keep it simple,
+   keep Inter's drawing where it is fine, only real fixes and ideas
+   that make reading better.
 2. SW-261: the maintainer said fix; the four symbols get
    single-storey forms.
 3. His pick: the letter work (SW-151, SW-22, SW-153), or Stage 2
@@ -668,17 +666,6 @@ shows round punctuation before and arrows after, `cv05` the straight
 carries the base's label and does nothing; the old tags are listed
 too. Fix: pair the chips through `--retag`, as `swinter diff` does.
 
-### SW-293 The round tabular raised colon sits low (bug)
-
-Found in #35's review, the same glyphs as before it. `ss04` with
-`tnum` raises `12:30`'s colon less than without `tnum`: ink bottom
-against the unraised form, Roman text, `colon.case.round` 223 units
-at Black, `colon.case.tf.round` 184: 39 low; Regular 29, Thin 16;
-Display 4 to 9 (the review: 39, 28, 15). Raise it as
-`colon.case.round`, every master.
-
-Part of the dot job (SW-296).
-
 ### SW-294 Switches that ignore their neighbours (bug)
 
 Found in #35's review, all inherited from Inter (`master` the same):
@@ -860,21 +847,6 @@ Looked at with the maintainer 2026-12-02: D-41, D-42, D-43 accepted.
 Open: D-44, the kerning, measured and decided in the dot job
 (SW-296).
 
-### SW-271 Square forms for the round dots drawn as contours (task)
-
-D-40: `÷ ⨸ ⁒ ※ ⚠ ͼ ͽ ͒ ᷀ ᷁ ͋ ͥ ᷲ ᷳ ᷴ ⁱ ᵢ ʲ ⱼ ΐ ΐ Ṥ` and 8 private-use
-forms (of `÷`, capital `¡`, the dots of `ΐ`, the numerator `i`, the
-candrabindu) keep round dots in both families, as Inter's `ss07` left
-them: `ROUND_IN_BOTH` in `tests/test_features.py`. None can be had by
-rule from an existing drawing: they are contours, and no square part
-of their dots' size exists (the tittle of the numerator `i` is
-181 x 178, the square `period.numr` 188 x 186, Regular; the
-superscript tittles are ovals, 189 x 164). Draw their square forms;
-today's drawings become the round twins (`ss03`), and the test drops
-them from `ROUND_IN_BOTH`. A visual change for his approval.
-
-D-40 decided so (2026-12-02). Part of the dot job (SW-296).
-
 ### SW-273 `swinter diff` cannot see scaled or turned parts in static outlines (bug)
 
 Found in SW-19, as SW-211. `promotions.redrawn_composites` finds a
@@ -891,58 +863,16 @@ SW-211's region test.
 The maintainer said not now (2026-12-02): do not start or offer it
 until he asks or a PR is blocked by it.
 
-### SW-275 The stress mark on `ї` runs into its dots (bug)
-
-Found in the review of #34 (HarfBuzz, ink). `ї` + U+0301 or U+0300
-(stress in Ukrainian dictionaries) sets the accent beside the dots,
-not over them. On `origin/master` the clearance is 0 to 13 units
-already; with the wider square dots it is 0 in the Italic text
-masters at wght 400 to 700 and in the Roman Display from wght 400
-(grave) or 700 (acute). The Roman text is fine (111 units at
-Regular). Give `ї` a stacking rule or a precomposed accented form.
-
-Part of the dot job (SW-296).
-
 ### SW-276 A mark over a stack of marks (bug)
 
-Found in the review of #34; all three as on `origin/master`
-(HarfBuzz: the same positions there):
+Found in the review of #34; both as on `origin/master` (HarfBuzz:
+the same positions there). A third, the quote before `ї`, went with
+SW-20 (#38):
 
 - A further combining mark on `Ǡ ǡ Ȱ ȱ Ȫ ȫ` lands on the stack, gap
   0: it hangs on the letter's `top`, below the dot and the macron.
 - `ё ӓ ӧ` + U+0301 is not attached at all: the acute sits after the
   letter.
-- `’ї`: the reviewer measures a horizontal gap of 0 at Display wght
-  700 and up, as on `origin/master`; the least ink distance between
-  the quote and the left dot is 5 to 31 units on #34's head, 4 to 7
-  on `origin/master` (Roman Display, wght 400 to 900).
-
-### SW-277 Tight spots at Black (task)
-
-Found in the review of #34; close, not touching, at Black:
-
-- `Ͽ`: the dot 26 units from the counter (22 Italic); the round one
-  100 (81).
-- `Ͼ` 52, `ʘ` 53.
-- `ỵ`: the dot 13 units from the tail, as with Inter's `ss07`; the
-  round one 72.
-- `4,` with `tnum` and `ss04`: the new round tabular comma 38 units
-  from the figure (the wedge 117).
-
-Look at them with SW-270.
-
-Part of the dot job (SW-296).
-
-### SW-278 `¡` has a `case` form, `¿` has none (bug)
-
-Found in the review of #34: `case` gives `¡` its capital form
-(`exclamdown.case`, a round drawing, D-40) and leaves `¿` as it is:
-the feature code has `sub exclamdown by exclamdown.case;`, no
-`questiondown.case` exists. Inherited from Inter (`origin/master`
-the same).
-
-The maintainer said fix (2026-12-02): draw a capital `¿` for `case`,
-to match the square capital `¡` of SW-271. Part of the dot job (SW-296).
 
 ### SW-290 Look at the switches SW-113 rebuilt (task)
 
@@ -979,34 +909,54 @@ round ones `ss04` (SW-19). The maintainer, 2026-12-02: measure the
 dot as one system and fix it, before Stage 2. The chief agent picks
 the answers from the research and has them built; the maintainer
 reviews the PRs (D-52). Reference fonts are weighed by how well they
-are made (D-51); for `ї` and `ʼ` the Cyrillic ones first. PT Sans is
-not in `notes/reference-fonts.md` yet.
+are made (D-51); for `ї` and `ʼ` the Cyrillic ones first.
 
 His bar, a suggestion to weigh, not a rule: keep it simple, keep
 Inter's drawing where it is fine, only real fixes and ideas that make
 reading better.
 
-Order, each step on the one before, so kerning is measured once:
+Steps, each on the one before, so kerning is measured once:
 
-1. Measure: the dot against what it sits on or beside, every weight
-   and style: size against the stem, gaps between dots, distances to
-   stems, figures and the baseline, punctuation across weights; and
-   the kerning of the pairs of step 3 in well-made fonts.
-2. PR: dot geometry. Size per weight against the stem and the dot of
-   `i` (SW-23), gaps between dots, the dots of `ї` (SW-55), the tight
-   spots at Black (SW-277), square forms for what D-40 left round
-   (SW-271), a capital `¿` for `case` (SW-278), the round tabular
-   raised colon (SW-293), straight terminals of the round commas and
-   quotes (SW-250).
-3. PR: kerning, on the new geometry. `Yä` (too tight by eye), the
-   calls of D-38, D-39 and D-44 (SW-210), `зʼї` (SW-20), `’ϊ` (SW-41),
-   the stress mark on `ї` (SW-275), one kerning for the round and the
-   square family.
+1. Done 2026-12-02: the measurement, the reference fonts against our
+   12 masters in both families. What it found for the geometry: D-53
+   to D-60 and `notes/reference-fonts.md`, "The dieresis of `ї`".
+2. Done (#38): dot geometry. `ї Ї ϊ Ϊ` on a narrow dieresis, `ї Ї`
+   with their own width, no kerning in `її`, Latin `ï Ï` as Inter has
+   them (D-53 to D-55);
+   square forms for the 31 glyphs D-40 left round (D-56); a capital
+   `¿` (D-57); `ỵ Ͽ Ͼ ʘ` eased at Black and the round tabular colon
+   raised (D-58). Left as Inter has it, on purpose (D-59): dot size
+   per weight, dot height, full stop, colon, the dieresis of `ä ö ü`.
+   SW-250 and SW-275 left the job (D-60).
+3. PR: kerning, on the new geometry. What the measurement proposes:
+   - A round glyph takes its square twin's advance. 43 of 329 round
+     glyphs differ from their twin in some master, 31 by more than 2
+     units: the quotes 612 against 510, `!` 589 against 554
+     (Regular). A line reflows when `ss04` is switched.
+   - One set of kerning groups. About 8,400 glyph pairs per Roman
+     master kern differently in the two families: 5,100 from the six
+     quotes, 2,400 from `ä ạ ȧ ǟ ậ ặ` (right side `ltail` against
+     `u`), 360 from exceptions.
+   - The square quotes get the pairs default text lost in SW-19:
+     `.”` and `,’` 0 for Inter's -116, `A“` 0 for -267, `‘J` 0 for
+     -302 (Regular); 2,760 to 3,230 glyph pairs per master.
+   - A floor between a capital and a dotted small letter, 100 units
+     in text and 80 in Display, as D-55 has it for `ї ϊ`: `Yö` 12
+     at Black and 0 in Display Black, `Yë` 0, `Тё Гё` 0 in Display
+     Black, `Tü` 71 and 30. Noto Sans keeps 145 for `Yö` at its
+     heaviest, Roboto 115.
+   - `Yä` stays: 202 / 180 / 160 at Thin / Regular / Black, 126 and
+     79 in Display. Roboto, kerned, has 123 at Bold and 79 at its
+     heaviest, IBM Plex Sans 160 and 48. The pair that touches is
+     `Yö`.
+   - The calls of D-38, D-39 and D-44 stand as taken, but D-44's call
+     4, which the first two points replace. With it: SW-210 where it
+     is kerning, SW-301, SW-302, SW-305.
 
-Open design question: does the round family share advance widths,
-kerning, anchors and dot centres with the square one (one skeleton,
-two shapes), or keep its own? Measured on `master`'s sources, square /
-round, at Thin, Regular, Black:
+Answered by the measurement, the design question "one skeleton, two
+shapes": the families share advances and kerning groups (step 3);
+dot sizes, centres and `top` anchors stay each family's own (D-59).
+Square / round on `v0.2`'s sources, at Thin, Regular, Black:
 
 | What                 | Thin      | Regular   | Black     |
 | -------------------- | --------- | --------- | --------- |
@@ -1014,13 +964,85 @@ round, at Thin, Regular, Black:
 | `’` advance          | 434 / 568 | 510 / 612 | 684 / 677 |
 | `!` advance          | 538 / 554 | 554 / 589 | 776 / 780 |
 
-No one ratio: the round dot of `i` is 1.47, 1.28 and 1.00 times the
-square one. Kerning groups differ too: `ä` is in the right-side group
-`public.kern1.ltail`, `ä.round` in `public.kern1.u`.
-
 Ids handed out to the dot job: issues SW-300 to SW-339, decisions
-D-53 to D-69. Ends when both PRs are merged; what stays open goes
-into its own issues.
+D-53 to D-69; used so far: SW-300 to SW-305, D-53 to D-60. Ends when
+both PRs are merged; what stays open goes into its own issues.
+
+### SW-300 `(j [j {j` touch at Black (bug)
+
+Found in the dot job's measurement; not dot work: the hook of `j`
+reaches under the bracket. Least horizontal gap (`swinter shape`), at
+`wght` 400 / 700 / 900: `(j` 135 / 50 / -22, Display 65 / 4 / -49;
+`[j` and `{j` 155 / 79 / 14, Display 81 / 24 / -26; the Italic within
+1 unit. `(i` has 148 at Black. As on `v0.2` and in Inter. A kerning
+pair of the opening brackets with `j`'s group, or a look at the hook;
+test first.
+
+### SW-301 The capital `¿` has no kerning (task)
+
+Found in #38. `questiondown.case` and its round twin are in no
+kerning group (D-57): the pairs of `¿` (`¿T` -139, `¿V` -160, `¿W`
+-150, Regular) tuck a capital over a dot at the x-height, and the
+raised dot stands at the capital height. `¡` in capitals kerns as
+`H` (`public.kern1.H`, `public.kern2.B`), from Inter. Measure `¿Q ¿T
+¿A ¿Y` and the quote before it with `case` on, then give it pairs of
+its own or none; with the dot job's kerning PR (SW-296).
+
+### SW-302 What the dieresis of the narrow letters leaves open (task)
+
+Found in #38, on its build. Least distance between the inks, any
+direction, at `wght` 100 / 400 / 700 / 900:
+
+- Latin `ï Ï` keep Inter's wide dieresis (D-54), 616 wide on an
+  advance of 496 at Regular. `ï)`: 180 / 71 / 8 / 0, Display 102 / 18
+  / 0 / 0: it touches from Bold, as in Inter. An open note, no work
+  planned: a pair of `ï` with the closing brackets and quotes would
+  be the fix, if the floor of SW-296's step 3 is taken to
+  punctuation. `ïï` (held apart by +340), `ÏÏ` and `Yï` are pairs no
+  language sets.
+- The quote before `ϊ`: 259 / 165 / 141 / 120, Display 153 / 91 / 63
+  / 40 (SW-41: it overlapped by up to 132). For the kerning PR.
+- `ΪΪ` touches at Black, where the narrow dieresis is 46 units wider
+  than `Ϊ`'s advance; no language sets it.
+
+### SW-303 `swinter diff` has no name for what #38 did (task)
+
+Found in #38: its 2,908 open records in the variable Roman carry no
+cause. Three kinds the tool could name, each checkable as
+`switched_back` is:
+
+- A new round twin that is the base's default glyph, point for
+  point: 31 `X.round` (D-56), found as glyphs without a counterpart
+  and as `ss04` and `aalt` tests that differ. #38 proved it on the
+  sources: 372 of 372 twins equal their glyph at `d4b003b2`.
+- A composite the build decomposes: 10 letters whose part is not
+  exported (`dieresiscomb.narrow`), the capital `¡`, and `Ͼ Ͽ ʘ`,
+  whose dot is scaled in the Black masters, so they are simple glyphs
+  at every weight. 14 "component depth" records and 6 flag counts.
+  The ink is the same but for rounding: in 5 light static fonts
+  points of `Ͼ Ͽ ʘ` move by 1 unit, where no master scales the dot.
+- Kerning that follows from a regrouping: `ї Ї ϊ Ϊ` kern as `і І ι Ι`
+  now (D-53); 1,393 kerning and 471 mark records in the Roman, each
+  a pair with one of the 8 letters and twins.
+
+### SW-304 The serif `Ï Ї` are in no kerning group (bug)
+
+Found in #38, from Inter. `I.1` (`cv02`) is in `public.kern1.H` and
+`public.kern2.B`; `Idieresis.1`, `Yi-cy.1`, `Idieresisacute.1` and
+their round twins are in none, so `ТЇ` or `ЇА` with `cv02` have no
+kerning where `ТІ` has. Three stray pairs name the serif `Ї`:
+`Yi-cy.1.round` before and after `public.kern*.idieresis`, +140, and
+in the Italic `Yi-cy.1` after it; they kept the wide dieresis of `ï`
+off it, and it carries the narrow one since #38. Give the serif
+letters `I.1`'s groups and drop the pairs; a kerning change for the
+maintainer's approval.
+
+### SW-305 The round tabular comma is close to the figure (task)
+
+From SW-277, the one spot #38 did not take: `4,` with `tnum` and
+`ss04`, the round tabular comma 38 units from the figure at Black
+(the wedge 117). The round glyphs' advances change in the dot job's
+kerning PR (SW-296, step 3): measure it there, then fix what is left.
 
 ### SW-297 Automatic casing (task)
 
@@ -1036,9 +1058,9 @@ Sans' hyphen at 14. A visual change for his approval.
 ### SW-298 The stage plan still holds what the dot job took (task)
 
 Found 2026-12-02. `general-plan.md`, "Stages", puts `зʼї` in Stage 2
-and the `i` dot in Stage 4; `issues.md` files SW-20, SW-41, SW-55
-under "Stage 2" and SW-23 under Stage 4. The dot job (SW-296) does
-them before Stage 2. Bring the table in line when the maintainer
+and the `i` dot in Stage 4. The dot job (SW-296) did both before
+Stage 2 (SW-20, SW-41, SW-55 and SW-23, closed in #38). Bring the
+table in line when the maintainer
 confirms the change of direction (`general-plan.md` changes only on
 his word).
 
@@ -1049,9 +1071,6 @@ Found 2026-12-02, left as they were:
 - "Stage 1: make it Swinter" still reads as work to do: "Four PRs,
   one at a time ... then the tag `v0.2`", and its table. Stage 1 is
   done and tagged.
-- SW-23: "Scope to settle with the maintainer on a proof page";
-  D-52 hands the call to the chief agent.
-- SW-277: "Look at them with SW-270"; they are in the dot job now.
 - SW-48: "SW-150 deleted them with `cv11`", "`cv16` maps `а ӑ ɐ` but
   misses `ӓ`": `cv16` is gone (SW-18), the single-storey `a` is back
   as `cv05` with `ӓ` (SW-251, SW-113).
@@ -1084,76 +1103,6 @@ space are later: SW-153.
 
 ## Stage 2: shaping
 
-### SW-20 `зʼї` renders wrong (bug)
-
-Reported by the maintainer. Reproduced 2026-11-30 (#8) with `swinter
-shape` on the variable Roman; not fixed. Left: the failing shaping
-test, then the fix.
-
-What is wrong: the apostrophe touches the left dot of `ї`.
-
-- U+02BC and U+2019 are one glyph, `quoteright` (both code points in
-  its `.glif`), so both behave the same. U+0027 is `quotesingle`.
-- Least horizontal distance between the ink of the apostrophe and of
-  the next letter, in font units (`gap` of `swinter shape`), at `wght`
-  100 / 400 / 700 / 900:
-
-  | Text        | 100 | 400 | 700 | 900 |
-  | ----------- | --- | --- | --- | --- |
-  | `ʼї`, `’ї`  | 76  | 15  | 4   | -5  |
-  | `'ї`        | 228 | 133 | 112 | 95  |
-  | `ʼі`        | 279 | 219 | 211 | 203 |
-  | `ʼя`        | 376 | 298 | 297 | 299 |
-  | `ʼє`        | 404 | 315 | 293 | 280 |
-  | `ʼю`        | 335 | 298 | 263 | 234 |
-
-  The gap before the apostrophe (`зʼ`) is 336 / 275 / 231 / 201.
-- Cause: `ї` (`yi-cy`, a component of `idieresis`) has an advance of
-  496 and ink from -80 to 578 in Regular: the dieresis hangs 80 units
-  over each side. `quoteright` has a right side bearing of 80. No
-  kerning pair covers it: `public.kern1.quotedblright` has 41 pairs
-  (`я` -69, `є` -128), none with `public.kern2.idieresis`. `з` +
-  `quoteright` is kerned by -40.
-- Not Cyrillic alone: `l’ï` (U+00EF) has the same 15 units, `“ї`
-  9 units, at `wght` 400.
-- Fix options, not tried: a positive kerning pair of the quote groups
-  with `public.kern2.idieresis` in all six masters of each style, or a
-  narrower dieresis on `ї`. Related: SW-41, `rsms/inter#782`.
-
-Part of the dot job (SW-296).
-
-### SW-41 `’ϊ` overlap: the quote is kerned into the Greek dieresis (bug)
-
-Found with `swinter shape` (#8). U+2019 or U+02BC before U+03CA: the
-pair `public.kern1.quotedblright` + `public.kern2.iotadieresisgreek`
-is -128 in Regular (advance 406 instead of 534), and the ink overlaps
-by 51 / 114 / 132 units at `wght` 100 / 400 / 900. Same in Inter.
-Check the other quote groups before the dieresis letters, test first.
-
-Part of the dot job (SW-296).
-
-### SW-55 `ЇЇ` touches, `її` is kerned far apart (bug)
-
-Found 2026-12-01 while comparing the reference fonts
-(`notes/reference-fonts.md`), with `swinter shape` on Inter's build
-of `4f5f496`. Not fixed. Least ink gap and kerning at `wght` 100 /
-400 / 900, in font units:
-
-| Text       | Gap, `opsz` 14   | Gap, `opsz` 32     | Kerning, `opsz` 14 |
-| ---------- | ---------------- | ------------------ | ------------------ |
-| `ЇЇ`       | 12 / -107 / -218 | -116 / -173 / -294 | none               |
-| `її`, `ïï` | 286 / 179 / 102  | 268 / 173 / 63     | +340 / +340 / +310 |
-
-- `ЇЇ` (U+0407 twice: "her" in Ukrainian capitals): the two dieresis
-  overlap. `Ї` advances 550 and its dieresis is 658 wide in Regular.
-- `її`: the pair is kerned, so the second stem stands 836 units after
-  the first where `іі` has 496: a hole inside the word.
-- Same cause as SW-20: the dieresis is wider than its letter. What
-  other fonts do (narrower dieresis, a ligature, kerning both cases):
-  `notes/reference-fonts.md`, "Measured". Test first; fix with SW-20.
-
-Part of the dot job (SW-296).
-
 ### SW-33 Marks do not attach on Cyrillic and Greek (bug)
 
 Inter registers `mark` and `mkmk` (and `cpsp`) for `DFLT` and `latn`
@@ -1184,6 +1133,15 @@ same in Roman and Italic.
   Kako, Marshallese and others. `latn` has `mark`, so these have
   another cause, not looked at: probably base letters without the
   anchor.
+
+From SW-275 (closed into this one, D-60): the stress mark on `ї` is
+the same bug, not a dot problem. `ї` + U+0301 or U+0300 (stress in
+Ukrainian dictionaries) leaves the accent unattached, 168 units
+behind the letter (HarfBuzz: offset 0, 0), as after `е ё`. `ї Ї` have
+their `top` anchor on the dots, the narrow ones since #38: once marks
+attach on `cyrl`, the accent stacks over the dots as on `ä` (146
+above them). Check `ї́ ї̀ Ї́` in this issue's test, text and Display,
+Roman and Italic; nothing to draw.
 
 ### SW-111 `cv08` skips plain Greek, `Ĳ`, `Ӏ` and roman numerals (bug)
 
@@ -1404,44 +1362,6 @@ To redo: Nimbus Sans Bold was compared with our Black (advance 1368 /
 `wght` 700: `H` stem 307 against our 305 (`notes/reference-fonts.md`,
 2026-12-01). Measure its widths against `--at wght=700`.
 
-### SW-23 Lower the dot of `i` (task)
-
-Scope to settle with the maintainer on a proof page: `j`, Cyrillic
-`і ї ј`, dieresis and dot accents, and whether `! ? : ;` follow.
-
-Measured 2026-11-30 (#8) with `swinter render i -m all --ref FONT`;
-references scaled by 2.048. `i` is `idotless` + `dotaccentcomb`, so
-the dot is one glyph, shared with `j` and every dotted letter.
-"Dot" is its width x height, "Gap" the distance from the stem's top
-to the dot, "Top - cap" the dot's top minus the cap height.
-
-| Font                | Stem | Dot       | Dot y     | Gap | Top - cap |
-| ------------------- | ---- | --------- | --------- | --- | --------- |
-| Thin                | 46   | 94 x 94   | 1373-1467 | 255 | -23       |
-| Regular             | 180  | 251 x 238 | 1301-1539 | 183 | +49       |
-| Black               | 402  | 396 x 368 | 1232-1600 | 114 | +110      |
-| Display Thin        | 46   | 94 x 94   | 1331-1425 | 275 | -65       |
-| Display             | 170  | 232 x 232 | 1262-1494 | 206 | +4        |
-| Display Black       | 400  | 426 x 384 | 1126-1510 | 70  | +20       |
-| Nimbus Sans Regular | 170  | 172 x 215 | 1278-1493 | 205 | 0         |
-| Nimbus Sans Bold    | 287  | 287 x 256 | 1237-1493 | 131 | 0         |
-| TeX Gyre Heros Reg. | 170  | 213 x 213 | 1235-1448 | 162 | -45       |
-
-- Ours is round and 1.39 times as wide as the stem in Regular (2.04
-  in Thin, 0.99 in Black). Nimbus Sans has a square dot as wide as
-  the stem; TeX Gyre Heros a square one 1.25 times the stem.
-- In the text masters the dot is centred on y 1420 (the `LC mark
-  center` guideline) at every weight, so it grows up and down from
-  there and its top passes the cap height by 49 in Regular and 110 in
-  Black. Nimbus Sans keeps the top on the cap height and grows down.
-- To put the top on the cap height, the dot moves down 49 units in
-  Regular and 110 in Black, and up 23 in Thin.
-- Relative to the x-height our dot is not higher: its bottom is at
-  1.16 x-heights, Nimbus Sans' at 1.19. It looks high because our
-  x-height is 4.2% taller and the dot larger.
-
-Part of the dot job (SW-296).
-
 ### SW-153 Width and side space of `f` and `t` (task)
 
 Later, after SW-151, and it starts with a detailed measurement. The
@@ -1492,10 +1412,11 @@ His words: "the only problem, rounded has not straight terminals,
 they need to be redrawn in next stages". Redraw the drawn ones
 (`quoteright.ss03`, Italic also `reversedsemicolon.ss03
 quotereversed.ss03 quotedblreversed.ss03`, names before SW-19); the
-composites follow. With the punctuation work (SW-23, SW-155). A
+composites follow. With the punctuation work (SW-155). A
 visual change for his approval.
 
-Part of the dot job (SW-296).
+Left the dot job (2026-12-02, D-60): a redraw of drawings, not a fix
+of the dot system. It stays for Stage 4, with the punctuation work.
 
 ## Stage 5: Cyrillic
 

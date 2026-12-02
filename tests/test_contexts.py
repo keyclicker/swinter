@@ -335,7 +335,7 @@ def test_case_reaches_every_case_glyph(style, request):
     shape = _shaper(path)
     text = " ".join(chr(cp) for cp in sorted(tt.getBestCmap()))
 
-    assert len(written) == 52
+    assert len(written) == 53
     assert written <= set(shape(text, case=1))
 
 

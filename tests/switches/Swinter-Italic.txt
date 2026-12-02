@@ -88,7 +88,7 @@ aalt=1 U+00A1: exclamdown.case
 aalt=1 U+00A8: dieresis.round
 aalt=1 U+00B1: plusminus.case
 aalt=1 U+00B7: periodcentered.round
-aalt=1 U+00BF: questiondown.round
+aalt=1 U+00BF: questiondown.case
 aalt=1 U+00C4: Adieresis.round
 aalt=1 U+00CB: Edieresis.round
 aalt=1 U+00CC: Igrave.1
@@ -179,6 +179,7 @@ aalt=1 U+026B: lmidtilde.1
 aalt=1 U+026C: uni026C.1
 aalt=1 U+0298: uni25CE.round
 aalt=1 U+029D: jcrosstail.round
+aalt=1 U+02B2: j.sups.round
 aalt=1 U+02BC: quoteright.round
 aalt=1 U+02D9: dotaccent.round
 aalt=1 U+02EE: quotedblright.round
@@ -187,10 +188,16 @@ aalt=1 U+0307: uni0307.round
 aalt=1 U+0308: uni0308.round
 aalt=1 U+0323: dotbelow.round
 aalt=1 U+0343: uni0343.round
+aalt=1 U+034B: uni034B.round
+aalt=1 U+0352: uni0352.round
 aalt=1 U+0358: uni0358.round
+aalt=1 U+0365: uni0365.round
+aalt=1 U+037C: uni037C.round
+aalt=1 U+037D: uni037D.round
 aalt=1 U+037E: uni037E.round
 aalt=1 U+0385: dieresistonos.round
 aalt=1 U+0387: anoteleia.round
+aalt=1 U+0390: iotadieresistonos.round
 aalt=1 U+03AA: Iotadieresis.round
 aalt=1 U+03AB: Upsilondieresis.round
 aalt=1 U+03B0: upsilondieresistonos.round
@@ -229,6 +236,12 @@ aalt=1 U+04F4: uni04F4.round
 aalt=1 U+04F5: uni04F5.round
 aalt=1 U+04F8: uni04F8.round
 aalt=1 U+04F9: uni04F9.round
+aalt=1 U+1D62: i.subs.round
+aalt=1 U+1DC0: uni1DC0.round
+aalt=1 U+1DC1: uni1DC1.round
+aalt=1 U+1DF2: uni1DF2.round
+aalt=1 U+1DF3: uni1DF3.round
+aalt=1 U+1DF4: uni1DF4.round
 aalt=1 U+1E02: uni1E02.round
 aalt=1 U+1E03: uni1E03.round
 aalt=1 U+1E04: uni1E04.round
@@ -281,6 +294,7 @@ aalt=1 U+1E60: uni1E60.round
 aalt=1 U+1E61: uni1E61.round
 aalt=1 U+1E62: uni1E62.round
 aalt=1 U+1E63: uni1E63.round
+aalt=1 U+1E64: uni1E64.round
 aalt=1 U+1E65: uni1E65.round
 aalt=1 U+1E66: uni1E66.round
 aalt=1 U+1E67: uni1E67.round
@@ -347,6 +361,7 @@ aalt=1 U+1F3E: uni1F3E.1
 aalt=1 U+1F3F: uni1F3F.1
 aalt=1 U+1FC1: uni1FC1.round
 aalt=1 U+1FD2: uni1FD2.round
+aalt=1 U+1FD3: uni1FD3.round
 aalt=1 U+1FD7: uni1FD7.round
 aalt=1 U+1FD8: uni1FD8.1
 aalt=1 U+1FD9: uni1FD9.1
@@ -375,6 +390,7 @@ aalt=1 U+2024: onedotleader.round
 aalt=1 U+2025: twodotleader.round
 aalt=1 U+2026: ellipsis.round
 aalt=1 U+2027: hyphendot.round
+aalt=1 U+203B: uni203B.round
 aalt=1 U+203C: exclamdbl.round
 aalt=1 U+203D: uni203D.round
 aalt=1 U+2043: uni2043.case
@@ -385,7 +401,9 @@ aalt=1 U+2049: uni2049.round
 aalt=1 U+204C: uni204C.case
 aalt=1 U+204D: uni204D.case
 aalt=1 U+204F: uni204F.round
+aalt=1 U+2052: uni2052.round
 aalt=1 U+2070: zero.sups.slash
+aalt=1 U+2071: i.sups.round
 aalt=1 U+2080: zero.subs.slash
 aalt=1 U+20DB: uni20DB.round
 aalt=1 U+20DC: uni20DC.round
@@ -421,6 +439,7 @@ aalt=1 U+2265: greaterequal.case
 aalt=1 U+24EA: zero.slash.circled
 aalt=1 U+25AA: uni25AA.case
 aalt=1 U+25E6: openbullet.case
+aalt=1 U+26A0: uni26A0.round
 aalt=1 U+2713: dngb_check.circled
 aalt=1 U+2717: dngb_ballotx.circled
 aalt=1 U+27F5: uni27F5.case
@@ -430,6 +449,8 @@ aalt=1 U+27F8: uni27F8.case
 aalt=1 U+27F9: uni27F9.case
 aalt=1 U+27FA: uni27FA.case
 aalt=1 U+2913: uni2913.circled
+aalt=1 U+2A38: uni2A38.round
+aalt=1 U+2C7C: j.subs.round
 aalt=1 U+2E18: uni2E18.round
 aalt=1 U+1F850: leftLongArrow2.case
 aalt=1 U+1F852: rightLongArrow2.case
@@ -517,6 +538,7 @@ aalt=2 U+007D: braceright.tf
 aalt=2 U+007E: asciitilde.tf
 aalt=2 U+00A1: exclamdown.round
 aalt=2 U+00B1: plusminus.tf
+aalt=2 U+00BF: questiondown.round
 aalt=2 U+00CF: Idieresis.1
 aalt=2 U+00D7: multiply.tf
 aalt=2 U+00F7: divide.tf
@@ -575,7 +597,7 @@ aalt=3 U+006C: l.1
 aalt=3 U+006E: n.sups
 aalt=3 U+006F: ordmasculine
 aalt=3 U+00D7: circlemultiply
-aalt=3 U+00F7: uni2A38
+aalt=3 U+00F7: divide.round
 aalt=3 U+2190: arrowleft.squared
 aalt=3 U+2192: arrowright.squared
 aalt=3 U+2212: minus.dnom
@@ -602,7 +624,7 @@ aalt=4 U+005B: bracketleft.tf
 aalt=4 U+005D: bracketright.tf
 aalt=4 U+0069: i.round
 aalt=4 U+00D7: multiply.squared
-aalt=4 U+00F7: divide.squared
+aalt=4 U+00F7: uni2A38
 aalt=4 U+2212: minus.case
 aalt=5 U+0028: parenleft.sups
 aalt=5 U+0029: parenright.sups
@@ -618,6 +640,7 @@ aalt=5 U+0037: seven.tf
 aalt=5 U+0038: eight.tf
 aalt=5 U+0039: nine.tf
 aalt=5 U+003D: equal.sups
+aalt=5 U+00F7: divide.squared
 aalt=5 U+2212: minus.sups
 aalt=6 U+0028: parenleft.tf
 aalt=6 U+0029: parenright.tf
@@ -668,6 +691,7 @@ case U+007D: braceright.case
 case U+007E: asciitilde.case
 case U+00A1: exclamdown.case
 case U+00B1: plusminus.case
+case U+00BF: questiondown.case
 case U+00D7: multiply.case
 case U+00F7: divide.case
 case U+2012: figuredash.case
@@ -959,6 +983,7 @@ ss04 U+00E4: adieresis.round
 ss04 U+00EB: edieresis.round
 ss04 U+00EF: idieresis.round
 ss04 U+00F6: odieresis.round
+ss04 U+00F7: divide.round
 ss04 U+00FC: udieresis.round
 ss04 U+00FF: ydieresis.round
 ss04 U+010A: Cdotaccent.round
@@ -1017,6 +1042,7 @@ ss04 U+0249: uni0249.round
 ss04 U+0268: ibar.round
 ss04 U+0298: uni25CE.round
 ss04 U+029D: jcrosstail.round
+ss04 U+02B2: j.sups.round
 ss04 U+02BC: quoteright.round
 ss04 U+02D9: dotaccent.round
 ss04 U+02EE: quotedblright.round
@@ -1025,10 +1051,16 @@ ss04 U+0307: uni0307.round
 ss04 U+0308: uni0308.round
 ss04 U+0323: dotbelow.round
 ss04 U+0343: uni0343.round
+ss04 U+034B: uni034B.round
+ss04 U+0352: uni0352.round
 ss04 U+0358: uni0358.round
+ss04 U+0365: uni0365.round
+ss04 U+037C: uni037C.round
+ss04 U+037D: uni037D.round
 ss04 U+037E: uni037E.round
 ss04 U+0385: dieresistonos.round
 ss04 U+0387: anoteleia.round
+ss04 U+0390: iotadieresistonos.round
 ss04 U+03AA: Iotadieresis.round
 ss04 U+03AB: Upsilondieresis.round
 ss04 U+03B0: upsilondieresistonos.round
@@ -1066,6 +1098,12 @@ ss04 U+04F4: uni04F4.round
 ss04 U+04F5: uni04F5.round
 ss04 U+04F8: uni04F8.round
 ss04 U+04F9: uni04F9.round
+ss04 U+1D62: i.subs.round
+ss04 U+1DC0: uni1DC0.round
+ss04 U+1DC1: uni1DC1.round
+ss04 U+1DF2: uni1DF2.round
+ss04 U+1DF3: uni1DF3.round
+ss04 U+1DF4: uni1DF4.round
 ss04 U+1E02: uni1E02.round
 ss04 U+1E03: uni1E03.round
 ss04 U+1E04: uni1E04.round
@@ -1115,6 +1153,7 @@ ss04 U+1E60: uni1E60.round
 ss04 U+1E61: uni1E61.round
 ss04 U+1E62: uni1E62.round
 ss04 U+1E63: uni1E63.round
+ss04 U+1E64: uni1E64.round
 ss04 U+1E65: uni1E65.round
 ss04 U+1E66: uni1E66.round
 ss04 U+1E67: uni1E67.round
@@ -1172,6 +1211,7 @@ ss04 U+1EF4: uni1EF4.round
 ss04 U+1EF5: uni1EF5.round
 ss04 U+1FC1: uni1FC1.round
 ss04 U+1FD2: uni1FD2.round
+ss04 U+1FD3: uni1FD3.round
 ss04 U+1FD7: uni1FD7.round
 ss04 U+1FE2: uni1FE2.round
 ss04 U+1FE3: uni1FE3.round
@@ -1190,12 +1230,15 @@ ss04 U+2024: onedotleader.round
 ss04 U+2025: twodotleader.round
 ss04 U+2026: ellipsis.round
 ss04 U+2027: hyphendot.round
+ss04 U+203B: uni203B.round
 ss04 U+203C: exclamdbl.round
 ss04 U+203D: uni203D.round
 ss04 U+2047: uni2047.round
 ss04 U+2048: uni2048.round
 ss04 U+2049: uni2049.round
 ss04 U+204F: uni204F.round
+ss04 U+2052: uni2052.round
+ss04 U+2071: i.sups.round
 ss04 U+20DB: uni20DB.round
 ss04 U+20DC: uni20DC.round
 ss04 U+20E8: uni20E8.round
@@ -1210,6 +1253,9 @@ ss04 U+2178: uni2178.round
 ss04 U+217A: uni217A.round
 ss04 U+217B: uni217B.round
 ss04 U+2236: uni2236.round
+ss04 U+26A0: uni26A0.round
+ss04 U+2A38: uni2A38.round
+ss04 U+2C7C: j.subs.round
 ss04 U+2E18: uni2E18.round
 subs U+0028: parenleft.subs
 subs U+0029: parenright.subs
@@ -1346,6 +1392,9 @@ locl ROM U+015E: uni0218
 locl ROM U+015F: uni0219
 locl ROM U+0163: uni021B
 case+ss04 U+003A: colon.case.round
+case+ss04 U+00A1: exclamdown.case.round
+case+ss04 U+00BF: questiondown.case.round
+case+ss04 U+00F7: divide.case.round
 case+tnum U+0028: parenleft.case.tf
 case+tnum U+0029: parenright.case.tf
 case+tnum U+002A: asterisk.case.tf
@@ -1383,18 +1432,28 @@ dnom+ss04 U+002E: period.dnom.round
 dnom+zero U+0030: zero.dnom.slash
 numr+ss04 U+002C: comma.numr.round
 numr+ss04 U+002E: period.numr.round
+numr+ss04 U+0069: i.numr.round
 numr+zero U+0030: zero.numr.slash
+sinf+ss04 U+0069: i.subs.round
+sinf+ss04 U+006A: j.subs.round
 sinf+zero U+0030: zero.subs.slash
 ss01+ss04 U+0021: exclam.circled.round
 ss01+ss04 U+003F: question.circled.round
+ss01+ss04 U+00F7: uni2A38.round
 ss01+zero U+0030: zero.slash.circled
 ss02+ss04 U+0021: exclam.squared.round
 ss02+ss04 U+003F: question.squared.round
+ss02+ss04 U+00F7: divide.squared.round
 ss02+zero U+0030: zero.slash.squared
+ss04+subs U+0069: i.subs.round
+ss04+subs U+006A: j.subs.round
+ss04+sups U+0069: i.sups.round
+ss04+sups U+006A: j.sups.round
 ss04+tnum U+002C: comma.tf.round
 ss04+tnum U+002E: period.tf.round
 ss04+tnum U+003A: colon.tf.round
 ss04+tnum U+003B: semicolon.tf.round
+ss04+tnum U+00F7: divide.tf.round
 subs+zero U+0030: zero.subs.slash
 sups+zero U+0030: zero.sups.slash
 tnum+zero U+0030: zero.tf.slash

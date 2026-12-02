@@ -5,6 +5,6 @@
   <anchor x="286" y="1490" name="top"/>
   <outline>
     <component base="iota"/>
-    <component base="dieresiscomb" xOffset="-347"/>
+    <component base="dieresiscomb.narrow" xOffset="-347"/>
   </outline>
 </glyph>

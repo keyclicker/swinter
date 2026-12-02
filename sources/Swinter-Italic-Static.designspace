@@ -602,6 +602,8 @@
         <string>_part.zeroslash</string>
         <string>_zero_percent</string>
         <string>_zero_percent1</string>
+        <string>dieresiscomb.narrow</string>
+        <string>dieresiscomb.narrow.round</string>
         <string>f.1</string>
         <string>fdotaccent.1</string>
         <string>fdotaccent.1.round</string>

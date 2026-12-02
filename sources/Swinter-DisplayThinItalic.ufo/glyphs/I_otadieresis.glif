@@ -9,6 +9,7 @@
   <anchor x="328" y="1490" name="tonos"/>
   <anchor x="402" y="1796" name="top"/>
   <outline>
-    <component base="Idieresis"/>
+    <component base="I"/>
+    <component base="dieresiscomb.narrow" xOffset="-270" yOffset="434"/>
   </outline>
 </glyph>

@@ -29,15 +29,23 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   and alternate `1` by default; `cv05` gives the straight `l`.
 - SW-19, 2026-12-02, #34: square dots, commas and quotes by default,
   the round family as `ss03` (`scripts/square_punctuation.py`).
+- SW-20, 2026-12-02, #38: `ї` carries a narrow dieresis in an advance
+  of its own (D-53): the apostrophe of `зʼїзд` is 92 units off at least.
+- SW-23, 2026-12-02, #38: no drawing (D-59): SW-19's square dot has its
+  top on the capital height at Regular; text Black, 96 above, is left.
 - SW-30, 2026-11-30, #6: the 18 static instances per style, Display too,
   in `Inter-*-Static.designspace`.
 - SW-34, 2026-11-30, #10: closed, `remove_overlaps` sets every lsb itself
   (SW-44).
 - SW-40, 2026-11-30, #6: stale ruff exclude removed.
+- SW-41, 2026-12-02, #38: `ϊ` takes the narrow dieresis and kerns as `ι`
+  (D-54): the quote is 40 units off at the least, the rest is SW-302.
 - SW-44, 2026-11-30, #10: static overlap removal clean on the grid
   (`swinter.overlaps`); 125 lint findings gone.
 - SW-52, 2026-12-01, #16: `swinter diff` is exact by default; the old
   tolerances only with `--other-compiler`.
+- SW-55, 2026-12-02, #38: `ЇЇ` clear by 80 units at the least; `її`
+  without kerning, its dots 1.15 gaps apart across the letters (D-53).
 - SW-56, 2026-12-01, #25: version 0.1 in `version.txt` and the masters,
   `0.001` in the fonts; tags `v0.N` bump it (D-32).
 - SW-71, 2026-12-01, #18: CI's `Proof` builds `--static` on both sides
@@ -70,7 +78,17 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   each with a round twin under `ss03`; `ӓ.1 ǡ.1` square by rule.
 - SW-262, 2026-12-02, #33: Inter's lab, dropped with `docs/` by SW-9,
   is back as `swinter lab`: the built fonts, their own feature list.
+- SW-271, 2026-12-02, #38: square forms for the 31 glyphs D-40 left
+  round, today's drawings as their `ss04` twins (D-56).
 - SW-272, 2026-12-02, #35: `aalt` stays first, `¡` offers `¡.case` and
   `¡.round` as its features give them; open for his call as D-47.
 - SW-274, 2026-12-02, #34: closed in its PR: `Ǡ ǡ Ȱ ȱ` take the 0.8
   scale of `ǟ`'s square dieresis in Black; the dot clears the macron.
+- SW-275, 2026-12-02, #38: closed into SW-33 (D-60): the accent attaches
+  to no Cyrillic letter; nothing to draw on `ї`.
+- SW-277, 2026-12-02, #38: at Black the dot of `ỵ` stands off the tail,
+  those of `Ͼ Ͽ ʘ` 80 from the letter (D-58); the tabular comma: SW-305.
+- SW-278, 2026-12-02, #38: a capital `¿` in `case`, its dot on the
+  capital height (D-57); `¡` in capitals is the square `¡` raised.
+- SW-293, 2026-12-02, #38: `colon.case.tf.round` rises as
+  `colon.case.round`, 4 to 39 units more.

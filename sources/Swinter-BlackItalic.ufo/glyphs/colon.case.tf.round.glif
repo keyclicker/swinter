@@ -2,7 +2,7 @@
 <glyph name="colon.case.tf.round" format="2">
   <advance width="550"/>
   <outline>
-    <component base="colon.tf.round" xOffset="30" yOffset="184"/>
+    <component base="colon.tf.round" xOffset="30" yOffset="223"/>
   </outline>
   <lib>
     <dict>

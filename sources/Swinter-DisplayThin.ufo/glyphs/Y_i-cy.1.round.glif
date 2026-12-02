@@ -6,10 +6,10 @@
   <anchor x="438" y="0" name="ogonek"/>
   <anchor x="448" y="0" name="right"/>
   <anchor x="118" y="1490" name="tonos"/>
-  <anchor x="254" y="1859" name="top"/>
+  <anchor x="254" y="1852" name="top"/>
   <outline>
     <component base="I.1"/>
-    <component base="dieresiscomb.round" xOffset="-280" yOffset="434"/>
+    <component base="dieresiscomb.narrow.round" xOffset="-280" yOffset="434"/>
   </outline>
   <lib>
     <dict>

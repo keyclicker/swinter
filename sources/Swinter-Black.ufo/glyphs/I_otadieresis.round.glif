@@ -6,8 +6,9 @@
   <anchor x="500" y="0" name="ogonek"/>
   <anchor x="526" y="0" name="right"/>
   <anchor x="96" y="1490" name="tonos"/>
-  <anchor x="300" y="1957" name="top"/>
+  <anchor x="300" y="1924" name="top"/>
   <outline>
-    <component base="Idieresis.round"/>
+    <component base="I"/>
+    <component base="dieresiscomb.narrow.round" xOffset="-365" yOffset="372"/>
   </outline>
 </glyph>

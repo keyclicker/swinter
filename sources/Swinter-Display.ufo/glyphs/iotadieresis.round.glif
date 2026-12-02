@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="iotadieresis.round" format="2">
   <advance width="470"/>
-  <anchor x="210" y="1490" name="top"/>
+  <anchor x="210" y="1459" name="top"/>
   <outline>
     <component base="iota"/>
-    <component base="dieresiscomb.round" xOffset="-350"/>
+    <component base="dieresiscomb.narrow.round" xOffset="-350"/>
   </outline>
   <lib>
     <dict>

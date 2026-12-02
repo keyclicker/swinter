@@ -8,7 +8,8 @@
   <anchor x="232" y="1490" name="tonos"/>
   <anchor x="255" y="1839" name="top"/>
   <outline>
-    <component base="Idieresis.round"/>
+    <component base="I"/>
+    <component base="dieresiscomb.narrow.round" xOffset="-343" yOffset="372"/>
   </outline>
   <lib>
     <dict>

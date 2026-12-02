@@ -295,6 +295,202 @@ Recommendation: 1, and revisit only if Word breaks.
 
 All by the maintainer, unless the entry says otherwise.
 
+### D-60 What left the dot job: SW-275 and SW-250
+
+2026-12-02, by the chief agent under D-52.
+
+- SW-275 (the stress mark on `ї`) is no dot problem: the combining
+  acute attaches to no Cyrillic letter, it stands 168 units behind
+  `ї е ё` alike (HarfBuzz: offset 0, 0). It is SW-33's, `mark` for
+  `cyrl`; closed into it.
+- SW-250 (straight terminals for the round commas and quotes) is a
+  redraw of drawings, not a fix of the dot system: Stage 4.
+
+### D-59 What the dot job leaves as Inter has it
+
+2026-12-02, by the chief agent under D-52. Measured, found within
+what well-made fonts do, not changed. Dot of `i`, width x height in
+stems, Thin / Regular / Black:
+
+| Font           | Thin        | Regular     | Black       |
+| -------------- | ----------- | ----------- | ----------- |
+| Swinter        | 1.39 x 2.50 | 1.09 x 1.09 | 1.00 x 0.82 |
+| Swinter Display | 1.17 x 1.59 | 1.07 x 1.13 | 1.00 x 0.84 |
+| Geist          | 1.13 x 2.33 | 1.05 x 1.17 | 1.03 x 0.70 |
+| Hanken Grotesk | 1.35 x 4.70 | 1.19 x 1.37 | 1.03 x 0.91 |
+
+- Dot size per weight. The Thin dot is stretched already: 64 x 115
+  on a 46 stem.
+- Dot height (SW-23, closed): the top against the capital height is
+  -56 / 0 / +96 in text, -128 / 0 / 0 in Display. Regular sits on it
+  since SW-19, as in Nimbus Sans and Hanken Grotesk. Text Black
+  stays 96 above, on purpose: on the capital height its dot would be
+  402 x 276 and the gap to the stem 96 for 138; the text masters are
+  the small sizes, where the gap counts more.
+- The full stop (1.96 / 1.30 / 1.01 stems; Geist 1.97 / 1.35 /
+  1.01), the colon, the gap of `ä ö ü` (1.14 dots at Regular), the
+  side bearings of `. , : ;`, equal in both families already.
+- "One skeleton, two shapes" holds for advances and kerning groups
+  (SW-296, step 3), not for the dots: the round dot is larger and
+  higher on purpose (Regular 251 x 238 at 1301 to 1539 for 196 x 196
+  at 1294 to 1490), `top` follows it in 119 of 329 twins, and moving
+  them buys nothing a reader sees.
+
+### D-58 Black: `ỵ Ͽ Ͼ ʘ` eased, the round tabular colon raised
+
+2026-12-02, by the chief agent under D-52 (SW-277, SW-293). In the
+four Black masters only:
+
+- `ỵ`: the dot moves 70 to 78 units right, off the tail: 80 between
+  them, where there were 12 to 15 (the round one 50 to 72). Moving it
+  down instead would take 125 to 155, off the line of the other dots
+  below. At their heaviest: Source Sans 3 144, Noto Sans 117, Roboto
+  74, IBM Plex Sans 66.
+- `Ͼ Ͽ ʘ`: the inner dot scaled about its centre to stand 80 from the
+  letter, 0.86 to 0.97; there were 22 to 73 (Noto Sans: 209, 161,
+  88). `Ͽ` is `Ͼ` mirrored: its dot sat 16 to 46 units off the
+  mirrored place, which is why it was the tightest (26); it goes
+  there first, then both take one scale. The measurement had scaled
+  each by itself, `Ͽ` to 0.75.
+- `colon.case.tf.round` rises as `colon.case.round`: 16 / 29 / 39
+  more at Thin / Regular / Black, 4 to 8 in Display.
+
+### D-57 A capital `¿`
+
+2026-12-02, by the chief agent under D-52 (SW-278; the maintainer
+said fix). `case` raised `¡` and left `¿`: `¿QUÉ?` hung 392 units
+below `¡HOLA!`, as in Inter. No open reference raises either.
+
+- `questiondown.case` is `¿` raised until its dot's top is on the
+  capital height: 372 units in the Roman text masters, 434 in
+  Display, 364 to 396 in the Italic; the bowl overshoots the baseline
+  by the 16 to 24 the bowl of `?` overshoots the capitals: `¿` is `?`
+  turned in the capital band. The measurement had put the lowest
+  point on the baseline, which lifts the flat dot above the capitals.
+- `¡` in capitals (D-56) follows the same rule and spans 0 to 1490.
+- The round twin rises by as much. Both are in no kerning group:
+  `¿`'s pairs tuck a capital over a low dot (SW-301).
+
+### D-56 Square forms for the dots D-40 left round
+
+2026-12-02, by the chief agent under D-52, on the maintainer's word
+on D-40 (SW-271). The 31 glyphs get square forms; today's drawings
+are their `ss04` twins, point for point.
+
+- Evidence: a family is square or round in all of `i . ÷ ¡`: Hanken
+  Grotesk and Nimbus Sans square, Roboto, Noto Sans and PT Sans
+  round. Geist leaves `÷` round in a square family: the slip we had.
+- 20 are drawn: each round dot becomes a rectangle on the same
+  centre, its size the round dot's times what the square part it
+  stands for is to its round one in that master (a full stop for `÷
+  ⁒ ※ ⚠ ͼ ͽ`, a tittle for the marks and `ⁱ ʲ`, a dieresis for
+  `ΐ`): `÷` 265 x 264 to 230 x 227 in Regular. In the Italic it leans
+  by the italic angle, as the square full stop does. 10 are built on
+  those and follow.
+- A rectangle keeps the room its round dot had from the rest of the
+  glyph, up to 40 units: its corners reach further than a circle. So
+  6 are smaller than the rule in the Black masters: `※` 0.73 to 0.75
+  of it, `᷀ ᷁` 0.78 to 0.86, the candrabindu and `ͼ ͽ` 0.86 to 0.93.
+- `ͼ ͽ` in the Black masters: one size for both, and the dot of `ͽ`
+  at the mirror of the place `ͼ`'s has (up to 21 units off its own),
+  as D-58 has it for `Ͼ Ͽ`. Each by itself, they had come out 239 x
+  224 and 208 x 195.
+- `¡` in capitals is not drawn: it is the square `¡` of D-41, raised
+  (D-57); its advance follows, 589 to 554 in Regular.
+- `top` follows the dot where it sat on it: `ⁱ ʲ ᵢ`, 14 units lower
+  in Regular.
+
+### D-55 A floor between a capital and the narrow dots
+
+2026-12-02, by the chief agent under D-52. `ї ϊ` kern as `і ι`
+(D-53), and a pair made for the plain letter may pull a capital's arm
+into the dots: `Уї` -58, 4 units apart in Display.
+
+- The rule: a capital may not come closer to the dots than 100 units
+  in the text masters, 80 in Display, the round twin counted too;
+  where it would, the pair is eased to that, as an exception of the
+  capital's group with the letter and with its round twin, one value
+  for both.
+- Applied where an arm reaches over the dots, for the whole group:
+  `Y Υ У` with `ї ϊ`, `E Ε` with `ϊ`. `Уї`: -58 / -14 / +3 at Thin /
+  Regular / Black, -35 / +14 / +40 in Display; `Υϊ` 0 / +21 / +72,
+  Display 0 / +46 / +92; `Εϊ` +35 at Black, +32 at Display Black.
+- A stem beside the dots needs none: `Її` 109 at Black.
+- The floor is our own number: no reference states one. It sits
+  above what Roboto (79) and IBM Plex Sans (48) leave between `Y` and
+  `ä` at their heaviest. SW-296's step 3 takes it to `Yö Yë Тё`.
+
+### D-54 `ϊ Ϊ` take the narrow dieresis, Latin `ï Ï` keep Inter's
+
+2026-12-02, by the chief agent under D-52; first decided as "narrow
+on Latin too", changed the same day on the review of #38.
+
+- Greek `ϊ Ϊ` and the serif `Ї` of `cv02` carry the narrow dieresis
+  of D-53; no advance changes. The quote ran 132 units into `ϊ`
+  (SW-41); every `προϊόν` moves a little.
+- Latin `ï Ï`, the serif `Ï` and their round twins keep the wide
+  dieresis, their composition and their kerning groups: nothing of
+  them is in the diff against `v0.2`.
+- Evidence: PT Sans, Noto Sans, IBM Plex Sans and Source Sans 3 keep
+  the wide mark on Latin `ï` (gap 200, 196, 188, 212 at Regular) and
+  each gives `ї` a narrow one of its own. Geist narrows both.
+- The Latin letter works as Inter drew it: its measured faults are a
+  bracket after `ï` at Black and pairs no language sets (SW-302). At
+  12 to 14 px a narrow dieresis fuses into a bar in every `naïve`.
+  The maintainer's bar: keep Inter where it is fine.
+
+### D-53 `ї Ї`: a narrow dieresis and their own width, no kerning
+
+2026-12-02, by the chief agent under D-52 (SW-20, SW-55). The
+maintainer's guess had been closer dots plus kerning; his words on
+the gap: "narrow distance between dots just a bit (not too much, as
+some fonts)". `ї` carried the dieresis of `ä`, 616 wide on an advance
+of 496: the apostrophe of `зʼїзд` 79 units off at Regular and
+touching in Display, `ЇЇ` touching from Regular, `її` held apart by a
+pair of +340.
+
+- Evidence, weighed (D-51; `notes/reference-fonts.md`, "The dieresis
+  of `ї`"): the fonts that solve it change the letter. PT Sans gives
+  `ї` its own advance and keeps the dieresis inside it; Noto Sans and
+  Geist a narrow dieresis inside `і`'s. The ones that kern `її`
+  (Golos Text, PT Root UI) leave the apostrophe touching at Bold.
+- A part of its own, `dieresiscomb.narrow`, with a round twin; no
+  font holds it by itself. Its dots keep the height of the dieresis;
+  dot width / gap, in units (the dieresis of `ä`):
+
+  | Master       | Dot       | Gap       | `ї` (`і`) | `Ї` (`І`) |
+  | ------------ | --------- | --------- | --------- | --------- |
+  | Thin         | 64 (64)   | 140 (340) | 442 (442) | 510 (510) |
+  | Regular      | 168 (196) | 106 (224) | 564 (496) | 564 (550) |
+  | Black        | 276 (322) | 90 (140)  | 746 (606) | 746 (596) |
+  | DisplayThin  | 54 (54)   | 100 (318) | 328 (314) | 382 (382) |
+  | Display      | 156 (182) | 80 (202)  | 484 (422) | 484 (476) |
+  | DisplayBlack | 264 (360) | 68 (106)  | 676 (572) | 676 (576) |
+
+  The Italic the same, leaning; its advances 1 more where `і`'s are.
+- The gap: about half the wide one. A first round had 90 at Regular,
+  0.4 of it: at 14 px that is 0.62 px and the two dots read as a bar.
+  106 is 0.72 px, in the range of the fonts made for Ukrainian: Fixel,
+  which the maintainer calls great, has 119, Geist 84, Noto Sans 63,
+  PT Sans 62. Paid for with a dot 6/7 of the dieresis' (0.86 of the
+  tittle at Regular) and with advance. The Thin masters stand 2 dots
+  apart as measured and keep that.
+- The advance: the dieresis plus 1.15 gaps, never under `і`'s, so in
+  `її` and `ЇЇ` the dots stand 1.15 times as far apart across the two
+  letters as inside one and each pair stays with its stem (PT Sans
+  2.0 at Regular and 1.64 at Bold, Noto Sans 1.5). The measurement's
+  mock-up had 1.0, a row of four even dots. `ї` is 68 units wider
+  than `і` at Regular and 140 at Black, `Ї` 14 and 150.
+- The round twin, in the same advance: dots 94 / 180 / 284 wide,
+  Display 80 / 162 / 268, gaps 80 / 90 / 78 and 48 / 68 / 60. Closer
+  than the square ones, since a round pair shows more white; the
+  pair at most 8 units wider than the square one.
+- `ї Ї ϊ Ϊ` leave the kerning groups of the wide dieresis for those
+  of `і І ι Ι`: no pair holds `її` apart (`її` +340, `ії` +130).
+  What that needs: D-55.
+- `ї` is `ı` and the mark, `Ї` is `I` and the mark: they no longer
+  follow `ï Ï`, which keep the wide dieresis (D-54).
+
 ### D-52 In the dot job the chief agent decides, the maintainer reviews
 
 2026-12-02, his words: "you decide the best from your research. i just
@@ -508,6 +704,7 @@ The reason: the rule SW-19 names, from drawings only.
 forms, his words: "d40 should be fixed soon". The work: SW-271,
 with SW-278's capital `¿` beside the square capital `¡`; both in
 the dot job (SW-296).
+Done 2026-12-02: #38, D-56 and D-57.
 
 Round dots drawn as contours, with no square form in Inter, found by a
 search of every master's outlines (`_round_dots` in

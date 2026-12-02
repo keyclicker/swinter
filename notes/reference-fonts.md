@@ -18,6 +18,12 @@ marks an agent's eye, not a measurement.
 | Golos Text      | OFL   | 400-900 | L C   | yes   | text Cyrillic, `її` kern |
 | Fixel           | OFL   | 100-900 | L C   | yes   | Cyrillic: Stages 5 and 6 |
 | Liter           | OFL   | 400     | L C   | yes   | square dots in Cyrillic  |
+| PT Sans         | OFL   | 400 700 | L C   | yes   | `ї` with its own width   |
+| PT Root UI      | OFL   | 300-700 | L C   | yes   | UI Cyrillic, `її` kerned |
+| Noto Sans       | OFL   | 100-900 | L C G | yes   | narrow dieresis on `ї`   |
+| IBM Plex Sans   | OFL   | 100-700 | L C G | yes   | kerning beside dots      |
+| Source Sans 3   | OFL   | 200-900 | L C G | yes   | dots below at Black      |
+| Arsenal         | OFL   | 400 700 | L C   | yes   | Ukrainian: seen, no vote |
 
 Scr.: Latin, Cyrillic with `ґ є і ї`, Greek. Outl.: whether outlines
 may be taken.
@@ -47,7 +53,11 @@ may be taken.
   3.015, Geist 1.800, Hanken Grotesk 3.013, Onest 2.001, Golos Text
   2.005 and Liter 1.004, `google/fonts` at `3be84ec`, `ofl/`; Fixel
   1.211, `FixelAll.zip` from fonts.macpaw.com (no licence file in the
-  zip; its name table states OFL-1.1).
+  zip; its name table states OFL-1.1). Fetched for the dot job
+  (SW-296): PT Sans 2.003W, IBM Plex Sans 3.201, Source Sans 3 3.052,
+  Noto Sans 2.015 and Arsenal 2.000, `google/fonts` at `3be84ec`,
+  `ofl/`; PT Root UI 1.002, `font-archive/PT-Root-UI` at `c472a65`, a
+  mirror of Paratype's download with its `OFL.txt`.
 
 ## Measured
 
@@ -95,6 +105,47 @@ dieresis inside the advance (Geist: 442 wide on 500; ours 658 on
 496), or an `ї` wider than `і` (Nimbus Sans, Liberation Sans: 569
 against 455). For `її`: a ligature (Fixel, FreeSans) or kerning
 (Golos Text +205; ours +340, lowercase only: SW-55).
+
+### The dieresis of `ї` (SW-296)
+
+Measured 2026-12-02 for the dot job, weighed by how well each font is
+made (D-51). Least distance between two inks, any direction, at a cap
+height of 1490; lightest / Regular / Bold / heaviest, a font's own
+weights:
+
+| Font       | `ʼї`              | `її`              | How                   |
+| ---------- | ----------------- | ----------------- | --------------------- |
+| PT Sans    | 146 127           | 121 87            | own `ї`, wider        |
+| Noto Sans  | 108 77 84 72      | 138 117 103 94    | narrow dieresis       |
+| Geist      | 184 118 114 111   | 172 59 56 55      | narrow, on `ï` too    |
+| Fixel      | 137 97 9 0        | lig.              | narrow to Regular     |
+| Roboto     | 35 14 0 0         | 0                 | plain composite       |
+| Golos Text | 94 4 0            | kerned            | composite + `її` pair |
+| PT Root UI | 96 54 0           | kerned            | composite + `її` pair |
+| Onest      | 108 112 13 0      | 0                 | plain composite       |
+| Arsenal    | 119 43            | 0                 | plain composite       |
+| Swinter    | 258 200 194 189   | 174 122 112 104   | since SW-296          |
+| before it  | 158 79 62 48      | 314 220 172 132   | `її` kerned +340      |
+
+- The fonts that solve it change the letter, none kerns: PT Sans
+  gives `ї` an advance of its own (+22 over `і` in Regular, +104 in
+  Bold) and a dieresis 470 wide with a gap of 62 that stays 62 and 45
+  inside it; Noto Sans a dieresis 442 wide with a gap of 63, inside
+  `і`'s advance by 48 at every weight; Geist a narrow one on `ï` and
+  `ї`, inside by 27 to 86.
+- In both the dots of `її` stand further apart across the letters
+  than inside one: PT Sans 2.0 gaps at Regular and 1.64 at Bold,
+  Noto Sans 1.5.
+- The gap between the two dots at Regular: PT Sans 62, Noto Sans 63,
+  Geist 84, Fixel 119.
+- A kerning pair for `її` (Golos Text and PT Root UI, +213 to +319)
+  leaves the apostrophe touching at Bold.
+- On Latin `ï` PT Sans, Noto Sans, IBM Plex Sans and Source Sans 3
+  keep the wide dieresis (gap 200, 196, 188, 212 at Regular) and give
+  `ї` a narrow one of its own; Geist narrows both. Ours: D-54.
+- Ours (D-53): a dieresis 442 wide with a gap of 106 on an advance of
+  564 in Regular, 1.15 gaps across; Display: 123 / 92 for `ʼї` at
+  `wght` 400 / 900, where it touched.
 
 ## The fonts
 
@@ -219,3 +270,35 @@ for `DFLT` and `latn` only.
 - SW-20: `ї` advances 807 against 487 for `і`. Judgement: too wide,
   a hole in the word.
 - Defect: `Ї` (U+0407) has no dieresis. Check a glyph before use.
+
+**PT Sans.** By ParaType. Regular, Bold and their italics. A
+benchmark for Cyrillic (D-51).
+
+- The model of D-53: `ї` and `Ї` drawn as letters of their own, wider
+  than `і І`, the dieresis inside the advance; no kerning needed.
+
+**PT Root UI.** By ParaType. `wght` 300-700, upright only.
+
+- `ї` is a plain composite, `її` held apart by a pair: the counter
+  example beside PT Sans, from the same foundry.
+
+**Noto Sans.** `wght` 100-900, `wdth` 62.5-100, upright and italic;
+three scripts.
+
+- A narrow dieresis on `ї` alone, kept inside `і`'s advance at every
+  weight. Dots at its heaviest weight stand 117 from the tail of `ỵ`
+  and 161, 209, 88 from the counters of `Ͽ Ͼ ʘ` (D-58).
+
+**IBM Plex Sans.** `wght` 100-700, `wdth` 75-100, upright and italic;
+three scripts.
+
+- Kerns punctuation against quotes (`.’` -149 in Regular): for the
+  dot job's kerning step. `ỵ` at its heaviest: 66 from the tail.
+
+**Source Sans 3.** `wght` 200-900, upright and italic; three scripts.
+
+- `ỵ` at Black: the dot 144 from the tail.
+
+**Arsenal.** Regular, Bold and their italics. Ukrainian by origin;
+`ї` a plain composite (`ʼї` 43 at Bold). Shown beside the others, not
+counted (D-51).

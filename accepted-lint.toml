@@ -17,7 +17,8 @@
 # (the 138 that did not, SW-44, are fixed). SW-19 (2026-12-02): ids
 # follow its renames (`X.ss07` to `X`, the round default to `X.round`);
 # its new forms add SW-45 overlap ids, each measured with
-# skia-pathops.
+# skia-pathops. SW-271 (2026-12-02): `uni1DF2 uni1DF4 uni203B` keep
+# their overlap ids and their round twins, the same drawings, add 3.
 
 # -- base_has_width:zero-width-bases -------------------------------------------
 
@@ -1596,7 +1597,9 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni1DF0",
     "overlaps_bit:no-overlaps-bit:uni1DF1",
     "overlaps_bit:no-overlaps-bit:uni1DF2",
+    "overlaps_bit:no-overlaps-bit:uni1DF2.round",
     "overlaps_bit:no-overlaps-bit:uni1DF4",
+    "overlaps_bit:no-overlaps-bit:uni1DF4.round",
     "overlaps_bit:no-overlaps-bit:uni1DF5",
     "overlaps_bit:no-overlaps-bit:uni1DFE",
     "overlaps_bit:no-overlaps-bit:uni1DFF",
@@ -1895,6 +1898,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni1FF7",
     "overlaps_bit:no-overlaps-bit:uni2038",
     "overlaps_bit:no-overlaps-bit:uni203B",
+    "overlaps_bit:no-overlaps-bit:uni203B.round",
     "overlaps_bit:no-overlaps-bit:uni203D",
     "overlaps_bit:no-overlaps-bit:uni203D.round",
     "overlaps_bit:no-overlaps-bit:uni2041",
@@ -2072,7 +2076,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:zero.tf.slash",
     "overlaps_bit:no-overlaps-bit:zeta",
 ]
-hits = 1385
+hits = 1388
 kind = "defect"
 cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
 

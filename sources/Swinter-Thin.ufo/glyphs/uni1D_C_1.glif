@@ -3,18 +3,10 @@
   <unicode hex="1DC1"/>
   <outline>
     <contour>
-      <point x="-594" y="1310" type="curve" smooth="yes"/>
-      <point x="-593" y="1284"/>
-      <point x="-572" y="1262"/>
-      <point x="-546" y="1262" type="curve" smooth="yes"/>
-      <point x="-521" y="1262"/>
-      <point x="-500" y="1284"/>
-      <point x="-500" y="1310" type="curve" smooth="yes"/>
-      <point x="-500" y="1335"/>
-      <point x="-521" y="1356"/>
-      <point x="-546" y="1356" type="curve" smooth="yes"/>
-      <point x="-572" y="1356"/>
-      <point x="-593" y="1335"/>
+      <point x="-579" y="1252" type="line"/>
+      <point x="-515" y="1252" type="line"/>
+      <point x="-515" y="1367" type="line"/>
+      <point x="-579" y="1367" type="line"/>
     </contour>
     <contour>
       <point x="-738" y="1292" type="line"/>
@@ -23,18 +15,10 @@
       <point x="-606" y="1486" type="line"/>
     </contour>
     <contour>
-      <point x="-858" y="1368" type="curve" smooth="yes"/>
-      <point x="-858" y="1343"/>
-      <point x="-836" y="1320"/>
-      <point x="-812" y="1320" type="curve" smooth="yes"/>
-      <point x="-785" y="1320"/>
-      <point x="-766" y="1343"/>
-      <point x="-766" y="1368" type="curve" smooth="yes"/>
-      <point x="-766" y="1393"/>
-      <point x="-785" y="1414"/>
-      <point x="-812" y="1414" type="curve" smooth="yes"/>
-      <point x="-836" y="1414"/>
-      <point x="-858" y="1393"/>
+      <point x="-843" y="1310" type="line"/>
+      <point x="-780" y="1310" type="line"/>
+      <point x="-780" y="1425" type="line"/>
+      <point x="-843" y="1425" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -16,8 +16,11 @@ and accepted by the maintainer (2026-12-01). Named Swinter, version
 less 16 switches (SW-150), with the tailed `l`, spurred `G`, tailed
 `a` and alternate `1` by default (SW-18), and square dots, commas and
 quotes, the round ones under `ss04` (SW-19). The switches carry D-15's
-tags, `calt` raises only the colon of `12:30` (SW-113). What comes
-next: "Next" in `.agents/issues.md`.
+tags, `calt` raises only the colon of `12:30` (SW-113). The dot job
+(SW-296) is under way: its first PR gave `ї Ї ϊ Ϊ` a narrow dieresis
+and `ї Ї` their own width, squared the last round dots and drew a
+capital `¿`; its kerning PR is next. What comes next: "Next" in
+`.agents/issues.md`.
 
 - `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -54,7 +57,8 @@ next: "Next" in `.agents/issues.md`.
   glyphs (SW-18, SW-19); `complete_twins.py`: draw by rule the twins
   a switch misses, glyphs built on what it swaps (SW-19);
   `square_punctuation.py`: SW-19's edit of the sources, for the
-  record
+  record; `dot_geometry.py`: the same for the dot job's first PR
+  (SW-296)
 
 ## Commands
 
@@ -124,6 +128,12 @@ it.
 - `tests/test_sources.py` holds what must agree across masters:
   compatible outlines, every kerning rule in every master, the same
   groups, lib and features.
+- `ї Ї ϊ Ϊ` carry `dieresiscomb.narrow`, not `dieresiscomb`: a part
+  no font holds (`public.skipExportGlyphs`, in the masters and the
+  designspaces), with a round twin; `ї Ї` are wider than `і І` to
+  hold it. Latin `ï Ï` keep the wide dieresis (D-54). A change to the
+  dieresis needs a look at the narrow one (its glyph note;
+  `tests/test_dots.py` holds what must stay true).
 - Anchors in composites are written out, not propagated (SW-31): an
   anchor moved in a base glyph needs the same move in its composites.
 - The features Glyphs generated are frozen code (SW-32): a new

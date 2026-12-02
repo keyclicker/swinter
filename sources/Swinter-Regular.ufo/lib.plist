@@ -423,6 +423,7 @@
       <string>Sdotaccent</string>
       <string>Sdotbelow</string>
       <string>Sacutedotaccent</string>
+      <string>Sacutedotaccent.round</string>
       <string>Scarondotaccent</string>
       <string>Sdotbelowdotaccent</string>
       <string>afii10054</string>
@@ -1190,6 +1191,7 @@
       <string>theta</string>
       <string>iota</string>
       <string>iotadieresistonos</string>
+      <string>iotadieresistonos.round</string>
       <string>iotatonos</string>
       <string>iotadieresis</string>
       <string>uni1F30</string>
@@ -1405,6 +1407,7 @@
       <string>minus.tf</string>
       <string>multiply.tf</string>
       <string>divide.tf</string>
+      <string>divide.tf.round</string>
       <string>plusminus.tf</string>
       <string>approxequal.tf</string>
       <string>asciitilde.tf</string>
@@ -1419,6 +1422,7 @@
       <string>minus.case.tf</string>
       <string>multiply.case.tf</string>
       <string>divide.case.tf</string>
+      <string>divide.case.tf.round</string>
       <string>plusminus.case.tf</string>
       <string>approxequal.case.tf</string>
       <string>asciitilde.case.tf</string>
@@ -1441,7 +1445,9 @@
       <string>uni2048</string>
       <string>uni2048.round</string>
       <string>questiondown</string>
+      <string>questiondown.case</string>
       <string>questiondown.round</string>
+      <string>questiondown.case.round</string>
       <string>interrobang</string>
       <string>interrobang.round</string>
       <string>invertedinterrobang</string>
@@ -1537,6 +1543,7 @@
       <string>minus</string>
       <string>multiply</string>
       <string>divide</string>
+      <string>divide.round</string>
       <string>plusminus</string>
       <string>approxequal</string>
       <string>asciitilde</string>
@@ -1550,6 +1557,7 @@
       <string>minus.case</string>
       <string>multiply.case</string>
       <string>divide.case</string>
+      <string>divide.case.round</string>
       <string>plusminus.case</string>
       <string>approxequal.case</string>
       <string>asciitilde.case</string>
@@ -1574,6 +1582,7 @@
       <string>ordfeminine</string>
       <string>ordmasculine</string>
       <string>i.numr</string>
+      <string>i.numr.round</string>
       <string>n.numr</string>
       <string>paragraph</string>
       <string>paragraphreversed</string>
@@ -1595,7 +1604,9 @@
       <string>g.sups</string>
       <string>h.sups</string>
       <string>i.sups</string>
+      <string>i.sups.round</string>
       <string>j.sups</string>
+      <string>j.sups.round</string>
       <string>k.sups</string>
       <string>l.sups</string>
       <string>m.sups</string>
@@ -1639,7 +1650,9 @@
       <string>g.subs</string>
       <string>h.subs</string>
       <string>i.subs</string>
+      <string>i.subs.round</string>
       <string>j.subs</string>
+      <string>j.subs.round</string>
       <string>k.subs</string>
       <string>l.subs</string>
       <string>m.subs</string>
@@ -1847,6 +1860,7 @@
       <string>leftWhiteTriangle</string>
       <string>rightWhiteTriangle</string>
       <string>warningSign</string>
+      <string>warningSign.round</string>
       <string>circleblack</string>
       <string>circlewhite</string>
       <string>blackSquare</string>
@@ -1948,6 +1962,7 @@
       <string>fraction.circled</string>
       <string>multiply.circled</string>
       <string>divide.circled</string>
+      <string>divide.circled.round</string>
       <string>upArrow.circled</string>
       <string>downArrow.circled</string>
       <string>downArrowToBar.circled</string>
@@ -2006,6 +2021,7 @@
       <string>fraction.squared</string>
       <string>multiply.squared</string>
       <string>divide.squared</string>
+      <string>divide.squared.round</string>
       <string>upArrow.squared</string>
       <string>downArrow.squared</string>
       <string>downArrowToBar.squared</string>
@@ -2470,7 +2486,9 @@
       <string>nu</string>
       <string>uni037B</string>
       <string>uni037C</string>
+      <string>uni037C.round</string>
       <string>uni037D</string>
+      <string>uni037D.round</string>
       <string>digamma</string>
       <string>kaiSymbol</string>
       <string>beta1</string>
@@ -2484,6 +2502,7 @@
       <string>uni1F75</string>
       <string>uni1F77</string>
       <string>uni1FD3</string>
+      <string>uni1FD3.round</string>
       <string>uni1F79</string>
       <string>uni1F7B</string>
       <string>uni1FE3</string>
@@ -2548,6 +2567,7 @@
       <string>onedotleader</string>
       <string>overline</string>
       <string>referencemark</string>
+      <string>referencemark.round</string>
       <string>reversedsemicolon</string>
       <string>undertie</string>
       <string>uni204E</string>
@@ -2609,9 +2629,11 @@
       <string>eurocurrency</string>
       <string>somsign</string>
       <string>commercialMinusSign</string>
+      <string>commercialMinusSign.round</string>
       <string>uni0363</string>
       <string>uni0364</string>
       <string>uni0365</string>
+      <string>uni0365.round</string>
       <string>uni0366</string>
       <string>uni0367</string>
       <string>uni0368</string>
@@ -2671,6 +2693,8 @@
       <string>oxia</string>
       <string>uni1FC0</string>
       <string>dieresiscomb</string>
+      <string>dieresiscomb.narrow</string>
+      <string>dieresiscomb.narrow.round</string>
       <string>dotaccentcomb</string>
       <string>circumflexcomb</string>
       <string>caroncomb</string>
@@ -2691,6 +2715,7 @@
       <string>uni0349</string>
       <string>uni034A</string>
       <string>uni034B</string>
+      <string>uni034B.round</string>
       <string>uni034C</string>
       <string>uni034D</string>
       <string>uni034E</string>
@@ -2698,6 +2723,7 @@
       <string>arrowheadrightabovecomb</string>
       <string>uni0351</string>
       <string>uni0352</string>
+      <string>uni0352.round</string>
       <string>uni0353</string>
       <string>uni0354</string>
       <string>uni0355</string>
@@ -2719,7 +2745,9 @@
       <string>threedotsabovecomb</string>
       <string>tripleunderdotcomb</string>
       <string>uni1DC0</string>
+      <string>uni1DC0.round</string>
       <string>uni1DC1</string>
+      <string>uni1DC1.round</string>
       <string>uni1DC2</string>
       <string>uni1DC3</string>
       <string>uni1DC5</string>
@@ -2746,8 +2774,11 @@
       <string>uni1DF0</string>
       <string>uni1DF1</string>
       <string>uni1DF2</string>
+      <string>uni1DF2.round</string>
       <string>uni1DF3</string>
+      <string>uni1DF3.round</string>
       <string>uni1DF4</string>
+      <string>uni1DF4.round</string>
       <string>uni1DF5</string>
       <string>uni1DFC</string>
       <string>uni1DFD</string>
@@ -2790,6 +2821,7 @@
       <string>bridgeinvsubcomb</string>
       <string>bridgesubcomb</string>
       <string>candrabinducomb</string>
+      <string>candrabinducomb.round</string>
       <string>circumflexsubcomb</string>
       <string>commasuprevcomb</string>
       <string>commaturnsupcomb</string>
@@ -2825,6 +2857,7 @@
       <string>tildedieresiscomb.uc</string>
       <string>tildemacroncomb.lc</string>
       <string>acutedotcomb.cn</string>
+      <string>acutedotcomb.cn.round</string>
       <string>breveacutecomb.cn</string>
       <string>brevegravecomb.cn</string>
       <string>brevetildecomb.cn</string>
@@ -2896,9 +2929,11 @@
       <string>ascript_uni02DE</string>
       <string>largerighthook</string>
       <string>exclamdown.case</string>
+      <string>exclamdown.case.round</string>
       <string>Pe-cy.turn</string>
       <string>brevecomb_hookabovecomb</string>
       <string>dieresistonos_narrow</string>
+      <string>dieresistonos_narrow.round</string>
       <string>uni1FFE.tonos</string>
       <string>uni1FCD.tonos</string>
       <string>uni1FDD.tonos</string>
@@ -3734,6 +3769,8 @@
       <string>base</string>
       <key>Sacutedotaccent</key>
       <string>base</string>
+      <key>Sacutedotaccent.round</key>
+      <string>base</string>
       <key>San</key>
       <string>base</string>
       <key>Scaron</key>
@@ -4564,6 +4601,10 @@
       <string>base</string>
       <key>dieresiscomb</key>
       <string>mark</string>
+      <key>dieresiscomb.narrow</key>
+      <string>mark</string>
+      <key>dieresiscomb.narrow.round</key>
+      <string>mark</string>
       <key>dieresiscomb.round</key>
       <string>mark</string>
       <key>dieresistonos</key>
@@ -4872,7 +4913,11 @@
       <string>base</string>
       <key>i.subs</key>
       <string>base</string>
+      <key>i.subs.round</key>
+      <string>base</string>
       <key>i.sups</key>
+      <string>base</string>
+      <key>i.sups.round</key>
       <string>base</string>
       <key>iacute</key>
       <string>base</string>
@@ -4954,6 +4999,8 @@
       <string>base</string>
       <key>iotadieresistonos</key>
       <string>base</string>
+      <key>iotadieresistonos.round</key>
+      <string>base</string>
       <key>iotatonos</key>
       <string>base</string>
       <key>itilde</key>
@@ -4969,6 +5016,8 @@
       <key>izhitsadblgravecyrillic</key>
       <string>base</string>
       <key>j.sups</key>
+      <string>base</string>
+      <key>j.sups.round</key>
       <string>base</string>
       <key>jcrosstail</key>
       <string>base</string>
@@ -5850,6 +5899,8 @@
       <string>mark</string>
       <key>uni034B</key>
       <string>mark</string>
+      <key>uni034B.round</key>
+      <string>mark</string>
       <key>uni034C</key>
       <string>mark</string>
       <key>uni034D</key>
@@ -5861,6 +5912,8 @@
       <key>uni0351</key>
       <string>mark</string>
       <key>uni0352</key>
+      <string>mark</string>
+      <key>uni0352.round</key>
       <string>mark</string>
       <key>uni0353</key>
       <string>mark</string>
@@ -5892,6 +5945,8 @@
       <string>mark</string>
       <key>uni0365</key>
       <string>mark</string>
+      <key>uni0365.round</key>
+      <string>mark</string>
       <key>uni0366</key>
       <string>mark</string>
       <key>uni0367</key>
@@ -5916,7 +5971,11 @@
       <string>base</string>
       <key>uni037C</key>
       <string>base</string>
+      <key>uni037C.round</key>
+      <string>base</string>
       <key>uni037D</key>
+      <string>base</string>
+      <key>uni037D.round</key>
       <string>base</string>
       <key>uni037F</key>
       <string>base</string>
@@ -5984,7 +6043,11 @@
       <string>base</string>
       <key>uni1DC0</key>
       <string>mark</string>
+      <key>uni1DC0.round</key>
+      <string>mark</string>
       <key>uni1DC1</key>
+      <string>mark</string>
+      <key>uni1DC1.round</key>
       <string>mark</string>
       <key>uni1DC2</key>
       <string>mark</string>
@@ -6082,9 +6145,15 @@
       <string>mark</string>
       <key>uni1DF2</key>
       <string>mark</string>
+      <key>uni1DF2.round</key>
+      <string>mark</string>
       <key>uni1DF3</key>
       <string>mark</string>
+      <key>uni1DF3.round</key>
+      <string>mark</string>
       <key>uni1DF4</key>
+      <string>mark</string>
+      <key>uni1DF4.round</key>
       <string>mark</string>
       <key>uni1DF5</key>
       <string>mark</string>
@@ -6497,6 +6566,8 @@
       <key>uni1FD2.round</key>
       <string>base</string>
       <key>uni1FD3</key>
+      <string>base</string>
+      <key>uni1FD3.round</key>
       <string>base</string>
       <key>uni1FD6</key>
       <string>base</string>
@@ -7307,6 +7378,8 @@
       <string>uni24C8</string>
       <key>Sacutedotaccent</key>
       <string>uni1E64</string>
+      <key>Sacutedotaccent.round</key>
+      <string>uni1E64.round</string>
       <key>San</key>
       <string>uni03FA</string>
       <key>Scarondotaccent</key>
@@ -7901,6 +7974,8 @@
       <string>uni02BB</string>
       <key>commercialMinusSign</key>
       <string>uni2052</string>
+      <key>commercialMinusSign.round</key>
+      <string>uni2052.round</string>
       <key>control</key>
       <string>uni2303</string>
       <key>copyleft</key>
@@ -7959,12 +8034,18 @@
       <string>uni1FED.round</string>
       <key>dieresiscomb</key>
       <string>uni0308</string>
+      <key>dieresiscomb.narrow</key>
+      <string>uni0308.narrow</string>
+      <key>dieresiscomb.narrow.round</key>
+      <string>uni0308.narrow.round</string>
       <key>dieresiscomb.round</key>
       <string>uni0308.round</string>
       <key>digamma</key>
       <string>uni03DD</string>
       <key>divide.circled</key>
       <string>uni2A38</string>
+      <key>divide.circled.round</key>
+      <string>uni2A38.round</string>
       <key>djecyrillic</key>
       <string>uni0452</string>
       <key>dlinebelow</key>
@@ -8753,6 +8834,8 @@
       <string>uni1E5D.round</string>
       <key>referencemark</key>
       <string>uni203B</string>
+      <key>referencemark.round</key>
+      <string>uni203B.round</string>
       <key>response</key>
       <string>uni211F</string>
       <key>returnsymbol</key>
@@ -9137,6 +9220,8 @@
       <string>uni1E7D</string>
       <key>warningSign</key>
       <string>uni26A0</string>
+      <key>warningSign.round</key>
+      <string>uni26A0.round</string>
       <key>wdotaccent</key>
       <string>uni1E87</string>
       <key>wdotaccent.round</key>
@@ -9278,6 +9363,8 @@
       <string>_part.zeroslash</string>
       <string>_zero_percent</string>
       <string>_zero_percent1</string>
+      <string>dieresiscomb.narrow</string>
+      <string>dieresiscomb.narrow.round</string>
       <string>f.1</string>
       <string>fdotaccent.1</string>
       <string>fdotaccent.1.round</string>
