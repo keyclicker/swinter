@@ -242,10 +242,38 @@ kind = "swinter"
 cause = "no WWS names: they repeated 16/17; the WWS bit says so instead (SW-17)"
 
 [[accept]]
-ids = ["name:3/1/0x409/7", "name:3/1/0x409/8", "name:3/1/0x409/11"]
-hits = 3
+ids = ["name:3/1/0x409/7"]
+hits = 1
 kind = "swinter"
-cause = "no trademark, manufacturer or vendor URL: Inter's and rsms's, not claimed for Swinter (SW-17)"
+cause = "no trademark: Inter's, of rsms, not claimed for Swinter (SW-17)"
+
+[[accept]]
+ids = ["name:3/1/0x409/0"]
+hits = 1
+kind = "swinter"
+detail = { font = "Copyright 2016 The Inter Project Authors\nCopyright 2026 The Swinter Project Authors (https://github.com/keyclicker/swinter)" }
+cause = "copyright: Inter's line kept first, Swinter's added (D-33)"
+
+[[accept]]
+ids = ["name:3/1/0x409/8"]
+hits = 1
+kind = "swinter"
+detail = { font = "The Swinter Project Authors", reference = "rsms" }
+cause = "manufacturer: the Swinter Project Authors, not rsms (D-33)"
+
+[[accept]]
+ids = ["name:3/1/0x409/9"]
+hits = 1
+kind = "swinter"
+detail = { font = "Rasmus Andersson, Nick Levitsky" }
+cause = "designer: Rasmus Andersson first, then the maintainer (D-34)"
+
+[[accept]]
+ids = ["name:3/1/0x409/11"]
+hits = 1
+kind = "swinter"
+detail = { font = "https://github.com/keyclicker/swinter" }
+cause = "vendor URL: Swinter's repo, not rsms's site (D-33)"
 
 [[accept]]
 ids = ["OS/2:achVendID"]

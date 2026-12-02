@@ -21,40 +21,6 @@ a page showing every alternate for the maintainer to tick.
 2026-12-01, the maintainer: the page of all alternates is built when
 Stage 1 starts (D-28).
 
-### D-33 Who the fonts name as their maker
-
-Needed before: the first build to install (`v0.N`, D-32).
-
-Since SW-17 the fonts name no maker: no manufacturer (id 8), no
-vendor URL (11), vendor id `NONE`, the compiler's "no vendor"; Inter's
-trademark line (7) is gone. `rsms` and `RSMS` were Inter's: claiming
-them for Swinter is out. The copyright (0) is Inter's alone,
-`Copyright 2016 The Inter Project Authors`; OFL-1.1 requires keeping
-it, and a modified version may add its own line.
-
-1. Keep it so: nobody named.
-2. Name the project: copyright adds `Copyright 2026 The Swinter
-   Project Authors (https://github.com/keyclicker/swinter)` (fonts and
-   `LICENSE.txt`), manufacturer `The Swinter Project Authors`, vendor
-   URL the repo. Vendor id stays `NONE`: a registered one is a form at
-   Microsoft, not needed before 1.0.
-3. As 2, with the maintainer's own name as manufacturer.
-
-Recommendation: 2. Only the repo's public URL, no personal data.
-
-### D-34 The designer credit
-
-Needed before: the first design change (SW-18).
-
-Name id 9 says `Rasmus Andersson`, id 12 `https://rsms.me/`: true of
-every glyph today, and Inter's design stays most of the font.
-
-1. Keep his name alone.
-2. From the first design change: `Rasmus Andersson` first, then the
-   maintainer, named as he chooses; id 12 stays Rasmus's.
-
-Recommendation: 2.
-
 ### D-35 Names over the recommended lengths
 
 Needed before: the first release (SW-26).
@@ -82,6 +48,23 @@ Recommendation: 1, and revisit only if Word breaks.
 ## Decided
 
 All by the maintainer, unless the entry says otherwise.
+
+### D-34 The designer credit
+
+2026-12-01: option 2, now rather than from the first design change.
+Name id 9 is `Rasmus Andersson, Nick Levitsky`: Rasmus first, then
+the maintainer, by the name he chose. Id 12 stays `https://rsms.me/`.
+No other personal data. `tests/test_sources.py` checks every master.
+
+### D-33 Who the fonts name as their maker
+
+2026-12-01: option 2, The Swinter Project Authors. Copyright (id 0)
+keeps Inter's line first, untouched, and adds `Copyright 2026 The
+Swinter Project Authors (https://github.com/keyclicker/swinter)` as a
+second line; `LICENSE.txt` adds the same line after Inter's.
+Manufacturer (id 8) `The Swinter Project Authors`, vendor URL (id 11)
+the repo. Vendor id stays `NONE` until a registered one is needed
+(not before 1.0).
 
 ### D-32 Version numbers before the release (was SW-56)
 

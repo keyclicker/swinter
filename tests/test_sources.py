@@ -133,6 +133,24 @@ def test_version_matches_version_txt(masters):
         assert (font.info.versionMajor, font.info.versionMinor) == version
 
 
+def test_credits_keep_inter_first_then_name_swinter(masters):
+    """D-33, D-34: Inter's copyright and designer stay, Swinter's follow;
+    no vendor id is claimed."""
+
+    repo = "https://github.com/keyclicker/swinter"
+    for font in masters:
+        info = font.info
+        assert info.copyright.splitlines() == [
+            "Copyright 2016 The Inter Project Authors",
+            f"Copyright 2026 The Swinter Project Authors ({repo})",
+        ], font.path
+        assert info.openTypeNameManufacturer == "The Swinter Project Authors"
+        assert info.openTypeNameManufacturerURL == repo
+        assert info.openTypeNameDesigner == "Rasmus Andersson, Nick Levitsky"
+        assert info.openTypeNameDesignerURL == "https://rsms.me/"
+        assert info.openTypeOS2VendorID == "NONE"
+
+
 @pytest.mark.parametrize("target", TARGETS, ids=[t.name for t in TARGETS])
 def test_style_names_are_weight_and_slope_only(target):
     # What the WWS bit (fsSelection 8) of every master claims; with it
