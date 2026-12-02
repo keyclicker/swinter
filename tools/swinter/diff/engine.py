@@ -34,8 +34,10 @@ from .promotions import (
     stand_ins,
     switched_back,
 )
+from .rebuilt import Rebuilt
 from .removals import Removals, layout_features
 from .report import CheckStats, Difference, Report
+from .retag import Retag, retagged
 from .shaping import ShapingComparison, shape_run
 from .spacing import Binding, Rule
 
@@ -124,7 +126,10 @@ def run_diff(font_path: Path, ref_path: Path,
              promoted: Iterable[str] = (),
              spacing: Sequence[Rule] = (),
              back: Iterable[str] = (),
-             back_ref: Path | None = None) -> Report:
+             back_ref: Path | None = None,
+             retag: Retag | None = None,
+             cut: Sequence[str] = (),
+             aalt: Sequence[str] = ()) -> Report:
     """Compare ``font_path`` against ``ref_path`` by behaviour.
 
     Args:
@@ -143,6 +148,14 @@ def run_diff(font_path: Path, ref_path: Path,
         back_ref: With ``back``, a font that has what they bring back
             and the reference lacks (`back`); without it, a back glyph
             drawn otherwise than its partner stays open.
+        retag: Reference feature tags the font has under another tag,
+            old to new (`retag`): renamed in the reference first.
+        cut: Reference features the font keeps fewer rules of
+            (`rebuilt`): a unit set as the reference sets it with them
+            off gets the cause ``cut``.
+        aalt: The features the font's `aalt` joins, in order
+            (`rebuilt`): a unit under `aalt` set as the reference's own
+            features list it gets the cause ``aalt_relisted``.
 
     Returns:
         The report; nothing is printed or written.
@@ -150,7 +163,7 @@ def run_diff(font_path: Path, ref_path: Path,
 
     with _collector_paused():
         return _run_diff(font_path, ref_path, tolerances, promoted,
-                         spacing, back, back_ref)
+                         spacing, back, back_ref, retag or {}, cut, aalt)
 
 
 def _run_diff(font_path: Path, ref_path: Path,
@@ -158,7 +171,10 @@ def _run_diff(font_path: Path, ref_path: Path,
               promoted: Iterable[str],
               spacing: Sequence[Rule],
               back: Iterable[str] = (),
-              back_ref: Path | None = None) -> Report:
+              back_ref: Path | None = None,
+              retag: Retag | None = None,
+              cut: Sequence[str] = (),
+              aalt: Sequence[str] = ()) -> Report:
     report = Report(font={}, reference={},
                     tolerances=_tolerance_record(tolerances))
     start = time.perf_counter()
@@ -166,6 +182,9 @@ def _run_diff(font_path: Path, ref_path: Path,
     with _timed(report, "load"):
         font, ref = Font(font_path), Font(ref_path)
         report.font, report.reference = font.describe(), ref.describe()
+        if retag:
+            ref = retagged(ref, retag)
+            report.reference["retag"] = dict(sorted(retag.items()))
 
     # Static fonts with a shape tolerance match by shape, on a raster;
     # all other outlines by points.
@@ -228,6 +247,7 @@ def _run_diff(font_path: Path, ref_path: Path,
             pair_back(font, gmap, promotion, through or {})
             gmap.stand = stand_ins(font, gmap, promotion, through or {})
         removals = Removals.find(font, ref, gmap, promotion, through)
+        rebuilt = Rebuilt.of(removals.expected, ref, cut, aalt)
         report.removed = removals.to_json(ref)
         _check_glyph_set(font, ref, gmap, removals, report, through or {})
         _check_cmap(font, ref, gmap, report, through or {}, promotion)
@@ -267,7 +287,8 @@ def _run_diff(font_path: Path, ref_path: Path,
     _bind_redrawn(font, redrawn, report)
     shaping = ShapingComparison(
         font, ref, {**gmap.stand, **gmap.f2r}, tolerances.position,
-        removals, redrawn, binding, switched, _flip(through or {}))
+        removals, redrawn, binding, switched, _flip(through or {}),
+        rebuilt)
     n_metrics = 0
 
     for loc in locations:
@@ -276,6 +297,8 @@ def _run_diff(font_path: Path, ref_path: Path,
         removals.expected.set_location(loc.coords)
         if removals.twinned is not None:
             removals.twinned.set_location(loc.coords)
+        if rebuilt is not None:
+            rebuilt.font.set_location(loc.coords)
         adv_f, adv_r = _advances(font), _advances(ref)
 
         with _timed(report, "outlines"):

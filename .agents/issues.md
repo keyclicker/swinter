@@ -13,8 +13,8 @@ here (D-28):
 
 1. Stage 1, D-15 decided: four PRs, one at a time, each merged
    before the next starts: SW-150 (drop, done), SW-18 (letters,
-   done), SW-19 (dots and quotes, done), SW-113 (the switches, next).
-   Then the tag `v0.2`.
+   done), SW-19 (dots and quotes, done), SW-113 (the switches, done).
+   Then the tag `v0.2`, once the maintainer approved SW-290's look.
 2. Stage 2, SW-33 first (it brings `cpsp` to Cyrillic and Greek).
 
 Any time, on the maintainer's word only: SW-151 (the kerning that
@@ -102,13 +102,14 @@ static TTF and OTF for 9 weights x upright/italic x text/Display.
 
 ### SW-29 Drop the `fontc` workarounds (task)
 
-Three places work around `fontc` 2.0.1, each with its reason in the
+Four places work around `fontc` 2.0.1, each with its reason in the
 code. Drop each when `fontc` handles it:
 
 - `STAT` is rebuilt from the designspace 5 labels after compiling
   (`build_stat` in `tools/swinter/build.py`): `fontc` ignores labels.
 - `ital` is a point axis (0..0 or 1..1) in the designspaces, so it
   reaches `STAT` but not `fvar`: `fontc` panics on a discrete axis.
+- `aalt` lists are joined into one lookup (`join_aalt`, SW-113).
 - Name id 4 is set by `openTypeNameRecords` in every master: `fontc`
   builds it from family + style and ignores `postscriptFullName`.
   Checked 2026-11-30: still needed, without it Roman's name id 4 is
@@ -598,6 +599,7 @@ Kerning and mark tests now notice it and try the glyph's other
 recipes (`Layout.respell`: 41 mark targets per style on `master`);
 feature examples still trust the recipe. Fix: derive `aalt` recipes
 with `alternates.simulate`, as HarfBuzz applies them, with SW-113.
+SW-113 made our `aalt` one lookup: only older references still need it.
 
 ### SW-232 Kerning across scripts that no text sets (task)
 
@@ -626,6 +628,65 @@ two kinds are neither, though the `GPOS` gate compares both by value:
 Fix: count the first as "no recipe", try U+034F before calling an
 attachment composed, and word the report as it then holds.
 
+### SW-291 What `swinter diff` cannot see of a context rule (task)
+
+Found in SW-113's review, by faults planted in the compiled Roman and
+diffed with `--retag --cut calt --aalt` against the base. Its corpus
+sets one or two characters and each feature's examples come from the
+fonts' own rules, so a three-character context never shows, and a rule
+a font lost takes its example with it. Five plants left no open record
+(`ss03` without `->`; the colon rule without the `.tf` figures, with
+`1:b`, with capitals; a hyphen raised before a figure);
+`tests/test_contexts.py` now fails on each: `calt` and `ss03` are
+pinned as compiled rules, `ss03-arrows.fea` to Inter's 36 statements,
+and the colon is shaped over every pair of characters.
+
+Left uncovered: any other feature's context rules (`frac`, `ordn`,
+`locl`, `ccmp`) keep the blind spot; and `--cut` gives a kept rule's
+loss the cause `cut`. A fix in the tool: examples of three and more
+characters from both fonts' rules, and a statement of the kept
+contexts that fails when one stops changing.
+
+### SW-292 Proof page chips act by tag across a renumbering (bug)
+
+Found in #35's review. The feature chips of `swinter proof` turn a
+tag on in both fonts, so across SW-113's renumbering the `ss03` chip
+shows round punctuation before and arrows after, `cv05` the straight
+`l` before and the single-storey `a` after; the Italic `cv05` chip
+carries the base's label and does nothing; the old tags are listed
+too. Fix: pair the chips through `--retag`, as `swinter diff` does.
+
+### SW-293 The round tabular raised colon sits low (bug)
+
+Found in #35's review, the same glyphs as before it. `ss04` with
+`tnum` raises `12:30`'s colon less than without `tnum`: ink bottom
+against the unraised form, Roman text, `colon.case.round` 223 units
+at Black, `colon.case.tf.round` 184: 39 low; Regular 29, Thin 16;
+Display 4 to 9 (the review: 39, 28, 15). Raise it as
+`colon.case.round`, every master.
+
+### SW-294 Switches that ignore their neighbours (bug)
+
+Found in #35's review, all inherited from Inter (`master` the same):
+
+- `ss01` and `ss02` with `tnum` give plain tabular figures, not
+  circled or squared ones.
+- With `sups` or `subs`, `12:30` keeps the full-size raised colon
+  between small figures.
+- Unused `cvParameters` name ids are 0xFFFF (`FeatUITooltipTextNameID`
+  and two more); check what the specification takes for "none", 0 or
+  0xFFFF.
+
+### SW-295 What `join_aalt` leans on (task)
+
+Found in #35's review; its synthetic fonts held both:
+`swinter.aalt.lookups_of` reads the feature list only, not
+`FeatureVariations`: an `aalt` swapped by a variation would not be
+joined. The removal of the second lookup leans on `fontTools.subset`'s
+`subset_lookups` to renumber every index; `tests/test_aalt.py` joins
+two lookups beside a third on a small font, but checks no index.
+Read `FeatureVariations` once a font has any; test the renumbering.
+
 ## Stage 1: make it Swinter
 
 D-15 is decided. Four PRs, one at a time, each merged before the
@@ -638,7 +699,7 @@ approval of its visual list (D-18).
 | 1a | SW-150 | done: 16 features and their glyphs    | unchanged    |
 | 1b | SW-18  | done: `l G a 1` by default            | changed      |
 | 1c | SW-19  | done: square dots and quotes          | changed      |
-| 1d | SW-113 | new tags, `calt` cut, arrows, `aalt`  | changes      |
+| 1d | SW-113 | done: new tags, `calt` cut, `aalt`    | changed      |
 
 Counts below: measured on `17d6cf74`. Glyphs reached: the fontTools
 subsetter's closure of the variable fonts from every code point
@@ -690,77 +751,6 @@ D-38 call 5); `ª` is drawn (2 contours), Inter's double-storey `a`
   and a single-storey `ª` (a drawing, or `a.1.sups` and the bar).
 - The maintainer decides whether "every `a`" includes them; look at
   them with SW-210's `ª`.
-
-### SW-113 Stage 1d: rebuild the switches (task)
-
-D-15's new tags, after SW-150, SW-18, SW-19, SW-251.
-
-- Renamed, rules as left by 1a to 1c: `cv05` (inverted) to
-  `cv01`, 15; `cv08` to `cv02`, 34; `cv07` to `cv03`, 1; `cv15` to
-  `cv04`, 2; `ss05` to `ss01`, 67; `ss06` to `ss02`, 68. Each gets
-  its name (`cvParameters`, `featureNames`).
-- New since D-15's amendments of 2026-12-02: the round punctuation
-  of SW-19 takes `ss04`; the single-storey `a` of SW-251 takes
-  `cv05`. Each with its name.
-- `ss03`, arrows: the 36 arrow statements of `calt.fea` (34 rules,
-  2 `ignore`), 0 glyphs of their own. They read `hyphen.case` and
-  `greater.case`, so `ss03` with `case` still works: test it.
-- `calt`: 97 statements to one rule, the colon between figures. The
-  colon of `12:30` rises today only by the general rule `sub @UC
-  @CASE_L' @UC`; write it anew on a class of figures only (default
-  and `.tf`): `@Numeral` holds `Tonefive` and alternates. Tests:
-  `12:30` rises; `FAQ: no`, `HTTP://`, `C:\`, `1: a` do not. Gone
-  with the rest of `calt`: the raised brackets that fail across
-  words (`(Ukraine)`), the colon before a capital (`FAQ: Yes`), `*`
-  dropping before a capital, the smiley, the unused `@Punctuation`,
-  `Tonefive` twice in `@UC`.
-- `aalt`: today 11 features, no `cv`. Rebuild for the single and
-  alternate substitutions that stay: `cv01`-`cv05`, `ss01`-`ss04`,
-  `zero`, `case`, `tnum`, `sinf`, `numr`, `dnom`, `sups`, `subs`,
-  `ordn`, `locl`. Design it explicitly against SW-190 and test it at
-  the shaping level, at every number.
-- `case` is needed: with `calt` cut it is the only way to the raised
-  signs. Measured: between capitals (`H?H`) `calt` alone gives 51 of
-  the 52 `.case` glyphs, all but `exclamdown.case`; next to small
-  letters it gives none, and `case` all 52.
-- Glyph suffixes may follow the new tags (`I.1` to `I.cv02`): no
-  font changes but `post` names. The agent decides and says so.
-- `sources/features/README.md` follows.
-- May take in SW-111 (the serif `I` misses `Ι Ί Ϊ Ĳ Ӏ Ⅰ`), or leave
-  it for later.
-- A reader sees: the switches under new tags; in default text,
-  signs no longer rise beside capitals and figures (`(HH)` `H-H`
-  `3+4` `:-)`), arrows only with `ss03`; `12:30` unchanged.
-- Prove unchanged: each new tag shapes as its old tag on the base;
-  `12:30`; every text without the cut contexts.
-
-### SW-190 `aalt` as HarfBuzz applies it is not its lists (bug)
-
-Found in SW-150 (#28). Per glyph, the compiled `aalt` is the features
-it names, joined in order (`tests/test_switches.py`). HarfBuzz walks
-it otherwise, measured on both variable fonts of #28 against the base:
-
-- Chained, 3 glyphs per style: `fontc` writes glyphs with one
-  alternate as a single substitution in one lookup, those with more
-  as an alternate one in the next, so a glyph's alternate feeds the
-  next lookup. In the base `ş`, whose own list is `ș` (`locl`),
-  reached `ș.ss03` at 1 and `ș.ss07` at 2. Since #28 `ș` has one
-  alternate and shares `ş`'s lookup: `ş ţ Ş` give plain `ș ț Ș` at
-  every number. Normal text and `ss07` are unaffected.
-- Lists of one, 31 glyphs per style: a single substitution applies
-  at every number, so they give their one alternate past the end of
-  the list too (`ș ț Ș`, quotes, `ģ ķ ļ ņ ŗ`, `.tf` punctuation).
-- `swinter diff` names both: `cause.alternates_order` on the records
-  where only glyphs differ from the base less its removals, 357 Roman
-  / 172 Italic, open; `removed.alternates` in the summary;
-  `known-causes.toml` gives the proof page's group its title and text.
-  Its table goes with this issue.
-- 13 Roman / 10 Italic records more are open without a cause: kerning
-  and mark tests of `ş ţ Ş` (and `ᵃ ₐ` with `cv11`) at `aalt=2`, where
-  the other glyph also kerns or carries its mark otherwise; the tool
-  does not derive positions of a glyph the expected font did not set.
-- Fix in SW-113: write `aalt` explicitly, decide what `ş ţ Ş` offer,
-  and test every number as HarfBuzz applies it.
 
 ### SW-210 Kerning and composites of the new default letters (bug)
 
@@ -857,23 +847,6 @@ superscript tittles are ovals, 189 x 164). Draw their square forms;
 today's drawings become the round twins (`ss03`), and the test drops
 them from `ROUND_IN_BOTH`. A visual change for his approval.
 
-### SW-272 `aalt` and the round family (bug)
-
-Found in SW-19. `aalt` lists `ss03`, so it offers the round form of
-each square default, where `master` offered the square form of its
-round one (`switched_back_aalt`, by design). Two things it does that
-no list says, `swinter diff` on #34's head, Roman variable font:
-
-- `¡`'s list gained `¡.round`: `aalt=2` and `3` give it, and `¡`,
-  where `master` gave `¡.case` at every number; 127 kerning and
-  shaping records (125 in the Italic).
-- `aalt` on `і` before a combining mark gives the round `і` and the
-  mark (`uni0456.round gravecomb`) where `master` composed the mark
-  with the dotless form (`igrave`): 42 records. Inter's `aalt` does
-  the same to `j` (`j.subs gravecomb`).
-
-SW-113 writes `aalt` by hand (SW-190): decide there what it offers.
-
 ### SW-273 `swinter diff` cannot see scaled or turned parts in static outlines (bug)
 
 Found in SW-19, as SW-211. `promotions.redrawn_composites` finds a
@@ -920,7 +893,7 @@ Found in the review of #34; close, not touching, at Black:
 - `Ͼ` 52, `ʘ` 53.
 - `ỵ`: the dot 13 units from the tail, as with Inter's `ss07`; the
   round one 72.
-- `4,` with `tnum` and `ss03`: the new round tabular comma 38 units
+- `4,` with `tnum` and `ss04`: the new round tabular comma 38 units
   from the figure (the wedge 117).
 
 Look at them with SW-270.
@@ -932,6 +905,31 @@ Found in the review of #34: `case` gives `¡` its capital form
 the feature code has `sub exclamdown by exclamdown.case;`, no
 `questiondown.case` exists. Inherited from Inter (`origin/master`
 the same).
+
+### SW-290 Look at the switches SW-113 rebuilt (task)
+
+SW-113 renamed the switches to D-15's tags, cut `calt` to the
+colon of `12:30`, moved the arrows to `ss03` and wrote `aalt` anew;
+its calls are D-45 to D-49. `swinter diff` names the two kinds of
+change (`known-causes.toml`): `cut`, text set as the base with `calt`
+off, and `aalt_relisted`, each glyph its own list. Look at both with
+the maintainer: the raised signs he loses in default text (`(HH)`
+`H-H` `3+4` `FAQ: Yes`), the arrows behind a switch, the lists a
+glyph palette shows. Ends with his word on D-45 to D-49.
+
+Nine records per font stay open without a cause, by design: six for
+the feature list gaining `ss03`, one for its name "Arrows", and two
+for `<-0` and its private-use `less.case` twin (U+E097) with `ss03`
+on. The base's `calt` raised `<-` before a figure (`less.case
+hyphen.case zero`); head sets `less hyphen zero`, `ss03` with `case`
+the raised form. It is the cut, not an arrow: `<-` before a figure is
+no arrow in either. The diff gives no cause to a test of a feature
+the base lacks.
+
+`ss03` alone sets the low arrow between capitals and figures (`A->B`,
+`1->2`: `arrowright`), where the base's `calt` set the raised one
+(`arrowright.case`); `ss03` with `case` sets as the base did (9,330
+strings, #35's review).
 
 ### SW-151 Remove the kerning that fuses `ff` and `ft` (task)
 

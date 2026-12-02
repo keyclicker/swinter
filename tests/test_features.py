@@ -1,10 +1,10 @@
-"""The feature set of D-15 after Stage 1c (SW-19), on the compiled fonts.
+"""The feature set of D-15, final since SW-113, on the compiled fonts.
 
-Pins what the drop left: the dropped tags are gone, the kept ones
-are all there, and the compact `f` and `t` (old `cv12`, `cv13`) are held
-in the sources but reach no font (SW-152). `cv11`, the single-storey
-`a`, came back as an option (SW-251) and reaches every `a`;
-`test_sources` pins its twins.
+Pins the tags, no other, and the name of each switch; the compact `f`
+and `t` (old `cv12`, `cv13`) are held in the sources but reach no font
+(SW-152). `cv05`, the single-storey `a` (SW-251), reaches every `a`;
+`test_sources` pins its twins. `ss04`, the round family (SW-19), has a
+twin for every dot, comma and quote.
 """
 
 from __future__ import annotations
@@ -23,32 +23,37 @@ from swinter.paths import repo_root
 ROOT = repo_root(Path(__file__).parent)
 SOURCES = ROOT / "sources"
 
-DROPPED = {
-    "cv02", "cv03", "cv04", "cv06", "cv09", "cv12", "cv13", "cv14",
-    "ss01", "ss02", "ss04", "salt", "dlig", "pnum",
+SWITCHES = {"cv01", "cv02", "cv03", "cv04", "ss01", "ss02", "ss03", "ss04"}
+"""D-15's own switches, renumbered from 01 (SW-113): straight `l`,
+serif `I`, alternate `ß`, footless tabular `1`; circled, squared,
+arrows, round punctuation."""
+
+UPRIGHT = {"roman": {"cv05"}, "italic": set()}
+"""The single-storey `a` (SW-251), upright only: the Italic `a` is
+single-storey already."""
+
+STANDARD = {
+    "aalt", "calt", "case", "ccmp", "dnom", "frac", "locl", "numr", "ordn",
+    "sinf", "subs", "sups", "tnum", "zero",
 }
-"""D-15's dropped switches. Their tags stay free until SW-113 reuses
-`cv02`-`cv04` and `ss01`-`ss03` for other switches; `ss03` holds the
-round punctuation until then (SW-19)."""
+"""Standard `GSUB` tags D-15 keeps, with their standard meaning."""
 
-RESTORED = {"roman": {"cv11"}, "italic": set()}
-"""Dropped by SW-150, back as options by D-15's amendments: the
-single-storey `a` (SW-251), upright only: the Italic `a` is
-single-storey already. SW-113 gives it its new tag."""
+POSITIONING = {"cpsp", "kern", "mark", "mkmk"}
+"""`GPOS` features of both styles."""
 
-KEPT = {
-    "aalt", "calt", "case", "ccmp", "cv05", "cv07", "cv08", "cv15", "dnom",
-    "frac", "locl", "numr", "ordn", "sinf", "ss03", "ss05", "ss06",
-    "subs", "sups", "tnum", "zero",
+NAMES = {
+    "cv01": "Lower-case L without tail",
+    "cv02": "Upper-case i with serif",
+    "cv03": "Alternate sharp s",
+    "cv04": "Simplified tabular one",
+    "cv05": "Single-story a",
+    "ss01": "Circled characters",
+    "ss02": "Squared characters",
+    "ss03": "Arrows",
+    "ss04": "Round punctuation",
 }
-"""`GSUB` features of both styles (D-15). SW-18 made the alternates of
-`cv01`, `cv10` and `cv16` the default and dropped them; `cv05` now
-switches back to the straight `l`. SW-19 made the square punctuation of
-`ss07` and `ss08` the default; `ss03` switches to the round one."""
-
-PROMOTED = {"cv01", "cv10", "cv16", "ss07", "ss08"}
-"""Switches whose alternates became the default (SW-18, SW-19): no font
-has them."""
+"""The name each switch shows in a font menu (`cvParameters`,
+`featureNames`)."""
 
 HELD = {
     "f.1", "fdotaccent.1", "feng.1", "t.1", "tpalatalhook.1", "tcedilla.1",
@@ -61,18 +66,32 @@ HELD = {
 in every master, in no font, named by no feature."""
 
 
-def _gsub_tags(path: Path) -> set[str]:
-    gsub = TTFont(path)["GSUB"].table
-    return {rec.FeatureTag for rec in gsub.FeatureList.FeatureRecord}
+def _tags(path: Path, table: str) -> set[str]:
+    records = TTFont(path)[table].table.FeatureList.FeatureRecord
+    return {rec.FeatureTag for rec in records}
 
 
 @pytest.mark.parametrize("style", ["roman", "italic"])
-def test_gsub_has_the_kept_features_only(style, request):
+def test_the_fonts_have_d15s_features_only(style, request):
     font = request.getfixturevalue(style)
-    tags = _gsub_tags(font)
 
-    assert not tags & (DROPPED | PROMOTED)
-    assert tags == KEPT | RESTORED[style]
+    assert _tags(font, "GSUB") == STANDARD | SWITCHES | UPRIGHT[style]
+    assert _tags(font, "GPOS") == POSITIONING
+
+
+@pytest.mark.parametrize("style", ["roman", "italic"])
+def test_every_switch_has_its_name(style, request):
+    tt = TTFont(request.getfixturevalue(style))
+    names = {}
+    for rec in tt["GSUB"].table.FeatureList.FeatureRecord:
+        params = rec.Feature.FeatureParams
+        if params is not None:
+            name_id = getattr(params, "UINameID", None) \
+                or params.FeatUILabelNameID
+            names[rec.FeatureTag] = tt["name"].getDebugName(name_id)
+
+    assert names == {t: n for t, n in NAMES.items()
+                     if t in SWITCHES | UPRIGHT[style]}
 
 
 @pytest.mark.parametrize("style", ["roman", "italic"])
@@ -108,7 +127,7 @@ def test_no_feature_names_a_held_glyph():
 # The single-storey `a` (SW-251)
 
 TWIN_PARTS = {"ogonek.a.2": "ogonek.a.1"}
-"""Parts drawn for one `a`, besides the letters `cv11` swaps: the
+"""Parts drawn for one `a`, besides the letters `cv05` swaps: the
 ogonek of the tailed `a` and of the single-storey one."""
 
 
@@ -126,9 +145,9 @@ def _parts(font: ufoLib2.Font, name: str) -> set[str]:
         SOURCES / "Swinter-Roman.designspace").sources],
     ids=lambda p: p.stem)
 def test_every_a_has_a_single_storey_twin(ufo: Path, single_storey_rules):
-    """Each exported glyph that is `a` or built on it has a `cv11` rule
+    """Each exported glyph that is `a` or built on it has a `cv05` rule
     to a twin built on `a.1`, not on `a`: the twin holds its default's
-    parts, each swapped by `cv11` itself (`ä.1` for `ä` in `ӓ.1`) or by
+    parts, each swapped by `cv05` itself (`ä.1` for `ä` in `ӓ.1`) or by
     `TWIN_PARTS`."""
 
     font = ufoLib2.Font.open(ufo)
@@ -186,14 +205,14 @@ NOT_DOTS = ("blackSunWithRays", "sunWithRays", "currency", "emptyset",
 `☀ ☼`, the rings of `¤ ∅ ɸ`, the suspension mark `᷃`."""
 
 
-def _ss03(style: str) -> dict[str, str]:
-    """`ss03`'s rules in ``style``'s feature code, ``sub X by Y;`` as X
+def _ss04(style: str) -> dict[str, str]:
+    """`ss04`'s rules in ``style``'s feature code, ``sub X by Y;`` as X
     to Y."""
 
     code = (SOURCES / "features" / f"Swinter-{style}.fea").read_text()
-    block = re.search(r"^feature ss03 \{(.*?)^\} ss03;", code,
+    block = re.search(r"^feature ss04 \{(.*?)^\} ss04;", code,
                       re.S | re.M)
-    assert block, f"no ss03 in Swinter-{style}.fea"
+    assert block, f"no ss04 in Swinter-{style}.fea"
     return dict(re.findall(r"^\s*sub (\S+) by (\S+);", block[1], re.M))
 
 
@@ -263,7 +282,7 @@ def _round_dots(font: ufoLib2.Font, name: str, width: float) -> int:
     ids=lambda p: p.stem)
 def test_every_dot_comma_and_quote_has_a_round_twin(ufo: Path):
     """Each glyph that is or holds a square part (`SQUARE_PARTS`) has an
-    `ss03` rule to a twin built as it is with each square part swapped
+    `ss04` rule to a twin built as it is with each square part swapped
     for a round one: the same parts once both lose their dots, commas
     and quotes (a rule to another letter's twin fails); a skipped glyph
     (SW-152), which no feature names, has its twin `X.round` all the
@@ -272,7 +291,7 @@ def test_every_dot_comma_and_quote_has_a_round_twin(ufo: Path):
 
     style = "Italic" if "Italic" in ufo.stem else "Roman"
     font = ufoLib2.Font.open(ufo)
-    rules = _ss03(style)
+    rules = _ss04(style)
     square, round_ = set(SQUARE_PARTS[style]), set(rules.values())
     skipped = set(font.lib["public.skipExportGlyphs"])
     assert all(font[p].contours for p in square)

@@ -1,5 +1,3 @@
-featureNames { name "Circled characters"; };
-
 sub A              by A.circled;
 sub B              by B.circled;
 sub C              by C.circled;

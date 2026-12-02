@@ -1503,3 +1503,127 @@ def test_the_average_advance_counts_every_glyph_the_font_holds():
 
     assert _average_advance(font, ref, pairs, frozenset()) == 467
     assert _average_advance(font, ref, pairs, frozenset({2})) == 533
+
+
+# ---------------------------------------------------------------------------
+# SW-113: switches renamed, a feature cut, `aalt` relisted
+
+
+def test_retag_compares_a_renamed_switch_with_its_old_tag(make_font):
+    """`ss02` became `ss03`, rules unchanged: nothing differs once the
+    reference's tag is renamed; without it, every test of both does."""
+
+    extra = (("A.alt", None),)
+    ref = make_font("ref", extra=extra,
+                    fea="feature ss02 { sub A by A.alt; } ss02;")
+    font = make_font("font", extra=extra,
+                     fea="feature ss03 { sub A by A.alt; } ss03;")
+
+    assert run_diff(font, ref, retag={"ss02": "ss03"}).differences == []
+    plain = _checks(run_diff(font, ref))
+    assert "features" in plain and "shaping" in plain
+
+
+def test_retag_skips_tags_the_reference_lacks_but_not_a_kept_one(
+        make_font):
+    ref = make_font("ref")
+    assert run_diff(ref, ref, retag={"cv09": "cv02"}).differences == []
+    with pytest.raises(ValueError, match="keeps"):
+        run_diff(ref, ref, retag={"ss01": "cv01"})
+
+
+CUT = (("A.alt", None), ("V.alt", None))
+"""Glyphs of the `calt` tests: `A` and `V` each have a contextual
+form."""
+
+CALT = "feature calt { sub A' V by A.alt; sub V' A by V.alt; } calt;"
+"""The reference's `calt`: two rules, `AV` and `VA`."""
+
+
+def _cut(make_font, name: str, calt: str, kind: str = "shaping"):
+    """The `calt` records of a font with ``calt`` against `CALT`, cut."""
+
+    ref = make_font("ref", extra=CUT, fea=CALT)
+    font = make_font(name, extra=CUT, fea=calt)
+    report = run_diff(font, ref, cut=("calt",))
+    return {d.id: d.detail.get("cause") for d in report.differences
+            if d.check == kind}
+
+
+def test_a_cut_rule_is_set_as_the_reference_with_the_feature_off(
+        make_font):
+    """The font keeps `AV`, cuts `VA`: each `VA` record is set as the
+    reference with `calt` off, cause ``cut``; `AV` is no record."""
+
+    found = _cut(make_font, "kept", "feature calt { sub A' V by A.alt; } "
+                 "calt;")
+    assert found and all(c == {"cut": ["calt"]} for c in found.values())
+    assert all("AV" not in key.split(":")[-1] for key in found)
+
+
+def test_a_wrong_kept_rule_stays_open(make_font):
+    """Planted: the kept rule writes another glyph. Neither the
+    reference nor it with `calt` off sets `AV` so: no cause."""
+
+    found = _cut(make_font, "wrong", "feature calt { sub A' V by V.alt; } "
+                 "calt;")
+    assert {k: c for k, c in found.items() if "AV" in k} and all(
+        c is None for k, c in found.items() if "AV" in k)
+
+
+def test_a_rule_the_reference_never_had_stays_open(make_font):
+    """Planted: a rule of the font's own, `VV`."""
+
+    found = _cut(make_font, "added", "feature calt { sub A' V by A.alt; "
+                 "sub V' V by V.alt; } calt;")
+    assert any(c is None for c in found.values())
+
+
+def test_a_feature_the_reference_lacks_gets_no_cut_cause(make_font):
+    """Planted: the cut rule moved to a new tag and broken there. A test
+    of the new tag could look like the reference with `calt` off; it
+    stays open: the reference cannot say what the new tag does."""
+
+    ref = make_font("ref", extra=CUT, fea=CALT)
+    font = make_font("moved", extra=CUT, fea=(
+        "feature calt { sub A' V by A.alt; } calt; "
+        "feature ss03 { sub V' V by V.alt; } ss03;"))
+    report = run_diff(font, ref, cut=("calt",))
+    ss03 = [d for d in report.differences
+            if d.detail.get("feature") == "ss03"]
+    assert ss03 and all(not d.detail.get("cause") for d in ss03)
+
+
+def _relisted(make_font, name: str, order: str):
+    """`aalt` records of a font whose `aalt` joins ``order`` against a
+    reference whose `aalt` names `ss01` only, relisted as ss01, ss02."""
+
+    ref = make_font("ref", second_alt=True,
+                    fea="feature aalt { feature ss01; } aalt;")
+    font = make_font(name, second_alt=True,
+                     fea=f"feature aalt {{ {order} }} aalt;")
+    report = run_diff(font, ref, aalt=("ss01", "ss02"))
+    return [d for d in report.differences
+            if d.detail.get("feature") == "aalt"]
+
+
+def test_aalt_relisted_from_the_reference_features(make_font):
+    """`a` offers `a.ss01`, now `a.ss02` too: `aalt=2` sets it, as the
+    reference's own `ss01` and `ss02` list it."""
+
+    found = _relisted(make_font, "relisted",
+                      "feature ss01; feature ss02;")
+    assert found and all(d.detail["cause"] == {
+        "aalt_relisted": ["ss01", "ss02"]} for d in found)
+
+
+def test_aalt_in_another_order_stays_open(make_font):
+    """Planted: the font's list is the other way round. `aalt=1` sets
+    `a.ss02`, which neither list puts first: open. Past the end of the
+    list both set nothing, as relisted (the reference's single
+    substitution set `a.ss01` there)."""
+
+    found = {d.id: d.detail.get("cause") for d in
+             _relisted(make_font, "reversed", "feature ss02; feature ss01;")}
+    assert found == {"shaping:aalt=on:a": None, "shaping:aalt=3:a": {
+        "aalt_relisted": ["ss01", "ss02"]}}

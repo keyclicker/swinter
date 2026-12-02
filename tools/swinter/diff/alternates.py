@@ -12,14 +12,24 @@ on single and alternate substitutions (lookups in order, a single
 substitution at any number, an alternate one by number, none past the
 end), which glyphs with the same list give other results by number
 (`Shortened.chained`, `Shortened.past_end`).
+
+A change may rebuild `aalt` from other features (SW-113): `relisted`
+writes the lists a font's own features give, joined in a given order,
+into one alternate substitution, the way the build writes them
+(`swinter.aalt`).
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+import io
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 
 from fontTools.ttLib import TTFont
+
+from swinter import aalt
+
+from .font import Font
 
 # GSUB lookup types: single, alternate, extension.
 SINGLE, ALTERNATE, EXTENSION = 1, 3, 7
@@ -139,6 +149,40 @@ def _nested(subtable) -> list[int]:
                          or []):
                 records += rule.SubstLookupRecord
     return [r.LookupListIndex for r in records]
+
+
+def joined_lists(tt: TTFont, tags: Sequence[str]) -> aalt.Lists:
+    """Per glyph name, what the features ``tags`` offer it, joined in
+    that order, without repeats or the glyph itself (`feature_outputs`):
+    the lists of an `aalt` that names them. A tag the font lacks offers
+    nothing."""
+
+    present = {rec.FeatureTag for rec in tt["GSUB"].table.FeatureList
+               .FeatureRecord} if "GSUB" in tt else set()
+    out: aalt.Lists = {}
+    for tag in tags:
+        if tag not in present:
+            continue
+        for g, xs in feature_outputs(tt, tag).items():
+            have = out.setdefault(g, [])
+            have += [x for x in xs if x != g and x not in have]
+    return out
+
+
+def relisted(font: Font, tags: Sequence[str]) -> Font:
+    """``font`` with its `aalt` rewritten as one alternate substitution
+    of `joined_lists` of ``tags``, a font in memory.
+
+    Raises:
+        ValueError: The font has no `aalt` (`swinter.aalt.write_lists`).
+    """
+
+    tt = TTFont(io.BytesIO(font.data))
+    aalt.write_lists(tt, joined_lists(tt, tags))
+    out = io.BytesIO()
+    tt.save(out)
+    return Font(font.path.with_name(f"{font.path.stem}-relisted.ttf"),
+                out.getvalue())
 
 
 def _offered_by(tt: TTFont) -> dict[tuple[int, int], set[str]]:

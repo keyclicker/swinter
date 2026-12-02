@@ -15,8 +15,9 @@ and accepted by the maintainer (2026-12-01). Named Swinter, version
 0.1 (`version.txt`, D-31, D-32); the design is Inter `353b61b9f`
 less 16 switches (SW-150), with the tailed `l`, spurred `G`, tailed
 `a` and alternate `1` by default (SW-18), and square dots, commas and
-quotes, the round ones under `ss03` (SW-19). What comes next: "Next"
-in `.agents/issues.md`.
+quotes, the round ones under `ss04` (SW-19). The switches carry D-15's
+tags, `calt` raises only the colon of `12:30` (SW-113). What comes
+next: "Next" in `.agents/issues.md`.
 
 - `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -83,6 +84,10 @@ it.
   `--back-reference FONT` a build that has what it brings back and
   the reference lacks (old `ss03`'s commas: `94749118`); `--spacing
   TOML` states the spacing it changes besides, each value checked.
+  `--retag OLD=NEW,...` for switches moved to other tags; `--cut TAG`
+  for rules cut from a feature that stays, `--aalt TAG,...` for `aalt`
+  rewritten from the features it names: records set as the reference
+  so get the causes `cut` and `aalt_relisted` (SW-113).
   Against the base, diff both folders of a `--static` build, `var`
   and `static` (23 s)
 - `swinter lint` (2 s): `fontspector` on the built fonts (`build

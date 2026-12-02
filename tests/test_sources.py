@@ -480,7 +480,7 @@ def test_new_twins_are_built_as_the_glyph_they_follow(masters,
     every anchor are that glyph's."""
 
     if _style(masters) == "Italic":
-        pytest.skip("no `cv11` in the Italic")
+        pytest.skip("no `cv05` in the Italic")
     rules = single_storey_rules
     for font in masters:
         for name, like in BUILT_LIKE.items():
@@ -497,7 +497,7 @@ def test_new_twins_are_built_as_the_glyph_they_follow(masters,
 def test_twins_are_what_the_snapshot_says(masters, single_storey_rules,
                                           request):
     """Pins every part's offset, the advance and the anchors of each
-    `cv11` twin in every master: Inter drew most of them, by no one
+    `cv05` twin in every master: Inter drew most of them, by no one
     rule (`a.1`'s composites carry anchors `a`'s lack). On purpose:
     ``pytest tests/test_sources.py --write-twins``, then read `git diff
     tests/twins/`."""

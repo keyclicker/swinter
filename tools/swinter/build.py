@@ -36,6 +36,7 @@ from fontTools.designspaceLib import DesignSpaceDocument
 from fontTools.ttLib import TTFont
 from fontTools.varLib.stat import buildVFStatTable
 
+from swinter import aalt
 from swinter.paths import build_dir, fonts_dir, repo_root
 from swinter.static import StaticInstance, build_static, read_instances
 from swinter.version import git_commit, read_version, stamp_version
@@ -255,7 +256,7 @@ def compile_variable(root: Path, target: Target, version: tuple[int, int],
     t = time.perf_counter()
     font = TTFont(ttf)
     stamp_version(font, version, commit)
-    build_stat(font, root / target.source)
+    patch_fontc(font, root / target.source)
     font.save(ttf)
     timings["stamp"] = time.perf_counter() - t
     return ttf, timings
@@ -299,6 +300,18 @@ def compile_font(source: Path, output: Path, work_dir: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
+# What `fontc` does not do yet (SW-29)
+
+
+def patch_fontc(font: TTFont, designspace: Path) -> None:
+    """Apply every patch the compiled font needs: `build_stat`,
+    `join_aalt`. Each says why, and when to drop it."""
+
+    build_stat(font, designspace)
+    join_aalt(font)
+
+
+# ---------------------------------------------------------------------------
 # STAT
 
 
@@ -314,3 +327,25 @@ def build_stat(font: TTFont, designspace: Path) -> None:
     doc = DesignSpaceDocument.fromfile(designspace)
     vf = doc.getVariableFonts()[0]
     buildVFStatTable(font, doc, vf.name)
+
+
+# ---------------------------------------------------------------------------
+# aalt
+
+
+def join_aalt(font: TTFont) -> None:
+    """Put every `aalt` list into one alternate substitution.
+
+    A patch of the compiled font: `fontc` 2.0.1 writes a glyph with one
+    alternate as a single substitution, in a lookup before the alternate
+    substitution of the others. HarfBuzz applies a single substitution
+    at every number, past the end of the list too, and its output can
+    feed the next lookup: `aalt=2` on `ş` gave an alternate of `ș`
+    (SW-190). One alternate substitution gives each glyph its own list
+    and nothing past its end (`swinter.aalt`). `fontc` takes no lookup
+    in `aalt` and makes no one-entry alternate there, so the build joins
+    them. Drop it once `fontc` keeps one-entry lists.
+    """
+
+    if aalt.lookups_of(font):
+        aalt.write_lists(font, aalt.read_lists(font))

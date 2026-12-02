@@ -241,22 +241,28 @@ def italic(tmp_path_factory) -> Path:
 
 
 def compile_target(index: int, tmp_path_factory) -> Path:
-    """Compile the variable font of ``swinter.build.TARGETS[index]``."""
+    """Compile the variable font of ``swinter.build.TARGETS[index]``, with
+    the build's patches (`swinter.build.patch_fontc`), unstamped."""
 
-    from swinter.build import TARGETS, compile_font
+    from fontTools.ttLib import TTFont
+
+    from swinter.build import TARGETS, compile_font, patch_fontc
     from swinter.paths import repo_root
 
     target = TARGETS[index]
     work = tmp_path_factory.mktemp(target.name)
     out = work / f"{target.name}.ttf"
-    compile_font(repo_root(Path(__file__).parent) / target.source, out,
-                 work / "fontc")
+    source = repo_root(Path(__file__).parent) / target.source
+    compile_font(source, out, work / "fontc")
+    font = TTFont(out)
+    patch_fontc(font, source)
+    font.save(out)
     return out
 
 
 @pytest.fixture(scope="session")
 def single_storey_rules() -> dict[str, str]:
-    """`cv11`'s rules, Roman only (SW-251): each `a` to its single-storey
+    """`cv05`'s rules, Roman only (SW-251): each `a` to its single-storey
     twin, ``sub X by Y;`` as X to Y."""
 
     import re
@@ -264,7 +270,7 @@ def single_storey_rules() -> dict[str, str]:
     from swinter.paths import repo_root
 
     path = repo_root(Path(__file__).parent) / "sources" / "features" \
-        / "cv11-single-storey-a.fea"
+        / "cv05-single-storey-a.fea"
     rule = re.compile(r"^sub (\S+) by (\S+);$")
     return dict(m.groups() for line in path.read_text().splitlines()
                 if (m := rule.match(line.split("#")[0].strip())))

@@ -48,6 +48,18 @@ on is set as the reference with the promoted features off. See
 (old ss03's round commas, where the reference has wedges) is checked
 against --back-reference, a font that has it (94749118): see `back`.
 
+--retag is for a change that moves switches to other tags, rules
+unchanged (SW-113: --retag cv05=cv01,ss03=ss04): the reference's
+features are renamed in memory before anything is compared, so a test
+of the new tag sets the old one there (`retag`).
+
+--cut is for a change that cuts rules from a feature that stays
+(SW-113: calt keeps only the colon between figures), --aalt for one
+that rewrites aalt from the features it names, in that order: a test
+the font sets as the reference does with the cut features off and its
+aalt lists rebuilt so gets the cause ``cut`` or ``aalt_relisted``. The
+records stay open; see `rebuilt`.
+
 Exit code: 0 when every difference is accepted (or there is none) and
 every accept rule accepted exactly its expected number, 1 otherwise, 2
 on bad input.
@@ -73,6 +85,8 @@ from .engine import (
     lonely_report,
     run_diff,
 )
+from .retag import Retag
+from .retag import parse as parse_retag
 from .spacing import Rule, SpacingError, load_rules
 
 
@@ -149,6 +163,22 @@ def add_parser(subparsers) -> None:
         "[[rule]] tables (see swinter.diff.spacing); only differences "
         "they explain get the cause promoted_spacing",
     )
+    p.add_argument(
+        "--retag", type=_retag, default={}, metavar="OLD=NEW,...",
+        help="reference features the font has under another tag, rules "
+        "unchanged: renamed in the reference before comparing",
+    )
+    p.add_argument(
+        "--cut", type=_tags, default=(), metavar="TAG,...",
+        help="reference features the font keeps fewer rules of: a test "
+        "set as the reference with them off gets the cause cut",
+    )
+    p.add_argument(
+        "--aalt", type=_tags, default=(), metavar="TAG,...",
+        help="the features the font's aalt joins, in order: a test set as "
+        "the reference's own features list it gets the cause "
+        "aalt_relisted",
+    )
     p.add_argument("--examples", type=int, default=5, metavar="N",
                    help="examples per check in the summary (default 5)")
     p.set_defaults(func=run)
@@ -187,7 +217,8 @@ def run(args: argparse.Namespace) -> int:
     try:
         outcome = diff_one(args.font, args.reference, args.accept, out,
                            _tolerances(args), args.examples, args.promoted,
-                           args.rules, args.switch_back, args.back_reference)
+                           args.rules, args.switch_back, args.back_reference,
+                           args.retag, args.cut, args.aalt)
     except ValueError as e:
         print(e, file=sys.stderr)
         return 2
@@ -210,12 +241,21 @@ def _tolerances(args: argparse.Namespace) -> Tolerances:
 
 
 def _tags(text: str) -> tuple[str, ...]:
-    """Parse the comma-separated feature tags of ``--promoted``."""
+    """Parse comma-separated feature tags: ``--promoted``, ``--cut``."""
 
     tags = tuple(t.strip() for t in text.split(",") if t.strip())
     if not tags or any(len(t) != 4 for t in tags):
         raise argparse.ArgumentTypeError(f"not TAG,...: {text!r}")
     return tags
+
+
+def _retag(text: str) -> Retag:
+    """Parse ``OLD=NEW,...`` of ``--retag``."""
+
+    try:
+        return parse_retag(text)
+    except ValueError as e:
+        raise argparse.ArgumentTypeError(str(e)) from e
 
 
 def _rename(text: str) -> tuple[str, str]:
@@ -254,7 +294,10 @@ def diff_one(font: Path, reference: Path, accept: Path | None, out: Path,
              promoted: tuple[str, ...] = (),
              spacing: tuple[Rule, ...] = (),
              back: tuple[str, ...] = (),
-             back_ref: Path | None = None) -> Outcome:
+             back_ref: Path | None = None,
+             retag: Retag | None = None,
+             cut: tuple[str, ...] = (),
+             aalt: tuple[str, ...] = ()) -> Outcome:
     """Compare one pair and write its JSON.
 
     Raises:
@@ -263,7 +306,7 @@ def diff_one(font: Path, reference: Path, accept: Path | None, out: Path,
 
     rules = load_accept_rules(accept, font.stem) if accept else []
     report = run_diff(font, reference, tolerances, promoted, spacing, back,
-                      back_ref)
+                      back_ref, retag or {}, cut, aalt)
     report.apply_accept_rules(rules)
     report.write_json(out)
     total, open_ = len(report.differences), len(report.open_differences)
@@ -326,7 +369,8 @@ def run_folders(args: argparse.Namespace) -> int:
                               out_dir / f"{fonts[name].stem}.json",
                               _tolerances(args), args.examples,
                               args.promoted, args.rules, args.switch_back,
-                              _back_of(args, fonts[name]))
+                              _back_of(args, fonts[name]), args.retag,
+                              args.cut, args.aalt)
             for name in pairs
         }
         results = {name: job.result() for name, job in jobs.items()}

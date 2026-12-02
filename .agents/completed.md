@@ -52,10 +52,14 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   the comparison with Inter's build stays, names by exact rules; SW-130.
 - SW-110, 2026-12-01, #28: `pnum` dropped with D-15's other 15 features
   (SW-150).
+- SW-113, 2026-12-02, #35: D-15's tags (`cv01`-`cv05`, `ss01`-`ss04`),
+  `calt` only `12:30`, arrows `ss03`, `aalt` rebuilt; glyph names kept.
 - SW-130, 2026-12-01, #28: the comparison with Inter's build frozen at
   `v0.1`, its last build of Inter's design; whether to go on: D-37.
 - SW-150, 2026-12-01, #28: 16 features, 145 / 104 glyphs and 122 / 85
   PUA code points dropped, 18 compact `f t` held; default text unchanged.
+- SW-190, 2026-12-02, #35: `aalt` is one alternate substitution: every
+  glyph its own list at every number, nothing past the end (D-46).
 - SW-191, 2026-12-02, #31: the Italic glyph order lists no glyph it
   lacks (41 names); the built fonts differ in build time only.
 - SW-192, 2026-12-02, #30: every kerning and mark test sets its glyphs
@@ -64,5 +68,7 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   `a` of the Roman: 41 glyphs back, `ӓ ą̊` new; default text unchanged.
 - SW-260, 2026-12-02, #34: the 8 dotted single-storey `a` are square,
   each with a round twin under `ss03`; `ӓ.1 ǡ.1` square by rule.
+- SW-272, 2026-12-02, #35: `aalt` stays first, `¡` offers `¡.case` and
+  `¡.round` as its features give them; open for his call as D-47.
 - SW-274, 2026-12-02, #34: closed in its PR: `Ǡ ǡ Ȱ ȱ` take the 0.8
   scale of `ǟ`'s square dieresis in Black; the dot clears the macron.

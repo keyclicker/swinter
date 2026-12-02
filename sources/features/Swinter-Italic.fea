@@ -26,7 +26,9 @@ languagesystem latn MOL;
 languagesystem latn CAT;
 
 feature aalt {
-# automatic
+# Each glyph's alternates: what these features offer it, joined in this
+# order, no glyph twice. `swinter build` keeps every list in one
+# lookup, so a number picks from the glyph's own list only (SW-190).
 feature locl;
 feature sinf;
 feature numr;
@@ -36,8 +38,14 @@ feature subs;
 feature sups;
 feature tnum;
 feature ordn;
-feature ss03;
-
+feature ss04;
+feature zero;
+feature cv01;
+feature cv02;
+feature cv03;
+feature cv04;
+feature ss01;
+feature ss02;
 } aalt;
 
 feature ccmp {
@@ -223,9 +231,13 @@ sub exclamdown by exclamdown.case;
 
 } case;
 
+feature ss03 {
+featureNames { name "Arrows"; };
+include(features/ss03-arrows.fea);
+} ss03;
+
 feature calt {
 include(features/calt.fea);
-
 } calt;
 
 feature subs {
@@ -407,15 +419,17 @@ sub N o period by numero;
 
 } ordn;
 
-feature ss05 {
-include(features/ss05-circled.fea);
-} ss05;
+feature ss01 {
+featureNames { name "Circled characters"; };
+include(features/ss01-circled.fea);
+} ss01;
 
-feature ss06 {
-include(features/ss06-squared.fea);
-} ss06;
+feature ss02 {
+featureNames { name "Squared characters"; };
+include(features/ss02-squared.fea);
+} ss02;
 
-feature ss03 {
+feature ss04 {
 featureNames {
   name "Round punctuation";
 };
@@ -736,28 +750,24 @@ sub koroniscmb by koroniscmb.round;
 sub dotmacron.lc by dotmacron.lc.round;
 sub dotmacroncomb.uc by dotmacroncomb.uc.round;
 
-} ss03;
+} ss04;
 
-feature cv05 {
+feature cv01 {
 cvParameters { FeatUILabelNameID { name "Lower-case L without tail"; }; };
-include(features/cv05-l-straight.fea);
+include(features/cv01-l-straight.fea);
+} cv01;
 
-} cv05;
-
-feature cv07 {
-cvParameters { FeatUILabelNameID { name "Alternate sharp s"; }; };
-include(features/cv07-germandbls.fea);
-
-} cv07;
-
-feature cv08 {
+feature cv02 {
 cvParameters { FeatUILabelNameID { name "Upper-case i with serif"; }; };
-include(features/cv08-i-serif.fea);
+include(features/cv02-i-serif.fea);
+} cv02;
 
-} cv08;
+feature cv03 {
+cvParameters { FeatUILabelNameID { name "Alternate sharp s"; }; };
+include(features/cv03-germandbls.fea);
+} cv03;
 
-feature cv15 {
+feature cv04 {
 cvParameters { FeatUILabelNameID { name "Simplified tabular one"; }; };
-include(features/cv15-one_tf.fea);
-
-} cv15;
+include(features/cv04-one_tf.fea);
+} cv04;

@@ -25,6 +25,7 @@ from dataclasses import dataclass, field
 from .alternates import AGGREGATE
 from .corpus import Run
 from .font import Font, Shaped
+from .rebuilt import Rebuilt
 from .removals import Removals
 from .report import Difference
 from .spacing import Binding
@@ -154,6 +155,9 @@ class ShapingComparison:
             the promotion switched back (`promotions.Promotion.back_run`),
             each flipped, gets ``switched_back_aalt``: the lists offer
             the other family, as the reference's did.
+        rebuilt: Features the font cut rules from and `aalt` relisted
+            (`rebuilt`): a unit set as its font sets it gets ``cut``,
+            ``aalt_relisted``, or both.
     """
 
     def __init__(self, font: Font, ref: Font, f2r: dict[int, int],
@@ -161,7 +165,8 @@ class ShapingComparison:
                  redrawn: frozenset[int] = frozenset(),
                  spacing: Binding | None = None,
                  switched: frozenset[int] = frozenset(),
-                 flip: dict[int, int] | None = None) -> None:
+                 flip: dict[int, int] | None = None,
+                 rebuilt: Rebuilt | None = None) -> None:
         self.font = font
         self.ref = ref
         self.f2r = f2r
@@ -172,6 +177,7 @@ class ShapingComparison:
         self.spacing = spacing
         self.switched = switched
         self.flip = flip or {}
+        self.rebuilt = rebuilt
         promotion = removals.promotion if removals else None
         self._twin_glyphs = frozenset(
             y for pairs in (promotion.twins if promotion else {}).values()
@@ -325,12 +331,19 @@ class ShapingComparison:
                 verdict.flip_chars |= flipped
             verdict.switched |= {self.font.glyph_order[g]
                                  for g in sf.gids[a:b] if g in self.switched}
+            self._weigh_rebuilt(verdict, run, lo, hi, sf, setting)
 
         diff.detail.pop("follows_from", None)
         diff.detail.pop("cause", None)
         if verdict.explained:
             diff.detail["follows_from"] = {
                 k: sorted(v) for k, v in sorted(verdict.touched.items())}
+        elif verdict.rebuilt and (verdict.relisted or verdict.cut):
+            diff.detail["cause"] = {
+                **({"aalt_relisted": list(self.rebuilt.aalt)}
+                   if verdict.relisted else {}),
+                **({"cut": sorted(self.rebuilt.cut)}
+                   if verdict.cut else {})}
         elif verdict.order and verdict.chars:
             diff.detail["cause"] = {
                 "alternates_order": sorted(verdict.chars),
@@ -359,6 +372,29 @@ class ShapingComparison:
             elif verdict.spaced and verdict.rules:
                 diff.detail["cause"] = {**cause, "promoted_spacing":
                                         sorted(verdict.rules)}
+
+    def _weigh_rebuilt(self, verdict: _Verdict, run: Run, lo: int, hi: int,
+                       sf: RunResult, setting: dict[str, int]) -> None:
+        """Weigh one location of a unit the expected font sets otherwise
+        against the rebuilt font (`rebuilt`): see its module."""
+
+        rebuilt = self.rebuilt
+        if rebuilt is None or not verdict.rebuilt:
+            return
+        on = {t for t, v in setting.items() if v}
+        if on - rebuilt.ref_tags or not self._same_unit(
+                run, lo, hi, sf, self._shape(rebuilt.font, run,
+                                             rebuilt.cut)):
+            verdict.rebuilt = False
+            return
+        if on & AGGREGATE and rebuilt.aalt:
+            verdict.relisted = True
+        if rebuilt.cut and not (on & AGGREGATE and rebuilt.aalt
+                                and self._same_unit(
+                                    run, lo, hi, sf,
+                                    self._shape(rebuilt.font, run))):
+            # the cut features changed the unit in the reference
+            verdict.cut = True
 
     def _cells(self, gids: list[int], setting: dict[str, int]
                ) -> list[tuple[str, str, str | None]]:
@@ -506,7 +542,9 @@ class ShapingComparison:
             if back:
                 variant = self.removals.promotion.back_run(variant)
             elif font is self.removals.expected \
-                    or font is self.removals.twinned:
+                    or font is self.removals.twinned \
+                    or (self.rebuilt is not None
+                        and font is self.rebuilt.font):
                 variant = self.removals.expected_run(variant)
             self._shaped[key] = shape_run(font, variant, _Advances(font))
         return self._shaped[key]
@@ -543,6 +581,13 @@ class _Verdict:
             (`ShapingComparison._flipped`); ``flip_chars``: whose.
         switched: Names of the glyphs only a back tag reaches in the
             unit, where not as expected.
+        rebuilt: Where not as expected, the rebuilt font set the unit as
+            the font each time, and it turned on no feature the
+            reference lacks (`ShapingComparison._weigh_rebuilt`).
+        relisted: `aalt` was set where so.
+        cut: The cut features changed the unit in the reference
+            somewhere: the rebuilt font with them on sets it otherwise,
+            or the unit sets no relisted `aalt`.
     """
 
     explained: bool = True
@@ -561,6 +606,9 @@ class _Verdict:
     flipped: bool = True
     flip_chars: set[str] = field(default_factory=set)
     switched: set[str] = field(default_factory=set)
+    rebuilt: bool = True
+    relisted: bool = False
+    cut: bool = False
 
 
 class _Advances(Sequence[int]):

@@ -2,20 +2,29 @@
 # as the project tracks them. The records stay open: see
 # `tools/swinter/known.py`. Remove a table with its issue.
 
-[alternates_order]
-issue = "SW-190"
-title = "aalt: alternates by number"
+[aalt_relisted]
+issue = "SW-290"
+title = "aalt: each glyph its own list"
 text = """\
 Asked for an alternate by its number (the aalt feature, as a glyph \
-palette or font-feature-settings "aalt" 2 asks), these characters get \
-another one than the reference less its removals would give, though \
-each one's list of alternates is the expected one. The compiler writes \
-a list of one alternate as a single substitution, which applies at \
-every number, and a longer list as an alternate substitution in a \
-later lookup, which the output of the first one can feed. So the \
-number reaches what the packing of the lists allows, not what the \
-lists say. Normal text and the switches themselves are unaffected. \
-SW-113 writes aalt by hand and tests every number."""
+palette or font-feature-settings "aalt" 2 asks), a character gets the \
+entry of its own list at that number, and nothing past its end: the \
+list the base's own features give, joined as aalt names them, the \
+switches added at the end (D-45). The base packed one-entry lists \
+apart, so a number could give another glyph's alternate or one past \
+the end (SW-190). Only where the base set exactly so with the lists \
+rebuilt from its features."""
+
+[cut]
+issue = "SW-290"
+title = "calt cut to the colon of 12:30"
+text = """\
+Set as the base sets it with calt off: brackets, dashes, math signs, \
+the colon, the asterisk, bullets and arrows no longer rise beside \
+capitals and figures by themselves, (HH) H-H 3+4 FAQ: Yes *H; the \
+smiley :-) stays down; -> and <=> stay as typed, the arrows are ss03. \
+case raises the signs on request. The colon between two figures \
+still rises (12:30): where it does, no record has this cause."""
 
 [promoted_composite]
 issue = "SW-270"
@@ -69,12 +78,3 @@ it, outline, kerning and marks: each such difference is explained \
 only where the build of 94749118 (--back-reference) draws, kerns and \
 positions the same glyphs alike. A round dot is checked against the \
 base, as any glyph. SW-250 redraws the terminals."""
-
-[switched_back_aalt]
-issue = "SW-272"
-title = "aalt offers the other family"
-text = """\
-Asked for alternates (aalt, a glyph palette), a dotted or punctuation \
-glyph now offers the round form where the base offered the square \
-one: the lists are the base's, the families swapped. Text set with \
-aalt shows the round family where the base showed the square one."""

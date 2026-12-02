@@ -10,6 +10,119 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
+### D-49 The names of the switches (SW-113)
+
+Needed before: SW-290. What a font menu shows for each switch
+(`cvParameters`, `featureNames`). SW-113 keeps Inter's labels as they
+were under the old tags: "Lower-case L without tail" (`cv01`),
+"Upper-case i with serif" (`cv02`), "Alternate sharp s" (`cv03`),
+"Simplified tabular one" (`cv04`), "Single-story a" (`cv05`, Roman),
+"Circled characters" (`ss01`), "Squared characters" (`ss02`), "Round
+punctuation" (`ss04`); `ss03` is new: "Arrows". The text moved to other
+name ids (275 to 283, by tag); no other text in `name` or `STAT`
+changed (all 38 fonts, by text; the variable fonts' `STAT` labels moved
+up one id). Option: labels of our own, in one voice ("Straight l",
+"Serif I", "Single-storey a", ...).
+
+Recommendation: as taken until the first release; new labels are one
+line each in the style's feature file.
+
+### D-48 Which colon rises (SW-113)
+
+Needed before: SW-290. A new choice: the narrow reading of D-15's "the
+colon between figures" (`12:30`).
+
+- Base: `calt` raised the colon after any capital, figure or cap-high
+  sign unless a small letter followed, and between two of them with up
+  to two spaces each side. Among others: `12:30`, `12 : 30`, `12:`,
+  `:30`, `1:²`, `HTTP://`, `C:\`, `FAQ: Yes`, and `FAQ: no` under
+  `numr`.
+- Head: one rule, `sub @Figures colon' @Figures`, `@Figures` the 20
+  figures `0`-`9` and their tabular forms (with the private-use ones,
+  U+E071-E07A). HarfBuzz, every character before and after the colon
+  (2,452 x 2,452), each of the 38 fonts: it rises for exactly those
+  400 pairs (pinned in `tests/test_contexts.py`). Of the list above
+  only `12:30` rises.
+- Size: of every pair of characters, 1,512 per font had a colon raised
+  by the base, 0 now; plus the longer contexts above.
+
+- Beside it: a colon that rises now stands alone. In `12:30–13:00`,
+  `7:05–9:15`, `(12:30)`, `[1:1]` the colon sits at the figures'
+  middle (744 of 2048, Regular), the dash at 636 and the bracket at
+  651; the base raised all three together. `case` does so again.
+
+Options: also `12 : 30` (spaced ratios); also `12:` and `:30`.
+
+Recommendation: as taken: the one context D-15 names; `case` raises
+any colon on request.
+
+### D-47 What `aalt` does beside a mark, and `¡` (SW-272)
+
+Needed before: SW-290. `aalt` stays first in the lookup order, as in
+the base and in Inter: a palette applies it to a glyph alone, and in
+running text it acts before `ccmp`. So `і` with `aalt` before a
+combining mark sets the round `і` and the mark, where `master`
+composed the dotless form with it (`igrave`); Inter's `aalt` does the
+same to `j`. One consequence of D-46: `і̀` with `aalt=2` and above
+gives `igrave` now, as `ccmp` composes it past the end of `і`'s list;
+the base gave the round `і` and the grave there. `¡`
+offers what its features give, as in the base: `¡.case` (`case`) at
+1, `¡.round` (`ss04`) at 2, nothing at 3; `master` gave `¡.case` at
+every number (SW-272). Options: `aalt` after `ccmp` (every text with a
+mark after an alternate changes); `¡` without its round twin.
+
+Recommendation: as taken: the lists say what the features give, the
+lookup order is Inter's.
+
+### D-46 Each glyph its own list (SW-190)
+
+Needed before: SW-290. A new choice, SW-190's question "what `ş ţ Ş`
+offer", HarfBuzz on the variable fonts:
+
+- Base: `ş` gave `ș` at every number (its `locl` form, packed as a
+  single substitution); the build before #28 gave `ș.ss03` at 1. Past
+  the end of their lists 360 of the 423 characters with a list (each
+  style) gave their last or only alternate again (`A` with `aalt=2`
+  gave `ª`). Within the lists every encoded character gave the listed
+  glyph.
+- Head: each glyph offers what the features `aalt` names give it,
+  never an alternate of an alternate, and nothing past the end. `ş ţ
+  Ş` offer only their `locl` form, at 1; at 2, nothing.
+- Subscript and superscript forms come before the design alternates:
+  `a` offers `a.subs`, `a.sups`, `ª`, then the single-storey `a`.
+- Size: those 360 characters per style, at the number past their list
+  (`aalt` only; default text unchanged).
+
+Option: list the alternates of a glyph's alternates too (`ş`: `ș`,
+then the round `ș`).
+
+Recommendation: as taken: what the font says a glyph offers is the
+glyph's own list.
+
+### D-45 What `aalt` lists, in which order (SW-113)
+
+Needed before: SW-290. A new choice: SW-113's sketch named the
+switches first.
+
+- Base: `aalt` named `locl sinf numr dnom case subs sups tnum ordn
+  ss03` (the round family), no `cvNN`, `zero`, circled or squared.
+- Head: the base's features in its order (`ss03` as `ss04`), then the
+  switches it left out: `zero cv01 cv02 cv03 cv04 cv05 ss01 ss02`.
+  Every list of the base is the start of the new one, so a number that
+  named an alternate still names it. `ss03` gives ligatures only, so
+  `aalt` names it not. Kept from the base: what `ordn` offers through
+  its context, `A` `ª`, `O` `º`.
+- Size: in the Roman 51 lists grow and 123 glyphs get a first one
+  (Italic 42 and 86); new entries: `ss01` 66, `ss02` 66, `cv05` 46,
+  `cv02` 37, `cv01` 17, `zero` 8, `cv03` 1, `cv04` 1.
+- So `1` does not offer the footless tabular `1` (only `one.tf` does).
+
+Option: the sketch's order, switches first (`cv01`-`cv05`,
+`ss01`-`ss04`, `zero case tnum sinf numr dnom sups subs ordn locl`):
+the first alternate of 64 glyphs changes against head (Italic 54).
+
+Recommendation: as taken: no number changes its glyph.
+
 ### D-44 Kerning of the square and round families (SW-19)
 
 Needed before: SW-270. SW-19 took the first option of each; each is

@@ -3,12 +3,12 @@
 All the feature code of both styles. It is hand-kept: no tool writes
 or regenerates anything here (SW-32).
 
-| File                          | Holds                                    |
-| ----------------------------- | ---------------------------------------- |
-| `Swinter-Roman.fea`           | the whole feature file of the Roman      |
-| `Swinter-Italic.fea`          | the same for the Italic                  |
-| the 12 they include           | one feature's rules each, no wrapper     |
-| `subs.fea`, `sups.fea`        | nothing the build reads (see below)      |
+| File                   | Holds                                |
+| ---------------------- | ------------------------------------ |
+| `Swinter-Roman.fea`    | the whole feature file of the Roman  |
+| `Swinter-Italic.fea`   | the same for the Italic              |
+| the 13 they include    | one feature's rules each, no wrapper |
+| `subs.fea`, `sups.fea` | nothing the build reads (see below)  |
 
 ## How it is wired
 
@@ -21,26 +21,52 @@ or regenerates anything here (SW-32).
 - A style's file holds the glyph classes, the `languagesystem` lines
   and every feature block, in the order the font applies them. A block
   either includes a file from here or holds its rules itself.
-- A `cvNN` file holds rules only; its block in the style's file
-  carries the name (`cvParameters`).
-- Both styles have the same features, but `cv11`: the Roman only.
-  `cv05-l-straight.fea` goes back from the tailed `l`, the default
-  since SW-18, to the straight one (`l.1`); `cv01`, `cv10` and `cv16`
-  went when their alternates became the default glyphs.
-- `cv11-single-storey-a.fea` turns every `a` single-storey (SW-251):
+- A file holds rules only; its block in the style's file carries the
+  name (`cvParameters`, `featureNames`).
+- The tags are D-15's, final since SW-113: our own switches numbered
+  from 01, the standard ones with their standard meaning.
+
+  | Tag    | Switches to          | File                       |
+  | ------ | -------------------- | -------------------------- |
+  | `cv01` | straight `l`         | `cv01-l-straight.fea`      |
+  | `cv02` | `I` with serifs      | `cv02-i-serif.fea`         |
+  | `cv03` | alternate `ß`        | `cv03-germandbls.fea`      |
+  | `cv04` | footless tabular `1` | `cv04-one_tf.fea`          |
+  | `cv05` | single-storey `a`    | `cv05-single-storey-a.fea` |
+  | `ss01` | circled characters   | `ss01-circled.fea`         |
+  | `ss02` | squared characters   | `ss02-squared.fea`         |
+  | `ss03` | arrows: `->`, `<=>`  | `ss03-arrows.fea`          |
+  | `ss04` | round punctuation    | the style's file           |
+
+  `cv05` is the Roman's only: the Italic `a` is single-storey.
+
+- The block order is the lookup order, Inter's: `ss03` and `calt`
+  stand where Inter's `calt` stood, `ss04` after `ss01` and `ss02` (it
+  turns their `! ?` round). The `cvNN` come last, in tag order: no two
+  of them read the same glyph, so their order changes nothing.
+- `calt.fea` holds one rule: the colon between figures rises (`12:30`).
+  `case` raises the other signs on request.
+- `cv01-l-straight.fea` goes back from the tailed `l`, the default
+  since SW-18, to the straight one (`l.1`).
+- `cv05-single-storey-a.fea` turns every `a` single-storey (SW-251):
   each glyph that is `a` or built on it has its twin built on `a.1`
   (`tests/test_features.py`). The Italic `a` is single-storey already.
-- `ss03` in each style's file turns the square punctuation, the
+- `ss04` in each style's file turns the square punctuation, the
   default since SW-19, round: one rule per glyph that carries a dot,
   comma or quote, to its `.round` twin (`tests/test_features.py`).
-  The `cv05`, `cv08` and `cv11` rules name the `.round` forms too, so
+  The `cv01`, `cv02` and `cv05` rules name the `.round` forms too, so
   the switches combine.
-- The set is D-15's after Stage 1c (SW-150, SW-18, SW-19) and SW-251;
-  SW-113 still renames some. `tests/test_features.py`
-  pins the set, `tests/test_switches.py` what each switch does to
-  each character and which features `aalt` names; a change on
-  purpose rewrites the snapshot with `--write-switches`. No feature
-  names the 18 compact `f` and `t` glyphs: the masters keep them,
+- `aalt` names the features whose alternates it offers, in order; the
+  build puts every glyph's list into one alternate substitution
+  (`swinter.build.join_aalt`, SW-190), and `tests/test_aalt.py` shapes
+  every glyph at every number. A feature a glyph palette should offer
+  joins the list by hand.
+- `tests/test_features.py` pins the tags and their names,
+  `tests/test_contexts.py` what `calt`, `ss03` and `case` do, and
+  `tests/test_switches.py` what each switch does to each character
+  and which features `aalt` names; a change on purpose rewrites the
+  snapshot with `--write-switches`. No feature names the 18 compact
+  `f` and `t` glyphs: the masters keep them,
   `public.skipExportGlyphs` keeps them out of the fonts (SW-152).
 - Not here: `kern`, `mark` and `mkmk`. `fontc` writes them from each
   master's `kerning.plist`, `groups.plist` and anchors.
@@ -50,8 +76,8 @@ or regenerates anything here (SW-32).
 In Inter's Glyphs sources the app rebuilt these blocks from glyph
 names at every export: the classes `@Uppercase`, `@Lowercase` and
 `@All`, and 12 features (`aalt locl sinf numr dnom case subs sups tnum
-ordn ss07 ss08`; SW-19 made the last two `ss03`). The conversion
-wrote their code out once.
+ordn ss07 ss08`; SW-19 made the last two `ss03`, SW-113 `ss04`; SW-113
+wrote `aalt` anew). The conversion wrote their code out once.
 The marker now only says where the code came from: nothing rebuilds
 it. A new glyph (`X.tf`, `X.case`, `X.ss07`, a new capital) joins a
 feature or a class only when someone adds it by hand, and nothing
