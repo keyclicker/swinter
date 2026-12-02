@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import subprocess
 
+import pytest
 from fontTools.ttLib import TTFont
 
 from swinter.paths import repo_root
@@ -12,13 +13,25 @@ from swinter.version import read_version, stamp_version, version_string
 
 def test_version_txt_parses():
     major, minor = read_version(repo_root())
-    assert major >= 4
     assert version_string((major, minor)).startswith(f"{major}.")
 
 
 def test_version_string_pads_minor():
     assert version_string((4, 2)) == "4.002"
     assert version_string((4, 120)) == "4.120"
+
+
+def test_versions_stay_ordered_inside_the_font():
+    tags = [(0, 1), (0, 2), (0, 9), (0, 10), (0, 11), (0, 999), (1, 0)]
+    revisions = [float(version_string(v)) for v in tags]
+    assert revisions == sorted(set(revisions))
+
+
+@pytest.mark.parametrize("text", ["4", "0.1.2", "v0.1", "0.1000", "0.x"])
+def test_version_txt_must_be_major_dot_minor(tmp_path, text):
+    (tmp_path / "version.txt").write_text(text + "\n")
+    with pytest.raises(ValueError, match=r"MAJOR\.MINOR"):
+        read_version(tmp_path)
 
 
 def test_stamp_version_writes_head_and_names(make_font):

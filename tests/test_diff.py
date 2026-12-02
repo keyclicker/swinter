@@ -9,6 +9,7 @@ import pytest
 
 from swinter.accept import AcceptRule, load_accept_rules
 from swinter.cli import main
+from swinter.diff import paired_name
 from swinter.diff.engine import OTHER_COMPILER, run_diff
 from swinter.diff.outlines import compare_outlines
 from swinter.diff.report import Difference
@@ -419,6 +420,44 @@ def test_cli_diffs_folders_by_file_name(make_font, tmp_path: Path):
 
     shutil.copy(make_font("three"), refs / "three.ttf")
     assert main(args) == 1
+
+
+def test_cli_pairs_renamed_fonts(make_font, tmp_path: Path):
+    import shutil
+
+    fonts, refs = tmp_path / "fonts", tmp_path / "refs"
+    fonts.mkdir()
+    refs.mkdir()
+    for name in ("one", "two"):
+        shutil.copy(make_font(name), fonts / f"New-{name}.ttf")
+        shutil.copy(make_font(name), refs / f"Old-{name}.ttf")
+    out = tmp_path / "json"
+    args = ["diff", str(fonts), str(refs), "--json", str(out)]
+
+    assert main(args) == 1
+    assert main([*args, "--rename", "Old=New"]) == 0
+    assert (out / "New-two.json").is_file()
+
+    shutil.copy(make_font("three"), refs / "Old-three.ttf")
+    assert main([*args, "--rename", "Old=New"]) == 1
+    assert (out / "Old-three.json").is_file()
+
+
+@pytest.mark.parametrize("name, rename, paired", [
+    ("Inter-Bold.ttf", ("Inter", "Swinter"), "Swinter-Bold.ttf"),
+    ("InterDisplay-Bold.ttf", ("Inter", "Swinter"), "SwinterDisplay-Bold.ttf"),
+    ("Other-Bold.ttf", ("Inter", "Swinter"), "Other-Bold.ttf"),
+    ("Inter-Bold.ttf", None, "Inter-Bold.ttf"),
+])
+def test_paired_name_swaps_the_prefix_only(name, rename, paired):
+    assert paired_name(name, rename) == paired
+
+
+@pytest.mark.parametrize("text", ["Inter", "=Swinter", "Inter=", "a=b=c"])
+def test_rename_needs_old_and_new(text, capsys):
+    with pytest.raises(SystemExit):
+        main(["diff", "a", "b", "--rename", text])
+    assert "OLD=NEW" in capsys.readouterr().err
 
 
 # ---------------------------------------------------------------------------

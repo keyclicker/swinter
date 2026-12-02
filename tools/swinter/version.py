@@ -1,11 +1,12 @@
 """The version a build writes into the fonts: `version.txt` + git commit.
 
-What exists only at build time, so no source can hold it.
-
-`version.txt` still holds Inter's 4.2: Swinter has no numbers of its
-own yet (SW-56). Change it together with `versionMajor` and
-`versionMinor` of all 12 masters: `tests/test_sources.py` fails when
-they differ.
+`version.txt` holds the one number, ``0.1``: a release is ``MAJOR.N``,
+tagged ``vMAJOR.N`` (D-31). Every master's `versionMajor` and
+`versionMinor` repeat it (`tests/test_sources.py` fails when they
+differ). Inside the fonts it is written the UFO way, the minor as
+three digits: ``0.1`` is ``0.001``, ``0.10`` is ``0.010``, ``1.0`` is
+``1.000``, so the numbers stay ordered. The git commit exists only at
+build time, so no source can hold it.
 """
 
 from __future__ import annotations
@@ -17,10 +18,19 @@ from fontTools.ttLib import TTFont
 
 
 def read_version(root: Path) -> tuple[int, int]:
-    """Return ``(major, minor)`` from `version.txt`, e.g. ``4.2``."""
+    """Return ``(major, minor)`` from `version.txt`: ``0.1`` -> ``(0, 1)``.
+
+    Raises:
+        ValueError: Not ``MAJOR.MINOR`` in digits, or a minor over 999,
+            which three digits cannot keep in order.
+    """
 
     text = (root / "version.txt").read_text(encoding="utf-8").strip()
-    major, minor = text.split(".")
+    major, dot, minor = text.partition(".")
+    if not (dot and major.isdigit() and minor.isdigit()
+            and int(minor) <= 999):
+        raise ValueError(f"version.txt: {text!r} is not MAJOR.MINOR, "
+                         "minor 0-999")
     return int(major), int(minor)
 
 
@@ -47,7 +57,7 @@ def git_commit(root: Path) -> str:
 
 
 def version_string(version: tuple[int, int]) -> str:
-    """Format a version the OpenType way: ``(4, 2)`` -> ``4.002``."""
+    """Format a version the OpenType way: ``(0, 1)`` -> ``0.001``."""
 
     return f"{version[0]}.{version[1]:03d}"
 
@@ -58,8 +68,8 @@ def stamp_version(font: TTFont, version: tuple[int, int],
 
     A patch of the compiled font, the one the build keeps: the commit
     exists only at build time, so no source can hold it. The formats
-    are Inter's: ``Version 4.002;git-1a2b3c4`` and
-    ``4.002;git-1a2b3c4;RSMS;InterVariable-Regular``.
+    are Inter's: ``Version 0.001;git-1a2b3c4`` and
+    ``0.001;git-1a2b3c4;NONE;SwinterVariable-Regular``.
     """
 
     ver = version_string(version)

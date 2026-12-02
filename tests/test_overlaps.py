@@ -94,7 +94,7 @@ def test_a_contour_drawn_backwards_fails_instead_of_vanishing():
 
 
 @pytest.mark.parametrize("stem, style", [
-    ("Inter-Thin", 0), ("Inter-Regular", 0), ("Inter-LightItalic", 1),
+    ("Swinter-Thin", 0), ("Swinter-Regular", 0), ("Swinter-LightItalic", 1),
 ])
 def test_static_glyphs_have_no_overlap_and_no_twist(stem, style, request):
     variable = request.getfixturevalue(("roman", "italic")[style])

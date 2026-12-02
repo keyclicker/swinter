@@ -60,9 +60,9 @@ class Target:
 
 
 TARGETS = (
-    Target("sources/Swinter-Roman.designspace", "InterVariable",
+    Target("sources/Swinter-Roman.designspace", "SwinterVariable",
            "sources/Swinter-Roman-Static.designspace"),
-    Target("sources/Swinter-Italic.designspace", "InterVariable-Italic",
+    Target("sources/Swinter-Italic.designspace", "SwinterVariable-Italic",
            "sources/Swinter-Italic-Static.designspace"),
 )
 
@@ -132,7 +132,7 @@ def add_parser(subparsers) -> None:
         "fonts", nargs="*", metavar="NAME",
         help="fonts to build, by output name (default: the variable "
         "fonts): " + ", ".join(t.name for t in TARGETS) + ", or a static "
-        "font such as Inter-Bold; a static font builds its variable font",
+        "font such as Swinter-Bold; a static font builds its variable font",
     )
     p.add_argument("--static", action="store_true",
                    help="also cut every static font of the variable fonts "

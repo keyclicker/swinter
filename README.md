@@ -10,9 +10,10 @@ Linux first, mostly by agents.
 
 Work in progress, nothing to install yet. The sources are ported from
 Inter's Glyphs files to UFO + designspace and build with `fontc`; the
-fonts match Inter at `353b61b9f` and are still named `Inter Variable`.
-Static fonts, renaming and every design change are still ahead: see
-the [plan](.agents/general-plan.md) and the [issues](.agents/issues.md).
+fonts are named Swinter, version 0.1, and still match Inter's design
+at `353b61b9f`. Static fonts and every design change are still ahead:
+see the [plan](.agents/general-plan.md) and the
+[issues](.agents/issues.md).
 
 ## Build and check
 
@@ -40,8 +41,9 @@ uv run swinter proof --before OLD/var   # build/proof/index.html
 
 `swinter diff` compares by behaviour (shaping, kerning, marks,
 outlines, hinting, tables), exactly: a point moved by one unit is a
-difference. `--other-compiler` is only for Inter's own build; a
-report made with it says so, and `swinter proof` refuses it.
+difference. `--other-compiler` is only for Inter's own build (with
+`--rename Inter=Swinter`, as its files are named `Inter*`); a report
+made with it says so, and `swinter proof` refuses it.
 `swinter proof` writes a page to judge the change by eye: it draws
 the variable fonts and counts the static reports, which it requires.
 Until the first release CI runs only when started by hand, so run

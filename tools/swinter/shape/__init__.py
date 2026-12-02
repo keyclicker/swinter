@@ -9,7 +9,7 @@ Each TEXT is one line; \\uXXXX in it is that code point, for
 characters that are hard to type or to tell apart: "з\\u02BCї". -u gives
 a whole line as code points: -u 0437,02BC,0457. Put the TEXTs together,
 before the options. The font is
-build/fonts/var/InterVariable.ttf unless --font says otherwise: run
+build/fonts/var/SwinterVariable.ttf unless --font says otherwise: run
 `swinter build` first, the picture shows the build, not the sources.
 
   --at wght=700      a location on the axes; repeat it and each

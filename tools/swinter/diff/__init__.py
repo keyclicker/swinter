@@ -27,7 +27,9 @@ Given two folders, it compares every TTF of the first with the file of
 the same name in the second, in parallel, and prints one line per font
 and the full summary of each that fails. A font of either folder
 without a partner fails the run and gets a report of its own: a whole
-font added or dropped.
+font added or dropped. After a rename of the family, --rename pairs
+the old names with the new ones: --rename Inter=Swinter pairs
+Inter-Bold.ttf of the reference with Swinter-Bold.ttf.
 
 Exit code: 0 when every difference is accepted (or there is none) and
 every accept rule accepted exactly its expected number, 1 otherwise, 2
@@ -100,6 +102,12 @@ def add_parser(subparsers) -> None:
         "is still the same shape, on a raster; 0 compares by points "
         "(default 0)",
     )
+    p.add_argument(
+        "--rename", type=_rename, metavar="OLD=NEW",
+        help="folders: a reference file name that starts with OLD pairs "
+        "with the font whose name starts with NEW instead, e.g. "
+        "Inter=Swinter",
+    )
     p.add_argument("--examples", type=int, default=5, metavar="N",
                    help="examples per check in the summary (default 5)")
     p.set_defaults(func=run)
@@ -141,6 +149,15 @@ def _tolerances(args: argparse.Namespace) -> Tolerances:
     }
     return replace(preset, **{k: v for k, v in given.items()
                               if v is not None})
+
+
+def _rename(text: str) -> tuple[str, str]:
+    """Parse ``OLD=NEW`` of ``--rename``."""
+
+    old, sep, new = text.partition("=")
+    if not (sep and old and new) or "=" in new:
+        raise argparse.ArgumentTypeError(f"not OLD=NEW: {text!r}")
+    return old, new
 
 
 def _flags(t: Tolerances) -> str:
@@ -188,11 +205,25 @@ def diff_one(font: Path, reference: Path, accept: Path | None, out: Path,
 # Folders
 
 
+def paired_name(name: str, rename: tuple[str, str] | None) -> str:
+    """The font file name a reference file ``name`` pairs with.
+
+    Args:
+        name: A file name in the reference folder, ``Inter-Bold.ttf``.
+        rename: ``(OLD, NEW)`` of ``--rename``, or None: same name.
+    """
+
+    if rename is None or not name.startswith(rename[0]):
+        return name
+    return rename[1] + name[len(rename[0]):]
+
+
 def run_folders(args: argparse.Namespace) -> int:
-    """Diff every font of a folder against its namesake; exit code."""
+    """Diff every font of a folder against its partner; exit code."""
 
     fonts = {p.name: p for p in sorted(args.font.glob("*.ttf"))}
-    refs = {p.name: p for p in sorted(args.reference.glob("*.ttf"))}
+    refs = {paired_name(p.name, args.rename): p
+            for p in sorted(args.reference.glob("*.ttf"))}
     if not fonts:
         print(f"no TTF in {args.font}", file=sys.stderr)
         return 2
@@ -227,14 +258,17 @@ def run_folders(args: argparse.Namespace) -> int:
     # report of its own, so every list names it.
     lonely = sorted(fonts.keys() ^ refs.keys())
     tolerances = _tolerances(args)
+    back = args.rename[::-1] if args.rename else None
     for name in lonely:
-        side = "font" if name in fonts else "reference"
-        present = fonts.get(name) or refs[name]
-        missing = (args.reference if side == "font" else args.font) / name
+        if name in fonts:
+            side, present, folder = "font", fonts[name], args.font
+            missing = args.reference / paired_name(name, back)
+        else:
+            side, present, folder = "reference", refs[name], args.reference
+            missing = args.font / name
         lonely_report(present, missing, side, tolerances).write_json(
-            out_dir / f"{Path(name).stem}.json")
-        folder = args.font if side == "font" else args.reference
-        print(f"FAIL  {name:<34} only in {folder}")
+            out_dir / f"{present.stem}.json")
+        print(f"FAIL  {present.name:<34} only in {folder}")
 
     print(f"\n{len(pairs) - len(failed)} of {len(pairs) + len(lonely)} fonts "
           f"pass in {time.perf_counter() - start:.1f}s; json: {out_dir}/")

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <designspace format="5.0">
   <axes elidedfallbackname="Italic">
-    <axis tag="opsz" name="Optical size" minimum="14" maximum="32" default="14">
+    <axis tag="opsz" name="Optical Size" minimum="14" maximum="32" default="14">
       <labels ordering="0">
         <label uservalue="14" name="Text"/>
         <label uservalue="32" name="Display"/>
@@ -34,57 +34,57 @@
     </axis>
   </axes>
   <sources>
-    <source filename="Swinter-ThinItalic.ufo" name="Inter Thin Italic" familyname="Inter Variable" stylename="Thin Italic">
+    <source filename="Swinter-ThinItalic.ufo" name="Swinter Thin Italic" familyname="Swinter Variable" stylename="Thin Italic">
       <location>
-        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Optical Size" xvalue="14"/>
         <dimension name="Weight" xvalue="100"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
     </source>
-    <source filename="Swinter-DisplayThinItalic.ufo" name="Inter Display Thin Italic" familyname="Inter Variable" stylename="Display Thin Italic">
+    <source filename="Swinter-DisplayThinItalic.ufo" name="Swinter Display Thin Italic" familyname="Swinter Variable" stylename="Display Thin Italic">
       <location>
-        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Optical Size" xvalue="32"/>
         <dimension name="Weight" xvalue="100"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
     </source>
-    <source filename="Swinter-Italic.ufo" name="Inter Italic" familyname="Inter Variable" stylename="Italic">
+    <source filename="Swinter-Italic.ufo" name="Swinter Italic" familyname="Swinter Variable" stylename="Italic">
       <lib copy="1"/>
       <groups copy="1"/>
       <features copy="1"/>
       <info copy="1"/>
       <location>
-        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Optical Size" xvalue="14"/>
         <dimension name="Weight" xvalue="400"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
     </source>
-    <source filename="Swinter-DisplayItalic.ufo" name="Inter Display Italic" familyname="Inter Variable" stylename="Display Italic">
+    <source filename="Swinter-DisplayItalic.ufo" name="Swinter Display Italic" familyname="Swinter Variable" stylename="Display Italic">
       <location>
-        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Optical Size" xvalue="32"/>
         <dimension name="Weight" xvalue="400"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
     </source>
-    <source filename="Swinter-BlackItalic.ufo" name="Inter Black Italic" familyname="Inter Variable" stylename="Black Italic">
+    <source filename="Swinter-BlackItalic.ufo" name="Swinter Black Italic" familyname="Swinter Variable" stylename="Black Italic">
       <location>
-        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Optical Size" xvalue="14"/>
         <dimension name="Weight" xvalue="900"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
     </source>
-    <source filename="Swinter-DisplayBlackItalic.ufo" name="Inter Display Black Italic" familyname="Inter Variable" stylename="Display Black Italic">
+    <source filename="Swinter-DisplayBlackItalic.ufo" name="Swinter Display Black Italic" familyname="Swinter Variable" stylename="Display Black Italic">
       <location>
-        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Optical Size" xvalue="32"/>
         <dimension name="Weight" xvalue="900"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
     </source>
   </sources>
   <instances>
-    <instance familyname="Inter" stylename="Thin Italic" postscriptfontname="Inter-ThinItalic" stylemapfamilyname="Inter Thin" stylemapstylename="italic">
+    <instance familyname="Swinter" stylename="Thin Italic" postscriptfontname="Swinter-ThinItalic" stylemapfamilyname="Swinter Thin" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Optical Size" xvalue="14"/>
         <dimension name="Weight" xvalue="100"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -92,10 +92,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>Thin Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -113,9 +109,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter" stylename="ExtraLight Italic" postscriptfontname="Inter-ExtraLightItalic" stylemapfamilyname="Inter ExtraLight" stylemapstylename="italic">
+    <instance familyname="Swinter" stylename="ExtraLight Italic" postscriptfontname="Swinter-ExtraLightItalic" stylemapfamilyname="Swinter ExtraLight" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Optical Size" xvalue="14"/>
         <dimension name="Weight" xvalue="200"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -123,10 +119,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>ExtraLight Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -144,9 +136,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter" stylename="Light Italic" postscriptfontname="Inter-LightItalic" stylemapfamilyname="Inter Light" stylemapstylename="italic">
+    <instance familyname="Swinter" stylename="Light Italic" postscriptfontname="Swinter-LightItalic" stylemapfamilyname="Swinter Light" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Optical Size" xvalue="14"/>
         <dimension name="Weight" xvalue="300"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -154,10 +146,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>Light Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -175,9 +163,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter" stylename="Italic" postscriptfontname="Inter-Italic" stylemapfamilyname="Inter" stylemapstylename="italic">
+    <instance familyname="Swinter" stylename="Italic" postscriptfontname="Swinter-Italic" stylemapfamilyname="Swinter" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Optical Size" xvalue="14"/>
         <dimension name="Weight" xvalue="400"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -202,9 +190,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter" stylename="Medium Italic" postscriptfontname="Inter-MediumItalic" stylemapfamilyname="Inter Medium" stylemapstylename="italic">
+    <instance familyname="Swinter" stylename="Medium Italic" postscriptfontname="Swinter-MediumItalic" stylemapfamilyname="Swinter Medium" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Optical Size" xvalue="14"/>
         <dimension name="Weight" xvalue="490"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -212,10 +200,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>Medium Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -233,9 +217,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter" stylename="SemiBold Italic" postscriptfontname="Inter-SemiBoldItalic" stylemapfamilyname="Inter SemiBold" stylemapstylename="italic">
+    <instance familyname="Swinter" stylename="SemiBold Italic" postscriptfontname="Swinter-SemiBoldItalic" stylemapfamilyname="Swinter SemiBold" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Optical Size" xvalue="14"/>
         <dimension name="Weight" xvalue="580"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -243,10 +227,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>SemiBold Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -264,9 +244,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter" stylename="Bold Italic" postscriptfontname="Inter-BoldItalic" stylemapfamilyname="Inter" stylemapstylename="bold italic">
+    <instance familyname="Swinter" stylename="Bold Italic" postscriptfontname="Swinter-BoldItalic" stylemapfamilyname="Swinter" stylemapstylename="bold italic">
       <location>
-        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Optical Size" xvalue="14"/>
         <dimension name="Weight" xvalue="670"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -291,9 +271,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter" stylename="ExtraBold Italic" postscriptfontname="Inter-ExtraBoldItalic" stylemapfamilyname="Inter ExtraBold" stylemapstylename="italic">
+    <instance familyname="Swinter" stylename="ExtraBold Italic" postscriptfontname="Swinter-ExtraBoldItalic" stylemapfamilyname="Swinter ExtraBold" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Optical Size" xvalue="14"/>
         <dimension name="Weight" xvalue="780"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -301,10 +281,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>ExtraBold Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -322,9 +298,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter" stylename="Black Italic" postscriptfontname="Inter-BlackItalic" stylemapfamilyname="Inter Black" stylemapstylename="italic">
+    <instance familyname="Swinter" stylename="Black Italic" postscriptfontname="Swinter-BlackItalic" stylemapfamilyname="Swinter Black" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="14"/>
+        <dimension name="Optical Size" xvalue="14"/>
         <dimension name="Weight" xvalue="900"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -332,10 +308,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>Black Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -353,9 +325,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter Display" stylename="Thin Italic" postscriptfontname="InterDisplay-ThinItalic" stylemapfamilyname="Inter Display Thin" stylemapstylename="italic">
+    <instance familyname="Swinter Display" stylename="Thin Italic" postscriptfontname="SwinterDisplay-ThinItalic" stylemapfamilyname="Swinter Display Thin" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Optical Size" xvalue="32"/>
         <dimension name="Weight" xvalue="100"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -363,10 +335,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter Display</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>Thin Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -384,9 +352,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter Display" stylename="ExtraLight Italic" postscriptfontname="InterDisplay-ExtraLightItalic" stylemapfamilyname="Inter Display ExtraLight" stylemapstylename="italic">
+    <instance familyname="Swinter Display" stylename="ExtraLight Italic" postscriptfontname="SwinterDisplay-ExtraLightItalic" stylemapfamilyname="Swinter Display ExtraLight" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Optical Size" xvalue="32"/>
         <dimension name="Weight" xvalue="200"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -394,10 +362,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter Display</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>ExtraLight Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -415,9 +379,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter Display" stylename="Light Italic" postscriptfontname="InterDisplay-LightItalic" stylemapfamilyname="Inter Display Light" stylemapstylename="italic">
+    <instance familyname="Swinter Display" stylename="Light Italic" postscriptfontname="SwinterDisplay-LightItalic" stylemapfamilyname="Swinter Display Light" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Optical Size" xvalue="32"/>
         <dimension name="Weight" xvalue="300"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -425,10 +389,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter Display</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>Light Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -446,9 +406,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter Display" stylename="Italic" postscriptfontname="InterDisplay-Italic" stylemapfamilyname="Inter Display" stylemapstylename="italic">
+    <instance familyname="Swinter Display" stylename="Italic" postscriptfontname="SwinterDisplay-Italic" stylemapfamilyname="Swinter Display" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Optical Size" xvalue="32"/>
         <dimension name="Weight" xvalue="400"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -456,10 +416,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter Display</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -477,9 +433,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter Display" stylename="Medium Italic" postscriptfontname="InterDisplay-MediumItalic" stylemapfamilyname="Inter Display Medium" stylemapstylename="italic">
+    <instance familyname="Swinter Display" stylename="Medium Italic" postscriptfontname="SwinterDisplay-MediumItalic" stylemapfamilyname="Swinter Display Medium" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Optical Size" xvalue="32"/>
         <dimension name="Weight" xvalue="490"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -487,10 +443,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter Display</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>Medium Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -508,9 +460,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter Display" stylename="SemiBold Italic" postscriptfontname="InterDisplay-SemiBoldItalic" stylemapfamilyname="Inter Display SemiBold" stylemapstylename="italic">
+    <instance familyname="Swinter Display" stylename="SemiBold Italic" postscriptfontname="SwinterDisplay-SemiBoldItalic" stylemapfamilyname="Swinter Display SemiBold" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Optical Size" xvalue="32"/>
         <dimension name="Weight" xvalue="580"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -518,10 +470,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter Display</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>SemiBold Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -539,9 +487,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter Display" stylename="Bold Italic" postscriptfontname="InterDisplay-BoldItalic" stylemapfamilyname="Inter Display" stylemapstylename="bold italic">
+    <instance familyname="Swinter Display" stylename="Bold Italic" postscriptfontname="SwinterDisplay-BoldItalic" stylemapfamilyname="Swinter Display" stylemapstylename="bold italic">
       <location>
-        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Optical Size" xvalue="32"/>
         <dimension name="Weight" xvalue="670"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -549,10 +497,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter Display</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>Bold Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -570,9 +514,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter Display" stylename="ExtraBold Italic" postscriptfontname="InterDisplay-ExtraBoldItalic" stylemapfamilyname="Inter Display ExtraBold" stylemapstylename="italic">
+    <instance familyname="Swinter Display" stylename="ExtraBold Italic" postscriptfontname="SwinterDisplay-ExtraBoldItalic" stylemapfamilyname="Swinter Display ExtraBold" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Optical Size" xvalue="32"/>
         <dimension name="Weight" xvalue="780"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -580,10 +524,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter Display</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>ExtraBold Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>
@@ -601,9 +541,9 @@
         </dict>
       </lib>
     </instance>
-    <instance familyname="Inter Display" stylename="Black Italic" postscriptfontname="InterDisplay-BlackItalic" stylemapfamilyname="Inter Display Black" stylemapstylename="italic">
+    <instance familyname="Swinter Display" stylename="Black Italic" postscriptfontname="SwinterDisplay-BlackItalic" stylemapfamilyname="Swinter Display Black" stylemapstylename="italic">
       <location>
-        <dimension name="Optical size" xvalue="32"/>
+        <dimension name="Optical Size" xvalue="32"/>
         <dimension name="Weight" xvalue="900"/>
         <dimension name="Italic" xvalue="1"/>
       </location>
@@ -611,10 +551,6 @@
         <dict>
           <key>public.fontInfo</key>
           <dict>
-            <key>openTypeNameWWSFamilyName</key>
-            <string>Inter Display</string>
-            <key>openTypeNameWWSSubfamilyName</key>
-            <string>Black Italic</string>
             <key>openTypeOS2Panose</key>
             <array>
               <integer>2</integer>

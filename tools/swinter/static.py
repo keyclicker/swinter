@@ -58,11 +58,11 @@ class StaticInstance:
     """One static font, as its designspace instance describes it.
 
     Attributes:
-        stem: File stem and PostScript name, ``InterDisplay-BoldItalic``.
-        family: Typographic family, ``Inter Display``.
+        stem: File stem and PostScript name, ``SwinterDisplay-BoldItalic``.
+        family: Typographic family, ``Swinter Display``.
         style: Typographic style, ``Bold Italic``.
         style_map_family: Legacy family of the four-style group,
-            ``Inter Display`` or ``Inter Display Thin``.
+            ``Swinter Display`` or ``Swinter Display Thin``.
         style_map_style: ``regular``, ``bold``, ``italic`` or
             ``bold italic``.
         location: ``(axis tag, user value)`` for every axis that varies,

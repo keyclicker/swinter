@@ -21,9 +21,112 @@ a page showing every alternate for the maintainer to tick.
 2026-12-01, the maintainer: the page of all alternates is built when
 Stage 1 starts (D-28).
 
+### D-33 Who the fonts name as their maker
+
+Needed before: the first build to install (`v0.N`, D-32).
+
+Since SW-17 the fonts name no maker: no manufacturer (id 8), no
+vendor URL (11), vendor id `NONE`, the compiler's "no vendor"; Inter's
+trademark line (7) is gone. `rsms` and `RSMS` were Inter's: claiming
+them for Swinter is out. The copyright (0) is Inter's alone,
+`Copyright 2016 The Inter Project Authors`; OFL-1.1 requires keeping
+it, and a modified version may add its own line.
+
+1. Keep it so: nobody named.
+2. Name the project: copyright adds `Copyright 2026 The Swinter
+   Project Authors (https://github.com/keyclicker/swinter)` (fonts and
+   `LICENSE.txt`), manufacturer `The Swinter Project Authors`, vendor
+   URL the repo. Vendor id stays `NONE`: a registered one is a form at
+   Microsoft, not needed before 1.0.
+3. As 2, with the maintainer's own name as manufacturer.
+
+Recommendation: 2. Only the repo's public URL, no personal data.
+
+### D-34 The designer credit
+
+Needed before: the first design change (SW-18).
+
+Name id 9 says `Rasmus Andersson`, id 12 `https://rsms.me/`: true of
+every glyph today, and Inter's design stays most of the font.
+
+1. Keep his name alone.
+2. From the first design change: `Rasmus Andersson` first, then the
+   maintainer, named as he chooses; id 12 stays Rasmus's.
+
+Recommendation: 2.
+
+### D-35 Names over the recommended lengths
+
+Needed before: the first release (SW-26).
+
+D-31's pattern makes some names longer than `fontspector` 1.9.2 likes
+(both accepted in `accepted-lint.toml`, kind `naming`):
+
+- PostScript name (id 6) over 27 characters, WARN:
+  `SwinterDisplay-ExtraLightItalic` 31, `-ExtraBoldItalic` 30,
+  `-SemiBoldItalic` 29 (Inter's: 29 and 28). The check's reason: old
+  PostScript printers. The format's limit is 63.
+- Variable instance name over 32, FAIL: `Swinter Variable ExtraLight
+  Italic` 34, `Swinter Variable ExtraBold Italic` 33 (Inter's longest:
+  32). The check's reason: Word on Windows 10 and 11 then misplaces
+  some accents. Not tried here.
+
+1. Keep D-31's names; try those two instances in Word before the
+   release.
+2. Shorten the styles everywhere (`XLight`, `XBold`): breaks the
+   pattern, and the names show in font menus.
+3. Shorten the variable fonts' family: against D-31.
+
+Recommendation: 1, and revisit only if Word breaks.
+
 ## Decided
 
 All by the maintainer, unless the entry says otherwise.
+
+### D-32 Version numbers before the release (was SW-56)
+
+2026-12-01:
+
+- Numbers are `0.1`, `0.2`, ... then `1.0` at the release, so nothing
+  looks like Inter 4. SW-56 set `0.1` (#25).
+- The number goes up only when a signed git tag `v0.N` is cut: when a
+  stage is finished, or when the maintainer wants a build to install.
+  Between tags the build stamps the git commit (name ids 3 and 5).
+- One place holds it: `version.txt`. `tests/test_sources.py` checks
+  that every master's `versionMajor` and `versionMinor` agree.
+- The tag `inter-baseline` (on `31f3ead0`) marks Inter 4.2 as ported,
+  before any of this.
+
+Inside the fonts, an agent's mapping (`swinter.version`), the UFO
+convention by which Inter's 4.2 was `4.002`: `0.N` is `versionMajor`
+0 and `versionMinor` N, written with three digits: `head.fontRevision`
+0.00N (16.16 fixed: 0.001 is stored as 66/65536), name id 5 `Version
+0.00N;git-<commit>`, id 3 `0.00N;git-<commit>;NONE;<name>`. So 0.9 is
+0.009, 0.10 is 0.010, 1.0 is 1.000: ordered. `version.txt` refuses a
+minor over 999. Rejected: `0.1` as 0.100, the habit of 1.x fonts:
+0.10 would be 0.100 too.
+
+### D-31 Family names follow Inter's pattern (was SW-17)
+
+2026-12-01. `Swinter` for the static text fonts, `Swinter Display`
+for the static Display fonts, `Swinter Variable` for the variable
+fonts, so they never replace a static family installed beside them.
+File and PostScript names follow: `SwinterVariable.ttf`,
+`SwinterVariable-Italic.ttf`, `Swinter-Bold.ttf`,
+`SwinterDisplay-BoldItalic.ttf`; instances `SwinterVariable-Bold`,
+`SwinterVariableItalic-Bold`.
+
+With it, by an agent, each with one right answer (SW-17):
+
+- `opsz` is `Optical Size`, the registry's name, in `fvar` and `STAT`.
+- `fsSelection` bit 8 (WWS) is set in every font: the names hold
+  weight and slope only. The WWS names (ids 21, 22) of 32 static fonts
+  only repeated 16 and 17; with the bit set the spec says to leave
+  them out, so they are gone.
+- Nothing claims to be Inter's: no trademark line, `rsms` neither
+  manufacturer nor vendor URL, vendor id `NONE` for `RSMS`. Inter's
+  copyright, designer and designer URL, and the OFL text and URL stay.
+  What to name instead: D-33, D-34. Long names: D-35.
 
 ### D-30 Good documentation, not total documentation
 

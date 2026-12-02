@@ -1,16 +1,19 @@
 # Known differences between `swinter build` and Inter from its old
 # build at 4f5f496: the variable fonts (`make var`) and the 36 static
 # TTFs (`build/fonts/static/*.ttf`, unhinted). Read by
-# `swinter diff FONT REFERENCE --other-compiler --accept
-# accepted-differences.toml`, where FONT and REFERENCE may be folders.
-# `--other-compiler` sets the tolerances that two compilers' rounding
-# needs; exact, the diff finds that rounding everywhere.
+# `swinter diff FONT REFERENCE --other-compiler --rename Inter=Swinter
+# --accept accepted-differences.toml`, where FONT and REFERENCE may be
+# folders. `--other-compiler` sets the tolerances that two compilers'
+# rounding needs; exact, the diff finds that rounding everywhere.
+# `--rename` pairs Inter's files with ours by name.
 #
 # Kinds:
 #   compiler      fontc 2.0.1 vs fontmake 3.9 + ufo2ft 3.2.3
 #   old-pipeline  post-processing scripts of the old build
 #   build-time    differs by when or from which commit it was built
 #   source        in Inter's sources, so in both fonts
+#   swinter       Swinter's own name, version and vendor (SW-17,
+#                 SW-56); names only, the design is still Inter's
 #
 # Each rule lists exact difference ids (no patterns) and `hits`, how
 # many it must accept in each font it is for; any other count fails
@@ -20,7 +23,7 @@
 # -- name, STAT -------------------------------------------------------------
 
 [[accept]]
-font = "InterVariable"
+font = "SwinterVariable"
 ids = [
     "name:1/0/0x0/25",
     "name:1/0/0x0/4",
@@ -56,7 +59,7 @@ kind = "old-pipeline"
 cause = "bake-vf.py added Mac Roman name records; fontc writes Windows ones only"
 
 [[accept]]
-font = "InterVariable-Italic"
+font = "SwinterVariable-Italic"
 ids = [
     "name:1/0/0x0/25",
     "name:1/0/0x0/4",
@@ -105,23 +108,210 @@ kind = "build-time"
 cause = "name ids 3 and 5 carry the git commit; the reference is from 4f5f496"
 
 [[accept]]
-font = ["InterVariable", "InterVariable-Italic"]
-ids = ["STAT:axis opsz", "name:3/1/0x409/>=256/Optical Size"]
+font = ["SwinterVariable", "SwinterVariable-Italic"]
+ids = ["fvar:opsz", "name:3/1/0x409/>=256/Optical size"]
 hits = 2
-kind = "old-pipeline"
-cause = "bake-vf.py named the STAT axis 'Optical Size'; fvar and the sources say 'Optical size', one name serves both"
+kind = "swinter"
+cause = "opsz is 'Optical Size' in fvar and STAT, the registry's name (SW-17); Inter's fvar said 'Optical size', its STAT 'Optical Size' (bake-vf.py)"
 
 [[accept]]
-font = "InterVariable"
+font = "SwinterVariable"
 ids = ["name:3/1/0x409/>=256/Regular"]
 hits = 1
 kind = "compiler"
 cause = "fontc names the Regular fvar instance with name id 2; the old build wrote a copy at 256+"
 
+# -- Swinter's names and version (SW-17, SW-56) ---------------------------------
+
+[[accept]]
+ids = ["name:3/1/0x409/1", "name:3/1/0x409/4", "name:3/1/0x409/6"]
+hits = 3
+kind = "swinter"
+cause = "the family is Swinter (SW-17): Swinter Variable, Swinter, Swinter Display; PostScript names Swinter*"
+
+[[accept]]
+font = [
+    "Swinter-Black", "Swinter-BlackItalic", "Swinter-ExtraBold",
+    "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Light", "Swinter-LightItalic",
+    "Swinter-Medium", "Swinter-MediumItalic", "Swinter-SemiBold",
+    "Swinter-SemiBoldItalic", "Swinter-Thin", "Swinter-ThinItalic",
+    "SwinterDisplay-Black", "SwinterDisplay-BlackItalic",
+    "SwinterDisplay-ExtraBold", "SwinterDisplay-ExtraBoldItalic",
+    "SwinterDisplay-ExtraLight", "SwinterDisplay-ExtraLightItalic",
+    "SwinterDisplay-Light", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-Medium", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-SemiBold", "SwinterDisplay-SemiBoldItalic",
+    "SwinterDisplay-Thin", "SwinterDisplay-ThinItalic",
+]
+ids = ["name:3/1/0x409/16"]
+hits = 1
+kind = "swinter"
+cause = "the typographic family is Swinter or Swinter Display (SW-17)"
+
+[[accept]]
+font = ["SwinterVariable", "SwinterVariable-Italic"]
+ids = [
+    "fvar:opsz=14,wght=100",
+    "fvar:opsz=14,wght=200",
+    "fvar:opsz=14,wght=300",
+    "fvar:opsz=14,wght=400",
+    "fvar:opsz=14,wght=500",
+    "fvar:opsz=14,wght=600",
+    "fvar:opsz=14,wght=700",
+    "fvar:opsz=14,wght=800",
+    "fvar:opsz=14,wght=900",
+    "name:3/1/0x409/25",
+]
+hits = 10
+kind = "swinter"
+cause = "the named instances' PostScript names and their prefix (name id 25) are SwinterVariable* (SW-17)"
+
+[[accept]]
+font = "SwinterVariable"
+ids = [
+    "name:3/1/0x409/>=256/InterVariable",
+    "name:3/1/0x409/>=256/InterVariable-Black",
+    "name:3/1/0x409/>=256/InterVariable-Bold",
+    "name:3/1/0x409/>=256/InterVariable-ExtraBold",
+    "name:3/1/0x409/>=256/InterVariable-ExtraLight",
+    "name:3/1/0x409/>=256/InterVariable-Light",
+    "name:3/1/0x409/>=256/InterVariable-Medium",
+    "name:3/1/0x409/>=256/InterVariable-SemiBold",
+    "name:3/1/0x409/>=256/InterVariable-Thin",
+    "name:3/1/0x409/>=256/SwinterVariable",
+    "name:3/1/0x409/>=256/SwinterVariable-Black",
+    "name:3/1/0x409/>=256/SwinterVariable-Bold",
+    "name:3/1/0x409/>=256/SwinterVariable-ExtraBold",
+    "name:3/1/0x409/>=256/SwinterVariable-ExtraLight",
+    "name:3/1/0x409/>=256/SwinterVariable-Light",
+    "name:3/1/0x409/>=256/SwinterVariable-Medium",
+    "name:3/1/0x409/>=256/SwinterVariable-SemiBold",
+    "name:3/1/0x409/>=256/SwinterVariable-Thin",
+]
+hits = 18
+kind = "swinter"
+cause = "the named instances' PostScript names are SwinterVariable-* (SW-17)"
+
+[[accept]]
+font = "SwinterVariable-Italic"
+ids = [
+    "name:3/1/0x409/>=256/InterVariableItalic",
+    "name:3/1/0x409/>=256/InterVariableItalic-Black",
+    "name:3/1/0x409/>=256/InterVariableItalic-Bold",
+    "name:3/1/0x409/>=256/InterVariableItalic-ExtraBold",
+    "name:3/1/0x409/>=256/InterVariableItalic-ExtraLight",
+    "name:3/1/0x409/>=256/InterVariableItalic-Light",
+    "name:3/1/0x409/>=256/InterVariableItalic-Medium",
+    "name:3/1/0x409/>=256/InterVariableItalic-SemiBold",
+    "name:3/1/0x409/>=256/InterVariableItalic-Thin",
+    "name:3/1/0x409/>=256/SwinterVariableItalic",
+    "name:3/1/0x409/>=256/SwinterVariableItalic-Black",
+    "name:3/1/0x409/>=256/SwinterVariableItalic-Bold",
+    "name:3/1/0x409/>=256/SwinterVariableItalic-ExtraBold",
+    "name:3/1/0x409/>=256/SwinterVariableItalic-ExtraLight",
+    "name:3/1/0x409/>=256/SwinterVariableItalic-Light",
+    "name:3/1/0x409/>=256/SwinterVariableItalic-Medium",
+    "name:3/1/0x409/>=256/SwinterVariableItalic-SemiBold",
+    "name:3/1/0x409/>=256/SwinterVariableItalic-Thin",
+]
+hits = 18
+kind = "swinter"
+cause = "the named instances' PostScript names are SwinterVariableItalic-* (SW-17)"
+
+[[accept]]
+font = [
+    "Swinter-Black", "Swinter-BlackItalic", "Swinter-ExtraBold",
+    "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Light", "Swinter-LightItalic",
+    "Swinter-Medium", "Swinter-MediumItalic", "Swinter-SemiBold",
+    "Swinter-SemiBoldItalic", "Swinter-Thin", "Swinter-ThinItalic",
+    "SwinterDisplay-Black", "SwinterDisplay-BlackItalic",
+    "SwinterDisplay-Bold", "SwinterDisplay-BoldItalic",
+    "SwinterDisplay-ExtraBold", "SwinterDisplay-ExtraBoldItalic",
+    "SwinterDisplay-ExtraLight", "SwinterDisplay-ExtraLightItalic",
+    "SwinterDisplay-Italic", "SwinterDisplay-Light",
+    "SwinterDisplay-LightItalic", "SwinterDisplay-Medium",
+    "SwinterDisplay-MediumItalic", "SwinterDisplay-Regular",
+    "SwinterDisplay-SemiBold", "SwinterDisplay-SemiBoldItalic",
+    "SwinterDisplay-Thin", "SwinterDisplay-ThinItalic",
+]
+ids = ["name:3/1/0x409/21", "name:3/1/0x409/22"]
+hits = 2
+kind = "swinter"
+cause = "no WWS names: they repeated 16/17; the WWS bit says so instead (SW-17)"
+
+[[accept]]
+ids = ["name:3/1/0x409/7", "name:3/1/0x409/8", "name:3/1/0x409/11"]
+hits = 3
+kind = "swinter"
+cause = "no trademark, manufacturer or vendor URL: Inter's and rsms's, not claimed for Swinter (SW-17)"
+
+[[accept]]
+ids = ["OS/2:achVendID"]
+hits = 1
+kind = "swinter"
+detail = { font = "NONE", reference = "RSMS" }
+cause = "vendor NONE: RSMS is Inter's vendor id, not claimed for Swinter (SW-17)"
+
+[[accept]]
+ids = ["head:fontRevision"]
+hits = 1
+kind = "swinter"
+cause = "Swinter's version, 0.1 and up (SW-56); Inter's 4.2"
+
+[[accept]]
+font = [
+    "Swinter-Black", "Swinter-ExtraBold", "Swinter-ExtraLight",
+    "Swinter-Light", "Swinter-Medium", "Swinter-Regular", "Swinter-SemiBold",
+    "Swinter-Thin", "SwinterDisplay-Black", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraLight", "SwinterDisplay-Light",
+    "SwinterDisplay-Medium", "SwinterDisplay-Regular",
+    "SwinterDisplay-SemiBold", "SwinterDisplay-Thin", "SwinterVariable",
+]
+ids = ["OS/2:fsSelection"]
+hits = 1
+kind = "swinter"
+detail = { font = 448, reference = 192 }
+cause = "WWS bit (8) set: the names are weight and slope only (SW-17)"
+
+[[accept]]
+font = [
+    "Swinter-BlackItalic", "Swinter-ExtraBoldItalic",
+    "Swinter-ExtraLightItalic", "Swinter-Italic", "Swinter-LightItalic",
+    "Swinter-MediumItalic", "Swinter-SemiBoldItalic", "Swinter-ThinItalic",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-ExtraBoldItalic",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-LightItalic", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-SemiBoldItalic", "SwinterDisplay-ThinItalic",
+    "SwinterVariable-Italic",
+]
+ids = ["OS/2:fsSelection"]
+hits = 1
+kind = "swinter"
+detail = { font = 385, reference = 129 }
+cause = "WWS bit (8) set: the names are weight and slope only (SW-17)"
+
+[[accept]]
+font = ["Swinter-Bold", "SwinterDisplay-Bold"]
+ids = ["OS/2:fsSelection"]
+hits = 1
+kind = "swinter"
+detail = { font = 416, reference = 160 }
+cause = "WWS bit (8) set: the names are weight and slope only (SW-17)"
+
+[[accept]]
+font = ["Swinter-BoldItalic", "SwinterDisplay-BoldItalic"]
+ids = ["OS/2:fsSelection"]
+hits = 1
+kind = "swinter"
+detail = { font = 417, reference = 161 }
+cause = "WWS bit (8) set: the names are weight and slope only (SW-17)"
+
 # -- Layout -------------------------------------------------------------------
 
 [[accept]]
-font = "InterVariable"
+font = "SwinterVariable"
 ids = ["features:GSUB params null name ids"]
 hits = 1
 detail = { count = 48 }
@@ -129,7 +319,7 @@ kind = "compiler"
 cause = "cvXX FeatureParams without a tooltip, sample or parameter label: fontc writes name id 0xFFFF, feaLib wrote 0; both mean none"
 
 [[accept]]
-font = "InterVariable-Italic"
+font = "SwinterVariable-Italic"
 ids = ["features:GSUB params null name ids"]
 hits = 1
 detail = { count = 42 }
@@ -145,7 +335,7 @@ cause = "lookup sub_tt2 ('used by ss05') in Inter's feature code: no feature or 
 # -- glyf -----------------------------------------------------------------------
 
 [[accept]]
-font = "InterVariable"
+font = "SwinterVariable"
 ids = ["glyf:use_my_metrics"]
 hits = 1
 detail = { font = 0, reference = 1517 }
@@ -153,7 +343,7 @@ kind = "compiler"
 cause = "ufo2ft set USE_MY_METRICS on composites, fontc sets none; hmtx is the same, only FreeType's glyph loader advances differ (Inter: Thin Italic Lcaron 1152 vs hmtx 1142). See SW-6"
 
 [[accept]]
-font = "InterVariable-Italic"
+font = "SwinterVariable-Italic"
 ids = ["glyf:use_my_metrics"]
 hits = 1
 detail = { font = 0, reference = 1279 }
@@ -170,24 +360,12 @@ cause = "ufo2ft set USE_MY_METRICS on composites, fontc sets none; hmtx is the s
 
 [[accept]]
 font = [
-    "Inter-Thin",
-    "Inter-ExtraLight",
-    "Inter-Light",
-    "Inter-Regular",
-    "Inter-Medium",
-    "Inter-SemiBold",
-    "Inter-Bold",
-    "Inter-ExtraBold",
-    "Inter-Black",
-    "InterDisplay-Thin",
-    "InterDisplay-ExtraLight",
-    "InterDisplay-Light",
-    "InterDisplay-Regular",
-    "InterDisplay-Medium",
-    "InterDisplay-SemiBold",
-    "InterDisplay-Bold",
-    "InterDisplay-ExtraBold",
-    "InterDisplay-Black",
+    "Swinter-Thin", "Swinter-ExtraLight", "Swinter-Light", "Swinter-Regular",
+    "Swinter-Medium", "Swinter-SemiBold", "Swinter-Bold", "Swinter-ExtraBold",
+    "Swinter-Black", "SwinterDisplay-Thin", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-Light", "SwinterDisplay-Regular", "SwinterDisplay-Medium",
+    "SwinterDisplay-SemiBold", "SwinterDisplay-Bold",
+    "SwinterDisplay-ExtraBold", "SwinterDisplay-Black",
 ]
 ids = ["features:GSUB params null name ids"]
 hits = 1
@@ -197,24 +375,14 @@ cause = "cvXX FeatureParams without a tooltip, sample or parameter label: fontc 
 
 [[accept]]
 font = [
-    "Inter-ThinItalic",
-    "Inter-ExtraLightItalic",
-    "Inter-LightItalic",
-    "Inter-Italic",
-    "Inter-MediumItalic",
-    "Inter-SemiBoldItalic",
-    "Inter-BoldItalic",
-    "Inter-ExtraBoldItalic",
-    "Inter-BlackItalic",
-    "InterDisplay-ThinItalic",
-    "InterDisplay-ExtraLightItalic",
-    "InterDisplay-LightItalic",
-    "InterDisplay-Italic",
-    "InterDisplay-MediumItalic",
-    "InterDisplay-SemiBoldItalic",
-    "InterDisplay-BoldItalic",
-    "InterDisplay-ExtraBoldItalic",
-    "InterDisplay-BlackItalic",
+    "Swinter-ThinItalic", "Swinter-ExtraLightItalic", "Swinter-LightItalic",
+    "Swinter-Italic", "Swinter-MediumItalic", "Swinter-SemiBoldItalic",
+    "Swinter-BoldItalic", "Swinter-ExtraBoldItalic", "Swinter-BlackItalic",
+    "SwinterDisplay-ThinItalic", "SwinterDisplay-ExtraLightItalic",
+    "SwinterDisplay-LightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-MediumItalic", "SwinterDisplay-SemiBoldItalic",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBoldItalic",
+    "SwinterDisplay-BlackItalic",
 ]
 ids = ["features:GSUB params null name ids"]
 hits = 1
@@ -224,42 +392,20 @@ cause = "cvXX FeatureParams without a tooltip, sample or parameter label: fontc 
 
 [[accept]]
 font = [
-    "Inter-Thin",
-    "Inter-ExtraLight",
-    "Inter-Light",
-    "Inter-Regular",
-    "Inter-Medium",
-    "Inter-SemiBold",
-    "Inter-Bold",
-    "Inter-ExtraBold",
-    "Inter-Black",
-    "InterDisplay-Thin",
-    "InterDisplay-ExtraLight",
-    "InterDisplay-Light",
-    "InterDisplay-Regular",
-    "InterDisplay-Medium",
-    "InterDisplay-SemiBold",
-    "InterDisplay-Bold",
-    "InterDisplay-ExtraBold",
-    "InterDisplay-Black",
-    "Inter-ThinItalic",
-    "Inter-ExtraLightItalic",
-    "Inter-LightItalic",
-    "Inter-Italic",
-    "Inter-MediumItalic",
-    "Inter-SemiBoldItalic",
-    "Inter-BoldItalic",
-    "Inter-ExtraBoldItalic",
-    "Inter-BlackItalic",
-    "InterDisplay-ThinItalic",
-    "InterDisplay-ExtraLightItalic",
-    "InterDisplay-LightItalic",
-    "InterDisplay-Italic",
-    "InterDisplay-MediumItalic",
-    "InterDisplay-SemiBoldItalic",
-    "InterDisplay-BoldItalic",
-    "InterDisplay-ExtraBoldItalic",
-    "InterDisplay-BlackItalic",
+    "Swinter-Thin", "Swinter-ExtraLight", "Swinter-Light", "Swinter-Regular",
+    "Swinter-Medium", "Swinter-SemiBold", "Swinter-Bold", "Swinter-ExtraBold",
+    "Swinter-Black", "SwinterDisplay-Thin", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-Light", "SwinterDisplay-Regular", "SwinterDisplay-Medium",
+    "SwinterDisplay-SemiBold", "SwinterDisplay-Bold",
+    "SwinterDisplay-ExtraBold", "SwinterDisplay-Black", "Swinter-ThinItalic",
+    "Swinter-ExtraLightItalic", "Swinter-LightItalic", "Swinter-Italic",
+    "Swinter-MediumItalic", "Swinter-SemiBoldItalic", "Swinter-BoldItalic",
+    "Swinter-ExtraBoldItalic", "Swinter-BlackItalic",
+    "SwinterDisplay-ThinItalic", "SwinterDisplay-ExtraLightItalic",
+    "SwinterDisplay-LightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-MediumItalic", "SwinterDisplay-SemiBoldItalic",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBoldItalic",
+    "SwinterDisplay-BlackItalic",
 ]
 ids = ["glyf:use_my_metrics"]
 hits = 1
@@ -268,7 +414,7 @@ kind = "compiler"
 cause = "ufo2ft set USE_MY_METRICS on 1,273 to 1,517 composites per font, fontc sets none and the instancer adds none; hmtx is the same. Matters with hinting only (D-12)"
 
 [[accept]]
-font = "Inter-Thin"
+font = "Swinter-Thin"
 ids = ["OS/2:panose"]
 hits = 1
 kind = "source"
@@ -278,32 +424,17 @@ cause = "Inter's Thin master has panose 2 11 2 3 2 0 2 2 0 4, its Thin instance 
 
 [[accept]]
 font = [
-    "Inter-Thin",
-    "Inter-ExtraLight",
-    "Inter-Light",
-    "Inter-Regular",
-    "Inter-ThinItalic",
-    "Inter-ExtraLightItalic",
-    "Inter-LightItalic",
-    "Inter-Italic",
-    "InterDisplay-Thin",
-    "InterDisplay-ExtraLight",
-    "InterDisplay-Light",
-    "InterDisplay-Regular",
-    "InterDisplay-Medium",
-    "InterDisplay-SemiBold",
-    "InterDisplay-Bold",
-    "InterDisplay-ExtraBold",
-    "InterDisplay-Black",
-    "InterDisplay-ThinItalic",
-    "InterDisplay-ExtraLightItalic",
-    "InterDisplay-LightItalic",
-    "InterDisplay-Italic",
-    "InterDisplay-MediumItalic",
-    "InterDisplay-SemiBoldItalic",
-    "InterDisplay-BoldItalic",
-    "InterDisplay-ExtraBoldItalic",
-    "InterDisplay-BlackItalic",
+    "Swinter-Thin", "Swinter-ExtraLight", "Swinter-Light", "Swinter-Regular",
+    "Swinter-ThinItalic", "Swinter-ExtraLightItalic", "Swinter-LightItalic",
+    "Swinter-Italic", "SwinterDisplay-Thin", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-Light", "SwinterDisplay-Regular", "SwinterDisplay-Medium",
+    "SwinterDisplay-SemiBold", "SwinterDisplay-Bold",
+    "SwinterDisplay-ExtraBold", "SwinterDisplay-Black",
+    "SwinterDisplay-ThinItalic", "SwinterDisplay-ExtraLightItalic",
+    "SwinterDisplay-LightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-MediumItalic", "SwinterDisplay-SemiBoldItalic",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBoldItalic",
+    "SwinterDisplay-BlackItalic",
 ]
 ids = [
     "kerning:ɏŤ",
@@ -316,32 +447,15 @@ cause = "Inter's static build interpolated each instance's kerning from the spar
 
 [[accept]]
 font = [
-    "Inter-Thin",
-    "Inter-ExtraLight",
-    "Inter-Light",
-    "Inter-Regular",
-    "Inter-Medium",
-    "Inter-SemiBold",
-    "Inter-Bold",
-    "Inter-ExtraBold",
-    "Inter-Black",
-    "Inter-ThinItalic",
-    "Inter-ExtraLightItalic",
-    "Inter-LightItalic",
-    "Inter-Italic",
-    "Inter-MediumItalic",
-    "Inter-SemiBoldItalic",
-    "Inter-BoldItalic",
-    "Inter-ExtraBoldItalic",
-    "Inter-BlackItalic",
-    "InterDisplay-Thin",
-    "InterDisplay-ExtraLight",
-    "InterDisplay-Light",
-    "InterDisplay-Regular",
-    "InterDisplay-ThinItalic",
-    "InterDisplay-ExtraLightItalic",
-    "InterDisplay-LightItalic",
-    "InterDisplay-Italic",
+    "Swinter-Thin", "Swinter-ExtraLight", "Swinter-Light", "Swinter-Regular",
+    "Swinter-Medium", "Swinter-SemiBold", "Swinter-Bold", "Swinter-ExtraBold",
+    "Swinter-Black", "Swinter-ThinItalic", "Swinter-ExtraLightItalic",
+    "Swinter-LightItalic", "Swinter-Italic", "Swinter-MediumItalic",
+    "Swinter-SemiBoldItalic", "Swinter-BoldItalic", "Swinter-ExtraBoldItalic",
+    "Swinter-BlackItalic", "SwinterDisplay-Thin", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-Light", "SwinterDisplay-Regular",
+    "SwinterDisplay-ThinItalic", "SwinterDisplay-ExtraLightItalic",
+    "SwinterDisplay-LightItalic", "SwinterDisplay-Italic",
 ]
 ids = [
     "kerning:\uEE8Eρ",
@@ -352,26 +466,13 @@ cause = "Inter's static build interpolated each instance's kerning from the spar
 
 [[accept]]
 font = [
-    "Inter-Thin",
-    "Inter-ExtraLight",
-    "Inter-Light",
-    "Inter-Regular",
-    "Inter-Medium",
-    "Inter-SemiBold",
-    "Inter-Bold",
-    "Inter-ExtraBold",
-    "Inter-Black",
-    "Inter-ThinItalic",
-    "Inter-ExtraLightItalic",
-    "Inter-LightItalic",
-    "Inter-Italic",
-    "Inter-MediumItalic",
-    "Inter-SemiBoldItalic",
-    "Inter-BoldItalic",
-    "Inter-ExtraBoldItalic",
-    "Inter-BlackItalic",
-    "InterDisplay-Black",
-    "InterDisplay-BlackItalic",
+    "Swinter-Thin", "Swinter-ExtraLight", "Swinter-Light", "Swinter-Regular",
+    "Swinter-Medium", "Swinter-SemiBold", "Swinter-Bold", "Swinter-ExtraBold",
+    "Swinter-Black", "Swinter-ThinItalic", "Swinter-ExtraLightItalic",
+    "Swinter-LightItalic", "Swinter-Italic", "Swinter-MediumItalic",
+    "Swinter-SemiBoldItalic", "Swinter-BoldItalic", "Swinter-ExtraBoldItalic",
+    "Swinter-BlackItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic",
 ]
 ids = [
     "kerning:~Ж",
@@ -382,22 +483,12 @@ cause = "Inter's static build interpolated each instance's kerning from the spar
 
 [[accept]]
 font = [
-    "Inter-Thin",
-    "Inter-ExtraLight",
-    "Inter-Light",
-    "Inter-Regular",
-    "Inter-ThinItalic",
-    "Inter-ExtraLightItalic",
-    "Inter-LightItalic",
-    "Inter-Italic",
-    "InterDisplay-Thin",
-    "InterDisplay-ExtraLight",
-    "InterDisplay-Light",
-    "InterDisplay-Regular",
-    "InterDisplay-ThinItalic",
-    "InterDisplay-ExtraLightItalic",
-    "InterDisplay-LightItalic",
-    "InterDisplay-Italic",
+    "Swinter-Thin", "Swinter-ExtraLight", "Swinter-Light", "Swinter-Regular",
+    "Swinter-ThinItalic", "Swinter-ExtraLightItalic", "Swinter-LightItalic",
+    "Swinter-Italic", "SwinterDisplay-Thin", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-Light", "SwinterDisplay-Regular",
+    "SwinterDisplay-ThinItalic", "SwinterDisplay-ExtraLightItalic",
+    "SwinterDisplay-LightItalic", "SwinterDisplay-Italic",
 ]
 ids = [
     "kerning:Ẏ…",
@@ -411,10 +502,8 @@ cause = "Inter's static build interpolated each instance's kerning from the spar
 
 [[accept]]
 font = [
-    "Inter-Black",
-    "Inter-BlackItalic",
-    "InterDisplay-Black",
-    "InterDisplay-BlackItalic",
+    "Swinter-Black", "Swinter-BlackItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic",
 ]
 ids = [
     "kerning:·Ж",
@@ -439,8 +528,7 @@ cause = "Inter's static build interpolated each instance's kerning from the spar
 
 [[accept]]
 font = [
-    "Inter-Black",
-    "Inter-BlackItalic",
+    "Swinter-Black", "Swinter-BlackItalic",
 ]
 ids = [
     "kerning:[ȉ",
@@ -454,8 +542,7 @@ cause = "Inter's static build interpolated each instance's kerning from the spar
 
 [[accept]]
 font = [
-    "InterDisplay-Black",
-    "InterDisplay-BlackItalic",
+    "SwinterDisplay-Black", "SwinterDisplay-BlackItalic",
 ]
 ids = [
     "kerning:îȋ",

@@ -17,7 +17,7 @@ to each bound lies in that stretch, so the grid holds one point of
 each. What this module does not read, `avar` version 2 and condition
 formats other than 1, `unsupported` names, and the diff reports it.
 
-For Inter that is `wght` 100..900 in steps of 100 times `opsz` 14 and
+For Swinter that is `wght` 100..900 in steps of 100 times `opsz` 14 and
 32: every named instance, its counterpart at the other `opsz` end, and
 all six masters; its regions bend nowhere else.
 """

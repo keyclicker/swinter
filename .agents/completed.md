@@ -23,6 +23,8 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   text as PNG and JSON.
 - SW-13, 2026-12-01, #17: Fontra serves a sandbox for hand edits; what it
   writes measured, the damage caught by tests.
+- SW-17, 2026-12-01, #25: the family is Swinter, Swinter Display, Swinter
+  Variable (D-31); WWS bit, `Optical Size`, nothing claims Inter's maker.
 - SW-30, 2026-11-30, #6: the 18 static instances per style, Display too,
   in `Inter-*-Static.designspace`.
 - SW-34, 2026-11-30, #10: closed, `remove_overlaps` sets every lsb itself
@@ -32,9 +34,13 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   (`swinter.overlaps`); 125 lint findings gone.
 - SW-52, 2026-12-01, #16: `swinter diff` is exact by default; the old
   tolerances only with `--other-compiler`.
+- SW-56, 2026-12-01, #25: version 0.1 in `version.txt` and the masters,
+  `0.001` in the fonts; tags `v0.N` bump it (D-32).
 - SW-71, 2026-12-01, #18: CI's `Proof` builds `--static` on both sides
   and diffs `var` and `static`.
 - SW-72, 2026-12-01, #18: `swinter diff` sees hinting, `glyf` flags and
   every variation region; proof refuses tolerant or mixed builds.
 - SW-82, 2026-12-01, #23: sources renamed `Inter-*` to `Swinter-*`; fonts
   unchanged (`swinter diff`: none).
+- SW-100, 2026-12-01, #25: `swinter diff --rename` pairs renamed fonts;
+  the comparison with Inter's build stays, names by exact rules; SW-130.

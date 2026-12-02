@@ -11,7 +11,7 @@
     <key>descender</key>
     <integer>-494</integer>
     <key>familyName</key>
-    <string>Inter Variable</string>
+    <string>Swinter Variable</string>
     <key>guidelines</key>
     <array>
       <dict>
@@ -72,10 +72,6 @@
     <string>This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL</string>
     <key>openTypeNameLicenseURL</key>
     <string>http://scripts.sil.org/OFL</string>
-    <key>openTypeNameManufacturer</key>
-    <string>rsms</string>
-    <key>openTypeNameManufacturerURL</key>
-    <string>https://rsms.me/</string>
     <key>openTypeNameRecords</key>
     <array>
       <dict>
@@ -88,7 +84,7 @@
         <key>platformID</key>
         <integer>3</integer>
         <key>string</key>
-        <string>Inter Variable</string>
+        <string>Swinter Variable</string>
       </dict>
       <dict>
         <key>encodingID</key>
@@ -100,7 +96,7 @@
         <key>platformID</key>
         <integer>3</integer>
         <key>string</key>
-        <string>InterVariable</string>
+        <string>SwinterVariable</string>
       </dict>
     </array>
     <key>openTypeOS2CodePageRanges</key>
@@ -129,6 +125,7 @@
     <key>openTypeOS2Selection</key>
     <array>
       <integer>7</integer>
+      <integer>8</integer>
     </array>
     <key>openTypeOS2Type</key>
     <array/>
@@ -167,7 +164,7 @@
       <integer>69</integer>
     </array>
     <key>openTypeOS2VendorID</key>
-    <string>RSMS</string>
+    <string>NONE</string>
     <key>openTypeOS2WeightClass</key>
     <integer>100</integer>
     <key>postscriptBlueShift</key>
@@ -186,11 +183,11 @@
     <key>postscriptDefaultWidthX</key>
     <integer>256</integer>
     <key>postscriptFontName</key>
-    <string>InterVariable-Thin</string>
+    <string>SwinterVariable-Thin</string>
     <key>postscriptForceBold</key>
     <false/>
     <key>postscriptFullName</key>
-    <string>Inter Variable Thin</string>
+    <string>Swinter Variable Thin</string>
     <key>postscriptIsFixedPitch</key>
     <false/>
     <key>postscriptStemSnapH</key>
@@ -206,19 +203,17 @@
     <key>postscriptUnderlineThickness</key>
     <integer>46</integer>
     <key>styleMapFamilyName</key>
-    <string>Inter Variable</string>
+    <string>Swinter Variable</string>
     <key>styleMapStyleName</key>
     <string>regular</string>
     <key>styleName</key>
     <string>Thin</string>
-    <key>trademark</key>
-    <string>Inter UI and Inter is a trademark of rsms.</string>
     <key>unitsPerEm</key>
     <integer>2048</integer>
     <key>versionMajor</key>
-    <integer>4</integer>
+    <integer>0</integer>
     <key>versionMinor</key>
-    <integer>2</integer>
+    <integer>1</integer>
     <key>xHeight</key>
     <integer>1118</integer>
   </dict>

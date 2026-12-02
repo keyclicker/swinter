@@ -13,8 +13,9 @@ accepted more or fewer than its count, so a fixed finding fails until
 its id leaves the baseline: the baseline only goes down.
 
 Kinds: ``defect`` (a real defect of the fonts; the cause names its
-issue), ``inherited`` (Inter's, on purpose), ``naming`` (changes with
-the rename, SW-17), ``check`` (the check is wrong or does not apply).
+issue), ``inherited`` (Inter's, on purpose), ``naming`` (a choice of
+names still open, D-35), ``check`` (the check is wrong or does not
+apply).
 
 Exit code: 0 when every finding is accepted and every rule exact, 1
 otherwise, 2 when it cannot run (no fonts, no `fontspector`, a bad

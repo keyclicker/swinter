@@ -133,6 +133,25 @@ def test_version_matches_version_txt(masters):
         assert (font.info.versionMajor, font.info.versionMinor) == version
 
 
+@pytest.mark.parametrize("target", TARGETS, ids=[t.name for t in TARGETS])
+def test_style_names_are_weight_and_slope_only(target):
+    # What the WWS bit (fsSelection 8) of every master claims; with it
+    # set, name ids 21/22 would only repeat 16/17, so none sets them.
+    doc = DesignSpaceDocument.fromfile(ROOT / target.static)
+    (weight,) = [a for a in doc.axes if a.tag == "wght"]
+    words = {label.name for label in weight.axisLabels} | {"Italic"}
+
+    for font in _masters(ROOT / target.source):
+        assert 8 in font.info.openTypeOS2Selection, font.path
+    for inst in [*doc.instances,
+                 *DesignSpaceDocument.fromfile(ROOT / target.source)
+                 .instances]:
+        assert set(inst.styleName.split()) <= words, inst.styleName
+        info = inst.lib.get("public.fontInfo", {})
+        assert not {"openTypeNameWWSFamilyName",
+                    "openTypeNameWWSSubfamilyName"} & set(info)
+
+
 def test_shared_lib_groups_and_features_agree(masters):
     first = masters[0]
     for font in masters[1:]:

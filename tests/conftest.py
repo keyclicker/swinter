@@ -185,14 +185,14 @@ def build_test_font(path: Path, **options) -> Path:
 
 @pytest.fixture(scope="session")
 def roman(tmp_path_factory) -> Path:
-    """Inter Roman, compiled from `sources/` once per session (0.5 s)."""
+    """Swinter Roman, compiled from `sources/` once per session (0.5 s)."""
 
     return compile_target(0, tmp_path_factory)
 
 
 @pytest.fixture(scope="session")
 def italic(tmp_path_factory) -> Path:
-    """Inter Italic, compiled from `sources/` once per session (0.5 s)."""
+    """Swinter Italic, compiled from `sources/` once per session (0.5 s)."""
 
     return compile_target(1, tmp_path_factory)
 
@@ -212,15 +212,15 @@ def compile_target(index: int, tmp_path_factory) -> Path:
 
 
 @pytest.fixture(scope="session")
-def inter_bold(roman: Path, tmp_path_factory) -> Path:
-    """Inter Bold, cut from `roman` by the static build (1.3 s)."""
+def swinter_bold(roman: Path, tmp_path_factory) -> Path:
+    """Swinter Bold, cut from `roman` by the static build (1.3 s)."""
 
     from swinter.build import TARGETS
     from swinter.paths import repo_root
     from swinter.static import build_static, read_instances
 
     static = repo_root(Path(__file__).parent) / TARGETS[0].static
-    (bold,) = [i for i in read_instances(static) if i.stem == "Inter-Bold"]
+    (bold,) = [i for i in read_instances(static) if i.stem == "Swinter-Bold"]
     path, _ = build_static(roman, bold, tmp_path_factory.mktemp("static"),
                            (4, 2), "abc")
     return path

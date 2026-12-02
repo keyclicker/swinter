@@ -11,9 +11,9 @@ Not a fork to send back: nothing here is meant to be PR'd to
 ## State
 
 Ported to the stack in `.agents/general-plan.md`, merged into `master`
-and accepted by the maintainer (2026-12-01); the design is still Inter
-`353b61b9f` (family name `Inter Variable`). What comes next: "Next" in
-`.agents/issues.md`.
+and accepted by the maintainer (2026-12-01). Named Swinter, version
+0.1 (`version.txt`, D-31, D-32); the design is still Inter
+`353b61b9f`. What comes next: "Next" in `.agents/issues.md`.
 
 - `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -22,7 +22,8 @@ and accepted by the maintainer (2026-12-01); the design is still Inter
   static instances per style (SW-36)
 - `sources/features/`: feature code; the masters only `include` it
 - `tools/swinter/`: the CLI; `tests/`: pytest
-- `accepted-differences.toml`: known differences from Inter's build;
+- `accepted-differences.toml`: known differences from Inter's build,
+  names and version included (SW-130);
   `accepted-base-differences.toml`: those every PR has against its base
 - `accepted-lint.toml`: the `fontspector` findings known and triaged
 - `.github/workflows/ci.yml`: on demand only until the first release
@@ -50,8 +51,9 @@ it.
   glyphs, positions, gaps; two fonts on one text
 - `swinter diff FONT REFERENCE` (7 s): prove what a change did, and
   did not do, to the font's behaviour; exact, `--other-compiler`
-  against Inter's own build only. Against the base, diff both
-  folders of a `--static` build, `var` and `static` (23 s)
+  against Inter's own build only, with `--rename Inter=Swinter`.
+  Against the base, diff both folders of a `--static` build, `var`
+  and `static` (23 s)
 - `swinter lint` (2 s): `fontspector` on the built fonts (`build
   --static` first) against its baseline, `accepted-lint.toml`
 - `swinter proof --before DIR` (<1 s): the page the maintainer judges

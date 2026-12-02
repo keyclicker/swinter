@@ -9,7 +9,7 @@
 # Kinds:
 #   defect     a real defect of the fonts; the cause names its issue
 #   inherited  Inter's, on purpose
-#   naming     changes with the rename (SW-17)
+#   naming     a choice of names still open (D-35)
 #   check      the check is wrong here or does not apply
 #
 # Triaged 2026-11-30 with fontspector 1.9.2, profile `universal`,
@@ -20,20 +20,22 @@
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic", "Inter-Black",
-    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
-    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
-    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
-    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
-    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
-    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
-    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
-    "InterDisplay-MediumItalic", "InterDisplay-Regular",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
-    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+    "SwinterVariable", "SwinterVariable-Italic", "Swinter-Black",
+    "Swinter-BlackItalic", "Swinter-Bold", "Swinter-BoldItalic",
+    "Swinter-ExtraBold", "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Italic", "Swinter-Light",
+    "Swinter-LightItalic", "Swinter-Medium", "Swinter-MediumItalic",
+    "Swinter-Regular", "Swinter-SemiBold", "Swinter-SemiBoldItalic",
+    "Swinter-Thin", "Swinter-ThinItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-Bold",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraBoldItalic", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-Light", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-Medium", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-Regular", "SwinterDisplay-SemiBold",
+    "SwinterDisplay-SemiBoldItalic", "SwinterDisplay-Thin",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = [
     "base_has_width:zero-width-bases:bridgesubcomb",
@@ -51,9 +53,9 @@ cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are
 
 [[accept]]
 font = [
-    "InterVariable", "Inter-ExtraLight", "Inter-Light", "Inter-Regular",
-    "Inter-Thin", "InterDisplay-ExtraLight", "InterDisplay-Light",
-    "InterDisplay-Regular", "InterDisplay-Thin",
+    "SwinterVariable", "Swinter-ExtraLight", "Swinter-Light",
+    "Swinter-Regular", "Swinter-Thin", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-Light", "SwinterDisplay-Regular", "SwinterDisplay-Thin",
 ]
 ids = [
     "base_has_width:zero-width-bases:acutesubcomb",
@@ -91,9 +93,9 @@ cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are
 
 [[accept]]
 font = [
-    "InterVariable-Italic", "Inter-Italic", "Inter-LightItalic",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-LightItalic",
-    "InterDisplay-ThinItalic",
+    "SwinterVariable-Italic", "Swinter-Italic", "Swinter-LightItalic",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = [
     "base_has_width:zero-width-bases:acutedblcomb",
@@ -132,8 +134,8 @@ cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are
 
 [[accept]]
 font = [
-    "Inter-Black", "Inter-Bold", "Inter-ExtraBold", "Inter-Medium",
-    "Inter-SemiBold",
+    "Swinter-Black", "Swinter-Bold", "Swinter-ExtraBold", "Swinter-Medium",
+    "Swinter-SemiBold",
 ]
 ids = [
     "base_has_width:zero-width-bases:circumflexsubcomb",
@@ -145,7 +147,7 @@ cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are
 
 [[accept]]
 font = [
-    "Inter-BlackItalic", "Inter-BoldItalic", "Inter-ExtraBoldItalic",
+    "Swinter-BlackItalic", "Swinter-BoldItalic", "Swinter-ExtraBoldItalic",
 ]
 ids = [
     "base_has_width:zero-width-bases:acutedblcomb",
@@ -159,7 +161,7 @@ cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are
 
 [[accept]]
 font = [
-    "Inter-ExtraLightItalic", "Inter-ThinItalic",
+    "Swinter-ExtraLightItalic", "Swinter-ThinItalic",
 ]
 ids = [
     "base_has_width:zero-width-bases:acutedblcomb",
@@ -198,7 +200,7 @@ kind = "defect"
 cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
 
 [[accept]]
-font = "Inter-MediumItalic"
+font = "Swinter-MediumItalic"
 ids = [
     "base_has_width:zero-width-bases:acutedblcomb",
     "base_has_width:zero-width-bases:acuterightcomb",
@@ -210,7 +212,7 @@ kind = "defect"
 cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
 
 [[accept]]
-font = "Inter-SemiBoldItalic"
+font = "Swinter-SemiBoldItalic"
 ids = [
     "base_has_width:zero-width-bases:acutedblcomb",
     "base_has_width:zero-width-bases:acuterightcomb",
@@ -222,8 +224,8 @@ cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are
 
 [[accept]]
 font = [
-    "InterDisplay-Black", "InterDisplay-Bold", "InterDisplay-ExtraBold",
-    "InterDisplay-Medium", "InterDisplay-SemiBold",
+    "SwinterDisplay-Black", "SwinterDisplay-Bold", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-Medium", "SwinterDisplay-SemiBold",
 ]
 ids = [
     "base_has_width:zero-width-bases:acutesubcomb",
@@ -251,8 +253,8 @@ cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are
 
 [[accept]]
 font = [
-    "InterDisplay-BlackItalic", "InterDisplay-BoldItalic",
-    "InterDisplay-ExtraBoldItalic",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-BoldItalic",
+    "SwinterDisplay-ExtraBoldItalic",
 ]
 ids = [
     "base_has_width:zero-width-bases:acutedblcomb",
@@ -283,7 +285,7 @@ kind = "defect"
 cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are bases; all zero-width"
 
 [[accept]]
-font = "InterDisplay-Italic"
+font = "SwinterDisplay-Italic"
 ids = [
     "base_has_width:zero-width-bases:acutedblcomb",
     "base_has_width:zero-width-bases:acuterightcomb",
@@ -322,7 +324,7 @@ cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are
 
 [[accept]]
 font = [
-    "InterDisplay-MediumItalic", "InterDisplay-SemiBoldItalic",
+    "SwinterDisplay-MediumItalic", "SwinterDisplay-SemiBoldItalic",
 ]
 ids = [
     "base_has_width:zero-width-bases:acutedblcomb",
@@ -355,20 +357,22 @@ cause = "SW-46: 34 PUA combining marks have no GDEF class and U+0488, U+0489 are
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic", "Inter-Black",
-    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
-    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
-    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
-    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
-    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
-    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
-    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
-    "InterDisplay-MediumItalic", "InterDisplay-Regular",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
-    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+    "SwinterVariable", "SwinterVariable-Italic", "Swinter-Black",
+    "Swinter-BlackItalic", "Swinter-Bold", "Swinter-BoldItalic",
+    "Swinter-ExtraBold", "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Italic", "Swinter-Light",
+    "Swinter-LightItalic", "Swinter-Medium", "Swinter-MediumItalic",
+    "Swinter-Regular", "Swinter-SemiBold", "Swinter-SemiBoldItalic",
+    "Swinter-Thin", "Swinter-ThinItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-Bold",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraBoldItalic", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-Light", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-Medium", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-Regular", "SwinterDisplay-SemiBold",
+    "SwinterDisplay-SemiBoldItalic", "SwinterDisplay-Thin",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = [
     "case_mapping:missing-case-counterparts:Fturn",
@@ -395,20 +399,22 @@ cause = "SW-47: 15 letters lack their other case, e.g. U+01C6 has no U+01C4, U+2
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic", "Inter-Black",
-    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
-    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
-    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
-    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
-    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
-    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
-    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
-    "InterDisplay-MediumItalic", "InterDisplay-Regular",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
-    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+    "SwinterVariable", "SwinterVariable-Italic", "Swinter-Black",
+    "Swinter-BlackItalic", "Swinter-Bold", "Swinter-BoldItalic",
+    "Swinter-ExtraBold", "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Italic", "Swinter-Light",
+    "Swinter-LightItalic", "Swinter-Medium", "Swinter-MediumItalic",
+    "Swinter-Regular", "Swinter-SemiBold", "Swinter-SemiBoldItalic",
+    "Swinter-Thin", "Swinter-ThinItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-Bold",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraBoldItalic", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-Light", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-Medium", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-Regular", "SwinterDisplay-SemiBold",
+    "SwinterDisplay-SemiBoldItalic", "SwinterDisplay-Thin",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = ["cmap/format_12:missing-format-4:U+FFFF"]
 hits = 2
@@ -419,20 +425,22 @@ cause = "fontspector reads the 0xFFFF end segment of cmap format 4 as a code poi
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic", "Inter-Black",
-    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
-    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
-    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
-    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
-    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
-    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
-    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
-    "InterDisplay-MediumItalic", "InterDisplay-Regular",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
-    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+    "SwinterVariable", "SwinterVariable-Italic", "Swinter-Black",
+    "Swinter-BlackItalic", "Swinter-Bold", "Swinter-BoldItalic",
+    "Swinter-ExtraBold", "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Italic", "Swinter-Light",
+    "Swinter-LightItalic", "Swinter-Medium", "Swinter-MediumItalic",
+    "Swinter-Regular", "Swinter-SemiBold", "Swinter-SemiBoldItalic",
+    "Swinter-Thin", "Swinter-ThinItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-Bold",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraBoldItalic", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-Light", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-Medium", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-Regular", "SwinterDisplay-SemiBold",
+    "SwinterDisplay-SemiBoldItalic", "SwinterDisplay-Thin",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = ["contour_count:contour-count:uni03FC"]
 hits = 1
@@ -440,7 +448,7 @@ kind = "check"
 cause = "counts are a heuristic from other fonts; these are Inter's drawings, flagged in its own build too"
 
 [[accept]]
-font = "InterVariable"
+font = "SwinterVariable"
 ids = [
     "contour_count:contour-count:braceleft",
     "contour_count:contour-count:braceright",
@@ -475,7 +483,7 @@ kind = "check"
 cause = "counts are a heuristic from other fonts; these are Inter's drawings, flagged in its own build too"
 
 [[accept]]
-font = "InterVariable-Italic"
+font = "SwinterVariable-Italic"
 ids = [
     "contour_count:contour-count:braceleft",
     "contour_count:contour-count:braceright",
@@ -511,10 +519,11 @@ cause = "counts are a heuristic from other fonts; these are Inter's drawings, fl
 
 [[accept]]
 font = [
-    "Inter-Black", "Inter-Bold", "Inter-ExtraBold", "InterDisplay-Black",
-    "InterDisplay-BlackItalic", "InterDisplay-Bold", "InterDisplay-BoldItalic",
-    "InterDisplay-ExtraBold", "InterDisplay-ExtraBoldItalic",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
+    "Swinter-Black", "Swinter-Bold", "Swinter-ExtraBold",
+    "SwinterDisplay-Black", "SwinterDisplay-BlackItalic",
+    "SwinterDisplay-Bold", "SwinterDisplay-BoldItalic",
+    "SwinterDisplay-ExtraBold", "SwinterDisplay-ExtraBoldItalic",
+    "SwinterDisplay-SemiBold", "SwinterDisplay-SemiBoldItalic",
 ]
 ids = ["contour_count:contour-count:uni023E"]
 hits = 1
@@ -523,8 +532,8 @@ cause = "counts are a heuristic from other fonts; these are Inter's drawings, fl
 
 [[accept]]
 font = [
-    "Inter-BlackItalic", "Inter-BoldItalic", "Inter-ExtraBoldItalic",
-    "Inter-SemiBoldItalic",
+    "Swinter-BlackItalic", "Swinter-BoldItalic", "Swinter-ExtraBoldItalic",
+    "Swinter-SemiBoldItalic",
 ]
 ids = [
     "contour_count:contour-count:uni023E",
@@ -536,8 +545,8 @@ cause = "counts are a heuristic from other fonts; these are Inter's drawings, fl
 
 [[accept]]
 font = [
-    "Inter-ExtraLight", "Inter-Italic", "Inter-LightItalic",
-    "Inter-MediumItalic",
+    "Swinter-ExtraLight", "Swinter-Italic", "Swinter-LightItalic",
+    "Swinter-MediumItalic",
 ]
 ids = ["contour_count:contour-count:uni0267"]
 hits = 1
@@ -546,7 +555,7 @@ cause = "counts are a heuristic from other fonts; these are Inter's drawings, fl
 
 [[accept]]
 font = [
-    "InterDisplay-Italic", "InterDisplay-Regular",
+    "SwinterDisplay-Italic", "SwinterDisplay-Regular",
 ]
 ids = [
     "contour_count:contour-count:Obar", "contour_count:contour-count:uni03F4",
@@ -560,20 +569,22 @@ cause = "counts are a heuristic from other fonts; these are Inter's drawings, fl
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic", "Inter-Black",
-    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
-    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
-    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
-    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
-    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
-    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
-    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
-    "InterDisplay-MediumItalic", "InterDisplay-Regular",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
-    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+    "SwinterVariable", "SwinterVariable-Italic", "Swinter-Black",
+    "Swinter-BlackItalic", "Swinter-Bold", "Swinter-BoldItalic",
+    "Swinter-ExtraBold", "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Italic", "Swinter-Light",
+    "Swinter-LightItalic", "Swinter-Medium", "Swinter-MediumItalic",
+    "Swinter-Regular", "Swinter-SemiBold", "Swinter-SemiBoldItalic",
+    "Swinter-Thin", "Swinter-ThinItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-Bold",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraBoldItalic", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-Light", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-Medium", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-Regular", "SwinterDisplay-SemiBold",
+    "SwinterDisplay-SemiBoldItalic", "SwinterDisplay-Thin",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = ["ligature_carets:lacks-caret-pos"]
 hits = 1
@@ -584,20 +595,22 @@ cause = "all 215 ligature substitutions are ccmp compositions (base + marks to a
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic", "Inter-Black",
-    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
-    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
-    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
-    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
-    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
-    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
-    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
-    "InterDisplay-MediumItalic", "InterDisplay-Regular",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
-    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+    "SwinterVariable", "SwinterVariable-Italic", "Swinter-Black",
+    "Swinter-BlackItalic", "Swinter-Bold", "Swinter-BoldItalic",
+    "Swinter-ExtraBold", "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Italic", "Swinter-Light",
+    "Swinter-LightItalic", "Swinter-Medium", "Swinter-MediumItalic",
+    "Swinter-Regular", "Swinter-SemiBold", "Swinter-SemiBoldItalic",
+    "Swinter-Thin", "Swinter-ThinItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-Bold",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraBoldItalic", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-Light", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-Medium", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-Regular", "SwinterDisplay-SemiBold",
+    "SwinterDisplay-SemiBoldItalic", "SwinterDisplay-Thin",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = ["mandatory_glyphs:notdef-too-many-contours"]
 hits = 1
@@ -608,20 +621,22 @@ cause = "Inter's .notdef drawing, 10 contours"
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic", "Inter-Black",
-    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
-    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
-    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
-    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
-    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
-    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
-    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
-    "InterDisplay-MediumItalic", "InterDisplay-Regular",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
-    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+    "SwinterVariable", "SwinterVariable-Italic", "Swinter-Black",
+    "Swinter-BlackItalic", "Swinter-Bold", "Swinter-BoldItalic",
+    "Swinter-ExtraBold", "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Italic", "Swinter-Light",
+    "Swinter-LightItalic", "Swinter-Medium", "Swinter-MediumItalic",
+    "Swinter-Regular", "Swinter-SemiBold", "Swinter-SemiBoldItalic",
+    "Swinter-Thin", "Swinter-ThinItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-Bold",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraBoldItalic", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-Light", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-Medium", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-Regular", "SwinterDisplay-SemiBold",
+    "SwinterDisplay-SemiBoldItalic", "SwinterDisplay-Thin",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = [
     "unreachable_glyphs:unreachable-glyphs:_part.t_base",
@@ -633,20 +648,22 @@ cause = "component-only parts of Inter's t composites: no code point or feature,
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic", "Inter-Black",
-    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
-    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
-    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
-    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
-    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
-    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
-    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
-    "InterDisplay-MediumItalic", "InterDisplay-Regular",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
-    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+    "SwinterVariable", "SwinterVariable-Italic", "Swinter-Black",
+    "Swinter-BlackItalic", "Swinter-Bold", "Swinter-BoldItalic",
+    "Swinter-ExtraBold", "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Italic", "Swinter-Light",
+    "Swinter-LightItalic", "Swinter-Medium", "Swinter-MediumItalic",
+    "Swinter-Regular", "Swinter-SemiBold", "Swinter-SemiBoldItalic",
+    "Swinter-Thin", "Swinter-ThinItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-Bold",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraBoldItalic", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-Light", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-Medium", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-Regular", "SwinterDisplay-SemiBold",
+    "SwinterDisplay-SemiBoldItalic", "SwinterDisplay-Thin",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = [
     "unreachable_glyphs:unreachable-glyphs:koronisaccentleft.cn",
@@ -661,12 +678,13 @@ cause = "SW-48: glyphs nothing reaches: uni0430.1, uni04D1.1, aturn.1 (Roman), f
 
 [[accept]]
 font = [
-    "InterVariable", "Inter-Black", "Inter-Bold", "Inter-ExtraBold",
-    "Inter-ExtraLight", "Inter-Light", "Inter-Medium", "Inter-Regular",
-    "Inter-SemiBold", "Inter-Thin", "InterDisplay-Black", "InterDisplay-Bold",
-    "InterDisplay-ExtraBold", "InterDisplay-ExtraLight", "InterDisplay-Light",
-    "InterDisplay-Medium", "InterDisplay-Regular", "InterDisplay-SemiBold",
-    "InterDisplay-Thin",
+    "SwinterVariable", "Swinter-Black", "Swinter-Bold", "Swinter-ExtraBold",
+    "Swinter-ExtraLight", "Swinter-Light", "Swinter-Medium", "Swinter-Regular",
+    "Swinter-SemiBold", "Swinter-Thin", "SwinterDisplay-Black",
+    "SwinterDisplay-Bold", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraLight", "SwinterDisplay-Light",
+    "SwinterDisplay-Medium", "SwinterDisplay-Regular",
+    "SwinterDisplay-SemiBold", "SwinterDisplay-Thin",
 ]
 ids = [
     "unreachable_glyphs:unreachable-glyphs:aturn.1",
@@ -681,7 +699,7 @@ cause = "SW-48: glyphs nothing reaches: uni0430.1, uni04D1.1, aturn.1 (Roman), f
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic",
+    "SwinterVariable", "SwinterVariable-Italic",
 ]
 ids = [
     "overlaps_bit:no-overlaps-bit:A", "overlaps_bit:no-overlaps-bit:A.squared",
@@ -2060,7 +2078,7 @@ kind = "defect"
 cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
 
 [[accept]]
-font = "InterVariable"
+font = "SwinterVariable"
 ids = [
     "overlaps_bit:no-overlaps-bit:Trthook", "overlaps_bit:no-overlaps-bit:Z",
     "overlaps_bit:no-overlaps-bit:Z.squared",
@@ -2129,7 +2147,7 @@ kind = "defect"
 cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
 
 [[accept]]
-font = "InterVariable-Italic"
+font = "SwinterVariable-Italic"
 ids = [
     "overlaps_bit:no-overlaps-bit:addresssubject",
     "overlaps_bit:no-overlaps-bit:five",
@@ -2151,19 +2169,21 @@ cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as i
 
 [[accept]]
 font = [
-    "Inter-Black", "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic",
-    "Inter-ExtraBold", "Inter-ExtraBoldItalic", "Inter-ExtraLight",
-    "Inter-ExtraLightItalic", "Inter-Italic", "Inter-Light",
-    "Inter-LightItalic", "Inter-Medium", "Inter-MediumItalic", "Inter-Regular",
-    "Inter-SemiBold", "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
-    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
-    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
-    "InterDisplay-MediumItalic", "InterDisplay-Regular",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
-    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+    "Swinter-Black", "Swinter-BlackItalic", "Swinter-Bold",
+    "Swinter-BoldItalic", "Swinter-ExtraBold", "Swinter-ExtraBoldItalic",
+    "Swinter-ExtraLight", "Swinter-ExtraLightItalic", "Swinter-Italic",
+    "Swinter-Light", "Swinter-LightItalic", "Swinter-Medium",
+    "Swinter-MediumItalic", "Swinter-Regular", "Swinter-SemiBold",
+    "Swinter-SemiBoldItalic", "Swinter-Thin", "Swinter-ThinItalic",
+    "SwinterDisplay-Black", "SwinterDisplay-BlackItalic",
+    "SwinterDisplay-Bold", "SwinterDisplay-BoldItalic",
+    "SwinterDisplay-ExtraBold", "SwinterDisplay-ExtraBoldItalic",
+    "SwinterDisplay-ExtraLight", "SwinterDisplay-ExtraLightItalic",
+    "SwinterDisplay-Italic", "SwinterDisplay-Light",
+    "SwinterDisplay-LightItalic", "SwinterDisplay-Medium",
+    "SwinterDisplay-MediumItalic", "SwinterDisplay-Regular",
+    "SwinterDisplay-SemiBold", "SwinterDisplay-SemiBoldItalic",
+    "SwinterDisplay-Thin", "SwinterDisplay-ThinItalic",
 ]
 ids = [
     "overlaps_bit:no-overlaps-bit:Aogonek",
@@ -2302,8 +2322,8 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 
 [[accept]]
 font = [
-    "Inter-Black", "Inter-Bold", "Inter-ExtraBold", "Inter-Medium",
-    "Inter-SemiBold",
+    "Swinter-Black", "Swinter-Bold", "Swinter-ExtraBold", "Swinter-Medium",
+    "Swinter-SemiBold",
 ]
 ids = [
     "overlaps_bit:no-overlaps-bit:aogonek.1",
@@ -2316,7 +2336,7 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "Inter-BlackItalic"
+font = "Swinter-BlackItalic"
 ids = [
     "overlaps_bit:no-overlaps-bit:uni0459",
     "overlaps_bit:no-overlaps-bit:uni1FEA",
@@ -2328,7 +2348,7 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "Inter-BoldItalic"
+font = "Swinter-BoldItalic"
 ids = [
     "overlaps_bit:no-overlaps-bit:uni0459",
     "overlaps_bit:no-overlaps-bit:uni24CC",
@@ -2338,7 +2358,7 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "Inter-ExtraBoldItalic"
+font = "Swinter-ExtraBoldItalic"
 ids = [
     "overlaps_bit:no-overlaps-bit:uni0459",
     "overlaps_bit:no-overlaps-bit:uni1FEA",
@@ -2349,7 +2369,7 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "Inter-ExtraLight"
+font = "Swinter-ExtraLight"
 ids = [
     "overlaps_bit:no-overlaps-bit:aogonek.1",
     "overlaps_bit:no-overlaps-bit:aogonek.2",
@@ -2361,7 +2381,7 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "Inter-ExtraLightItalic"
+font = "Swinter-ExtraLightItalic"
 ids = [
     "overlaps_bit:no-overlaps-bit:tcaron",
     "overlaps_bit:no-overlaps-bit:uni0459",
@@ -2372,8 +2392,8 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 
 [[accept]]
 font = [
-    "Inter-Italic", "Inter-MediumItalic", "Inter-SemiBoldItalic",
-    "InterDisplay-BoldItalic", "InterDisplay-MediumItalic",
+    "Swinter-Italic", "Swinter-MediumItalic", "Swinter-SemiBoldItalic",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-MediumItalic",
 ]
 ids = [
     "overlaps_bit:no-overlaps-bit:uni0459",
@@ -2385,7 +2405,7 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 
 [[accept]]
 font = [
-    "Inter-Light", "Inter-Regular",
+    "Swinter-Light", "Swinter-Regular",
 ]
 ids = [
     "overlaps_bit:no-overlaps-bit:aogonek.1",
@@ -2397,14 +2417,14 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "Inter-LightItalic"
+font = "Swinter-LightItalic"
 ids = ["overlaps_bit:no-overlaps-bit:uni0459"]
 hits = 1
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "Inter-Thin"
+font = "Swinter-Thin"
 ids = [
     "overlaps_bit:no-overlaps-bit:aogonek.1",
     "overlaps_bit:no-overlaps-bit:aogonek.2",
@@ -2414,7 +2434,7 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "InterDisplay-Black"
+font = "SwinterDisplay-Black"
 ids = [
     "overlaps_bit:no-overlaps-bit:aogonek.1",
     "overlaps_bit:no-overlaps-bit:aogonek.2",
@@ -2434,7 +2454,7 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "InterDisplay-BlackItalic"
+font = "SwinterDisplay-BlackItalic"
 ids = [
     "overlaps_bit:no-overlaps-bit:uni0459",
     "overlaps_bit:no-overlaps-bit:uni1FEA",
@@ -2453,7 +2473,7 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 
 [[accept]]
 font = [
-    "InterDisplay-Bold", "InterDisplay-Medium", "InterDisplay-SemiBold",
+    "SwinterDisplay-Bold", "SwinterDisplay-Medium", "SwinterDisplay-SemiBold",
 ]
 ids = [
     "overlaps_bit:no-overlaps-bit:aogonek.1",
@@ -2467,7 +2487,7 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "InterDisplay-ExtraBold"
+font = "SwinterDisplay-ExtraBold"
 ids = [
     "overlaps_bit:no-overlaps-bit:aogonek.1",
     "overlaps_bit:no-overlaps-bit:aogonek.2",
@@ -2482,7 +2502,7 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "InterDisplay-ExtraBoldItalic"
+font = "SwinterDisplay-ExtraBoldItalic"
 ids = [
     "overlaps_bit:no-overlaps-bit:uni0459",
     "overlaps_bit:no-overlaps-bit:uni1FEA",
@@ -2495,8 +2515,8 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 
 [[accept]]
 font = [
-    "InterDisplay-ExtraLight", "InterDisplay-Light", "InterDisplay-Regular",
-    "InterDisplay-Thin",
+    "SwinterDisplay-ExtraLight", "SwinterDisplay-Light",
+    "SwinterDisplay-Regular", "SwinterDisplay-Thin",
 ]
 ids = [
     "overlaps_bit:no-overlaps-bit:aogonek.1",
@@ -2509,7 +2529,7 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "InterDisplay-ExtraLightItalic"
+font = "SwinterDisplay-ExtraLightItalic"
 ids = ["overlaps_bit:no-overlaps-bit:uni0459"]
 hits = 1
 kind = "defect"
@@ -2517,8 +2537,8 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 
 [[accept]]
 font = [
-    "InterDisplay-Italic", "InterDisplay-LightItalic",
-    "InterDisplay-ThinItalic",
+    "SwinterDisplay-Italic", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = ["overlaps_bit:no-overlaps-bit:uni0459"]
 hits = 1
@@ -2526,7 +2546,7 @@ kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
 [[accept]]
-font = "InterDisplay-SemiBoldItalic"
+font = "SwinterDisplay-SemiBoldItalic"
 ids = [
     "overlaps_bit:no-overlaps-bit:uni0459",
     "overlaps_bit:no-overlaps-bit:uni24CC",
@@ -2539,20 +2559,22 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic", "Inter-Black",
-    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
-    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
-    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
-    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
-    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
-    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
-    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
-    "InterDisplay-MediumItalic", "InterDisplay-Regular",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
-    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+    "SwinterVariable", "SwinterVariable-Italic", "Swinter-Black",
+    "Swinter-BlackItalic", "Swinter-Bold", "Swinter-BoldItalic",
+    "Swinter-ExtraBold", "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Italic", "Swinter-Light",
+    "Swinter-LightItalic", "Swinter-Medium", "Swinter-MediumItalic",
+    "Swinter-Regular", "Swinter-SemiBold", "Swinter-SemiBoldItalic",
+    "Swinter-Thin", "Swinter-ThinItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-Bold",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraBoldItalic", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-Light", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-Medium", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-Regular", "SwinterDisplay-SemiBold",
+    "SwinterDisplay-SemiBoldItalic", "SwinterDisplay-Thin",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = [
     "opentype/GDEF_mark_chars:mark-chars:U+0488",
@@ -2568,20 +2590,22 @@ cause = "SW-46: enclosing marks U+0488, U+0489, U+20DD, U+20DE are not in the GD
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic", "Inter-Black",
-    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
-    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
-    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
-    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
-    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
-    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
-    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
-    "InterDisplay-MediumItalic", "InterDisplay-Regular",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
-    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+    "SwinterVariable", "SwinterVariable-Italic", "Swinter-Black",
+    "Swinter-BlackItalic", "Swinter-Bold", "Swinter-BoldItalic",
+    "Swinter-ExtraBold", "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Italic", "Swinter-Light",
+    "Swinter-LightItalic", "Swinter-Medium", "Swinter-MediumItalic",
+    "Swinter-Regular", "Swinter-SemiBold", "Swinter-SemiBoldItalic",
+    "Swinter-Thin", "Swinter-ThinItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-Bold",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraBoldItalic", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-Light", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-Medium", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-Regular", "SwinterDisplay-SemiBold",
+    "SwinterDisplay-SemiBoldItalic", "SwinterDisplay-Thin",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = [
     "opentype/GDEF_non_mark_chars:non-mark-chars:uni03060309",
@@ -2604,54 +2628,54 @@ cause = "mark glyphs Inter also maps to PUA code points (U+F6C3, ss07 marks); th
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic", "Inter-Black",
-    "Inter-BlackItalic", "Inter-Bold", "Inter-BoldItalic", "Inter-ExtraBold",
-    "Inter-ExtraBoldItalic", "Inter-ExtraLight", "Inter-ExtraLightItalic",
-    "Inter-Italic", "Inter-Light", "Inter-LightItalic", "Inter-Medium",
-    "Inter-MediumItalic", "Inter-Regular", "Inter-SemiBold",
-    "Inter-SemiBoldItalic", "Inter-Thin", "Inter-ThinItalic",
-    "InterDisplay-Black", "InterDisplay-BlackItalic", "InterDisplay-Bold",
-    "InterDisplay-BoldItalic", "InterDisplay-ExtraBold",
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLight",
-    "InterDisplay-ExtraLightItalic", "InterDisplay-Italic",
-    "InterDisplay-Light", "InterDisplay-LightItalic", "InterDisplay-Medium",
-    "InterDisplay-MediumItalic", "InterDisplay-Regular",
-    "InterDisplay-SemiBold", "InterDisplay-SemiBoldItalic",
-    "InterDisplay-Thin", "InterDisplay-ThinItalic",
+    "SwinterVariable", "SwinterVariable-Italic", "Swinter-Black",
+    "Swinter-BlackItalic", "Swinter-Bold", "Swinter-BoldItalic",
+    "Swinter-ExtraBold", "Swinter-ExtraBoldItalic", "Swinter-ExtraLight",
+    "Swinter-ExtraLightItalic", "Swinter-Italic", "Swinter-Light",
+    "Swinter-LightItalic", "Swinter-Medium", "Swinter-MediumItalic",
+    "Swinter-Regular", "Swinter-SemiBold", "Swinter-SemiBoldItalic",
+    "Swinter-Thin", "Swinter-ThinItalic", "SwinterDisplay-Black",
+    "SwinterDisplay-BlackItalic", "SwinterDisplay-Bold",
+    "SwinterDisplay-BoldItalic", "SwinterDisplay-ExtraBold",
+    "SwinterDisplay-ExtraBoldItalic", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-ExtraLightItalic", "SwinterDisplay-Italic",
+    "SwinterDisplay-Light", "SwinterDisplay-LightItalic",
+    "SwinterDisplay-Medium", "SwinterDisplay-MediumItalic",
+    "SwinterDisplay-Regular", "SwinterDisplay-SemiBold",
+    "SwinterDisplay-SemiBoldItalic", "SwinterDisplay-Thin",
+    "SwinterDisplay-ThinItalic",
 ]
 ids = ["opentype/GDEF_spacing_marks:spacing-mark-glyphs:dotbelow"]
 hits = 1
 kind = "defect"
 cause = "SW-46: dotbelow (U+0323) is a GDEF mark with a non-zero advance"
 
-# -- opentype/fsselection_wws:no-wws-without-wws-names -------------------------
-
-[[accept]]
-font = [
-    "InterVariable", "InterVariable-Italic", "Inter-Bold", "Inter-BoldItalic",
-    "Inter-Italic", "Inter-Regular",
-]
-ids = ["opentype/fsselection_wws:no-wws-without-wws-names"]
-hits = 1
-kind = "naming"
-cause = "WWS bit unset and no name IDs 21/22; naming is redone with the rename, SW-17"
-
 # -- name/family_and_style_max_length:nameid6-too-long -------------------------
 
 [[accept]]
 font = [
-    "InterDisplay-ExtraBoldItalic", "InterDisplay-ExtraLightItalic",
+    "SwinterDisplay-ExtraBoldItalic", "SwinterDisplay-ExtraLightItalic",
+    "SwinterDisplay-SemiBoldItalic",
 ]
 ids = ["name/family_and_style_max_length:nameid6-too-long"]
 hits = 1
 kind = "naming"
-cause = "PostScript name of 28 characters, 27 recommended; the rename (SW-17) makes it longer"
+cause = "D-35: PostScript names of 29 to 31 characters, 27 recommended for old PostScript printers; 63 is the limit"
+
+# -- name/family_and_style_max_length:instance-too-long ------------------------
+
+[[accept]]
+font = "SwinterVariable-Italic"
+ids = ["name/family_and_style_max_length:instance-too-long"]
+hits = 2
+kind = "naming"
+cause = "D-35: 'Swinter Variable ExtraLight Italic' (34) and 'ExtraBold Italic' (33) over 32: Word may misplace accents"
 
 # -- family/win_ascent_and_descent:ascent --------------------------------------
 
 [[accept]]
 font = [
-    "family:Inter", "family:Inter Display",
+    "family:Swinter", "family:Swinter Display",
 ]
 ids = ["family/win_ascent_and_descent:ascent"]
 hits = 18
@@ -2659,7 +2683,7 @@ kind = "defect"
 cause = "SW-49, D-23: usWinAscent 1984 below the highest point, 2314 (Aringacute, Display Black): GDI clips"
 
 [[accept]]
-font = "family:Inter Variable"
+font = "family:Swinter Variable"
 ids = ["family/win_ascent_and_descent:ascent"]
 hits = 2
 kind = "defect"
@@ -2669,7 +2693,7 @@ cause = "SW-49, D-23: usWinAscent 1984 below the highest point, 2314 (Aringacute
 
 [[accept]]
 font = [
-    "family:Inter", "family:Inter Display",
+    "family:Swinter", "family:Swinter Display",
 ]
 ids = ["family/win_ascent_and_descent:descent"]
 hits = 18
@@ -2677,7 +2701,7 @@ kind = "defect"
 cause = "SW-49, D-23: usWinDescent 494 below the lowest point, 706 (uni0347, Black): GDI clips"
 
 [[accept]]
-font = "family:Inter Variable"
+font = "family:Swinter Variable"
 ids = ["family/win_ascent_and_descent:descent"]
 hits = 2
 kind = "defect"
@@ -2687,7 +2711,7 @@ cause = "SW-49, D-23: usWinDescent 494 below the lowest point, 706 (uni0347, Bla
 
 [[accept]]
 font = [
-    "family:Inter", "family:Inter Display",
+    "family:Swinter", "family:Swinter Display",
 ]
 ids = ["opentype/STAT/ital_axis:no-stat-table"]
 hits = 1
@@ -2697,75 +2721,64 @@ cause = "static fonts carry no STAT table, as Inter's statics"
 # -- opentype/family/underline_thickness:inconsistent-underline-thickness ------
 
 [[accept]]
-font = "family:Inter"
+font = "family:Swinter"
 ids = [
 
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Black",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-BlackItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Bold",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-BoldItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-ExtraBold",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-ExtraBoldItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-ExtraLight",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-ExtraLightItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Italic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Light",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-LightItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Medium",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-MediumItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Regular",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-SemiBold",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-SemiBoldItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-Thin",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:Inter-ThinItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-Black",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-BlackItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-Bold",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-BoldItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-ExtraBold",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-ExtraBoldItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-ExtraLight",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-ExtraLightItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-Italic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-Light",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-LightItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-Medium",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-MediumItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-Regular",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-SemiBold",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-SemiBoldItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-Thin",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:Swinter-ThinItalic",
 ]
 hits = 18
 kind = "inherited"
 cause = "underline thickness follows the weight, as in Inter"
 
 [[accept]]
-font = "family:Inter Display"
+font = "family:Swinter Display"
 ids = [
 
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Black",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-BlackItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Bold",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-BoldItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-ExtraBold",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-ExtraBoldItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-ExtraLight",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-ExtraLightItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Italic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Light",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-LightItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Medium",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-MediumItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Regular",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-SemiBold",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-SemiBoldItalic",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-Thin",
-    "opentype/family/underline_thickness:inconsistent-underline-thickness:InterDisplay-ThinItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-Black",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-BlackItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-Bold",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-BoldItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-ExtraBold",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-ExtraBoldItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-ExtraLight",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-ExtraLightItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-Italic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-Light",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-LightItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-Medium",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-MediumItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-Regular",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-SemiBold",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-SemiBoldItalic",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-Thin",
+    "opentype/family/underline_thickness:inconsistent-underline-thickness:SwinterDisplay-ThinItalic",
 ]
 hits = 18
 kind = "inherited"
 cause = "underline thickness follows the weight, as in Inter"
-
-# -- opentype/fvar/registered_axis_tags:invalid-registered-axis-name -----------
-
-[[accept]]
-font = [
-    "InterVariable", "InterVariable-Italic",
-]
-ids = ["opentype/fvar/registered_axis_tags:invalid-registered-axis-name"]
-hits = 1
-kind = "naming"
-cause = "fvar calls opsz 'Optical size', the registry 'Optical Size'; axis names are redone with SW-17"
 
 # -- suspicious_sidebearings:large-rsb-variation -------------------------------
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic",
+    "SwinterVariable", "SwinterVariable-Italic",
 ]
 ids = [
     "suspicious_sidebearings:large-rsb-variation:.null",
@@ -2786,7 +2799,7 @@ cause = "Inter's marks U+0313, U+0315, U+20DB, U+20DC, U+20E8 and .null vary thi
 
 [[accept]]
 font = [
-    "InterVariable", "InterVariable-Italic",
+    "SwinterVariable", "SwinterVariable-Italic",
 ]
 ids = [
     "suspicious_sidebearings:large-aw-variation:.null",

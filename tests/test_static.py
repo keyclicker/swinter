@@ -55,15 +55,13 @@ def test_static_names_follow_four_style_groups():
     by_stem = {i.stem: i for t in TARGETS
                for i in read_instances(ROOT / t.static)}
 
-    assert instance_names(by_stem["InterDisplay-BoldItalic"]) == {
-        1: "Inter Display", 2: "Bold Italic", 4: "Inter Display Bold Italic",
-        6: "InterDisplay-BoldItalic", 21: "Inter Display",
-        22: "Bold Italic",
+    assert instance_names(by_stem["SwinterDisplay-BoldItalic"]) == {
+        1: "Swinter Display", 2: "Bold Italic",
+        4: "Swinter Display Bold Italic", 6: "SwinterDisplay-BoldItalic",
     }
-    assert instance_names(by_stem["Inter-SemiBold"]) == {
-        1: "Inter SemiBold", 2: "Regular", 4: "Inter SemiBold",
-        6: "Inter-SemiBold", 16: "Inter", 17: "SemiBold", 21: "Inter",
-        22: "SemiBold",
+    assert instance_names(by_stem["Swinter-SemiBold"]) == {
+        1: "Swinter SemiBold", 2: "Regular", 4: "Swinter SemiBold",
+        6: "Swinter-SemiBold", 16: "Swinter", 17: "SemiBold",
     }
 
 
@@ -72,7 +70,7 @@ def _designspace(tmp_path: Path, **instance) -> Path:
     fields = dict(familyName="Test", styleName="Bold",
                   postScriptFontName="Test-Bold", styleMapFamilyName="Test",
                   styleMapStyleName="bold",
-                  location={"Optical size": 14, "Weight": 670, "Italic": 0})
+                  location={"Optical Size": 14, "Weight": 670, "Italic": 0})
     fields.update(instance.pop("names", {}), **instance)
     doc.instances = [InstanceDescriptor(**fields)]
 
@@ -88,7 +86,7 @@ def _designspace(tmp_path: Path, **instance) -> Path:
     ({"lib": {"public.fontInfo": {"openTypeOS2WeightClass": 600}}},
      "applies only"),
     ({"names": {"styleMapStyleName": None}}, "needs"),
-    ({"location": {"Optical size": 14, "Weight": 670, "Italic": 1}},
+    ({"location": {"Optical Size": 14, "Weight": 670, "Italic": 1}},
      "Italic must be 0"),
 ])
 def test_unknown_or_missing_instance_data_fails(tmp_path, instance, error):
@@ -121,11 +119,11 @@ def test_plan_with_static_builds_all_36():
 
 
 def test_plan_builds_a_named_static_with_its_variable_font():
-    plan = make_plan(ROOT, ["InterDisplay-LightItalic"], static=False)
+    plan = make_plan(ROOT, ["SwinterDisplay-LightItalic"], static=False)
 
-    assert [t.name for t in plan.targets] == ["InterVariable-Italic"]
-    assert [i.stem for i in plan.statics["InterVariable-Italic"]] == [
-        "InterDisplay-LightItalic"]
+    assert [t.name for t in plan.targets] == ["SwinterVariable-Italic"]
+    assert [i.stem for i in plan.statics["SwinterVariable-Italic"]] == [
+        "SwinterDisplay-LightItalic"]
 
 
 def test_plan_rejects_unknown_names():
@@ -195,22 +193,22 @@ def test_build_static_stamps_the_version(make_font, tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# Cut, on Inter
+# Cut, on Swinter
 
 
-def test_inter_bold_is_a_plain_static_font(inter_bold: Path, roman: Path):
-    font = TTFont(inter_bold)
+def test_swinter_bold_is_a_plain_static_font(swinter_bold: Path, roman: Path):
+    font = TTFont(swinter_bold)
     variable = TTFont(roman)
 
     assert font.getGlyphOrder() == variable.getGlyphOrder()
     assert font["OS/2"].usWeightClass == 700
     assert font["head"].flags & 0b10, "lsb is xMin for every glyph"
     assert font["maxp"].maxComponentDepth == 1
-    assert font["name"].getDebugName(4) == "Inter Bold"
+    assert font["name"].getDebugName(4) == "Swinter Bold"
 
 
-def test_inter_bold_keeps_only_names_in_use(inter_bold: Path):
-    font = TTFont(inter_bold)
+def test_swinter_bold_keeps_only_names_in_use(swinter_bold: Path):
+    font = TTFont(swinter_bold)
     used = {
         getattr(rec.Feature.FeatureParams, attr, None)
         for rec in font["GSUB"].table.FeatureList.FeatureRecord

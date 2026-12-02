@@ -11,16 +11,13 @@ Kinds: `task`, `bug`.
 The port is merged and accepted (2026-12-01). The order of work from
 here (D-28):
 
-1. Stage 1: the page of all alternates (D-15), then SW-17, SW-18,
-   SW-19.
+1. Stage 1: the page of all alternates (D-15), then SW-18, SW-19.
 2. Stage 2.
 
 Stage 0 leftovers, fitted in without moving that order: SW-6
 (hinted static TTFs, D-12), SW-60 (Thin zones), SW-61 and SW-62
 (background layers and models, worth having for hand edits in
 Fontra).
-
-Before the 1.0 release: SW-56, a version scheme.
 
 ## Stage 0: port and tools
 
@@ -38,7 +35,7 @@ static TTF and OTF for 9 weights x upright/italic x text/Display.
   variable fonts with `fontTools.varLib.instancer`, overlaps removed
   with skia-pathops in simple glyphs (composites stay), clean on the
   integer grid since #10 (`swinter.overlaps`, SW-44), names and
-  `OS/2` values from `sources/Inter-*-Static.designspace` (SW-30).
+  `OS/2` values from `sources/Swinter-*-Static.designspace` (SW-30).
   6.0 s for the 2 variable and 36 static fonts; `swinter build` stays
   2.2 s. `swinter diff` against Inter's `static-ttf/`: 36 of 36 pass,
   by exact rules (`accepted-differences.toml`, "Static fonts").
@@ -133,7 +130,7 @@ In the Glyphs sources, 14 features were "automatic": the app rebuilt
 them from glyph name suffixes on every export (`aalt locl case sups
 subs tnum pnum ordn numr dnom sinf ss03 ss07 ss08`). The conversion
 wrote out their code as it was (`# automatic` in
-`sources/features/Inter-*.fea`). A glyph added later, e.g. a new
+`sources/features/Swinter-*.fea`). A glyph added later, e.g. a new
 `.tf` figure, joins none of them unless someone edits the feature by
 hand; nothing fails.
 
@@ -161,7 +158,7 @@ make the sources agree.
 
 ### SW-36 One designspace per style (task)
 
-The static instances live in `sources/Inter-*-Static.designspace`, a
+The static instances live in `sources/Swinter-*-Static.designspace`, a
 copy of the variable designspace with other instances, because `fontc`
 2.0.1 writes every instance into `fvar` (18 instead of 9, tried). A
 test keeps axes, masters and lib equal. Merge the two once `fontc` can
@@ -465,30 +462,15 @@ design change are still ahead", but the 36 static fonts build since
 
 ## Stage 1: make it Swinter
 
-### SW-17 Rename the family to Swinter (task)
+### SW-130 The comparison with Inter's build after a design change (task)
 
-In the sources, not as a build option. The licence declares no
-Reserved Font Name. The fork used `Swinter Variable` for the variable
-fonts, so they never replace a stock Inter installed beside them.
-
-`swinter lint` findings of kind `naming` are to go with it: no WWS
-bit nor name IDs 21/22 (Regular and Italic fonts), `opsz` named
-`Optical size` (the registry says `Optical Size`), and PostScript
-names over 27 characters: `InterDisplay-ExtraBoldItalic` has 28, and
-`SwinterDisplay-ExtraBoldItalic` would have 30.
-
-### SW-100 What the source rename (SW-82) left for SW-17 (task)
-
-The source files are `Swinter-*` since SW-82; the built fonts are
-still `Inter*`. With the family rename:
-
-- the font file stems in `accepted-lint.toml` (64 rules) follow the
-  output names;
-- `accepted-differences.toml` lists the differences from Inter's own
-  build. Once the fonts are no longer Inter's, it moves to
-  `notes/inter/` or goes;
-- the entries of SW-6 and SW-32 above still name the sources
-  `Inter-*`: fix them with SW-17's own memory edits.
+Since SW-100, `swinter diff --other-compiler --rename Inter=Swinter`
+against Inter's build of `4f5f496` pairs `Inter*` files with
+`Swinter*` ones and `accepted-differences.toml` accepts names and
+version by exact rules of kind `swinter`: it proves "the design is
+Inter's" while that holds. The first design change (SW-18) breaks it
+for every glyph it touches. Decide then: freeze the comparison at the
+tag `inter-baseline`, move the file to `notes/inter/`, or delete both.
 
 ### SW-18 Make the fork's default alternates the default glyphs (task)
 
@@ -1020,17 +1002,6 @@ U+0347, Black).
 - A visual change (line metrics): its own PR, its list of changes,
   the maintainer's approval (D-18).
 
-### SW-56 A version scheme for the font (task)
-
-Needed before: the 1.0 release (D-28). Related: SW-26.
-
-The fonts carry Inter's version: `version.txt` says 4.2, and every
-master `versionMajor` 4, `versionMinor` 2. The build writes
-`version.txt` and the git commit into name ids 3 and 5 and `head`
-(`tools/swinter/version.py`). To settle with the maintainer: numbers
-before 1.0 (0.x, so nothing looks like Inter 4), what bumps them, git
-tags, and one place that holds the number.
-
 ### SW-25 Triage the upstream issues (task)
 
 `rsms/inter` had 136 open issues and 14 open PRs on 2026-11-30, last
@@ -1041,6 +1012,6 @@ around apostrophes and quotes), `#820` (U+0313), `#831` (composite
 
 ### SW-26 First release (task)
 
-Own version line (SW-56; Inter's `version.txt` says 4.2), release
-artifacts, install instructions for Linux, macOS and Windows. Before
-it, CI runs on PRs and pushes to `master` again (D-20).
+Version `1.0`, a signed tag `v1.0` (D-32), release artifacts,
+install instructions for Linux, macOS and Windows. Before it, CI runs
+on PRs and pushes to `master` again (D-20).

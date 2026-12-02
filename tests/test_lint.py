@@ -23,8 +23,8 @@ from swinter.paths import repo_root
 
 ROOT = repo_root(Path(__file__).parent)
 
-BOLD = Path("fonts", "Inter-Bold.ttf")
-BLACK = Path("fonts", "Inter-Black.ttf")
+BOLD = Path("fonts", "Swinter-Bold.ttf")
+BLACK = Path("fonts", "Swinter-Black.ttf")
 
 
 def _check(check_id: str, *subresults: dict) -> dict:
@@ -49,7 +49,7 @@ def _baseline(tmp_path: Path, *rules: str) -> Path:
     return path
 
 
-def _rule(ids: list[str], hits: int, font: str = "Inter-Bold",
+def _rule(ids: list[str], hits: int, font: str = "Swinter-Bold",
           kind: str = "inherited") -> str:
     quoted = ", ".join(f'"{i}"' for i in ids)
     return (f'[[accept]]\nfont = "{font}"\nids = [{quoted}]\n'
@@ -69,13 +69,13 @@ def test_metadata_glyphs_are_subjects():
          "message": "Missing ... U+2132", "metadata": [_glyph("Fturn")]},
     )]})
 
-    found = parse_report(report, "Inter", [BOLD])
+    found = parse_report(report, "Swinter", [BOLD])
 
     assert [f.id for f in found] == [
         "case_mapping:missing-case-counterparts:uni01C6",
         "case_mapping:missing-case-counterparts:Fturn",
     ]
-    assert {f.font for f in found} == {"Inter-Bold"}
+    assert {f.font for f in found} == {"Swinter-Bold"}
 
 
 def test_bullets_are_subjects_when_there_is_no_metadata():
@@ -87,7 +87,7 @@ def test_bullets_are_subjects_when_there_is_no_metadata():
          "message": message},
     )]})
 
-    found = parse_report(report, "Inter", [BOLD])
+    found = parse_report(report, "Swinter", [BOLD])
 
     assert [f.id for f in found] == [
         "base_has_width:zero-width-bases:uni0488",
@@ -101,7 +101,7 @@ def test_a_subresult_without_subject_is_one_finding():
         {"severity": "WARN", "code": "lacks-caret-pos", "message": "x"},
     )]})
 
-    assert [f.id for f in parse_report(report, "Inter", [BOLD])] == [
+    assert [f.id for f in parse_report(report, "Swinter", [BOLD])] == [
         "ligature_carets:lacks-caret-pos",
     ]
 
@@ -115,7 +115,7 @@ def test_pass_info_and_skip_are_no_findings():
         {"severity": "ERROR", "code": "failed-check", "message": "x"},
     )]})
 
-    assert [f.id for f in parse_report(report, "Inter", [BOLD])] == [
+    assert [f.id for f in parse_report(report, "Swinter", [BOLD])] == [
         "any:failed-check",
     ]
 
@@ -130,11 +130,11 @@ def test_family_checks_name_fonts_by_stem():
          "message": message},
     )]})
 
-    found = parse_report(report, "Inter", [BOLD, BLACK])
+    found = parse_report(report, "Swinter", [BOLD, BLACK])
 
-    assert {f.font for f in found} == {"family:Inter"}
+    assert {f.font for f in found} == {"family:Swinter"}
     assert [f.id.rsplit(":", 1)[1] for f in found] == [
-        "Inter-Black", "Inter-Bold",
+        "Swinter-Black", "Swinter-Bold",
     ]
 
 
@@ -153,14 +153,14 @@ def _findings(*ids: str, font: Path = BOLD):
         "severity": "WARN", "code": i.split(":")[1], "message": "x",
         "metadata": [_glyph(i.split(":")[2])],
     }) for i in ids]
-    return parse_report(_report({str(font): checks}), "Inter", [font])
+    return parse_report(_report({str(font): checks}), "Swinter", [font])
 
 
 def test_baseline_accepts_exactly_its_findings(tmp_path: Path):
     found = _findings("c:x:a", "c:x:b")
     baseline = _baseline(tmp_path, _rule(["c:x:a", "c:x:b"], 2))
 
-    assert judge(found, ["Inter-Bold"], baseline) == []
+    assert judge(found, ["Swinter-Bold"], baseline) == []
     assert all(f.accepted for f in found)
 
 
@@ -168,7 +168,7 @@ def test_a_new_finding_stays_open(tmp_path: Path):
     found = _findings("c:x:a", "c:x:new")
     baseline = _baseline(tmp_path, _rule(["c:x:a"], 1))
 
-    assert judge(found, ["Inter-Bold"], baseline) == []
+    assert judge(found, ["Swinter-Bold"], baseline) == []
     assert [f.id for f in found if not f.accepted] == ["c:x:new"]
 
 
@@ -176,31 +176,31 @@ def test_a_gone_finding_fails_its_rule(tmp_path: Path):
     found = _findings("c:x:a")
     baseline = _baseline(tmp_path, _rule(["c:x:a", "c:x:fixed"], 2))
 
-    problems = judge(found, ["Inter-Bold"], baseline)
+    problems = judge(found, ["Swinter-Bold"], baseline)
 
     assert any("expected 2" in p for p in problems)
     assert any("not found: c:x:fixed" in p for p in problems)
 
 
 def test_a_font_without_findings_still_checks_its_rules(tmp_path: Path):
-    baseline = _baseline(tmp_path, _rule(["c:x:a"], 1, font="Inter-Black"))
+    baseline = _baseline(tmp_path, _rule(["c:x:a"], 1, font="Swinter-Black"))
 
-    problems = judge([], ["Inter-Bold", "Inter-Black"], baseline)
+    problems = judge([], ["Swinter-Bold", "Swinter-Black"], baseline)
 
     assert problems == [
-        "rule 1 (c:x:a): accepted 0, expected 1 [Inter-Black]",
-        "rule 1 (c:x:a): not found: c:x:a [Inter-Black]",
+        "rule 1 (c:x:a): accepted 0, expected 1 [Swinter-Black]",
+        "rule 1 (c:x:a): not found: c:x:a [Swinter-Black]",
     ]
 
 
 def test_a_problem_of_many_fonts_is_one_line(tmp_path: Path):
-    rule = _rule(["c:x:a"], 1).replace('font = "Inter-Bold"\n', "")
-    fonts = [f"Inter-{w}" for w in ("Thin", "Light", "Bold", "Black")]
+    rule = _rule(["c:x:a"], 1).replace('font = "Swinter-Bold"\n', "")
+    fonts = [f"Swinter-{w}" for w in ("Thin", "Light", "Bold", "Black")]
 
     problems = judge([], fonts, _baseline(tmp_path, rule))
 
-    assert problems[1] == ("rule 1 (c:x:a): not found: c:x:a "
-                           "[Inter-Thin, Inter-Light, Inter-Bold and 1 more]")
+    assert problems[1] == ("rule 1 (c:x:a): not found: c:x:a [Swinter-Thin, "
+                           "Swinter-Light, Swinter-Bold and 1 more]")
 
 
 def test_an_open_finding_of_many_fonts_is_one_group(tmp_path: Path):
@@ -209,7 +209,7 @@ def test_an_open_finding_of_many_fonts_is_one_group(tmp_path: Path):
     text = summary(found, [], tmp_path / "b.toml", examples=10)
 
     assert text.count("! c:x:new") == 1
-    assert "[Inter-Bold, Inter-Black]" in text
+    assert "[Swinter-Bold, Swinter-Black]" in text
 
 
 def test_baseline_rejects_unknown_kinds(tmp_path: Path):

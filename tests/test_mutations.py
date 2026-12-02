@@ -295,16 +295,16 @@ STATIC_MUTATIONS = (fill_counter_of_o, raise_crossbar_of_H, split_stem_of_l,
 
 
 @pytest.fixture(scope="module")
-def static_report(inter_bold: Path) -> Report:
-    """The diff of a mutated Inter Bold against the static build, exact:
+def static_report(swinter_bold: Path) -> Report:
+    """The diff of a mutated Swinter Bold against the static build, exact:
     the way a PR's list compares."""
 
-    font = TTFont(inter_bold, recalcBBoxes=False)
+    font = TTFont(swinter_bold, recalcBBoxes=False)
     for mutate in STATIC_MUTATIONS:
         mutate(font)
-    mutated = inter_bold.with_name("mutated.ttf")
+    mutated = swinter_bold.with_name("mutated.ttf")
     font.save(mutated)
-    return run_diff(mutated, inter_bold)
+    return run_diff(mutated, swinter_bold)
 
 
 def _users_of(font: Path, *bases: str) -> set[str]:
@@ -350,8 +350,8 @@ def test_sub_unit_bend_is_found(static_report: Report):
 
 
 def test_same_shape_of_other_points_shows_as_zero_ink(
-        static_report: Report, inter_bold: Path):
-    for glyph in _users_of(inter_bold, "l"):
+        static_report: Report, swinter_bold: Path):
+    for glyph in _users_of(swinter_bold, "l"):
         where = _outline(static_report, glyph)
         assert where["structure"] == "differs"
         assert where["ink_difference_units2"] == 0
@@ -374,9 +374,9 @@ def test_hinting_is_found(static_report: Report):
 
 
 def test_static_mutations_stay_where_they_were_made(static_report: Report,
-                                                    inter_bold: Path):
+                                                    swinter_bold: Path):
     expected = {f"outline:{g}" for g in _users_of(
-        inter_bold, "o", "H", "l", "n", "c")}
+        swinter_bold, "o", "H", "l", "n", "c")}
     outline = {d.id for d in static_report.differences
                if d.check == "outline"}
 

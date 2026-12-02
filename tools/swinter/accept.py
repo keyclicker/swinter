@@ -5,7 +5,7 @@
 tables:
 
     [[accept]]
-    font = ["Inter-Bold", "Inter-Black"]   # optional: file stems
+    font = ["Swinter-Bold"]                # optional: file stems
     ids = ["kerning:AV", "kerning:To"]     # exact ids, never patterns
     hits = 2                               # per font, exactly
     kind = "compiler"                      # class of the cause
@@ -54,7 +54,7 @@ class AcceptRule:
         detail: Optional values the item's ``detail`` must have, e.g.
             ``{font = 0, reference = 1517}``.
         fonts: File stems of the fonts the rule is for, e.g.
-            ``("InterVariable-Italic",)``; empty, the rule is for all.
+            ``("SwinterVariable-Italic",)``; empty, the rule is for all.
             In TOML, ``font``: one stem or a list of them.
         index: Position of the rule in its file, from 1; 0 if made in
             code.
