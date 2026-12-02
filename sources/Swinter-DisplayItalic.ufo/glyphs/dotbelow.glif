@@ -2,7 +2,7 @@
 <glyph name="dotbelow" format="2">
   <advance width="424"/>
   <unicode hex="0323"/>
-  <anchor x="124" y="0" name="_bottom"/>
+  <anchor x="125" y="0" name="_bottom"/>
   <outline>
     <component base="dotaccentcomb" xOffset="-281" yOffset="-1700"/>
   </outline>

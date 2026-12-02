@@ -27,6 +27,8 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   Variable (D-31); WWS bit, `Optical Size`, nothing claims Inter's maker.
 - SW-18, 2026-12-02, #31: tailed `l`, spurred `G`, tailed `a` (Roman)
   and alternate `1` by default; `cv05` gives the straight `l`.
+- SW-19, 2026-12-02, #34: square dots, commas and quotes by default,
+  the round family as `ss03` (`scripts/square_punctuation.py`).
 - SW-30, 2026-11-30, #6: the 18 static instances per style, Display too,
   in `Inter-*-Static.designspace`.
 - SW-34, 2026-11-30, #10: closed, `remove_overlaps` sets every lsb itself
@@ -60,3 +62,7 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   or counts as not reachable by text; a `GPOS` gate compares every value.
 - SW-251, 2026-12-02, #32: the single-storey `a` is `cv11` again, every
   `a` of the Roman: 41 glyphs back, `ӓ ą̊` new; default text unchanged.
+- SW-260, 2026-12-02, #34: the 8 dotted single-storey `a` are square,
+  each with a round twin under `ss03`; `ӓ.1 ǡ.1` square by rule.
+- SW-274, 2026-12-02, #34: closed in its PR: `Ǡ ǡ Ȱ ȱ` take the 0.8
+  scale of `ǟ`'s square dieresis in Black; the dot clears the macron.

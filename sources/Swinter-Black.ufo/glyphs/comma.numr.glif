@@ -2,6 +2,6 @@
 <glyph name="comma.numr" format="2">
   <advance width="611"/>
   <outline>
-    <component base="comma" xScale="0.8" yScale="0.8" yOffset="664"/>
+    <component base="comma.dnom" yOffset="583"/>
   </outline>
 </glyph>

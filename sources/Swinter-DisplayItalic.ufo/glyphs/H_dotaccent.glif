@@ -8,9 +8,9 @@
   <anchor x="1035" y="0" name="lfthook"/>
   <anchor x="1217" y="0" name="right"/>
   <anchor x="308" y="1490" name="tonos"/>
-  <anchor x="957" y="1928" name="top"/>
+  <anchor x="957" y="1924" name="top"/>
   <outline>
     <component base="H"/>
-    <component base="dotaccentcomb" xOffset="585" yOffset="434"/>
+    <component base="dotaccentcomb" xOffset="586" yOffset="434"/>
   </outline>
 </glyph>

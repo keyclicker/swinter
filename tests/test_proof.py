@@ -667,3 +667,27 @@ def test_charset_sections_skip_what_shows_nothing():
         {"name": "Combining marks", "cps": [GRAVE]},
         {"name": "Private use", "cps": [0xE000]},
     ]
+
+
+def test_other_glyphs_mark_only_the_characters_set_otherwise():
+    """`T¡` set with another `¡` (SW-19, `aalt=2`): the charset marks
+    `¡`, not `T`, whose glyph is the same."""
+
+    diff = _mark_diff("T¡", [["T", 0, 0, 0], ["exclamdown.case", 0, 0, 0]],
+                      [["T", 0, 0, 0], ["exclamdown.round", 0, 0, 0]],
+                      kind="glyphs", delta=0)
+    diff.pop("accepted")
+    grouped = group_differences(_report(diff))
+    assert grouped.changed == {0xA1: 2}
+
+
+def test_a_mark_drawn_otherwise_leaves_its_base_unmarked():
+    """`$` + U+0323 with the square dot below for the round one, under
+    one name (SW-19): `$` combines otherwise, its glyph is the same."""
+
+    diff = _mark_diff("$̣",
+                      [["dollar", 0, 0, 0], ["dotbelow", 0, -843, 0]],
+                      [["dollar", 0, 0, 0], ["dotbelow", 0, -841, 0]],
+                      kind="glyphs", delta=2)
+    diff.pop("accepted")
+    assert group_differences(_report(diff)).changed == {}

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni04EC.round" format="2">
+  <advance width="1352"/>
+  <anchor x="650" y="0" name="bottom"/>
+  <anchor x="650" y="1859" name="top"/>
+  <outline>
+    <component base="afii10047"/>
+    <component base="dieresiscomb.round" xOffset="116" yOffset="434"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -3,10 +3,10 @@
   <advance width="1125"/>
   <unicode hex="1E56"/>
   <anchor x="126" y="1490" name="tonos"/>
-  <anchor x="574" y="1859" name="top"/>
+  <anchor x="574" y="1796" name="top"/>
   <anchor x="168" y="1490" name="topl"/>
   <outline>
     <component base="P"/>
-    <component base="dotaccentcomb" xOffset="452" yOffset="434"/>
+    <component base="dotaccentcomb" xOffset="451" yOffset="434"/>
   </outline>
 </glyph>

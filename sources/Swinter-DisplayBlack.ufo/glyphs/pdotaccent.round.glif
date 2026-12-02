@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="pdotaccent.round" format="2">
+  <advance width="1280"/>
+  <anchor x="286" y="-418" name="bottom"/>
+  <anchor x="286" y="-162" name="cross"/>
+  <anchor x="638" y="1531" name="top"/>
+  <anchor x="486" y="1056" name="topr"/>
+  <outline>
+    <component base="p"/>
+    <component base="dotaccentcomb.round" xOffset="319"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

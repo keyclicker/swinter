@@ -3,7 +3,7 @@
   <advance width="550"/>
   <unicode hex="E095"/>
   <outline>
-    <component base="colon" xOffset="-16"/>
+    <component base="colon" xOffset="-20"/>
   </outline>
   <lib>
     <dict>

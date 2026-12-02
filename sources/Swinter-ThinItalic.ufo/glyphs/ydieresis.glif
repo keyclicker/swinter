@@ -4,9 +4,9 @@
   <unicode hex="00FF"/>
   <anchor x="666" y="0" name="bottom"/>
   <anchor x="494" y="0" name="ogonek"/>
-  <anchor x="707" y="1467" name="top"/>
+  <anchor x="701" y="1434" name="top"/>
   <outline>
     <component base="y"/>
-    <component base="dieresiscomb" xOffset="-42"/>
+    <component base="dieresiscomb" xOffset="-41"/>
   </outline>
 </glyph>

@@ -8,7 +8,7 @@
   <anchor x="1034" y="1056" name="topr"/>
   <outline>
     <component base="a.1"/>
-    <component base="dotmacron.lc" xOffset="346"/>
+    <component base="dotmacron.lc" xOffset="354"/>
   </outline>
   <lib>
     <dict>

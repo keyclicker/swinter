@@ -9,6 +9,6 @@
   <anchor x="794" y="1490" name="top"/>
   <outline>
     <component base="E"/>
-    <component base="dotbelow" xOffset="454"/>
+    <component base="dotbelow" xOffset="453"/>
   </outline>
 </glyph>

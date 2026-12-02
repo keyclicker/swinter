@@ -9,7 +9,7 @@
   <anchor x="385" y="1384" name="top"/>
   <outline>
     <component base="t.1"/>
-    <component base="commaaccent" xOffset="64"/>
+    <component base="commaaccent" xOffset="71"/>
   </outline>
   <lib>
     <dict>

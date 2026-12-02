@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Sdotbelow.round" format="2">
+  <advance width="1364"/>
+  <anchor x="597" y="0" name="bottom"/>
+  <anchor x="593" y="0" name="cedilla"/>
+  <anchor x="838" y="1490" name="top"/>
+  <outline>
+    <component base="S"/>
+    <component base="dotbelow.round" xOffset="356"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

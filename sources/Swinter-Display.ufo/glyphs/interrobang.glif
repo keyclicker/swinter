@@ -2,8 +2,6 @@
 <glyph name="interrobang" format="2">
   <advance width="1008"/>
   <unicode hex="203D"/>
-  <guideline x="594" y="2092" angle="90"/>
-  <guideline x="906" y="2092" angle="90"/>
   <outline>
     <contour>
       <point x="396" y="418" type="line"/>

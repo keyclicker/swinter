@@ -143,12 +143,25 @@ class ShapingComparison:
             ``promoted_spacing`` only where the gate's differing cells
             in it, kerned pairs and single positioning, are all ones the
             rules explain (`spacing.Binding.explain_unit`).
+        switched: Font glyph ids only a back tag reaches
+            (`promotions.switched_back`): a unit set with the expected
+            glyphs that holds one gets ``switched_back``, the names,
+            where the gate's differing cells in it are all explained
+            (`spacing.Binding.clear`).
+        flip: Reference glyph to the other family's (`period` and
+            `period.ss07`, both ways). Under `aalt` with a back tag, a
+            unit whose glyphs are those of the expected font shaped with
+            the promotion switched back (`promotions.Promotion.back_run`),
+            each flipped, gets ``switched_back_aalt``: the lists offer
+            the other family, as the reference's did.
     """
 
     def __init__(self, font: Font, ref: Font, f2r: dict[int, int],
                  tolerance: float, removals: Removals | None = None,
                  redrawn: frozenset[int] = frozenset(),
-                 spacing: Binding | None = None) -> None:
+                 spacing: Binding | None = None,
+                 switched: frozenset[int] = frozenset(),
+                 flip: dict[int, int] | None = None) -> None:
         self.font = font
         self.ref = ref
         self.f2r = f2r
@@ -157,6 +170,8 @@ class ShapingComparison:
         self.redrawn = redrawn
         self._redrawn_names = frozenset(font.glyph_order[g] for g in redrawn)
         self.spacing = spacing
+        self.switched = switched
+        self.flip = flip or {}
         promotion = removals.promotion if removals else None
         self._twin_glyphs = frozenset(
             y for pairs in (promotion.twins if promotion else {}).values()
@@ -303,6 +318,13 @@ class ShapingComparison:
                 verdict.chars |= order
                 verdict.features |= {t for t, v in setting.items()
                                      if v and t in AGGREGATE}
+            flipped = self._flipped(run, lo, hi, sf)
+            if flipped is None:
+                verdict.flipped = False
+            else:
+                verdict.flip_chars |= flipped
+            verdict.switched |= {self.font.glyph_order[g]
+                                 for g in sf.gids[a:b] if g in self.switched}
 
         diff.detail.pop("follows_from", None)
         diff.detail.pop("cause", None)
@@ -313,6 +335,12 @@ class ShapingComparison:
             diff.detail["cause"] = {
                 "alternates_order": sorted(verdict.chars),
                 "features": sorted(verdict.features)}
+        elif verdict.flipped and verdict.flip_chars:
+            diff.detail["cause"] = {
+                "switched_back_aalt": sorted(verdict.flip_chars)}
+        elif verdict.glyphs_same and verdict.switched and verdict.clear:
+            diff.detail["cause"] = {"switched_back": sorted(
+                verdict.switched)}
         elif verdict.glyphs_same and verdict.redrawn and verdict.clear:
             diff.detail["cause"] = {"promoted_composite": sorted(
                 verdict.redrawn)}
@@ -384,6 +412,64 @@ class ShapingComparison:
                 for a, b in zip(f_rows, e_rows, strict=True)
                 if a[0] != b[0]}
 
+    def _flipped(self, run: Run, lo: int, hi: int,
+                 sf: RunResult) -> set[str] | None:
+        """The characters whose glyphs changed family, if the unit, set
+        under `aalt`, has the glyphs of the expected font shaped with the
+        promotion switched back, each flipped (``flip``); else None. A
+        glyph the font's `aalt` substituted where the reference's did
+        not is not flipped: it had no alternate in the reference
+        (`uni04DC.ss07`, an orphan), and the font's lists offer its old
+        drawing, the reference's own. Nor is a glyph a back tag sets,
+        in an isolated run."""
+
+        promotion = self.removals.promotion
+        if promotion is None or not promotion.back or not self.flip:
+            return None
+        active = frozenset(t for t, v in run.setting(lo, hi).items()
+                           if v) & AGGREGATE
+        if not active:
+            return None
+        sb = self._shape(self.removals.expected, run, back=True)
+        a, b = (bisect.bisect_left(sf.clusters, c) for c in (lo, hi))
+        c, d = (bisect.bisect_left(sb.clusters, x) for x in (lo, hi))
+        if sf.clusters[a:b] != sb.clusters[c:d]:
+            return None
+        kept = self._orphaned(run, lo, hi, active, sf.clusters[a:b])
+        # a glyph a back tag sets is the reference's default as it is
+        kept = [k or bool(promotion.back & {
+                    t for t, v in run.setting(cl, cl + 1).items() if v})
+                for k, cl in zip(kept, sb.clusters[c:d], strict=True)]
+        want = [g if k else self.flip.get(g, g)
+                for g, k in zip(sb.gids[c:d], kept, strict=True)]
+        if self._mapped(sf)[a:b] != want:
+            return None
+        return {chr(run.codepoints[cl]) for g, w, cl in zip(
+            sb.gids[c:d], want, sb.clusters[c:d], strict=True) if w != g}
+
+    def _orphaned(self, run: Run, lo: int, hi: int,
+                  active: frozenset[str], clusters: list[int]
+                  ) -> list[bool]:
+        """Per glyph of a unit set as ``clusters``: the font's ``active``
+        `AGGREGATE` features substituted it, the reference's, with the
+        promotion switched back, did not. All False where a shaping
+        without them sets the unit otherwise (`ŀ` composed)."""
+
+        shaped = [(self._shape(f, run, back=back),
+                   self._shape(f, run, active, back=back))
+                  for f, back in ((self.font, False),
+                                  (self.removals.expected, True))]
+        changed = []
+        for on, off in shaped:
+            a, b = (bisect.bisect_left(on.clusters, c) for c in (lo, hi))
+            c, d = (bisect.bisect_left(off.clusters, c) for c in (lo, hi))
+            if on.clusters[a:b] != clusters or off.clusters[c:d] != clusters:
+                return [False] * len(clusters)
+            changed.append([x != y for x, y in zip(on.gids[a:b],
+                                                    off.gids[c:d],
+                                                    strict=True)])
+        return [f and not r for f, r in zip(*changed, strict=True)]
+
     def _same_unit(self, run: Run, lo: int, hi: int, sf: RunResult,
                    se: RunResult, glyphs_only: bool = False) -> bool:
         """True if the font's unit equals the expected font's; with
@@ -405,17 +491,21 @@ class ShapingComparison:
         return hit[1]
 
     def _shape(self, font: Font, run: Run,
-               off: frozenset[str] = frozenset()) -> RunResult:
+               off: frozenset[str] = frozenset(),
+               back: bool = False) -> RunResult:
         """``run`` shaped in ``font`` at the current location, with the
         features ``off`` turned off, once; in the expected font as it is
-        shaped for the test (`removals.Removals.expected_run`). Keyed by
-        the corpus run, which lives as long as the diff: a run made here
-        would leave its id to the next one."""
+        shaped for the test (`removals.Removals.expected_run`), or, with
+        ``back``, with the promotion switched back. Keyed by the corpus
+        run, which lives as long as the diff: a run made here would leave
+        its id to the next one."""
 
-        key = (id(font), id(run), off)
+        key = (id(font), id(run), off, back)
         if key not in self._shaped:
             variant = run.turned_off(off) if off else run
-            if font is self.removals.expected \
+            if back:
+                variant = self.removals.promotion.back_run(variant)
+            elif font is self.removals.expected \
                     or font is self.removals.twinned:
                 variant = self.removals.expected_run(variant)
             self._shaped[key] = shape_run(font, variant, _Advances(font))
@@ -448,6 +538,11 @@ class _Verdict:
             expected font with the twins sets (`removals.Removals.twinned`)
             each time; ``twin_exact``: positions too.
         twins: The characters set as a twin.
+        flipped: Where not as expected, the glyphs were those of the
+            promotion switched back, flipped, each time
+            (`ShapingComparison._flipped`); ``flip_chars``: whose.
+        switched: Names of the glyphs only a back tag reaches in the
+            unit, where not as expected.
     """
 
     explained: bool = True
@@ -463,6 +558,9 @@ class _Verdict:
     twin: bool = True
     twin_exact: bool = True
     twins: set[str] = field(default_factory=set)
+    flipped: bool = True
+    flip_chars: set[str] = field(default_factory=set)
+    switched: set[str] = field(default_factory=set)
 
 
 class _Advances(Sequence[int]):

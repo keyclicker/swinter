@@ -14,8 +14,9 @@ Ported to the stack in `.agents/general-plan.md`, merged into `master`
 and accepted by the maintainer (2026-12-01). Named Swinter, version
 0.1 (`version.txt`, D-31, D-32); the design is Inter `353b61b9f`
 less 16 switches (SW-150), with the tailed `l`, spurred `G`, tailed
-`a` and alternate `1` by default (SW-18). What comes next: "Next" in
-`.agents/issues.md`.
+`a` and alternate `1` by default (SW-18), and square dots, commas and
+quotes, the round ones under `ss03` (SW-19). What comes next: "Next"
+in `.agents/issues.md`.
 
 - `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -32,8 +33,8 @@ less 16 switches (SW-150), with the tailed `l`, spurred `G`, tailed
 - `known-causes.toml`: causes `swinter diff` names for open
   differences, with their issue; the proof page shows them, the
   records stay open
-- `promoted-spacing.toml`: the spacing SW-18 changes beyond its
-  switches, glyph by glyph (`swinter diff --spacing`); 1c replaces it
+- `promoted-spacing.toml`: the spacing SW-19 changes beyond its
+  switches, glyph by glyph (`swinter diff --spacing`)
 - `tests/switches/`: what every switch does to each character, per
   style (`tests/test_switches.py`)
 - `.github/workflows/ci.yml`: on demand only until the first release
@@ -49,7 +50,10 @@ less 16 switches (SW-150), with the tailed `l`, spurred `G`, tailed
   their kerning, groups and lib entries; `restore_glyphs.py`: bring
   them back from a git revision, the same way (SW-251);
   `promote_alternates.py`: make a switch's alternates the default
-  glyphs (SW-18)
+  glyphs (SW-18, SW-19); `complete_twins.py`: draw by rule the twins
+  a switch misses, glyphs built on what it swaps (SW-19);
+  `square_punctuation.py`: SW-19's edit of the sources, for the
+  record
 
 ## Commands
 
@@ -74,8 +78,11 @@ it.
   the font sets it exactly as the reference less those removals; a
   glyph that something kept reached stays open.
   `--promoted TAG,...` for a change that made switches the default:
-  the reference is shaped with them on; `--spacing TOML` states the
-  spacing it changes besides, each value checked.
+  the reference is shaped with them on; `--switch-back TAG` names the
+  font's switch that brings the whole old family back, and
+  `--back-reference FONT` a build that has what it brings back and
+  the reference lacks (old `ss03`'s commas: `94749118`); `--spacing
+  TOML` states the spacing it changes besides, each value checked.
   Against the base, diff both folders of a `--static` build, `var`
   and `static` (23 s)
 - `swinter lint` (2 s): `fontspector` on the built fonts (`build
@@ -96,10 +103,17 @@ it.
   glyph that stays holds one. Rules that name them are edited by hand.
 - Bring deleted glyphs back with `scripts/restore_glyphs.py REV`:
   every layer, kerning, groups and lib they had at REV, less their
-  private-use code points (D-15). Rules are written by hand.
+  private-use code points (D-15); `--since` reads REV through later
+  renames. Rules are written by hand.
 - Make alternates the default with `scripts/promote_alternates.py`:
   the drawing moves to the default's name, kerning follows it; it
-  prints the feature lines to rewrite by hand.
+  prints the feature lines to rewrite by hand. `--orphans` takes the
+  alternates no rule names, `--kept-suffix` names the old drawings
+  (`.round`), `--own-groups` keeps a default's group where its
+  alternate had none.
+- A switch that misses glyphs built on what it swaps (`ss07` squares
+  the dot, not `ĳ`): `scripts/complete_twins.py` draws their twins by
+  rule (D-43) before the promotion.
 - `tests/test_sources.py` holds what must agree across masters:
   compatible outlines, every kerning rule in every master, the same
   groups, lib and features.

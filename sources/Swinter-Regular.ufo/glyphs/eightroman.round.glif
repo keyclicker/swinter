@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="eightroman.round" format="2">
+  <advance width="2639"/>
+  <anchor x="575" y="0" name="bottom_1"/>
+  <anchor x="1400" y="0" name="bottom_2"/>
+  <anchor x="1896" y="0" name="bottom_3"/>
+  <anchor x="2392" y="0" name="bottom_4"/>
+  <anchor x="1400" y="595" name="cross_1"/>
+  <anchor x="1896" y="595" name="cross_2"/>
+  <anchor x="2392" y="595" name="cross_3"/>
+  <anchor x="1489" y="0" name="ogonek_1"/>
+  <anchor x="1985" y="0" name="ogonek_2"/>
+  <anchor x="2481" y="0" name="ogonek_3"/>
+  <anchor x="575" y="1118" name="top_1"/>
+  <anchor x="1400" y="1539" name="top_2"/>
+  <anchor x="1896" y="1539" name="top_3"/>
+  <anchor x="2392" y="1539" name="top_4"/>
+  <outline>
+    <component base="v"/>
+    <component base="i.round" xOffset="1151"/>
+    <component base="i.round" xOffset="1647"/>
+    <component base="i.round" xOffset="2143"/>
+  </outline>
+</glyph>

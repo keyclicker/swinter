@@ -5,9 +5,9 @@
   <anchor x="679" y="0" name="bottom"/>
   <anchor x="87" y="0" name="lfthook"/>
   <anchor x="1270" y="0" name="lfthook2"/>
-  <anchor x="996" y="1911" name="top"/>
+  <anchor x="988" y="1862" name="top"/>
   <outline>
     <component base="N"/>
-    <component base="dotaccentcomb" xOffset="586" yOffset="372"/>
+    <component base="dotaccentcomb" xOffset="585" yOffset="372"/>
   </outline>
 </glyph>

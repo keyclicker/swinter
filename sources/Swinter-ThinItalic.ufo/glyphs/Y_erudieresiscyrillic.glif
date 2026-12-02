@@ -8,9 +8,9 @@
   <anchor x="1298" y="0" name="ogonek"/>
   <anchor x="1306" y="0" name="right"/>
   <anchor x="1499" y="1490" name="tonos"/>
-  <anchor x="1025" y="1839" name="top"/>
+  <anchor x="1019" y="1806" name="top"/>
   <outline>
     <component base="afii10045"/>
-    <component base="dieresiscomb" xOffset="276" yOffset="372"/>
+    <component base="dieresiscomb" xOffset="277" yOffset="372"/>
   </outline>
 </glyph>

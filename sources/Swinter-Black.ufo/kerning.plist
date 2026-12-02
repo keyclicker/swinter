@@ -19,7 +19,7 @@
     </dict>
     <key>Fhook</key>
     <dict>
-      <key>period</key>
+      <key>period.round</key>
       <integer>-81</integer>
       <key>public.kern2.comma</key>
       <integer>-93</integer>
@@ -104,6 +104,11 @@
       <key>public.kern2.Y</key>
       <integer>-69</integer>
     </dict>
+    <key>Ldot.round</key>
+    <dict>
+      <key>public.kern2.Y</key>
+      <integer>-69</integer>
+    </dict>
     <key>Ldotbelow</key>
     <dict>
       <key>public.kern2.Y</key>
@@ -111,7 +116,21 @@
       <key>public.kern2.asciicircum</key>
       <integer>-93</integer>
     </dict>
+    <key>Ldotbelow.round</key>
+    <dict>
+      <key>public.kern2.Y</key>
+      <integer>-69</integer>
+      <key>public.kern2.asciicircum</key>
+      <integer>-93</integer>
+    </dict>
     <key>Ldotbelowmacron</key>
+    <dict>
+      <key>public.kern2.Y</key>
+      <integer>-69</integer>
+      <key>public.kern2.asciicircum</key>
+      <integer>-93</integer>
+    </dict>
+    <key>Ldotbelowmacron.round</key>
     <dict>
       <key>public.kern2.Y</key>
       <integer>-69</integer>
@@ -225,7 +244,23 @@
       <key>public.kern2.z</key>
       <integer>-93</integer>
     </dict>
+    <key>Tdotaccent.round</key>
+    <dict>
+      <key>public.kern2.x</key>
+      <integer>-69</integer>
+      <key>public.kern2.z</key>
+      <integer>-93</integer>
+    </dict>
     <key>Tdotbelow</key>
+    <dict>
+      <key>public.kern2.u</key>
+      <integer>-69</integer>
+      <key>public.kern2.x</key>
+      <integer>-69</integer>
+      <key>public.kern2.z</key>
+      <integer>-69</integer>
+    </dict>
+    <key>Tdotbelow.round</key>
     <dict>
       <key>public.kern2.u</key>
       <integer>-69</integer>
@@ -283,6 +318,11 @@
       <key>public.kern2.comma</key>
       <integer>-69</integer>
     </dict>
+    <key>Vdotbelow.round</key>
+    <dict>
+      <key>public.kern2.comma</key>
+      <integer>-69</integer>
+    </dict>
     <key>Vtilde</key>
     <dict>
       <key>public.kern2.comma</key>
@@ -295,7 +335,17 @@
       <key>public.kern2.comma</key>
       <integer>-69</integer>
     </dict>
+    <key>Ydotaccent.round</key>
+    <dict>
+      <key>public.kern2.comma</key>
+      <integer>-69</integer>
+    </dict>
     <key>Ydotbelow</key>
+    <dict>
+      <key>public.kern2.comma</key>
+      <integer>-69</integer>
+    </dict>
+    <key>Ydotbelow.round</key>
     <dict>
       <key>public.kern2.comma</key>
       <integer>-69</integer>
@@ -312,7 +362,7 @@
       <key>public.kern2.comma</key>
       <integer>-69</integer>
     </dict>
-    <key>Yi-cy.1</key>
+    <key>Yi-cy.1.round</key>
     <dict>
       <key>public.kern2.idieresis</key>
       <integer>130</integer>
@@ -419,7 +469,7 @@
     </dict>
     <key>dhook</key>
     <dict>
-      <key>idieresisacute</key>
+      <key>idieresisacute.round</key>
       <integer>81</integer>
       <key>imacron</key>
       <integer>81</integer>
@@ -443,11 +493,6 @@
       <key>public.kern2.T</key>
       <integer>-93</integer>
     </dict>
-    <key>ellipsis</key>
-    <dict>
-      <key>quotedblreversed</key>
-      <integer>-372</integer>
-    </dict>
     <key>eturn</key>
     <dict>
       <key>public.kern2.T</key>
@@ -459,6 +504,19 @@
       <integer>0</integer>
     </dict>
     <key>exclamdown</key>
+    <dict>
+      <key>Psi</key>
+      <integer>-139</integer>
+      <key>public.kern2.T</key>
+      <integer>-139</integer>
+      <key>public.kern2.V</key>
+      <integer>-69</integer>
+      <key>public.kern2.Y</key>
+      <integer>-139</integer>
+      <key>public.kern2.quotedblleft</key>
+      <integer>-69</integer>
+    </dict>
+    <key>exclamdown.round</key>
     <dict>
       <key>Psi</key>
       <integer>-139</integer>
@@ -589,14 +647,14 @@
       <key>public.kern2.idieresis</key>
       <integer>69</integer>
     </dict>
-    <key>idieresisacute</key>
+    <key>idieresisacute.round</key>
     <dict>
       <key>public.kern2.i</key>
       <integer>81</integer>
       <key>public.kern2.j</key>
       <integer>81</integer>
     </dict>
-    <key>idotbelow</key>
+    <key>idotbelow.round</key>
     <dict>
       <key>public.kern2.idblgrave</key>
       <integer>81</integer>
@@ -645,6 +703,11 @@
       <key>public.kern2.idblgrave</key>
       <integer>81</integer>
     </dict>
+    <key>itildebelow.round</key>
+    <dict>
+      <key>public.kern2.idblgrave</key>
+      <integer>81</integer>
+    </dict>
     <key>jcircumflex</key>
     <dict>
       <key>iinvertedbreve</key>
@@ -673,7 +736,7 @@
       <key>public.kern2.j</key>
       <integer>87</integer>
     </dict>
-    <key>ldot</key>
+    <key>ldot.1.round</key>
     <dict>
       <key>Dcroat</key>
       <integer>69</integer>
@@ -682,7 +745,7 @@
       <key>public.kern2.Dcroat</key>
       <integer>69</integer>
     </dict>
-    <key>ldot.1</key>
+    <key>ldot.round</key>
     <dict>
       <key>Dcroat</key>
       <integer>69</integer>
@@ -692,6 +755,11 @@
       <integer>69</integer>
     </dict>
     <key>ldotbelowmacron.1</key>
+    <dict>
+      <key>public.kern2.idblgrave</key>
+      <integer>81</integer>
+    </dict>
+    <key>ldotbelowmacron.1.round</key>
     <dict>
       <key>public.kern2.idblgrave</key>
       <integer>81</integer>
@@ -747,6 +815,11 @@
       <key>public.kern2.T</key>
       <integer>-104</integer>
     </dict>
+    <key>odieresis.round</key>
+    <dict>
+      <key>public.kern2.T</key>
+      <integer>-104</integer>
+    </dict>
     <key>otilde</key>
     <dict>
       <key>public.kern2.T</key>
@@ -759,7 +832,7 @@
       <key>public.kern2.quotedblright</key>
       <integer>-139</integer>
     </dict>
-    <key>periodcentered</key>
+    <key>periodcentered.round</key>
     <dict>
       <key>public.kern2.T</key>
       <integer>-162</integer>
@@ -956,11 +1029,11 @@
     </dict>
     <key>public.kern1.F</key>
     <dict>
-      <key>ellipsis</key>
+      <key>ellipsis.round</key>
       <integer>-174</integer>
       <key>idblgrave</key>
       <integer>81</integer>
-      <key>period</key>
+      <key>period.round</key>
       <integer>-69</integer>
       <key>public.kern2.A</key>
       <integer>-186</integer>
@@ -1017,6 +1090,8 @@
       <key>Istroke</key>
       <integer>81</integer>
       <key>itildebelow</key>
+      <integer>0</integer>
+      <key>itildebelow.round</key>
       <integer>0</integer>
       <key>lcircumflexbelow.1</key>
       <integer>0</integer>
@@ -1080,7 +1155,7 @@
     <dict>
       <key>idblgrave</key>
       <integer>93</integer>
-      <key>idieresisacute</key>
+      <key>idieresisacute.round</key>
       <integer>69</integer>
       <key>infinity</key>
       <integer>-69</integer>
@@ -1088,7 +1163,7 @@
       <integer>-139</integer>
       <key>logicalnot</key>
       <integer>-104</integer>
-      <key>periodcentered</key>
+      <key>periodcentered.round</key>
       <integer>-93</integer>
       <key>public.kern2.C</key>
       <integer>-93</integer>
@@ -1125,7 +1200,11 @@
     <dict>
       <key>Ydotaccent</key>
       <integer>-69</integer>
+      <key>Ydotaccent.round</key>
+      <integer>-69</integer>
       <key>Ydotbelow</key>
+      <integer>-69</integer>
+      <key>Ydotbelow.round</key>
       <integer>-69</integer>
       <key>Yhookabove</key>
       <integer>-69</integer>
@@ -1141,7 +1220,7 @@
       <integer>-104</integer>
       <key>logicalnot</key>
       <integer>-267</integer>
-      <key>periodcentered</key>
+      <key>periodcentered.round</key>
       <integer>-128</integer>
       <key>public.kern2.C</key>
       <integer>-58</integer>
@@ -1187,10 +1266,8 @@
       <integer>-46</integer>
       <key>public.kern2.v</key>
       <integer>-139</integer>
-      <key>quotedblreversed</key>
-      <integer>-93</integer>
-      <key>quotereversed</key>
-      <integer>-93</integer>
+      <key>quoteright.round</key>
+      <integer>-280</integer>
       <key>tripleprime</key>
       <integer>-139</integer>
     </dict>
@@ -1205,9 +1282,9 @@
     <dict>
       <key>ampersand</key>
       <integer>-69</integer>
-      <key>ellipsis</key>
+      <key>ellipsis.round</key>
       <integer>-197</integer>
-      <key>period</key>
+      <key>period.round</key>
       <integer>-69</integer>
       <key>public.kern2.A</key>
       <integer>-186</integer>
@@ -1268,15 +1345,19 @@
     <dict>
       <key>adieresis</key>
       <integer>-81</integer>
+      <key>adieresis.round</key>
+      <integer>-81</integer>
       <key>ampersand</key>
       <integer>-69</integer>
       <key>atilde</key>
       <integer>-81</integer>
-      <key>colon.case</key>
+      <key>colon.case.round</key>
       <integer>-81</integer>
       <key>edieresis</key>
       <integer>-104</integer>
-      <key>ellipsis</key>
+      <key>edieresis.round</key>
+      <integer>-104</integer>
+      <key>ellipsis.round</key>
       <integer>-174</integer>
       <key>less</key>
       <integer>-162</integer>
@@ -1284,9 +1365,11 @@
       <integer>-209</integer>
       <key>odieresis</key>
       <integer>-104</integer>
+      <key>odieresis.round</key>
+      <integer>-104</integer>
       <key>otilde</key>
       <integer>-104</integer>
-      <key>periodcentered</key>
+      <key>periodcentered.round</key>
       <integer>-162</integer>
       <key>pi</key>
       <integer>-209</integer>
@@ -1382,6 +1465,8 @@
       <integer>-162</integer>
       <key>udieresis</key>
       <integer>-104</integer>
+      <key>udieresis.round</key>
+      <integer>-104</integer>
       <key>underscore</key>
       <integer>-116</integer>
       <key>uni0240</key>
@@ -1390,13 +1475,19 @@
       <integer>-81</integer>
       <key>wdieresis</key>
       <integer>-104</integer>
+      <key>wdieresis.round</key>
+      <integer>-104</integer>
       <key>xi</key>
       <integer>-116</integer>
       <key>ydieresis</key>
       <integer>-69</integer>
+      <key>ydieresis.round</key>
+      <integer>-69</integer>
       <key>zbar</key>
       <integer>-81</integer>
       <key>zdotbelow</key>
+      <integer>-93</integer>
+      <key>zdotbelow.round</key>
       <integer>-93</integer>
       <key>zlinebelow</key>
       <integer>-93</integer>
@@ -1419,6 +1510,8 @@
     <dict>
       <key>adieresis</key>
       <integer>-81</integer>
+      <key>adieresis.round</key>
+      <integer>-81</integer>
       <key>ampersand</key>
       <integer>-104</integer>
       <key>at</key>
@@ -1429,7 +1522,7 @@
       <integer>-128</integer>
       <key>otilde</key>
       <integer>-93</integer>
-      <key>periodcentered</key>
+      <key>periodcentered.round</key>
       <integer>-81</integer>
       <key>public.kern2.A</key>
       <integer>-180</integer>
@@ -1492,7 +1585,7 @@
       <integer>93</integer>
       <key>less</key>
       <integer>-151</integer>
-      <key>periodcentered</key>
+      <key>periodcentered.round</key>
       <integer>-69</integer>
       <key>public.kern2.A</key>
       <integer>-174</integer>
@@ -1557,7 +1650,7 @@
       <integer>-116</integer>
       <key>logicalnot</key>
       <integer>-104</integer>
-      <key>periodcentered</key>
+      <key>periodcentered.round</key>
       <integer>-93</integer>
       <key>public.kern2.C</key>
       <integer>-140</integer>
@@ -1598,6 +1691,8 @@
     <dict>
       <key>adieresis</key>
       <integer>-110</integer>
+      <key>adieresis.round</key>
+      <integer>-110</integer>
       <key>alpha</key>
       <integer>-116</integer>
       <key>amacron</key>
@@ -1616,7 +1711,7 @@
       <integer>-116</integer>
       <key>dz</key>
       <integer>-116</integer>
-      <key>ellipsis</key>
+      <key>ellipsis.round</key>
       <integer>-197</integer>
       <key>eturn</key>
       <integer>-116</integer>
@@ -1634,7 +1729,7 @@
       <integer>-93</integer>
       <key>omacron</key>
       <integer>-116</integer>
-      <key>periodcentered</key>
+      <key>periodcentered.round</key>
       <integer>-104</integer>
       <key>public.kern2.A</key>
       <integer>-170</integer>
@@ -1688,6 +1783,8 @@
       <integer>-116</integer>
       <key>questiongreek</key>
       <integer>-128</integer>
+      <key>questiongreek.round</key>
+      <integer>-128</integer>
       <key>schwa</key>
       <integer>-116</integer>
       <key>uni0247</key>
@@ -1699,7 +1796,7 @@
     <dict>
       <key>less</key>
       <integer>-128</integer>
-      <key>periodcentered</key>
+      <key>periodcentered.round</key>
       <integer>-69</integer>
       <key>public.kern2.C</key>
       <integer>-69</integer>
@@ -1941,13 +2038,19 @@
     <dict>
       <key>Ydotaccent</key>
       <integer>-69</integer>
+      <key>Ydotaccent.round</key>
+      <integer>-69</integer>
       <key>Ydotbelow</key>
+      <integer>-69</integer>
+      <key>Ydotbelow.round</key>
       <integer>-69</integer>
       <key>Yhookabove</key>
       <integer>-69</integer>
       <key>Ytilde</key>
       <integer>-69</integer>
       <key>exclam</key>
+      <integer>-46</integer>
+      <key>exclam.round</key>
       <integer>-46</integer>
       <key>five</key>
       <integer>0</integer>
@@ -1985,10 +2088,6 @@
       <integer>-40</integer>
       <key>public.kern2.two</key>
       <integer>0</integer>
-      <key>quotedblreversed</key>
-      <integer>-279</integer>
-      <key>quotereversed</key>
-      <integer>-279</integer>
       <key>space</key>
       <integer>-116</integer>
     </dict>
@@ -2113,7 +2212,7 @@
     </dict>
     <key>public.kern1.f</key>
     <dict>
-      <key>idieresisacute</key>
+      <key>idieresisacute.round</key>
       <integer>81</integer>
       <key>iinvertedbreve</key>
       <integer>69</integer>
@@ -2446,7 +2545,7 @@
       <integer>151</integer>
       <key>Rx</key>
       <integer>151</integer>
-      <key>Yi-cy.1</key>
+      <key>Yi-cy.1.round</key>
       <integer>130</integer>
       <key>icaron</key>
       <integer>69</integer>
@@ -2457,6 +2556,8 @@
       <key>jcircumflex</key>
       <integer>69</integer>
       <key>jcrosstail</key>
+      <integer>-116</integer>
+      <key>jcrosstail.round</key>
       <integer>-116</integer>
       <key>numero</key>
       <integer>151</integer>
@@ -2666,6 +2767,8 @@
       <key>Yhook</key>
       <integer>-104</integer>
       <key>jcrosstail</key>
+      <integer>-93</integer>
+      <key>jcrosstail.round</key>
       <integer>-93</integer>
       <key>public.kern2.A</key>
       <integer>-69</integer>
@@ -3505,7 +3608,7 @@
       <integer>-128</integer>
       <key>Trthook</key>
       <integer>-128</integer>
-      <key>ellipsis</key>
+      <key>ellipsis.round</key>
       <integer>-151</integer>
       <key>less</key>
       <integer>-69</integer>
@@ -3722,6 +3825,11 @@
     <dict>
       <key>public.kern2.t</key>
       <integer>0</integer>
+    </dict>
+    <key>quoteright.round</key>
+    <dict>
+      <key>public.kern2.m</key>
+      <integer>-70</integer>
     </dict>
     <key>r.sups</key>
     <dict>

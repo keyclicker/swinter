@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="koroniscmb.round" format="2">
+  <outline>
+    <component base="commaaccent.round" xOffset="32" yOffset="1312"/>
+  </outline>
+</glyph>

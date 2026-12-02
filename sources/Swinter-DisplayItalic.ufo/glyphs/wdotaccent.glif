@@ -3,9 +3,9 @@
   <advance width="1540"/>
   <unicode hex="1E87"/>
   <anchor x="682" y="0" name="bottom"/>
-  <anchor x="929" y="1494" name="top"/>
+  <anchor x="929" y="1490" name="top"/>
   <outline>
     <component base="w"/>
-    <component base="dotaccentcomb" xOffset="557"/>
+    <component base="dotaccentcomb" xOffset="558"/>
   </outline>
 </glyph>

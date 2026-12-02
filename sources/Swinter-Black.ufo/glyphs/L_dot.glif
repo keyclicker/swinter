@@ -6,9 +6,9 @@
   <anchor x="368" y="745" name="cross"/>
   <anchor x="614" y="872" name="dot"/>
   <anchor x="712" y="1490" name="raccent"/>
-  <anchor x="784" y="1120" name="top"/>
+  <anchor x="784" y="1101" name="top"/>
   <outline>
     <component base="L" xOffset="8"/>
-    <component base="dotaccentcomb" xOffset="450" yOffset="-480"/>
+    <component base="dotaccentcomb" xOffset="449" yOffset="-485"/>
   </outline>
 </glyph>

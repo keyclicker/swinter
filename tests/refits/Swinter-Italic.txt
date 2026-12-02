@@ -14,9 +14,75 @@ Swinter-ThinItalic lj width=919 contours=0 l@0,0 j@471,0 | bottom@201,0 centerr@
 Swinter-ThinItalic guarani width=1512 contours=1 G@0,0 | bottom@663,0 cross@1026,354 top@919,1490 topr@1412,1024
 Swinter-ThinItalic G.circled width=2846 contours=0 largeCircle@0,0 G@667,0 | bottom@1330,0 cross@1693,354 top@1586,1490 topr@2079,1024
 Swinter-ThinItalic G.squared width=2828 contours=0 whiteLargeSquare@0,0 G@658,0 | bottom@1321,0 cross@1684,354 top@1577,1490 topr@2070,1024
-Swinter-ThinItalic adieresiscyrillic width=1191 contours=0 adieresis@0,0 | bottom@508,0 bottomr@900,0 ogonek@900,0 top@730,1467 topr@1085,1118
+Swinter-ThinItalic adieresiscyrillic width=1191 contours=0 adieresis@0,0 | bottom@508,0 bottomr@900,0 ogonek@900,0 top@724,1434 topr@1085,1118
 Swinter-ThinItalic aringogonek width=1191 contours=0 aring@0,0 ogonekcomb@720,0 | bottom@508,0 bottomr@900,0 ogonek@900,0 top@672,1118 topr@1085,1118
 Swinter-ThinItalic insertionsymbol width=1630 contours=1 a.sups@392,-186 | bottom@869,730 bottomr@1132,730 ogonek@1132,730 top@953,1313 topr@1228,1313
+Swinter-ThinItalic Adieresiscyrillic width=1310 contours=0 Adieresis@0,0 | bottom@562,0 ogonek@1151,0 tonos@720,1490 top@861,1806
+Swinter-ThinItalic Adotmacron width=1310 contours=0 A@0,0 dotmacroncomb.uc@531,372 | bottom@562,0 ogonek@1151,0 tonos@720,1490 top@809,1490
+Swinter-ThinItalic Dcedilla width=1460 contours=0 D@0,0 commaaccent@330,0 | bottom@497,0 cross@403,745 top@786,1490 topl@386,1490
+Swinter-ThinItalic Iotadieresis width=510 contours=0 Idieresis@0,0 | bottom@162,0 cross@289,768 ogonek@185,0 right@193,0 tonos@386,1490 top@461,1806
+Swinter-ThinItalic Ldot width=1118 contours=0 L@-6,0 dotaccentcomb@380,-576 | bottom@529,0 cross@408,745 dot@631,748 raccent@774,1490 top@711,858
+Swinter-ThinItalic Lj width=1600 contours=0 L@0,0 j@1152,0 | bottom@535,0 cross@414,745 dot@637,748 raccent@780,1490 top@410,1490
+Swinter-ThinItalic Nj width=2028 contours=0 N@0,0 j@1580,0 | bottom@697,0 lfthook@139,0 lfthook2@1255,0 top@944,1490
+Swinter-ThinItalic Odieresiscyrillic width=1530 contours=0 Odieresis@0,0 | bottom@673,0 center@797,745 ogonek@1428,926 tonos@432,1490 top@972,1806 tophorn@923,1510
+Swinter-ThinItalic Upsilondieresis width=1312 contours=0 Ydieresis@0,0 | bottom@563,0 cross@635,438 ogonek@587,0 tonos@220,1490 top@862,1806
+Swinter-ThinItalic adotmacron width=1191 contours=0 a@0,0 dotmacron.lc@377,0 | bottom@508,0 bottomr@900,0 ogonek@900,0 top@672,1118 topr@1085,1118
+Swinter-ThinItalic bullseye width=1530 contours=0 O@0,0 period@604,702 | bottom@673,0 center@797,745 ogonek@1428,926 tonos@432,1490 top@920,1490 tophorn@923,1510
+Swinter-ThinItalic dcedilla width=1190 contours=0 d@0,0 commaaccent@300,0 | bottom@467,0 bottomr@899,0 cross@1069,1304 raccent@1276,1490 top@683,1304 topbar@1146,1490
+Swinter-ThinItalic dotmacron.lc width=372 contours=0 dotaccentcomb@3,16 macroncomb@-154,261 | _top@295,1118
+Swinter-ThinItalic dotmacroncomb.uc width=372 contours=0 dotmacron.lc@0,0 | 
+Swinter-ThinItalic eightroman width=2443 contours=0 v@0,0 i@1114,0 i@1557,0 i@2000,0 | bottom_1@465,0 bottom_2@1242,0 bottom_3@1685,0 bottom_4@2128,0 cross_1@1338,582 cross_2@1781,582 cross_3@2224,582 ogonek_1@1266,0 ogonek_2@1709,0 ogonek_3@2152,0 top_1@650,1118 top_2@1485,1467 top_3@1928,1467 top_4@2371,1467
+Swinter-ThinItalic elevenroman width=1467 contours=0 x@0,0 i@1024,0 | bottom_1@419,0 bottom_2@1152,0 cross@1248,582 cyrtic@840,0 ogonek@1176,0 right@741,0 top_1@604,1118 top_2@1395,1467
+Swinter-ThinItalic exclam.circled width=2846 contours=0 largeCircle@0,0 exclam@1138,0 | 
+Swinter-ThinItalic exclam.squared width=2828 contours=0 whiteLargeSquare@0,0 exclam@1129,0 | 
+Swinter-ThinItalic exclam1 width=538 contours=0 exclam@0,0 | 
+Swinter-ThinItalic exclamdbl width=1076 contours=0 exclam@0,0 exclam@538,0 | 
+Swinter-ThinItalic exclamdown width=538 contours=0 exclam@540,1125x(-1,0,0,-1) | 
+Swinter-ThinItalic fourroman width=1557 contours=0 i@0,0 v@443,0 | bottom_1@128,0 bottom_2@908,0 cross@224,582 ogonek@152,0 top_1@371,1467 top_2@1093,1118
+Swinter-ThinItalic hyphendot width=554 contours=0 periodcentered@0,0 | 
+Swinter-ThinItalic ibar width=443 contours=0 i@0,0 crossbar@-231,-163 | bottom@128,0 cross@224,582 ogonek@152,0 top@365,1434
+Swinter-ThinItalic icyrillic width=443 contours=0 i@0,0 | bottom@128,0 cross@224,582 ogonek@152,0 top@365,1434
+Swinter-ThinItalic ij width=891 contours=0 i@0,0 j@443,0 | bottom@128,0 cross@224,582 ogonek@152,0 top@365,1434
+Swinter-ThinItalic interrobang width=980 contours=2 period@191,0 | 
+Swinter-ThinItalic invertedinterrobang width=980 contours=0 interrobang@980,1118x(-1,0,0,-1) | 
+Swinter-ThinItalic iocyrillic width=1129 contours=0 edieresis@0,0 | bottom@500,0 cedilla@504,0 ogonek@947,198 top@750,1434
+Swinter-ThinItalic itildebelow width=443 contours=0 i@0,0 tildesubcomb@803,0 | bottom@128,0 cross@224,582 ogonek@152,0 top@365,1434
+Swinter-ThinItalic jecyrillic width=448 contours=0 j@0,0 | 
+Swinter-ThinItalic koroniscmb width=0 contours=0 commaaccent@123,1448 | 
+Swinter-ThinItalic nineroman width=1467 contours=0 i@0,0 x@443,0 | bottom_1@128,0 bottom_2@862,0 cross@224,582 cyrtic@1283,0 ogonek@152,0 right@1184,0 top_1@371,1467 top_2@1047,1118
+Swinter-ThinItalic nj width=1645 contours=0 n@0,0 j@1197,0 | bottom@506,0 bottomr@906,0 lfthook@106,0 top@693,1118 topr@337,1118
+Swinter-ThinItalic odieresiscyrillic width=1186 contours=0 odieresis@0,0 | bottom@501,0 center@594,559 ogonek@1056,556 top@739,1434 tophorn@689,1134
+Swinter-ThinItalic oneroman width=512 contours=0 i@-20,0 | bottom@108,0 cross@204,582 ogonek@132,0 top@345,1434
+Swinter-ThinItalic period.dnom width=434 contours=0 period@-60,0 | 
+Swinter-ThinItalic period.numr width=434 contours=0 period@56,701 | 
+Swinter-ThinItalic question.circled width=2846 contours=0 largeCircle@0,0 question@933,0 | 
+Swinter-ThinItalic question.squared width=2828 contours=0 whiteLargeSquare@0,0 question@924,0 | 
+Swinter-ThinItalic questiondown width=980 contours=0 question@984,1126x(-1,0,0,-1) | 
+Swinter-ThinItalic questiongreek width=526 contours=0 semicolon@-6,0 | 
+Swinter-ThinItalic ratio width=555 contours=0 colon.case@0,0 | 
+Swinter-ThinItalic sevenroman width=2000 contours=0 v@0,0 i@1114,0 i@1557,0 | bottom_1@465,0 bottom_2@1242,0 bottom_3@1685,0 cross_1@1338,582 cross_2@1781,582 ogonek_1@1266,0 ogonek_2@1709,0 top_1@650,1118 top_2@1485,1467 top_3@1928,1467
+Swinter-ThinItalic sixroman width=1250 contours=0 v@-20,0 i@824,0 | bottom_1@445,0 bottom_2@952,0 cross@1048,582 ogonek@976,0 top_1@630,1118 top_2@1195,1467
+Swinter-ThinItalic threeroman width=1329 contours=0 i@0,0 i@443,0 i@886,0 | bottom_1@128,0 bottom_2@571,0 bottom_3@1014,0 cross_1@224,582 cross_2@667,582 cross_3@1110,582 ogonek_1@152,0 ogonek_2@595,0 ogonek_3@1038,0 top_1@371,1467 top_2@814,1467 top_3@1257,1467
+Swinter-ThinItalic twelveroman width=1910 contours=0 x@0,0 i@1024,0 i@1467,0 | bottom_1@419,0 bottom_2@1152,0 bottom_3@1595,0 cross_1@1248,582 cross_2@1691,582 cyrtic@840,0 ogonek_1@1176,0 ogonek_2@1619,0 right@741,0 top_1@604,1118 top_2@1395,1467 top_3@1838,1467
+Swinter-ThinItalic tworoman width=886 contours=0 i@0,0 i@443,0 | bottom_1@128,0 bottom_2@571,0 cross_1@224,582 cross_2@667,582 ogonek_1@152,0 ogonek_2@595,0 top_1@371,1467 top_2@814,1467
+Swinter-ThinItalic udieresiscyrillic width=1114 contours=0 ydieresis@0,0 | bottom@666,0 ogonek@494,0 top@701,1434
+Swinter-ThinItalic uni021A width=1263 contours=0 T@0,0 commaaccent@371,0 | bottom@538,0 bottomr@562,0 cedilla@539,0 cross@665,768 cyrtic@562,0 right@550,0 top@785,1490
+Swinter-ThinItalic uni0230 width=1530 contours=0 O@0,0 dotmacroncomb.uc@642,372 | bottom@673,0 center@797,745 ogonek@1428,926 tonos@432,1490 top@920,1490 tophorn@923,1510
+Swinter-ThinItalic uni0231 width=1186 contours=0 o@0,0 dotmacron.lc@392,0 | bottom@501,0 center@594,559 ogonek@1056,556 top@687,1118 tophorn@689,1134
+Swinter-ThinItalic uni03FE width=1480 contours=0 C@0,0 period@605,701 | cedilla@673,0 center@791,745 top@920,1490 topr@1413,1024
+Swinter-ThinItalic uni03FF width=1479 contours=0 uni03FD@0,0 period@550,701 | cedilla@622,0 center@751,745 top@869,1490 topr@221,1024
+Swinter-ThinItalic uni2047 width=1962 contours=0 question@0,0 question@981,0 | 
+Swinter-ThinItalic uni2048 width=1519 contours=0 question@0,0 exclam@981,0 | 
+Swinter-ThinItalic uni2049 width=1519 contours=0 exclam@0,0 question@538,0 | 
+Swinter-ThinItalic yi-cy width=443 contours=0 idieresis@0,0 | bottom@128,0 cross@224,582 ogonek@152,0 top@365,1434
+Swinter-ThinItalic yotgreek width=448 contours=0 j@0,0 | 
+Swinter-ThinItalic Dcedilla.round width=1460 contours=0 D@0,0 commaaccent.round@319,0 | bottom@497,0 cross@403,745 top@786,1490 topl@386,1490
+Swinter-ThinItalic dcedilla.round width=1190 contours=0 d@0,0 commaaccent.round@289,0 | bottom@467,0 bottomr@899,0 cross@1069,1304 raccent@1276,1490 top@683,1304 topbar@1146,1490
+Swinter-ThinItalic koroniscmb.round width=0 contours=0 commaaccent.round@123,1448 | 
+Swinter-ThinItalic uni021A.round width=1263 contours=0 T@0,0 commaaccent.round@360,0 | bottom@538,0 bottomr@562,0 cedilla@539,0 cross@665,768 cyrtic@562,0 right@550,0 top@785,1490
+Swinter-ThinItalic comma.tf.round width=550 contours=0 comma.round@18,0 | 
+Swinter-ThinItalic questiongreek.round width=526 contours=0 semicolon.round@-6,0 | 
+Swinter-ThinItalic semicolon.tf.round width=550 contours=0 semicolon.round@18,0 | 
 Swinter-DisplayThinItalic onehalf width=1412 contours=0 one.numr@0,0 fraction@442,0 two.dnom@719,0 | cross@1067,304 top@1115,767
 Swinter-DisplayThinItalic onequarter width=1306 contours=0 one.numr@0,0 fraction@442,0 four.dnom@559,0 | 
 Swinter-DisplayThinItalic onethird width=1433 contours=0 one.numr@0,0 fraction@442,0 three.dnom@729,0 | top@1123,767
@@ -33,9 +99,75 @@ Swinter-DisplayThinItalic lj width=682 contours=0 l@0,0 j@361,0 | bottom@143,0 c
 Swinter-DisplayThinItalic guarani width=1383 contours=1 G@0,0 | bottom@604,0 cross@967,354 top@860,1490 topr@1353,1024
 Swinter-DisplayThinItalic G.circled width=2847 contours=0 largeCircle@0,0 G@736,0 | bottom@1340,0 cross@1703,354 top@1596,1490 topr@2089,1024
 Swinter-DisplayThinItalic G.squared width=2828 contours=0 whiteLargeSquare@0,0 G@727,0 | bottom@1331,0 cross@1694,354 top@1587,1490 topr@2080,1024
-Swinter-DisplayThinItalic adieresiscyrillic width=1119 contours=0 adieresis@0,0 | bottom@443,0 bottomr@897,0 ogonek@897,0 top@678,1425 topr@1072,1056
+Swinter-DisplayThinItalic adieresiscyrillic width=1119 contours=0 adieresis@0,0 | bottom@443,0 bottomr@897,0 ogonek@897,0 top@668,1362 topr@1072,1056
 Swinter-DisplayThinItalic aringogonek width=1119 contours=0 aring@0,0 ogonekcomb@709,0 | bottom@443,0 bottomr@897,0 ogonek@897,0 top@617,1056 topr@1072,1056
 Swinter-DisplayThinItalic insertionsymbol width=1502 contours=1 a.sups@448,-186 | bottom@870,700 bottomr@1145,700 ogonek@1145,700 top@961,1244 topr@1235,1244
+Swinter-DisplayThinItalic Adieresiscyrillic width=1218 contours=0 Adieresis@0,0 | bottom@522,0 ogonek@1111,0 tonos@648,1490 top@820,1796
+Swinter-DisplayThinItalic Adotmacron width=1218 contours=0 A@0,0 dotmacroncomb.uc@560,434 | bottom@522,0 ogonek@1111,0 tonos@648,1490 top@769,1490
+Swinter-DisplayThinItalic Dcedilla width=1333 contours=0 D@0,0 commaaccent@335,0 | bottom@439,0 cross@360,745 top@728,1490 topl@328,1490
+Swinter-DisplayThinItalic Iotadieresis width=383 contours=0 Idieresis@0,0 | bottom@104,0 cross@231,768 ogonek@127,0 right@135,0 tonos@328,1490 top@402,1796
+Swinter-DisplayThinItalic Ldot width=990 contours=0 L@-6,0 dotaccentcomb@380,-567 | bottom@471,0 cross@368,745 dot@573,748 raccent@716,1490 top@642,795
+Swinter-DisplayThinItalic Lj width=1366 contours=0 L@0,0 j@1045,0 | bottom@477,0 cross@374,745 dot@579,748 raccent@722,1490 top@352,1490
+Swinter-DisplayThinItalic Nj width=1774 contours=0 N@0,0 j@1453,0 | bottom@639,0 lfthook@81,0 lfthook2@1197,0 top@886,1490
+Swinter-DisplayThinItalic Odieresiscyrillic width=1402 contours=0 Odieresis@0,0 | bottom@615,0 center@738,745 ogonek@1369,926 tonos@365,1490 top@912,1796 tophorn@865,1510
+Swinter-DisplayThinItalic Upsilondieresis width=1220 contours=0 Ydieresis@0,0 | bottom@523,0 cross@595,433 ogonek@546,0 tonos@179,1490 top@820,1796
+Swinter-DisplayThinItalic adotmacron width=1119 contours=0 a@0,0 dotmacron.lc@408,0 | bottom@443,0 bottomr@897,0 ogonek@897,0 top@617,1056 topr@1072,1056
+Swinter-DisplayThinItalic bullseye width=1402 contours=0 O@0,0 period@617,702 | bottom@615,0 center@738,745 ogonek@1369,926 tonos@365,1490 top@861,1490 tophorn@865,1510
+Swinter-DisplayThinItalic dcedilla width=1119 contours=0 d@0,0 commaaccent@340,0 | bottom@444,0 bottomr@898,0 cross@1061,1262 raccent@1252,1490 top@653,1262 topbar@1144,1490
+Swinter-DisplayThinItalic dotmacron.lc width=244 contours=0 dotaccentcomb@0,2 macroncomb@-228,206 | _top@209,1056
+Swinter-DisplayThinItalic dotmacroncomb.uc width=244 contours=0 dotmacron.lc@0,0 | 
+Swinter-DisplayThinItalic eightroman width=1943 contours=0 v@0,0 i@998,0 i@1313,0 i@1628,0 | bottom_1@411,0 bottom_2@1068,0 bottom_3@1383,0 bottom_4@1698,0 cross_1@1164,582 cross_2@1479,582 cross_3@1794,582 ogonek_1@1091,0 ogonek_2@1406,0 ogonek_3@1721,0 top_1@586,1056 top_2@1304,1425 top_3@1619,1425 top_4@1934,1425
+Swinter-DisplayThinItalic elevenroman width=1289 contours=0 x@0,0 i@974,0 | bottom_1@400,0 bottom_2@1044,0 cross@1140,582 cyrtic@812,0 ogonek@1067,0 right@674,0 top_1@575,1056 top_2@1280,1425
+Swinter-DisplayThinItalic exclam.circled width=2847 contours=0 largeCircle@0,0 exclam@1194,0 | 
+Swinter-DisplayThinItalic exclam.squared width=2828 contours=0 whiteLargeSquare@0,0 exclam@1185,0 | 
+Swinter-DisplayThinItalic exclam1 width=372 contours=0 exclam@0,0 | 
+Swinter-DisplayThinItalic exclamdbl width=744 contours=0 exclam@0,0 exclam@372,0 | 
+Swinter-DisplayThinItalic exclamdown width=372 contours=0 exclam@375,1072x(-1,0,0,-1) | 
+Swinter-DisplayThinItalic fourroman width=1313 contours=0 i@0,0 v@315,0 | bottom_1@70,0 bottom_2@726,0 cross@166,582 ogonek@93,0 top_1@306,1425 top_2@901,1056
+Swinter-DisplayThinItalic hyphendot width=400 contours=0 periodcentered@0,0 | 
+Swinter-DisplayThinItalic ibar width=315 contours=0 i@0,0 crossbar@-230,-163 | bottom@70,0 cross@166,582 ogonek@93,0 top@296,1362
+Swinter-DisplayThinItalic icyrillic width=315 contours=0 i@0,0 | bottom@70,0 cross@166,582 ogonek@93,0 top@296,1362
+Swinter-DisplayThinItalic ij width=636 contours=0 i@0,0 j@315,0 | bottom@70,0 cross@166,582 ogonek@93,0 top@296,1362
+Swinter-DisplayThinItalic interrobang width=919 contours=2 period@222,0 | 
+Swinter-DisplayThinItalic invertedinterrobang width=919 contours=0 interrobang@929,1118x(-1,0,0,-1) | 
+Swinter-DisplayThinItalic iocyrillic width=1003 contours=0 edieresis@0,0 | bottom@439,0 cedilla@437,0 ogonek@902,304 top@671,1362
+Swinter-DisplayThinItalic itildebelow width=315 contours=0 i@0,0 tildesubcomb@688,0 | bottom@70,0 cross@166,582 ogonek@93,0 top@296,1362
+Swinter-DisplayThinItalic jecyrillic width=321 contours=0 j@0,0 | 
+Swinter-DisplayThinItalic koroniscmb width=0 contours=0 commaaccent@193,1448 | 
+Swinter-DisplayThinItalic nineroman width=1289 contours=0 i@0,0 x@315,0 | bottom_1@70,0 bottom_2@715,0 cross@166,582 cyrtic@1127,0 ogonek@93,0 right@989,0 top_1@306,1425 top_2@890,1056
+Swinter-DisplayThinItalic nj width=1389 contours=0 n@0,0 j@1068,0 | bottom@447,0 bottomr@847,0 lfthook@47,0 top@623,1056 topr@267,1056
+Swinter-DisplayThinItalic odieresiscyrillic width=1058 contours=0 odieresis@0,0 | bottom@443,0 center@530,528 ogonek@992,528 top@668,1362 tophorn@620,1072
+Swinter-DisplayThinItalic oneroman width=384 contours=0 i@-20,0 | bottom@50,0 cross@146,582 ogonek@73,0 top@276,1362
+Swinter-DisplayThinItalic period.dnom width=280 contours=0 period@-60,0 | 
+Swinter-DisplayThinItalic period.numr width=280 contours=0 period@56,703 | 
+Swinter-DisplayThinItalic question.circled width=2847 contours=0 largeCircle@0,0 question@964,0 | 
+Swinter-DisplayThinItalic question.squared width=2828 contours=0 whiteLargeSquare@0,0 question@955,0 | 
+Swinter-DisplayThinItalic questiondown width=852 contours=0 question@855,1126x(-1,0,0,-1) | 
+Swinter-DisplayThinItalic questiongreek width=398 contours=0 semicolon@-6,0 | 
+Swinter-DisplayThinItalic ratio width=400 contours=0 colon.case@0,0 | 
+Swinter-DisplayThinItalic sevenroman width=1628 contours=0 v@0,0 i@998,0 i@1313,0 | bottom_1@411,0 bottom_2@1068,0 bottom_3@1383,0 cross_1@1164,582 cross_2@1479,582 ogonek_1@1091,0 ogonek_2@1406,0 top_1@586,1056 top_2@1304,1425 top_3@1619,1425
+Swinter-DisplayThinItalic sixroman width=1122 contours=0 v@-20,0 i@824,0 | bottom_1@391,0 bottom_2@894,0 cross@990,582 ogonek@917,0 top_1@566,1056 top_2@1130,1425
+Swinter-DisplayThinItalic threeroman width=945 contours=0 i@0,0 i@315,0 i@630,0 | bottom_1@70,0 bottom_2@385,0 bottom_3@700,0 cross_1@166,582 cross_2@481,582 cross_3@796,582 ogonek_1@93,0 ogonek_2@408,0 ogonek_3@723,0 top_1@306,1425 top_2@621,1425 top_3@936,1425
+Swinter-DisplayThinItalic twelveroman width=1604 contours=0 x@0,0 i@974,0 i@1289,0 | bottom_1@400,0 bottom_2@1044,0 bottom_3@1359,0 cross_1@1140,582 cross_2@1455,582 cyrtic@812,0 ogonek_1@1067,0 ogonek_2@1382,0 right@674,0 top_1@575,1056 top_2@1280,1425 top_3@1595,1425
+Swinter-DisplayThinItalic tworoman width=630 contours=0 i@0,0 i@315,0 | bottom_1@70,0 bottom_2@385,0 cross_1@166,582 cross_2@481,582 ogonek_1@93,0 ogonek_2@408,0 top_1@306,1425 top_2@621,1425
+Swinter-DisplayThinItalic udieresiscyrillic width=998 contours=0 ydieresis@0,0 | bottom@574,0 ogonek@440,0 top@637,1362
+Swinter-DisplayThinItalic uni021A width=1207 contours=0 T@0,0 commaaccent@411,0 | bottom@515,0 bottomr@539,0 cedilla@516,0 cross@642,768 cyrtic@539,0 right@527,0 top@762,1490
+Swinter-DisplayThinItalic uni0230 width=1402 contours=0 O@0,0 dotmacroncomb.uc@652,434 | bottom@615,0 center@738,745 ogonek@1369,926 tonos@365,1490 top@861,1490 tophorn@865,1510
+Swinter-DisplayThinItalic uni0231 width=1058 contours=0 o@0,0 dotmacron.lc@408,0 | bottom@443,0 center@530,528 ogonek@992,528 top@617,1056 tophorn@620,1072
+Swinter-DisplayThinItalic uni03FE width=1352 contours=0 C@0,0 period@616,703 | cedilla@615,0 center@732,745 top@861,1490 topr@1354,1024
+Swinter-DisplayThinItalic uni03FF width=1351 contours=0 uni03FD@0,0 period@572,703 | cedilla@563,0 center@692,745 top@810,1490 topr@163,1024
+Swinter-DisplayThinItalic uni2047 width=1838 contours=0 question@0,0 question@919,0 | 
+Swinter-DisplayThinItalic uni2048 width=1291 contours=0 question@0,0 exclam@919,0 | 
+Swinter-DisplayThinItalic uni2049 width=1291 contours=0 exclam@0,0 question@372,0 | 
+Swinter-DisplayThinItalic yi-cy width=315 contours=0 idieresis@0,0 | bottom@70,0 cross@166,582 ogonek@93,0 top@296,1362
+Swinter-DisplayThinItalic yotgreek width=321 contours=0 j@0,0 | 
+Swinter-DisplayThinItalic Dcedilla.round width=1333 contours=0 D@0,0 commaaccent.round@320,0 | bottom@439,0 cross@360,745 top@728,1490 topl@328,1490
+Swinter-DisplayThinItalic dcedilla.round width=1119 contours=0 d@0,0 commaaccent.round@325,0 | bottom@444,0 bottomr@898,0 cross@1061,1262 raccent@1252,1490 top@653,1262 topbar@1144,1490
+Swinter-DisplayThinItalic koroniscmb.round width=0 contours=0 commaaccent.round@193,1448 | 
+Swinter-DisplayThinItalic uni021A.round width=1207 contours=0 T@0,0 commaaccent.round@396,0 | bottom@515,0 bottomr@539,0 cedilla@516,0 cross@642,768 cyrtic@539,0 right@527,0 top@762,1490
+Swinter-DisplayThinItalic comma.tf.round width=550 contours=0 comma.round@121,0 | 
+Swinter-DisplayThinItalic questiongreek.round width=398 contours=0 semicolon.round@-6,0 | 
+Swinter-DisplayThinItalic semicolon.tf.round width=550 contours=0 semicolon.round@121,0 | 
 Swinter-Italic onehalf width=1716 contours=0 one.numr@0,0 fraction@564,0 two.dnom@957,0 | cross@1365,368 top@1379,812
 Swinter-Italic onequarter width=1602 contours=0 one.numr@0,0 fraction@564,0 four.dnom@817,0 | 
 Swinter-Italic onethird width=1725 contours=0 one.numr@0,0 fraction@564,0 three.dnom@957,0 | top@1386,812
@@ -52,9 +184,75 @@ Swinter-Italic lj width=1060 contours=0 l@0,0 j@564,0 | bottom@219,0 centerr@369
 Swinter-Italic guarani width=1527 contours=1 G@0,0 | bottom@680,0 cross@1123,392 top@931,1490 topr@1465,1023
 Swinter-Italic G.circled width=2846 contours=0 largeCircle@0,0 G@662,0 | bottom@1342,0 cross@1785,392 top@1593,1490 topr@2127,1023
 Swinter-Italic G.squared width=2828 contours=0 whiteLargeSquare@0,0 G@653,0 | bottom@1333,0 cross@1776,392 top@1584,1490 topr@2118,1023
-Swinter-Italic adieresiscyrillic width=1257 contours=0 adieresis@0,0 | bottom@528,0 bottomr@1006,0 ogonek@1006,0 top@790,1538 topr@1191,1118
+Swinter-Italic adieresiscyrillic width=1257 contours=0 adieresis@0,0 | bottom@528,0 bottomr@1006,0 ogonek@1006,0 top@782,1490 topr@1191,1118
 Swinter-Italic aringogonek width=1257 contours=0 aring@0,0 ogonekcomb@657,0 | bottom@528,0 bottomr@1006,0 ogonek@1006,0 top@720,1118 topr@1191,1118
 Swinter-Italic insertionsymbol width=1630 contours=1 a.sups@368,-186 | bottom@866,712 bottomr@1201,712 ogonek@1201,712 top@972,1331 topr@1303,1331
+Swinter-Italic Adieresiscyrillic width=1413 contours=0 Adieresis@0,0 | bottom@613,0 ogonek@1268,0 tonos@671,1490 top@922,1862
+Swinter-Italic Adotmacron width=1413 contours=0 A@0,0 dotmacroncomb.uc@546,372 | bottom@613,0 ogonek@1268,0 tonos@671,1490 top@860,1490
+Swinter-Italic Dcedilla width=1477 contours=0 D@0,0 commaaccent@352,0 | bottom@535,0 cross@434,745 top@773,1490 topl@334,1490
+Swinter-Italic Iotadieresis width=550 contours=0 Idieresis@0,0 | bottom@182,0 cross@309,769 ogonek@277,0 right@293,0 tonos@334,1490 top@491,1862
+Swinter-Italic Ldot width=1152 contours=0 L@0,0 dotaccentcomb@380,-540 | bottom@526,0 cross@429,745 dot@649,797 raccent@776,1490 top@783,950
+Swinter-Italic Lj width=1654 contours=0 L@0,0 j@1158,0 | bottom@526,0 cross@429,745 dot@649,797 raccent@776,1490 top@429,1490
+Swinter-Italic Nj width=2039 contours=0 N@0,0 j@1543,0 | bottom@679,0 lfthook@87,0 lfthook2@1270,0 top@926,1490
+Swinter-Italic Odieresiscyrillic width=1566 contours=0 Odieresis@0,0 | bottom@691,0 center@815,745 ogonek@1488,911 tonos@408,1490 top@1000,1862 tophorn@941,1510
+Swinter-Italic Upsilondieresis width=1390 contours=0 Ydieresis@0,0 | bottom@602,0 cross@666,388 ogonek@697,0 tonos@206,1490 top@911,1862
+Swinter-Italic adotmacron width=1257 contours=0 a@0,0 dotmacron.lc@406,0 | bottom@528,0 bottomr@1006,0 ogonek@1006,0 top@720,1118 topr@1191,1118
+Swinter-Italic bullseye width=1566 contours=0 O@0,0 period@592,626 | bottom@691,0 center@815,745 ogonek@1488,911 tonos@408,1490 top@938,1490 tophorn@941,1510
+Swinter-Italic dcedilla width=1255 contours=0 d@0,0 commaaccent@311,0 | bottom@494,0 bottomr@1004,0 cross@1045,1304 raccent@1394,1490 top@705,1304 topbar@1251,1490
+Swinter-Italic dotmacron.lc width=495 contours=0 dotaccentcomb@-27,0 macroncomb@-194,439x(1,0,0,0.9) | _top@314,1118
+Swinter-Italic dotmacroncomb.uc width=495 contours=0 dotmacron.lc@0,0 | 
+Swinter-Italic eightroman width=2642 contours=0 v@0,0 i@1151,0 i@1648,0 i@2145,0 | bottom_1@483,0 bottom_2@1308,0 bottom_3@1805,0 bottom_4@2302,0 cross_1@1406,595 cross_2@1903,595 cross_3@2400,595 ogonek_1@1397,0 ogonek_2@1894,0 ogonek_3@2391,0 top_1@668,1118 top_2@1563,1539 top_3@2060,1539 top_4@2557,1539
+Swinter-Italic elevenroman width=1615 contours=0 x@0,0 i@1118,0 | bottom_1@466,0 bottom_2@1275,0 cross@1373,595 cyrtic@912,0 ogonek@1364,0 right@779,0 top_1@651,1118 top_2@1530,1539
+Swinter-Italic exclam.circled width=2846 contours=0 largeCircle@0,0 exclam@1137,0 | 
+Swinter-Italic exclam.squared width=2828 contours=0 whiteLargeSquare@0,0 exclam@1128,0 | 
+Swinter-Italic exclam1 width=555 contours=0 exclam@0,0 | 
+Swinter-Italic exclamdbl width=1110 contours=0 exclam@0,0 exclam@555,0 | 
+Swinter-Italic exclamdown width=555 contours=0 exclam@556,1129x(-1,0,0,-1) | 
+Swinter-Italic fourroman width=1648 contours=0 i@0,0 v@497,0 | bottom_1@157,0 bottom_2@980,0 cross@255,595 ogonek@246,0 top_1@412,1539 top_2@1165,1118
+Swinter-Italic hyphendot width=589 contours=0 periodcentered@0,0 | 
+Swinter-Italic ibar width=497 contours=0 i@0,0 crossbar@-240,-150 | bottom@157,0 cross@255,595 ogonek@246,0 top@404,1490
+Swinter-Italic icyrillic width=497 contours=0 i@0,0 | bottom@157,0 cross@255,595 ogonek@246,0 top@404,1490
+Swinter-Italic ij width=993 contours=0 i@0,0 j@497,0 | bottom@157,0 cross@255,595 ogonek@246,0 top@404,1490
+Swinter-Italic interrobang width=1038 contours=2 period@193,0 | 
+Swinter-Italic invertedinterrobang width=1038 contours=0 interrobang@1038,1118x(-1,0,0,-1) | 
+Swinter-Italic iocyrillic width=1179 contours=0 edieresis@0,0 | bottom@521,0 cedilla@516,0 ogonek@1030,261 top@767,1490
+Swinter-Italic itildebelow width=497 contours=0 i@0,0 tildesubcomb@849,0 | bottom@157,0 cross@255,595 ogonek@246,0 top@404,1490
+Swinter-Italic jecyrillic width=496 contours=0 j@0,0 | 
+Swinter-Italic koroniscmb width=0 contours=0 commaaccent@163,1396 | 
+Swinter-Italic nineroman width=1615 contours=0 i@0,0 x@497,0 | bottom_1@157,0 bottom_2@963,0 cross@255,595 cyrtic@1409,0 ogonek@246,0 right@1276,0 top_1@412,1539 top_2@1148,1118
+Swinter-Italic nj width=1707 contours=0 n@0,0 j@1211,0 | bottom@512,0 bottomr@960,0 lfthook@65,0 top@698,1118 topr@431,1118
+Swinter-Italic odieresiscyrillic width=1229 contours=0 odieresis@0,0 | bottom@520,0 center@613,559 ogonek@1123,552 top@768,1490 tophorn@708,1132
+Swinter-Italic oneroman width=546 contours=0 i@-12,0 | bottom@145,0 cross@243,595 ogonek@234,0 top@392,1490
+Swinter-Italic period.dnom width=471 contours=0 period@-19,0x(0.8,0,0,0.8) | 
+Swinter-Italic period.numr width=471 contours=0 period@89,650x(0.8,0,0,0.8) | 
+Swinter-Italic question.circled width=2846 contours=0 largeCircle@0,0 question@904,0 | 
+Swinter-Italic question.squared width=2828 contours=0 whiteLargeSquare@0,0 question@895,0 | 
+Swinter-Italic questiondown width=1038 contours=0 question@1038,1114x(-1,0,0,-1) | 
+Swinter-Italic questiongreek width=564 contours=0 semicolon@0,0 | 
+Swinter-Italic ratio width=589 contours=0 colon.case@0,0 | 
+Swinter-Italic sevenroman width=2145 contours=0 v@0,0 i@1151,0 i@1648,0 | bottom_1@483,0 bottom_2@1308,0 bottom_3@1805,0 cross_1@1406,595 cross_2@1903,595 ogonek_1@1397,0 ogonek_2@1894,0 top_1@668,1118 top_2@1563,1539 top_3@2060,1539
+Swinter-Italic sixroman width=1478 contours=0 v@-12,0 i@984,0 | bottom_1@471,0 bottom_2@1141,0 cross@1239,595 ogonek@1230,0 top_1@656,1118 top_2@1396,1539
+Swinter-Italic threeroman width=1491 contours=0 i@0,0 i@497,0 i@994,0 | bottom_1@157,0 bottom_2@654,0 bottom_3@1151,0 cross_1@255,595 cross_2@752,595 cross_3@1249,595 ogonek_1@246,0 ogonek_2@743,0 ogonek_3@1240,0 top_1@412,1539 top_2@909,1539 top_3@1406,1539
+Swinter-Italic twelveroman width=2112 contours=0 x@0,0 i@1118,0 i@1615,0 | bottom_1@466,0 bottom_2@1275,0 bottom_3@1772,0 cross_1@1373,595 cross_2@1870,595 cyrtic@912,0 ogonek_1@1364,0 ogonek_2@1861,0 right@779,0 top_1@651,1118 top_2@1530,1539 top_3@2027,1539
+Swinter-Italic tworoman width=994 contours=0 i@0,0 i@497,0 | bottom_1@157,0 bottom_2@654,0 cross_1@255,595 cross_2@752,595 ogonek_1@246,0 ogonek_2@743,0 top_1@412,1539 top_2@909,1539
+Swinter-Italic udieresiscyrillic width=1151 contours=0 ydieresis@0,0 | bottom@764,0 ogonek@574,0 top@730,1490
+Swinter-Italic uni021A width=1324 contours=0 T@0,0 commaaccent@388,0 | bottom@571,0 bottomr@666,0 cedilla@572,0 cross@697,763 cyrtic@666,0 right@616,0 top@818,1490
+Swinter-Italic uni0230 width=1566 contours=0 O@0,0 dotmacroncomb.uc@624,372 | bottom@691,0 center@815,745 ogonek@1488,911 tonos@408,1490 top@938,1490 tophorn@941,1510
+Swinter-Italic uni0231 width=1229 contours=0 o@0,0 dotmacron.lc@392,0 | bottom@520,0 center@613,559 ogonek@1123,552 top@706,1118 tophorn@708,1132
+Swinter-Italic uni03FE width=1495 contours=0 C@0,0 period@584,623 | cedilla@687,-11 center@811,745 top@937,1490 topr@1460,1021
+Swinter-Italic uni03FF width=1492 contours=0 uni03FD@0,0 period@522,623 | cedilla@617,-11 center@743,745 top@865,1490 topr@186,1021
+Swinter-Italic uni2047 width=2094 contours=0 question@0,0 question@1047,0 | 
+Swinter-Italic uni2048 width=1602 contours=0 question@0,0 exclam@1047,0 | 
+Swinter-Italic uni2049 width=1602 contours=0 exclam@0,0 question@555,0 | 
+Swinter-Italic yi-cy width=497 contours=0 idieresis@0,0 | bottom@157,0 cross@255,595 ogonek@246,0 top@404,1490
+Swinter-Italic yotgreek width=496 contours=0 j@0,0 | 
+Swinter-Italic Dcedilla.round width=1477 contours=0 D@0,0 commaaccent.round@357,0 | bottom@535,0 cross@434,745 top@773,1490 topl@334,1490
+Swinter-Italic dcedilla.round width=1255 contours=0 d@0,0 commaaccent.round@316,0 | bottom@494,0 bottomr@1004,0 cross@1045,1304 raccent@1394,1490 top@705,1304 topbar@1251,1490
+Swinter-Italic koroniscmb.round width=0 contours=0 commaaccent.round@163,1396 | 
+Swinter-Italic uni021A.round width=1324 contours=0 T@0,0 commaaccent.round@393,0 | bottom@571,0 bottomr@666,0 cedilla@572,0 cross@697,763 cyrtic@666,0 right@616,0 top@818,1490
+Swinter-Italic comma.tf.round width=550 contours=0 comma.round@-20,0 | 
+Swinter-Italic questiongreek.round width=564 contours=0 semicolon.round@0,0 | 
+Swinter-Italic semicolon.tf.round width=550 contours=0 semicolon.round@-20,0 | 
 Swinter-DisplayItalic onehalf width=1547 contours=0 one.numr@0,0 fraction@563,0 two.dnom@822,0 | cross@1201,341 top@1228,812
 Swinter-DisplayItalic onequarter width=1484 contours=0 one.numr@0,0 fraction@563,0 four.dnom@692,0 | 
 Swinter-DisplayItalic onethird width=1590 contours=0 one.numr@0,0 fraction@563,0 three.dnom@832,0 | top@1262,812
@@ -74,6 +272,72 @@ Swinter-DisplayItalic G.squared width=2828 contours=0 whiteLargeSquare@0,0 G@666
 Swinter-DisplayItalic adieresiscyrillic width=1158 contours=0 adieresis@0,0 | bottom@472,0 bottomr@944,0 ogonek@944,0 top@724,1490 topr@1119,1056
 Swinter-DisplayItalic aringogonek width=1158 contours=0 aring@0,0 ogonekcomb@627,0 | bottom@472,0 bottomr@944,0 ogonek@944,0 top@652,1056 topr@1119,1056
 Swinter-DisplayItalic insertionsymbol width=1566 contours=1 a.sups@418,-186 | bottom@870,688 bottomr@1167,688 ogonek@1167,688 top@964,1264 topr@1263,1264
+Swinter-DisplayItalic Adieresiscyrillic width=1338 contours=0 Adieresis@0,0 | bottom@585,0 ogonek@1231,0 tonos@643,1490 top@904,1924
+Swinter-DisplayItalic Adotmacron width=1338 contours=0 A@0,0 dotmacroncomb.uc@554,434 | bottom@585,0 ogonek@1231,0 tonos@643,1490 top@832,1490
+Swinter-DisplayItalic Dcedilla width=1413 contours=0 D@0,0 commaaccent@378,0 | bottom@503,0 cross@387,745 top@744,1490 topl@308,1490
+Swinter-DisplayItalic Iotadieresis width=477 contours=0 Idieresis@0,0 | bottom@151,0 cross@278,768 ogonek@241,0 right@257,0 tonos@308,1490 top@470,1924
+Swinter-DisplayItalic Ldot width=1088 contours=0 L@0,0 dotaccentcomb@374,-584 | bottom@497,0 cross@386,745 dot@619,794 raccent@742,1490 top@745,906
+Swinter-DisplayItalic Lj width=1518 contours=0 L@0,0 j@1096,0 | bottom@497,0 cross@386,745 dot@619,794 raccent@742,1490 top@398,1490
+Swinter-DisplayItalic Nj width=1877 contours=0 N@0,0 j@1455,0 | bottom@640,0 lfthook@61,0 lfthook2@1219,0 top@887,1490
+Swinter-DisplayItalic Odieresiscyrillic width=1535 contours=0 Odieresis@0,0 | bottom@680,0 center@803,745 ogonek@1492,897 tonos@384,1490 top@998,1924 tophorn@930,1514
+Swinter-DisplayItalic Upsilondieresis width=1316 contours=0 Ydieresis@0,0 | bottom@570,0 cross@635,392 ogonek@660,0 tonos@179,1490 top@889,1924
+Swinter-DisplayItalic adotmacron width=1158 contours=0 a@0,0 dotmacron.lc@373,0 | bottom@472,0 bottomr@944,0 ogonek@944,0 top@652,1056 topr@1119,1056
+Swinter-DisplayItalic bullseye width=1535 contours=0 O@0,0 period@653,641 | bottom@680,0 center@803,745 ogonek@1492,897 tonos@384,1490 top@926,1490 tophorn@930,1514
+Swinter-DisplayItalic dcedilla width=1157 contours=0 d@0,0 commaaccent@321,0 | bottom@446,0 bottomr@944,0 cross@983,1262 raccent@1334,1490 top@635,1262 topbar@1190,1490
+Swinter-DisplayItalic dotmacron.lc width=424 contours=0 dotaccentcomb@-23,-66 macroncomb@-156,413x(1,0,0,0.9) | _top@279,1056
+Swinter-DisplayItalic dotmacroncomb.uc width=424 contours=0 dotmacron.lc@0,0 | 
+Swinter-DisplayItalic eightroman width=2317 contours=0 v@0,0 i@1048,0 i@1471,0 i@1894,0 | bottom_1@436,0 bottom_2@1172,0 bottom_3@1595,0 bottom_4@2018,0 cross_1@1271,594 cross_2@1694,594 cross_3@2117,594 ogonek_1@1257,0 ogonek_2@1680,0 ogonek_3@2103,0 top_1@611,1056 top_2@1419,1494 top_3@1842,1494 top_4@2265,1494
+Swinter-DisplayItalic elevenroman width=1461 contours=0 x@0,0 i@1038,0 | bottom_1@432,0 bottom_2@1162,0 cross@1261,594 cyrtic@874,0 ogonek@1247,0 right@756,0 top_1@607,1056 top_2@1409,1494
+Swinter-DisplayItalic exclam.circled width=2848 contours=0 largeCircle@0,0 exclam@1177,0 | 
+Swinter-DisplayItalic exclam.squared width=2828 contours=0 whiteLargeSquare@0,0 exclam@1167,0 | 
+Swinter-DisplayItalic exclam1 width=417 contours=0 exclam@0,0 | 
+Swinter-DisplayItalic exclamdbl width=834 contours=0 exclam@0,0 exclam@417,0 | 
+Swinter-DisplayItalic exclamdown width=429 contours=0 exclam@420,1072x(-1,0,0,-1) | 
+Swinter-DisplayItalic fourroman width=1471 contours=0 i@0,0 v@423,0 | bottom_1@124,0 bottom_2@859,0 cross@223,594 ogonek@209,0 top_1@371,1494 top_2@1034,1056
+Swinter-DisplayItalic hyphendot width=450 contours=0 periodcentered@0,0 | 
+Swinter-DisplayItalic ibar width=423 contours=0 i@0,0 crossbar@-261,-151 | bottom@124,0 cross@223,594 ogonek@209,0 top@371,1490
+Swinter-DisplayItalic icyrillic width=423 contours=0 i@0,0 | bottom@124,0 cross@223,594 ogonek@209,0 top@371,1490
+Swinter-DisplayItalic ij width=845 contours=0 i@0,0 j@423,0 | bottom@124,0 cross@223,594 ogonek@209,0 top@371,1490
+Swinter-DisplayItalic interrobang width=1008 contours=2 period@206,0 | 
+Swinter-DisplayItalic invertedinterrobang width=1008 contours=0 interrobang@1018,1118x(-1,0,0,-1) | 
+Swinter-DisplayItalic iocyrillic width=1080 contours=0 edieresis@0,0 | bottom@480,0 cedilla@489,0 ogonek@978,315 top@716,1490
+Swinter-DisplayItalic itildebelow width=423 contours=0 i@0,0 tildesubcomb@780,0 | bottom@124,0 cross@223,594 ogonek@209,0 top@371,1490
+Swinter-DisplayItalic jecyrillic width=422 contours=0 j@0,0 | 
+Swinter-DisplayItalic koroniscmb width=0 contours=0 commaaccent@200,1396 | 
+Swinter-DisplayItalic nineroman width=1461 contours=0 i@0,0 x@423,0 | bottom_1@124,0 bottom_2@855,0 cross@223,594 cyrtic@1297,0 ogonek@209,0 right@1179,0 top_1@371,1494 top_2@1030,1056
+Swinter-DisplayItalic nj width=1542 contours=0 n@0,0 j@1120,0 | bottom@473,0 bottomr@907,0 lfthook@39,0 top@647,1056 topr@383,1056
+Swinter-DisplayItalic odieresiscyrillic width=1123 contours=0 odieresis@0,0 | bottom@475,0 center@562,528 ogonek@1052,526 top@721,1490 tophorn@653,1080
+Swinter-DisplayItalic oneroman width=482 contours=0 i@-12,0 | bottom@112,0 cross@211,594 ogonek@197,0 top@359,1490
+Swinter-DisplayItalic period.dnom width=300 contours=0 period@-47,0x(0.8,0,0,0.8) | 
+Swinter-DisplayItalic period.numr width=300 contours=0 period@60,650x(0.8,0,0,0.8) | 
+Swinter-DisplayItalic question.circled width=2848 contours=0 largeCircle@0,0 question@888,0 | 
+Swinter-DisplayItalic question.squared width=2828 contours=0 whiteLargeSquare@0,0 question@878,0 | 
+Swinter-DisplayItalic questiondown width=974 contours=0 question@974,1114x(-1,0,0,-1) | 
+Swinter-DisplayItalic questiongreek width=500 contours=0 semicolon@0,0 | 
+Swinter-DisplayItalic ratio width=450 contours=0 colon.case@0,0 | 
+Swinter-DisplayItalic sevenroman width=1894 contours=0 v@0,0 i@1048,0 i@1471,0 | bottom_1@436,0 bottom_2@1172,0 bottom_3@1595,0 cross_1@1271,594 cross_2@1694,594 ogonek_1@1257,0 ogonek_2@1680,0 top_1@611,1056 top_2@1419,1494 top_3@1842,1494
+Swinter-DisplayItalic sixroman width=1414 contours=0 v@-12,0 i@984,0 | bottom_1@424,0 bottom_2@1108,0 cross@1207,594 ogonek@1193,0 top_1@599,1056 top_2@1355,1494
+Swinter-DisplayItalic threeroman width=1269 contours=0 i@0,0 i@423,0 i@846,0 | bottom_1@124,0 bottom_2@547,0 bottom_3@970,0 cross_1@223,594 cross_2@646,594 cross_3@1069,594 ogonek_1@209,0 ogonek_2@632,0 ogonek_3@1055,0 top_1@371,1494 top_2@794,1494 top_3@1217,1494
+Swinter-DisplayItalic twelveroman width=1884 contours=0 x@0,0 i@1038,0 i@1461,0 | bottom_1@432,0 bottom_2@1162,0 bottom_3@1585,0 cross_1@1261,594 cross_2@1684,594 cyrtic@874,0 ogonek_1@1247,0 ogonek_2@1670,0 right@756,0 top_1@607,1056 top_2@1409,1494 top_3@1832,1494
+Swinter-DisplayItalic tworoman width=846 contours=0 i@0,0 i@423,0 | bottom_1@124,0 bottom_2@547,0 cross_1@223,594 cross_2@646,594 ogonek_1@209,0 ogonek_2@632,0 top_1@371,1494 top_2@794,1494
+Swinter-DisplayItalic udieresiscyrillic width=1048 contours=0 ydieresis@0,0 | bottom@709,0 ogonek@517,0 top@675,1490
+Swinter-DisplayItalic uni021A width=1251 contours=0 T@0,0 commaaccent@414,0 | bottom@539,0 bottomr@629,0 cedilla@539,0 cross@666,768 cyrtic@629,0 right@579,0 top@786,1490
+Swinter-DisplayItalic uni0230 width=1535 contours=0 O@0,0 dotmacroncomb.uc@648,434 | bottom@680,0 center@803,745 ogonek@1492,897 tonos@384,1490 top@926,1490 tophorn@930,1514
+Swinter-DisplayItalic uni0231 width=1123 contours=0 o@0,0 dotmacron.lc@370,0 | bottom@475,0 center@562,528 ogonek@1052,526 top@649,1056 tophorn@653,1080
+Swinter-DisplayItalic uni03FE width=1479 contours=0 C@0,0 period@657,637 | cedilla@671,0 center@805,745 top@917,1490 topr@1472,1008
+Swinter-DisplayItalic uni03FF width=1479 contours=0 uni03FD@0,0 period@580,637 | cedilla@634,0 center@746,745 top@881,1490 topr@166,1008
+Swinter-DisplayItalic uni2047 width=2144 contours=0 question@0,0 question@1072,0 | 
+Swinter-DisplayItalic uni2048 width=1489 contours=0 question@0,0 exclam@1072,0 | 
+Swinter-DisplayItalic uni2049 width=1489 contours=0 exclam@0,0 question@417,0 | 
+Swinter-DisplayItalic yi-cy width=423 contours=0 idieresis@0,0 | bottom@124,0 cross@223,594 ogonek@209,0 top@371,1490
+Swinter-DisplayItalic yotgreek width=422 contours=0 j@0,0 | 
+Swinter-DisplayItalic Dcedilla.round width=1413 contours=0 D@0,0 commaaccent.round@351,0 | bottom@503,0 cross@387,745 top@744,1490 topl@308,1490
+Swinter-DisplayItalic dcedilla.round width=1157 contours=0 d@0,0 commaaccent.round@294,0 | bottom@446,0 bottomr@944,0 cross@983,1262 raccent@1334,1490 top@635,1262 topbar@1190,1490
+Swinter-DisplayItalic koroniscmb.round width=0 contours=0 commaaccent.round@200,1396 | 
+Swinter-DisplayItalic uni021A.round width=1251 contours=0 T@0,0 commaaccent.round@387,0 | bottom@539,0 bottomr@629,0 cedilla@539,0 cross@666,768 cyrtic@629,0 right@579,0 top@786,1490
+Swinter-DisplayItalic comma.tf.round width=550 contours=0 comma.round@73,0 | 
+Swinter-DisplayItalic questiongreek.round width=500 contours=0 semicolon.round@0,0 | 
+Swinter-DisplayItalic semicolon.tf.round width=550 contours=0 semicolon.round@73,0 | 
 Swinter-BlackItalic onehalf width=1847 contours=0 one.numr@0,0 fraction@613,0 two.dnom@1077,0 | cross@1512,393 top@1508,842
 Swinter-BlackItalic onequarter width=1788 contours=0 one.numr@0,0 fraction@613,0 four.dnom@957,0 | 
 Swinter-BlackItalic onethird width=1911 contours=0 one.numr@0,0 fraction@613,0 three.dnom@1107,0 | top@1550,842
@@ -93,6 +357,72 @@ Swinter-BlackItalic G.squared width=2828 contours=0 whiteLargeSquare@0,0 G@624,0
 Swinter-BlackItalic adieresiscyrillic width=1322 contours=0 adieresis@0,0 | bottom@563,0 bottomr@1127,0 ogonek@1127,0 top@836,1585 topr@1312,1118
 Swinter-BlackItalic aringogonek width=1322 contours=0 aring@0,0 ogonekcomb@690,0 | bottom@563,0 bottomr@1127,0 ogonek@1127,0 top@759,1118 topr@1312,1118
 Swinter-BlackItalic insertionsymbol width=1630 contours=1 a.sups@334,-186 | bottom@858,700 bottomr@1255,700 ogonek@1255,700 top@984,1354 topr@1363,1354
+Swinter-BlackItalic Adieresiscyrillic width=1628 contours=0 Adieresis@0,0 | bottom@717,0 ogonek@1489,0 tonos@630,1490 top@1041,1957
+Swinter-BlackItalic Adotmacron width=1628 contours=0 A@0,0 dotmacroncomb.uc@581,372 | bottom@717,0 ogonek@1489,0 tonos@630,1490 top@964,1490
+Swinter-BlackItalic Dcedilla width=1479 contours=0 D@0,0 commaaccent@376,0 | bottom@581,0 cross@385,745 top@748,1490 topl@250,1490
+Swinter-BlackItalic Iotadieresis width=596 contours=0 Idieresis@0,0 | bottom@203,0 cross@333,788 ogonek@407,0 right@433,0 tonos@250,1490 top@531,1957
+Swinter-BlackItalic Ldot width=1210 contours=0 L@8,0 dotaccentcomb@381,-485 | bottom@515,0 cross@398,745 dot@665,872 raccent@866,1490 top@886,1101
+Swinter-BlackItalic Lj width=1764 contours=0 L@0,0 j@1158,0 | bottom@507,0 cross@390,745 dot@657,872 raccent@858,1490 top@448,1490
+Swinter-BlackItalic Nj width=2182 contours=0 N@0,0 j@1576,0 | bottom@695,0 lfthook@3,0 lfthook2@1387,0 top@942,1490
+Swinter-BlackItalic Odieresiscyrillic width=1590 contours=0 Odieresis@0,0 | bottom@702,0 center@826,745 ogonek@1560,892 tonos@347,1490 top@1026,1957 tophorn@952,1510
+Swinter-BlackItalic Upsilondieresis width=1588 contours=0 Ydieresis@0,0 | bottom@706,0 cross@760,323 ogonek@910,0 tonos@200,1490 top@1025,1957
+Swinter-BlackItalic adotmacron width=1322 contours=0 a@0,0 dotmacron.lc@428,0 | bottom@563,0 bottomr@1127,0 ogonek@1127,0 top@759,1118 topr@1312,1118
+Swinter-BlackItalic bullseye width=1590 contours=0 O@0,0 period@524,566 | bottom@702,0 center@826,745 ogonek@1560,892 tonos@347,1490 top@949,1490 tophorn@952,1510
+Swinter-BlackItalic dcedilla width=1322 contours=0 d@0,0 commaaccent@386,0 | bottom@591,0 bottomr@1127,0 cross@1061,1304 raccent@1492,1490 top@607,1304 topbar@1374,1490
+Swinter-BlackItalic dotmacron.lc width=670 contours=0 dotaccentcomb@-53,255x(1,0,0,0.8) macroncomb@-72,632x(1,0,0,0.8) | _top@331,1118
+Swinter-BlackItalic dotmacroncomb.uc width=670 contours=0 dotmacron.lc@0,0 | 
+Swinter-BlackItalic eightroman width=3115 contours=0 v@0,0 i@1294,0 i@1901,0 i@2508,0 | bottom_1@555,0 bottom_2@1508,0 bottom_3@2115,0 bottom_4@2722,0 cross_1@1603,610 cross_2@2210,610 cross_3@2817,610 ogonek_1@1706,0 ogonek_2@2313,0 ogonek_3@2920,0 top_1@740,1118 top_2@1769,1600 top_3@2376,1600 top_4@2983,1600
+Swinter-BlackItalic elevenroman width=1855 contours=0 x@0,0 i@1248,0 | bottom_1@530,0 bottom_2@1462,0 cross@1557,610 cyrtic@1066,0 ogonek@1660,0 right@898,0 top_1@715,1118 top_2@1723,1600
+Swinter-BlackItalic exclam.circled width=2847 contours=0 largeCircle@0,0 exclam@1047,0 | 
+Swinter-BlackItalic exclam.squared width=2828 contours=0 whiteLargeSquare@0,0 exclam@1038,0 | 
+Swinter-BlackItalic exclam1 width=776 contours=0 exclam@0,0 | 
+Swinter-BlackItalic exclamdbl width=1552 contours=0 exclam@0,0 exclam@776,0 | 
+Swinter-BlackItalic exclamdown width=778 contours=0 exclam@778,1118x(-1,0,0,-1) | 
+Swinter-BlackItalic fourroman width=1901 contours=0 i@0,0 v@607,0 | bottom_1@214,0 bottom_2@1162,0 cross@309,610 ogonek@412,0 top_1@475,1600 top_2@1347,1118
+Swinter-BlackItalic hyphendot width=764 contours=0 periodcentered@0,0 | 
+Swinter-BlackItalic ibar width=607 contours=0 i@0,0 crossbar@-242,-135 | bottom@214,0 cross@309,610 ogonek@412,0 top@473,1586
+Swinter-BlackItalic icyrillic width=607 contours=0 i@0,0 | bottom@214,0 cross@309,610 ogonek@412,0 top@473,1586
+Swinter-BlackItalic ij width=1213 contours=0 i@0,0 j@607,0 | bottom@214,0 cross@309,610 ogonek@412,0 top@473,1586
+Swinter-BlackItalic interrobang width=1228 contours=2 period@268,0 | 
+Swinter-BlackItalic invertedinterrobang width=1228 contours=0 interrobang@1228,1118x(-1,0,0,-1) | 
+Swinter-BlackItalic iocyrillic width=1232 contours=0 edieresis@0,0 | bottom@553,0 cedilla@551,0 ogonek@1138,334 top@814,1585
+Swinter-BlackItalic itildebelow width=607 contours=0 i@0,0 tildesubcomb@971,0 | bottom@214,0 cross@309,610 ogonek@412,0 top@473,1586
+Swinter-BlackItalic jecyrillic width=606 contours=0 j@0,0 | 
+Swinter-BlackItalic koroniscmb width=0 contours=0 commaaccent@250,1312 | 
+Swinter-BlackItalic nineroman width=1855 contours=0 i@0,0 x@607,0 | bottom_1@214,0 bottom_2@1137,0 cross@309,610 cyrtic@1673,0 ogonek@412,0 right@1505,0 top_1@475,1600 top_2@1322,1118
+Swinter-BlackItalic nj width=1936 contours=0 n@0,0 j@1330,0 | bottom@571,0 bottomr@1135,0 lfthook@9,0 top@757,1118 topr@597,1118
+Swinter-BlackItalic odieresiscyrillic width=1280 contours=0 odieresis@0,0 | bottom@547,0 center@640,559 ogonek@1218,556 top@810,1585 tophorn@735,1132
+Swinter-BlackItalic oneroman width=607 contours=0 i@0,0 | bottom@214,0 cross@309,610 ogonek@412,0 top@473,1586
+Swinter-BlackItalic period.dnom width=611 contours=0 period@-19,0x(0.8,0,0,0.8) | 
+Swinter-BlackItalic period.numr width=611 contours=0 period@81,602x(0.8,0,0,0.8) | 
+Swinter-BlackItalic question.circled width=2847 contours=0 largeCircle@0,0 question@808,0 | 
+Swinter-BlackItalic question.squared width=2828 contours=0 whiteLargeSquare@0,0 question@799,0 | 
+Swinter-BlackItalic questiondown width=1228 contours=0 question@1224,1094x(-1,0,0,-1) | 
+Swinter-BlackItalic questiongreek width=634 contours=0 semicolon@8,0 | 
+Swinter-BlackItalic ratio width=765 contours=0 colon.case@0,0 | 
+Swinter-BlackItalic sevenroman width=2508 contours=0 v@0,0 i@1294,0 i@1901,0 | bottom_1@555,0 bottom_2@1508,0 bottom_3@2115,0 cross_1@1603,610 cross_2@2210,610 ogonek_1@1706,0 ogonek_2@2313,0 top_1@740,1118 top_2@1769,1600 top_3@2376,1600
+Swinter-BlackItalic sixroman width=1901 contours=0 v@0,0 i@1294,0 | bottom_1@555,0 bottom_2@1508,0 cross@1603,610 ogonek@1706,0 top_1@740,1118 top_2@1769,1600
+Swinter-BlackItalic threeroman width=1821 contours=0 i@0,0 i@607,0 i@1214,0 | bottom_1@214,0 bottom_2@821,0 bottom_3@1428,0 cross_1@309,610 cross_2@916,610 cross_3@1523,610 ogonek_1@412,0 ogonek_2@1019,0 ogonek_3@1626,0 top_1@475,1600 top_2@1082,1600 top_3@1689,1600
+Swinter-BlackItalic twelveroman width=2462 contours=0 x@0,0 i@1248,0 i@1855,0 | bottom_1@530,0 bottom_2@1462,0 bottom_3@2069,0 cross_1@1557,610 cross_2@2164,610 cyrtic@1066,0 ogonek_1@1660,0 ogonek_2@2267,0 right@898,0 top_1@715,1118 top_2@1723,1600 top_3@2330,1600
+Swinter-BlackItalic tworoman width=1214 contours=0 i@0,0 i@607,0 | bottom_1@214,0 bottom_2@821,0 cross_1@309,610 cross_2@916,610 ogonek_1@412,0 ogonek_2@1019,0 top_1@475,1600 top_2@1082,1600
+Swinter-BlackItalic udieresiscyrillic width=1302 contours=0 ydieresis@0,0 | bottom@942,0 ogonek@773,0 top@825,1585
+Swinter-BlackItalic uni021A width=1406 contours=0 T@0,0 commaaccent@405,0 | bottom@610,0 bottomr@812,0 cedilla@603,0 cross@720,666 cyrtic@812,0 right@763,0 top@857,1490
+Swinter-BlackItalic uni0230 width=1590 contours=0 O@0,0 dotmacroncomb.uc@566,372 | bottom@702,0 center@826,745 ogonek@1560,892 tonos@347,1490 top@949,1490 tophorn@952,1510
+Swinter-BlackItalic uni0231 width=1280 contours=0 o@0,0 dotmacron.lc@402,0 | bottom@547,0 center@640,559 ogonek@1218,556 top@733,1118 tophorn@735,1132
+Swinter-BlackItalic uni03FE width=1532 contours=0 C@0,0 period@506,566 | cedilla@689,6 center@816,745 top@943,1490 topr@1529,946
+Swinter-BlackItalic uni03FF width=1531 contours=0 uni03FD@0,0 period@417,566 | cedilla@660,6 center@778,745 top@898,1490 topr@132,946
+Swinter-BlackItalic uni2047 width=2458 contours=0 question@0,0 question@1229,0 | 
+Swinter-BlackItalic uni2048 width=2005 contours=0 question@0,0 exclam@1229,0 | 
+Swinter-BlackItalic uni2049 width=2005 contours=0 exclam@0,0 question@776,0 | 
+Swinter-BlackItalic yi-cy width=607 contours=0 idieresis@0,0 | bottom@214,0 cross@309,610 ogonek@412,0 top@472,1585
+Swinter-BlackItalic yotgreek width=606 contours=0 j@0,0 | 
+Swinter-BlackItalic Dcedilla.round width=1479 contours=0 D@0,0 commaaccent.round@421,0 | bottom@581,0 cross@385,745 top@748,1490 topl@250,1490
+Swinter-BlackItalic dcedilla.round width=1322 contours=0 d@0,0 commaaccent.round@431,0 | bottom@591,0 bottomr@1127,0 cross@1061,1304 raccent@1492,1490 top@607,1304 topbar@1374,1490
+Swinter-BlackItalic koroniscmb.round width=0 contours=0 commaaccent.round@250,1312 | 
+Swinter-BlackItalic uni021A.round width=1406 contours=0 T@0,0 commaaccent.round@450,0 | bottom@610,0 bottomr@812,0 cedilla@603,0 cross@720,666 cyrtic@812,0 right@763,0 top@857,1490
+Swinter-BlackItalic comma.tf.round width=550 contours=0 comma.round@-99,0 | 
+Swinter-BlackItalic questiongreek.round width=634 contours=0 semicolon.round@8,0 | 
+Swinter-BlackItalic semicolon.tf.round width=550 contours=0 semicolon.round@-99,0 | 
 Swinter-DisplayBlackItalic onehalf width=1792 contours=0 one.numr@0,0 fraction@553,0 two.dnom@1034,0 | cross@1440,369 top@1463,842
 Swinter-DisplayBlackItalic onequarter width=1732 contours=0 one.numr@0,0 fraction@553,0 four.dnom@904,0 | 
 Swinter-DisplayBlackItalic onethird width=1819 contours=0 one.numr@0,0 fraction@553,0 three.dnom@1044,0 | top@1490,842
@@ -112,3 +442,69 @@ Swinter-DisplayBlackItalic G.squared width=2828 contours=0 whiteLargeSquare@0,0 
 Swinter-DisplayBlackItalic adieresiscyrillic width=1273 contours=0 adieresis@0,0 | bottom@575,0 bottomr@1099,0 ogonek@1099,0 top@812,1490 topr@1274,1056
 Swinter-DisplayBlackItalic aringogonek width=1273 contours=0 aring@0,0 ogonekcomb@620,0 | bottom@575,0 bottomr@1099,0 ogonek@1099,0 top@740,1056 topr@1274,1056
 Swinter-DisplayBlackItalic insertionsymbol width=1598 contours=1 a.sups@384,-186 | bottom@867,668 bottomr@1187,668 ogonek@1187,668 top@958,1265 topr@1286,1265
+Swinter-DisplayBlackItalic Adieresiscyrillic width=1565 contours=0 Adieresis@0,0 | bottom@696,0 ogonek@1478,0 tonos@590,1490 top@1015,1924
+Swinter-DisplayBlackItalic Adotmacron width=1565 contours=0 A@0,0 dotmacroncomb.uc@556,434 | bottom@696,0 ogonek@1478,0 tonos@590,1490 top@943,1490
+Swinter-DisplayBlackItalic Dcedilla width=1456 contours=0 D@0,0 commaaccent@456,0 | bottom@579,0 cross@407,745 top@746,1490 topl@240,1490
+Swinter-DisplayBlackItalic Iotadieresis width=577 contours=0 Idieresis@0,0 | bottom@201,0 cross@332,788 ogonek@409,0 right@435,0 tonos@240,1490 top@520,1924
+Swinter-DisplayBlackItalic Ldot width=1178 contours=0 L@8,0 dotaccentcomb@381,-483 | bottom@509,0 cross@425,745 dot@659,872 raccent@860,1490 top@860,1007
+Swinter-DisplayBlackItalic Lj width=1753 contours=0 L@0,0 j@1178,0 | bottom@501,0 cross@417,745 dot@651,872 raccent@852,1490 top@448,1490
+Swinter-DisplayBlackItalic Nj width=2088 contours=0 N@0,0 j@1513,0 | bottom@671,0 lfthook@-7,0 lfthook2@1345,0 top@918,1490
+Swinter-DisplayBlackItalic Odieresiscyrillic width=1530 contours=0 Odieresis@0,0 | bottom@678,0 center@801,745 ogonek@1535,893 tonos@330,1490 top@996,1924 tophorn@928,1514
+Swinter-DisplayBlackItalic Upsilondieresis width=1496 contours=0 Ydieresis@0,0 | bottom@666,0 cross@719,307 ogonek@868,0 tonos@159,1490 top@979,1924
+Swinter-DisplayBlackItalic adotmacron width=1273 contours=0 a@0,0 dotmacron.lc@353,0 | bottom@575,0 bottomr@1099,0 ogonek@1099,0 top@740,1056 topr@1274,1056
+Swinter-DisplayBlackItalic bullseye width=1530 contours=0 O@0,0 period@583,556 | bottom@678,0 center@801,745 ogonek@1535,893 tonos@330,1490 top@924,1490 tophorn@928,1514
+Swinter-DisplayBlackItalic dcedilla width=1279 contours=0 d@0,0 commaaccent@449,0 | bottom@572,0 bottomr@1106,0 cross@1019,1262 raccent@1470,1490 top@587,1304 topbar@1352,1490
+Swinter-DisplayBlackItalic dotmacron.lc width=638 contours=0 dotaccentcomb@-4,0 macroncomb@0,516x(1,0,0,0.9) | _top@387,1056
+Swinter-DisplayBlackItalic dotmacroncomb.uc width=638 contours=0 dotmacron.lc@0,0 | 
+Swinter-DisplayBlackItalic eightroman width=2927 contours=0 v@0,0 i@1208,0 i@1781,0 i@2354,0 | bottom_1@516,0 bottom_2@1407,0 bottom_3@1980,0 bottom_4@2553,0 cross_1@1505,594 cross_2@2078,594 cross_3@2651,594 ogonek_1@1607,0 ogonek_2@2180,0 ogonek_3@2753,0 top_1@680,1056 top_2@1660,1531 top_3@2233,1531 top_4@2806,1531
+Swinter-DisplayBlackItalic elevenroman width=1725 contours=0 x@0,0 i@1152,0 | bottom_1@489,0 bottom_2@1351,0 cross@1449,594 cyrtic@999,0 ogonek@1551,0 right@871,0 top_1@664,1056 top_2@1604,1531
+Swinter-DisplayBlackItalic exclam.circled width=2847 contours=0 largeCircle@0,0 exclam@1065,0 | 
+Swinter-DisplayBlackItalic exclam.squared width=2828 contours=0 whiteLargeSquare@0,0 exclam@1056,0 | 
+Swinter-DisplayBlackItalic exclam1 width=552 contours=0 exclam@0,0 | 
+Swinter-DisplayBlackItalic exclamdbl width=1104 contours=0 exclam@0,0 exclam@552,0 | 
+Swinter-DisplayBlackItalic exclamdown width=552 contours=0 exclam@554,1072x(-1,0,0,-1) | 
+Swinter-DisplayBlackItalic fourroman width=1781 contours=0 i@0,0 v@573,0 | bottom_1@199,0 bottom_2@1089,0 cross@297,594 ogonek@399,0 top_1@452,1531 top_2@1253,1056
+Swinter-DisplayBlackItalic hyphendot width=544 contours=0 periodcentered@0,0 | 
+Swinter-DisplayBlackItalic ibar width=573 contours=0 i@0,0 crossbar@-235,-151 | bottom@199,0 cross@297,594 ogonek@399,0 top@446,1490
+Swinter-DisplayBlackItalic icyrillic width=573 contours=0 i@0,0 | bottom@199,0 cross@297,594 ogonek@399,0 top@446,1490
+Swinter-DisplayBlackItalic ij width=1148 contours=0 i@0,0 j@573,0 | bottom@199,0 cross@297,594 ogonek@399,0 top@446,1490
+Swinter-DisplayBlackItalic interrobang width=1206 contours=2 period@272,0 | 
+Swinter-DisplayBlackItalic invertedinterrobang width=1206 contours=0 interrobang@1206,1056x(-1,0,0,-1) | 
+Swinter-DisplayBlackItalic iocyrillic width=1200 contours=0 edieresis@0,0 | bottom@547,0 cedilla@544,0 ogonek@1131,360 top@790,1490
+Swinter-DisplayBlackItalic itildebelow width=573 contours=0 i@0,0 tildesubcomb@935,0 | bottom@199,0 cross@297,594 ogonek@399,0 top@446,1490
+Swinter-DisplayBlackItalic jecyrillic width=575 contours=0 j@0,0 | 
+Swinter-DisplayBlackItalic koroniscmb width=0 contours=0 commaaccent@271,1312 | 
+Swinter-DisplayBlackItalic nineroman width=1725 contours=0 i@0,0 x@573,0 | bottom_1@199,0 bottom_2@1062,0 cross@297,594 cyrtic@1572,0 ogonek@399,0 right@1444,0 top_1@452,1531 top_2@1237,1056
+Swinter-DisplayBlackItalic nj width=1841 contours=0 n@0,0 j@1266,0 | bottom@545,0 bottomr@1093,0 lfthook@-1,0 top@719,1056 topr@573,1056
+Swinter-DisplayBlackItalic odieresiscyrillic width=1244 contours=0 odieresis@0,0 | bottom@535,0 center@622,528 ogonek@1198,528 top@781,1490 tophorn@713,1080
+Swinter-DisplayBlackItalic oneroman width=573 contours=0 i@0,0 | bottom@199,0 cross@297,594 ogonek@399,0 top@446,1490
+Swinter-DisplayBlackItalic period.dnom width=381 contours=0 period@-26,0x(0.7,0,0,0.7) | 
+Swinter-DisplayBlackItalic period.numr width=381 contours=0 period@75,613x(0.7,0,0,0.7) | 
+Swinter-DisplayBlackItalic question.circled width=2847 contours=0 largeCircle@0,0 question@804,0 | 
+Swinter-DisplayBlackItalic question.squared width=2828 contours=0 whiteLargeSquare@0,0 question@795,0 | 
+Swinter-DisplayBlackItalic questiondown width=1196 contours=0 question@1192,1094x(-1,0,0,-1) | 
+Swinter-DisplayBlackItalic questiongreek width=602 contours=0 semicolon@8,0 | 
+Swinter-DisplayBlackItalic ratio width=544 contours=0 colon.case@0,0 | 
+Swinter-DisplayBlackItalic sevenroman width=2354 contours=0 v@0,0 i@1208,0 i@1781,0 | bottom_1@516,0 bottom_2@1407,0 bottom_3@1980,0 cross_1@1505,594 cross_2@2078,594 ogonek_1@1607,0 ogonek_2@2180,0 top_1@680,1056 top_2@1660,1531 top_3@2233,1531
+Swinter-DisplayBlackItalic sixroman width=1781 contours=0 v@0,0 i@1208,0 | bottom_1@516,0 bottom_2@1407,0 cross@1505,594 ogonek@1607,0 top_1@680,1056 top_2@1660,1531
+Swinter-DisplayBlackItalic threeroman width=1719 contours=0 i@0,0 i@573,0 i@1146,0 | bottom_1@199,0 bottom_2@772,0 bottom_3@1345,0 cross_1@297,594 cross_2@870,594 cross_3@1443,594 ogonek_1@399,0 ogonek_2@972,0 ogonek_3@1545,0 top_1@452,1531 top_2@1025,1531 top_3@1598,1531
+Swinter-DisplayBlackItalic twelveroman width=2298 contours=0 x@0,0 i@1152,0 i@1725,0 | bottom_1@489,0 bottom_2@1351,0 bottom_3@1924,0 cross_1@1449,594 cross_2@2022,594 cyrtic@999,0 ogonek_1@1551,0 ogonek_2@2124,0 right@871,0 top_1@664,1056 top_2@1604,1531 top_3@2177,1531
+Swinter-DisplayBlackItalic tworoman width=1146 contours=0 i@0,0 i@573,0 | bottom_1@199,0 bottom_2@772,0 cross_1@297,594 cross_2@870,594 ogonek_1@399,0 ogonek_2@972,0 top_1@452,1531 top_2@1025,1531
+Swinter-DisplayBlackItalic udieresiscyrillic width=1208 contours=0 ydieresis@0,0 | bottom@894,0 ogonek@725,0 top@731,1490
+Swinter-DisplayBlackItalic uni021A width=1345 contours=0 T@0,0 commaaccent@461,0 | bottom@584,0 bottomr@793,0 cedilla@578,0 cross@694,666 cyrtic@793,0 right@738,0 top@833,1490
+Swinter-DisplayBlackItalic uni0230 width=1530 contours=0 O@0,0 dotmacroncomb.uc@537,434 | bottom@678,0 center@801,745 ogonek@1535,893 tonos@330,1490 top@924,1490 tophorn@928,1514
+Swinter-DisplayBlackItalic uni0231 width=1244 contours=0 o@0,0 dotmacron.lc@322,0 | bottom@535,0 center@622,528 ogonek@1198,528 top@709,1056 tophorn@713,1080
+Swinter-DisplayBlackItalic uni03FE width=1509 contours=0 C@0,0 period@570,556 | cedilla@665,6 center@794,745 top@918,1490 topr@1523,928
+Swinter-DisplayBlackItalic uni03FF width=1507 contours=0 uni03FD@0,0 period@532,556 | cedilla@671,6 center@786,745 top@909,1490 topr@118,928
+Swinter-DisplayBlackItalic uni2047 width=2474 contours=0 question@0,0 question@1237,0 | 
+Swinter-DisplayBlackItalic uni2048 width=1789 contours=0 question@0,0 exclam@1237,0 | 
+Swinter-DisplayBlackItalic uni2049 width=1789 contours=0 exclam@0,0 question@552,0 | 
+Swinter-DisplayBlackItalic yi-cy width=573 contours=0 idieresis@0,0 | bottom@199,0 cross@297,594 ogonek@399,0 top@446,1490
+Swinter-DisplayBlackItalic yotgreek width=575 contours=0 j@0,0 | 
+Swinter-DisplayBlackItalic Dcedilla.round width=1456 contours=0 D@0,0 commaaccent.round@429,0 | bottom@579,0 cross@407,745 top@746,1490 topl@240,1490
+Swinter-DisplayBlackItalic dcedilla.round width=1279 contours=0 d@0,0 commaaccent.round@422,0 | bottom@572,0 bottomr@1106,0 cross@1019,1262 raccent@1470,1490 top@587,1304 topbar@1352,1490
+Swinter-DisplayBlackItalic koroniscmb.round width=0 contours=0 commaaccent.round@271,1312 | 
+Swinter-DisplayBlackItalic uni021A.round width=1345 contours=0 T@0,0 commaaccent.round@434,0 | bottom@584,0 bottomr@793,0 cedilla@578,0 cross@694,666 cyrtic@793,0 right@738,0 top@833,1490
+Swinter-DisplayBlackItalic comma.tf.round width=550 contours=0 comma.round@1,0 | 
+Swinter-DisplayBlackItalic questiongreek.round width=602 contours=0 semicolon.round@8,0 | 
+Swinter-DisplayBlackItalic semicolon.tf.round width=550 contours=0 semicolon.round@1,0 | 

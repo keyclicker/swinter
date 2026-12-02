@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tildedieresiscomb.lc.round" format="2">
+  <advance width="995"/>
+  <anchor x="575" y="1056" name="_top"/>
+  <outline>
+    <component base="tildecomb" yScale="0.9563" xOffset="-24" yOffset="52"/>
+    <component base="dieresiscomb.round" xScale="0.88" yScale="0.83" xOffset="14" yOffset="591"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

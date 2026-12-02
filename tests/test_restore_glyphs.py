@@ -147,3 +147,24 @@ def test_blockers_refuse_a_production_name_in_use():
     now.lib["public.postscriptNames"] = {"b": "acute.alt"}
     assert restore_glyphs.blockers(then, now, names) == [
         "acute.alt: production name acute.alt is b's"]
+
+
+def test_since_reads_the_revision_through_later_renames():
+    """SW-19: `G.1` is `G` since SW-18. Here `a.alt`, which stays, is
+    `a.2` now and `b` is `b.1`: the restored `aacute.alt` is built on
+    `a.2`, its note names it, and the pair with `b` names `b.1`."""
+
+    then, now = _then(), _now()
+    now.renameGlyph("b", "b.1")
+    now.newGlyph("a.2")
+    then.kerning[("b", "aacute.alt")] = -9
+    names = {"acute.alt": "acute.alt", "aacute.alt": "aacute.alt"}
+    since = {"a.alt": "a.2", "b": "b.1"}
+
+    assert restore_glyphs.blockers(then, now, names) != []
+    assert restore_glyphs.blockers(then, now, names, since) == []
+    restore_glyphs.restore(then, now, names, since)
+    assert [c.baseGlyph for c in now["aacute.alt"].components] == [
+        "a.2", "acute.alt"]
+    assert now["aacute.alt"].note == "Build from /a.2 and /acute.alt."
+    assert now.kerning[("b.1", "aacute.alt")] == -9

@@ -2,6 +2,6 @@
 <glyph name="dotaboverightcomb" format="2">
   <unicode hex="0358"/>
   <outline>
-    <component base="dotbelow" xOffset="281" yOffset="1695"/>
+    <component base="dotaccentcomb"/>
   </outline>
 </glyph>

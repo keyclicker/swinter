@@ -5,7 +5,7 @@
   <anchor x="211" y="0" name="bottom"/>
   <anchor x="212" y="594" name="cross"/>
   <anchor x="296" y="0" name="ogonek"/>
-  <anchor x="211" y="1494" name="top"/>
+  <anchor x="211" y="1490" name="top"/>
   <outline>
     <component base="i"/>
   </outline>

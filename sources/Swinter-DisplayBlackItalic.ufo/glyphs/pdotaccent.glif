@@ -4,10 +4,10 @@
   <unicode hex="1E57"/>
   <anchor x="129" y="-418" name="bottom"/>
   <anchor x="172" y="-162" name="cross"/>
-  <anchor x="804" y="1531" name="top"/>
+  <anchor x="798" y="1490" name="top"/>
   <anchor x="573" y="1056" name="topr"/>
   <outline>
     <component base="p"/>
-    <component base="dotaccentcomb" xOffset="318"/>
+    <component base="dotaccentcomb" xOffset="319"/>
   </outline>
 </glyph>

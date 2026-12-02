@@ -5,6 +5,6 @@
   <anchor x="760" y="1585" name="top"/>
   <outline>
     <component base="ereversedcyrillic"/>
-    <component base="dieresiscomb" xOffset="-75"/>
+    <component base="dieresiscomb" xOffset="-74"/>
   </outline>
 </glyph>

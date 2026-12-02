@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="bdotaccent.round" format="2">
+  <advance width="1157"/>
+  <anchor x="529" y="0" name="bottom"/>
+  <anchor x="418" y="1262" name="cross"/>
+  <anchor x="809" y="1700" name="top"/>
+  <anchor x="285" y="1490" name="topbar"/>
+  <outline>
+    <component base="b"/>
+    <component base="dotaccentcomb.round" xOffset="437" yOffset="206"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

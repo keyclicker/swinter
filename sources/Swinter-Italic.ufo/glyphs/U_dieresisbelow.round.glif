@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Udieresisbelow.round" format="2">
+  <advance width="1523"/>
+  <anchor x="669" y="0" name="bottom"/>
+  <anchor x="1334" y="501" name="ogonek"/>
+  <anchor x="755" y="0" name="right"/>
+  <anchor x="1307" y="1490" name="rtophorn"/>
+  <anchor x="916" y="1490" name="top"/>
+  <outline>
+    <component base="U"/>
+    <component base="dotdblsubcomb.round" xOffset="157"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

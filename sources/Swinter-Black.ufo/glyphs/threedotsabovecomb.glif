@@ -2,8 +2,8 @@
 <glyph name="threedotsabovecomb" format="2">
   <unicode hex="20DB"/>
   <outline>
-    <component base="period" yOffset="1237"/>
-    <component base="period" xOffset="764" yOffset="1237"/>
-    <component base="period" xOffset="1528" yOffset="1237"/>
+    <component base="period" yOffset="1224"/>
+    <component base="period" xOffset="764" yOffset="1224"/>
+    <component base="period" xOffset="1528" yOffset="1224"/>
   </outline>
 </glyph>

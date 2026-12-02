@@ -34,19 +34,6 @@
       <point x="416" y="710"/>
       <point x="416" y="530" type="curve" smooth="yes"/>
     </contour>
-    <contour>
-      <point x="593" y="-19" type="curve" smooth="yes"/>
-      <point x="708" y="-19"/>
-      <point x="801" y="74"/>
-      <point x="801" y="189" type="curve" smooth="yes"/>
-      <point x="801" y="304"/>
-      <point x="708" y="397"/>
-      <point x="593" y="397" type="curve" smooth="yes"/>
-      <point x="478" y="397"/>
-      <point x="385" y="304"/>
-      <point x="385" y="189" type="curve" smooth="yes"/>
-      <point x="385" y="74"/>
-      <point x="478" y="-19"/>
-    </contour>
+    <component base="period" xOffset="315"/>
   </outline>
 </glyph>

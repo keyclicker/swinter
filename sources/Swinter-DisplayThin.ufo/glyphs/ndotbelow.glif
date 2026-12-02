@@ -9,6 +9,6 @@
   <anchor x="180" y="1056" name="topr"/>
   <outline>
     <component base="n"/>
-    <component base="dotbelow" xOffset="412"/>
+    <component base="dotbelow" xOffset="411"/>
   </outline>
 </glyph>

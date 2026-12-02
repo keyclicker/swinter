@@ -27,12 +27,28 @@ exception that stops the dieresis from touching the bar).
 twins', as alternates: X's old glyph becomes `X.1` (`ldot.ss07` becomes
 `ldot.1.ss07`) with all X had but its code points, in Y's glyph-order
 slot and with Y's glyph lib; a production name gets the same `.1`.
+`--kept-suffix SUFFIX` appends `.SUFFIX` instead, as a switch names its
+glyphs (`comma.tf` keeps its round drawing as `comma.tf.round`).
+
+`--own-groups`: on a side Y left ungrouped, X keeps its own group
+rather than that of the glyph Y is built on (SW-19: a square dot, the
+same letter).
+
+`--orphans` promotes the alternates of TAG that no rule of any feature
+names, too (Inter's `ss07` named some after a glyph name the sources
+do not use: `Io-cy.ss07` squares `afii10023`, `Ё`). Each is paired by
+name (`fdotaccent.1.ss07`, which no feature may name: SW-152), else by
+its production name less the suffix (`uni0401.ss07`), else by the
+character its name means in the AGL (`twodotenleader`). The suffix is
+the one every rule of TAG appends (`.ss07`).
 `--old NAME` points the components of NAME, a glyph built from a kept
 default, at the old drawing (`lcurl` holds `l.1`, not the tailed `l`).
 `--follow NAME` makes NAME no twin: it keeps its own drawing and follows
 its components (`G.squared`, whose twin `G.1.squared` sits off centre).
 
-It writes the UFOs with ufoLib2 and prints, per master, what moved.
+It writes the UFOs with ufoLib2 and prints, per master, what moved;
+`public.skipExportGlyphs`, of the masters and the designspaces, loses
+the alternates and skips a kept drawing of a skipped default.
 The feature code is not touched: it prints the rules to rewrite
 (`sub X by Y` becomes `sub X by X.1` for a kept tag; rules that name a
 Y name X, or go as duplicates). It refuses, and writes nothing, when a
@@ -49,6 +65,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import ufoLib2
+from fontTools import agl
 from fontTools.designspaceLib import DesignSpaceDocument
 from fontTools.feaLib import ast
 from fontTools.feaLib.parser import Parser
@@ -62,6 +79,7 @@ KEPT_SUFFIX = "1"
 CATEGORIES = "public.openTypeCategories"
 NAMES = "public.postscriptNames"
 ORDER = "public.glyphOrder"
+SKIP = "public.skipExportGlyphs"
 
 
 # ---------------------------------------------------------------------------
@@ -99,6 +117,53 @@ def single_substitutions(fea: Path, glyphs: set[str]
     return out
 
 
+def suffix_of(rules: list[tuple[str, str]]) -> str | None:
+    """The suffix every rule ``X -> X.suffix`` of a feature appends
+    (`.ss07`), or None if its rules share none."""
+
+    found = {y[len(x):] for x, y in rules if y.startswith(x + ".")}
+    if len(found) != 1 or any(not y.startswith(x + ".") for x, y in rules):
+        return None
+    return found.pop()
+
+
+def orphans(font: ufoLib2.Font, subs: dict[str, list[tuple[str, str]]],
+            tags: list[str]) -> tuple[dict[str, str], list[str]]:
+    """Alternates of ``tags`` that no rule names, paired with their
+    default (see the module); and those that pair with nothing.
+
+    Returns:
+        Default X to orphan Y, and the orphans left unpaired.
+    """
+
+    named = {g for rules in subs.values() for pair in rules for g in pair}
+    swapped = {x for tag in tags for x, _ in subs.get(tag, [])}
+    prod = font.lib.get(NAMES, {})
+    by_prod = {v: k for k, v in prod.items()}
+    cmap = {u: g.name for g in font for u in g.unicodes}
+    out: dict[str, str] = {}
+    lost = []
+    for tag in tags:
+        suffix = suffix_of(subs.get(tag, []))
+        if suffix is None:
+            continue
+        for y in sorted(g.name for g in font
+                        if g.name.endswith(suffix) and g.name not in named):
+            base = y[:-len(suffix)]
+            x = base if base in font else None
+            if x is None and prod.get(y, "").endswith(suffix):
+                stem = prod[y][:-len(suffix)]
+                x = by_prod.get(stem, stem if stem in font else None)
+            if x is None:
+                chars = agl.toUnicode(base.split(".")[0])
+                x = cmap.get(ord(chars)) if len(chars) == 1 else None
+            if x is None or x in out or x in swapped:
+                lost.append(y)
+            else:
+                out[x] = y
+    return out, lost
+
+
 @dataclass
 class Plan:
     """What moves, for one style.
@@ -110,6 +175,9 @@ class Plan:
         keep: Default X to the name its old drawing keeps, ``X.1``.
         old: Glyphs whose components keep naming the old drawings.
         follow: Glyphs that are no twin, though they look like one.
+        suffix: Appended to a kept drawing's name; None: `kept_name`.
+        own_groups: On a side where Y has no kerning group, X keeps its
+            own, not the group of the glyph Y is built on.
     """
 
     promote: dict[str, str] = field(default_factory=dict)
@@ -117,6 +185,14 @@ class Plan:
     keep: dict[str, str] = field(default_factory=dict)
     old: set[str] = field(default_factory=set)
     follow: set[str] = field(default_factory=set)
+    suffix: str | None = None
+    own_groups: bool = False
+
+    def kept(self, name: str) -> str:
+        """Where the old drawing of ``name``, or its production name,
+        goes."""
+
+        return f"{name}.{self.suffix}" if self.suffix else kept_name(name)
 
     @property
     def renamed(self) -> dict[str, str]:
@@ -134,9 +210,15 @@ def kept_name(name: str) -> str:
 
 def plan(subs: dict[str, list[tuple[str, str]]], tags: list[str],
          keep: set[str], old: set[str] = frozenset(),
-         follow: set[str] = frozenset()) -> Plan:
+         follow: set[str] = frozenset(),
+         extra: dict[str, tuple[str, str]] | None = None,
+         suffix: str | None = None) -> Plan:
     """Promotions of ``tags`` and their twins, but ``follow``; old
-    drawings of ``keep``.
+    drawings of ``keep``, under ``suffix`` if given.
+
+    Args:
+        extra: More promotions, X to its alternate and the tag it
+            belongs to (`orphans`).
 
     Raises:
         ValueError: A glyph would take two drawings, or a kept tag is
@@ -145,13 +227,17 @@ def plan(subs: dict[str, list[tuple[str, str]]], tags: list[str],
 
     if keep - set(tags):
         raise ValueError(f"--keep {sorted(keep - set(tags))} not promoted")
-    out = Plan(old=set(old), follow=set(follow))
+    out = Plan(old=set(old), follow=set(follow), suffix=suffix)
     kept_x: set[str] = set()
     for tag in tags:
         for x, y in subs.get(tag, []):
             _add(out, x, y, tag)
             if tag in keep:
                 kept_x.add(x)
+    for x, (y, tag) in sorted((extra or {}).items()):
+        _add(out, x, y, f"orphan of {tag}")
+        if tag in keep:
+            kept_x.add(x)
 
     others = {tag: _by_input(rules) for tag, rules in subs.items()
               if tag not in tags and tag != "aalt"}
@@ -168,7 +254,7 @@ def plan(subs: dict[str, list[tuple[str, str]]], tags: list[str],
                             if x in kept_x:
                                 kept_x.add(xf)
                             grown = True
-    out.keep = {x: kept_name(x) for x in sorted(kept_x)}
+    out.keep = {x: out.kept(x) for x in sorted(kept_x)}
     return out
 
 
@@ -278,7 +364,10 @@ def _renamed_note(note: str | None, renamed: dict[str, str]) -> str | None:
 
 
 def _lib(font: ufoLib2.Font, p: Plan) -> None:
-    """Glyph order, production names and categories."""
+    """Glyph order, production names and categories. X takes Y's
+    category, or keeps its own where Y has none: Inter left some
+    alternates without one (`dotbelow.ss07`), and a combining mark must
+    stay a mark."""
 
     renamed = p.renamed
     font.lib[ORDER] = [
@@ -289,7 +378,7 @@ def _lib(font: ufoLib2.Font, p: Plan) -> None:
     names = font.lib.get(NAMES, {})
     for x, kept in p.keep.items():
         if x in names:
-            names[kept] = kept_name(names[x])
+            names[kept] = p.kept(names[x])
     for y in renamed:
         names.pop(y, None)
 
@@ -300,11 +389,26 @@ def _lib(font: ufoLib2.Font, p: Plan) -> None:
     for x, y in p.promote.items():
         if y in cats:
             cats[x] = cats.pop(y)
-        else:
-            cats.pop(x, None)
     for key in (NAMES, CATEGORIES):
         if key in font.lib:
             font.lib[key] = dict(sorted(font.lib[key].items()))
+    if SKIP in font.lib:
+        font.lib[SKIP] = skipped(font.lib[SKIP], p)
+
+
+def skipped(names: list[str], p: Plan) -> list[str]:
+    """A skip list without the alternates, with each kept drawing of a
+    skipped default after it."""
+
+    renamed = p.renamed
+    out = []
+    for n in names:
+        if n in renamed:
+            continue
+        out.append(n)
+        if n in p.keep:
+            out.append(p.keep[n])
+    return out
 
 
 SIDES = ("public.kern1.", "public.kern2.")
@@ -351,8 +455,10 @@ def kerning_sides(font: ufoLib2.Font, p: Plan,
 
     The group: Y's on that side; where Y has none but X had one (Inter
     left most composites of its alternates ungrouped), the group of the
-    glyph Y is built on, its first component, after the promotion; a
-    side neither kerned (tabular figures) stays without. X's own pairs
+    glyph Y is built on, its first component, after the promotion, or,
+    with ``p.own_groups``, X's own (the alternate changed a mark, not the
+    letter: square `ä` kerns as `ä`); a side neither kerned (tabular
+    figures) stays without. X's own pairs
     stay where the group does not change and Y draws that side alike
     (``same``, `same_sides`).
     """
@@ -376,7 +482,7 @@ def kerning_sides(font: ufoLib2.Font, p: Plan,
         for pre in SIDES:
             group = member[pre].get(y)
             if group is None and x in member[pre]:
-                group = target(pre, y)
+                group = member[pre][x] if p.own_groups else target(pre, y)
             out[(pre, x)] = Side(group, (pre, x) in same
                                  and member[pre].get(x) == group)
     return out
@@ -463,6 +569,12 @@ def main() -> None:
     parser.add_argument("--follow", nargs="+", default=[], metavar="NAME",
                         help="glyphs that are no twin: they follow their "
                         "components")
+    parser.add_argument("--kept-suffix", metavar="SUFFIX",
+                        help="kept drawings go to X.SUFFIX, not X.1")
+    parser.add_argument("--own-groups", action="store_true",
+                        help="X keeps its group where Y has none")
+    parser.add_argument("--orphans", action="store_true",
+                        help="promote alternates no rule names, too")
     args = parser.parse_args()
 
     doc = DesignSpaceDocument.fromfile(
@@ -470,9 +582,18 @@ def main() -> None:
     masters = [ufoLib2.Font.open(s.path, lazy=False) for s in doc.sources]
     fea = SOURCES / "features" / f"Swinter-{args.style}.fea"
     subs = single_substitutions(fea, set(masters[0].keys()))
+    extra: dict[str, tuple[str, str]] = {}
+    if args.orphans:
+        for tag in args.tags:
+            found, lost = orphans(masters[0], subs, [tag])
+            if lost:
+                raise SystemExit(f"{tag}: orphans that pair with nothing: "
+                                 + " ".join(lost))
+            extra |= {x: (y, tag) for x, y in found.items()}
     try:
         p = plan(subs, args.tags, set(args.keep), set(args.old),
-                 set(args.follow))
+                 set(args.follow), extra, args.kept_suffix)
+        p.own_groups = args.own_groups
     except ValueError as e:
         raise SystemExit(str(e)) from e
 
@@ -490,6 +611,11 @@ def main() -> None:
         font.save(overwrite=True)
         print(f"{Path(font.path).name}: " + ", ".join(
             f"{n} {kind}" for kind, n in counts.items()))
+    for path in sorted(SOURCES.glob(f"Swinter-{args.style}*.designspace")):
+        ds = DesignSpaceDocument.fromfile(path)
+        if SKIP in ds.lib:
+            ds.lib[SKIP] = skipped(ds.lib[SKIP], p)
+            ds.write(path)
     print("feature lines to rewrite:")
     print("\n".join(f"  {line}" for line in fea_report(fea.parent, p)))
 

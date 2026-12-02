@@ -2,12 +2,10 @@
 <glyph name="i" format="2">
   <advance width="572"/>
   <unicode hex="0069"/>
-  <guideline y="1238.875"/>
-  <guideline y="763.125"/>
   <anchor x="286" y="0" name="bottom"/>
   <anchor x="286" y="594" name="cross"/>
   <anchor x="486" y="0" name="ogonek"/>
-  <anchor x="285" y="1531" name="top"/>
+  <anchor x="286" y="1490" name="top"/>
   <outline>
     <component base="idotless"/>
     <component base="dotaccentcomb" xOffset="-34"/>

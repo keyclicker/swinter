@@ -90,12 +90,12 @@ def swap_slashed_zero(font: TTFont) -> None:
 
 
 def relabel_cv05(font: TTFont) -> None:
-    """Give `cv05` the UI label of `ss07`."""
+    """Give `cv05` the UI label of `ss03`."""
 
     records = {r.FeatureTag: r.Feature
                for r in font["GSUB"].table.FeatureList.FeatureRecord}
-    ss07 = records["ss07"].FeatureParams.UINameID
-    records["cv05"].FeatureParams.FeatUILabelNameID = ss07
+    ss03 = records["ss03"].FeatureParams.UINameID
+    records["cv05"].FeatureParams.FeatUILabelNameID = ss03
 
 
 MUTATIONS = (shift_cpsp, raise_top_anchor_of_o, loosen_T_o,
@@ -169,13 +169,15 @@ def test_the_table_gate_finds_each_value(report: Report):
 def test_every_target_is_set_or_counted(report: Report):
     """Each glyph pair and mark attachment the reference's tables give
     is set by a shaped test, or counted not reachable by text, with a
-    reason. Pinned loosely; measured on `5ad74581`, Roman: 70,392 pairs,
-    53,932 set merged, 3,104 isolated, 13,355 of two scripts, 1 other;
-    43,958 attachments, 41,945 merged, 386 isolated, 41 respelled,
-    1,586 composed."""
+    reason. Pinned loosely; measured on SW-19's sources, Roman: 73,065
+    pairs, 51,784 set merged, 6,462 isolated, 24 respelled, 14,794 of two
+    scripts, 1 other; 45,918 attachments, 41,619 merged, 1,709 isolated,
+    58 respelled, 2,428 composed, 104 other. The 104: a round mark below
+    a square letter (`Ậ` and `dotbelow.round`), which no text sets since
+    every dotted letter has a round twin of its own (SW-19)."""
 
     for kind, reasons in (("kerning", {"two scripts", "other glyphs"}),
-                          ("marks", {"composed"})):
+                          ("marks", {"composed", "other glyphs"})):
         reach = report.coverage[kind].extra["reach"]["reference"]
         by_reason = {k: v["count"] for k, v in
                      reach["unreachable_by_reason"].items()}
@@ -186,7 +188,7 @@ def test_every_target_is_set_or_counted(report: Report):
         assert set(by_reason) <= reasons, by_reason
         assert reach["merged"] > 0.7 * reach["targets"]
         assert reach["unreachable"] < 0.25 * reach["targets"]
-        assert by_reason.get("other glyphs", 0) <= 10
+        assert by_reason.get("other glyphs", 0) <= 120
 
 
 def test_nothing_else_differs(report: Report):

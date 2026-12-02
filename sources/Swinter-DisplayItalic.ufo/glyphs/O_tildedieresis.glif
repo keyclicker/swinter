@@ -10,6 +10,6 @@
   <anchor x="930" y="1514" name="tophorn"/>
   <outline>
     <component base="O"/>
-    <component base="tildedieresiscomb.uc" xOffset="358" yOffset="434"/>
+    <component base="tildedieresiscomb.uc" xOffset="357" yOffset="434"/>
   </outline>
 </glyph>

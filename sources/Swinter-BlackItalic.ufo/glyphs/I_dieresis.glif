@@ -10,6 +10,6 @@
   <anchor x="531" y="1957" name="top"/>
   <outline>
     <component base="I"/>
-    <component base="dieresiscomb" xOffset="-304" yOffset="372"/>
+    <component base="dieresiscomb" xOffset="-303" yOffset="372"/>
   </outline>
 </glyph>

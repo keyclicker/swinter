@@ -3,9 +3,9 @@
   <advance width="1212"/>
   <unicode hex="04E5"/>
   <anchor x="961" y="0" name="cyrtic"/>
-  <anchor x="768" y="1538" name="top"/>
+  <anchor x="760" y="1490" name="top"/>
   <outline>
     <component base="iicyrillic"/>
-    <component base="dieresiscomb"/>
+    <component base="dieresiscomb" xOffset="1"/>
   </outline>
 </glyph>

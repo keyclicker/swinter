@@ -5,7 +5,7 @@
   <anchor x="1261" y="0" name="bottom"/>
   <anchor x="1261" y="595" name="cross"/>
   <anchor x="1350" y="0" name="ogonek"/>
-  <anchor x="749" y="1538" name="top"/>
+  <anchor x="749" y="1490" name="top"/>
   <outline>
     <component base="yericyrillic"/>
     <component base="dieresiscomb" xOffset="144"/>

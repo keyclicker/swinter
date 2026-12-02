@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="obarreddieresiscyrillic.round" format="2">
+  <advance width="1280"/>
+  <anchor x="640" y="0" name="bottom"/>
+  <anchor x="640" y="559" name="center"/>
+  <anchor x="1218" y="556" name="ogonek"/>
+  <anchor x="640" y="1585" name="top"/>
+  <anchor x="640" y="1132" name="tophorn"/>
+  <outline>
+    <component base="obarredcyrillic"/>
+    <component base="dieresiscomb.round" xOffset="-25"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

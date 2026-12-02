@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tdotaccent.round" format="2">
+  <advance width="494"/>
+  <anchor x="219" y="0" name="bottom"/>
+  <anchor x="219" y="0" name="cedilla"/>
+  <anchor x="362" y="4" name="lfthook"/>
+  <anchor x="277" y="1526" name="raccent"/>
+  <anchor x="393" y="1733" name="top"/>
+  <outline>
+    <component base="t"/>
+    <component base="dotaccentcomb.round" xOffset="56" yOffset="266"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresistonos.round" format="2">
+  <advance width="1068"/>
+  <anchor x="534" y="1056" name="_top"/>
+  <outline>
+    <contour>
+      <point x="736" y="1331" type="curve" smooth="yes"/>
+      <point x="762" y="1331"/>
+      <point x="783" y="1352"/>
+      <point x="783" y="1378" type="curve" smooth="yes"/>
+      <point x="783" y="1404"/>
+      <point x="762" y="1425"/>
+      <point x="736" y="1425" type="curve" smooth="yes"/>
+      <point x="710" y="1425"/>
+      <point x="689" y="1404"/>
+      <point x="689" y="1378" type="curve" smooth="yes"/>
+      <point x="689" y="1352"/>
+      <point x="710" y="1331"/>
+    </contour>
+    <contour>
+      <point x="332" y="1331" type="curve" smooth="yes"/>
+      <point x="358" y="1331"/>
+      <point x="379" y="1352"/>
+      <point x="379" y="1378" type="curve" smooth="yes"/>
+      <point x="379" y="1404"/>
+      <point x="358" y="1425"/>
+      <point x="332" y="1425" type="curve" smooth="yes"/>
+      <point x="306" y="1425"/>
+      <point x="285" y="1404"/>
+      <point x="285" y="1378" type="curve" smooth="yes"/>
+      <point x="285" y="1352"/>
+      <point x="306" y="1331"/>
+    </contour>
+    <component base="tonos.top" xOffset="459" yOffset="186"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

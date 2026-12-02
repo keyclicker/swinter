@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import tables
+from .back import BackReference
 from .corpus import KINDS, SIDES, Corpus, build_corpus
 from .font import Font
 from .glyphmap import GlyphMap, build_glyph_map
@@ -25,7 +26,14 @@ from .outlines import (
     shape_mismatch,
     svg_path,
 )
-from .promotions import Promotion, redrawn_composites
+from .promotions import (
+    Promotion,
+    holding,
+    pair_back,
+    redrawn_composites,
+    stand_ins,
+    switched_back,
+)
 from .removals import Removals, layout_features
 from .report import CheckStats, Difference, Report
 from .shaping import ShapingComparison, shape_run
@@ -114,7 +122,9 @@ def _collector_paused():
 def run_diff(font_path: Path, ref_path: Path,
              tolerances: Tolerances = EXACT,
              promoted: Iterable[str] = (),
-             spacing: Sequence[Rule] = ()) -> Report:
+             spacing: Sequence[Rule] = (),
+             back: Iterable[str] = (),
+             back_ref: Path | None = None) -> Report:
     """Compare ``font_path`` against ``ref_path`` by behaviour.
 
     Args:
@@ -128,6 +138,11 @@ def run_diff(font_path: Path, ref_path: Path,
         spacing: With ``promoted``, the spacing it changes on purpose
             (`spacing`): the only differences that get the cause
             ``promoted_spacing``.
+        back: With ``promoted``, tags of the font that switch the
+            promotion back (`promotions.Promotion.back`).
+        back_ref: With ``back``, a font that has what they bring back
+            and the reference lacks (`back`); without it, a back glyph
+            drawn otherwise than its partner stays open.
 
     Returns:
         The report; nothing is printed or written.
@@ -135,13 +150,15 @@ def run_diff(font_path: Path, ref_path: Path,
 
     with _collector_paused():
         return _run_diff(font_path, ref_path, tolerances, promoted,
-                         spacing)
+                         spacing, back, back_ref)
 
 
 def _run_diff(font_path: Path, ref_path: Path,
               tolerances: Tolerances,
               promoted: Iterable[str],
-              spacing: Sequence[Rule]) -> Report:
+              spacing: Sequence[Rule],
+              back: Iterable[str] = (),
+              back_ref: Path | None = None) -> Report:
     report = Report(font={}, reference={},
                     tolerances=_tolerance_record(tolerances))
     start = time.perf_counter()
@@ -193,8 +210,8 @@ def _run_diff(font_path: Path, ref_path: Path,
 
     # -- Glyph map, from shaping at the default location ---------------------
     with _timed(report, "glyph map"):
-        promotion = Promotion.of(promoted, layout_features(font), ref) \
-            if promoted else None
+        promotion = Promotion.of(promoted, layout_features(font), ref,
+                                 back) if promoted else None
         evidence, through = shaped, None
         if promotion is not None:
             lifted = [shape_run(ref, promotion.run(run), advances[1])
@@ -207,6 +224,9 @@ def _run_diff(font_path: Path, ref_path: Path,
         gmap = build_glyph_map(font, ref, _aligned(corpus.runs, evidence),
                                through)
         del evidence
+        if promotion is not None:
+            pair_back(font, gmap, promotion, through or {})
+            gmap.stand = stand_ins(font, gmap, promotion, through or {})
         removals = Removals.find(font, ref, gmap, promotion, through)
         report.removed = removals.to_json(ref)
         _check_glyph_set(font, ref, gmap, removals, report, through or {})
@@ -215,12 +235,23 @@ def _run_diff(font_path: Path, ref_path: Path,
         tables.check_glyf(font, ref, gmap, report)
         tables.check_hinting(font, ref, gmap, report)
 
+    # Glyphs a promotion redrew by rule, and those only its back tags reach
+    redrawn = frozenset() if through is None else redrawn_composites(
+        font, ref, gmap, through, [loc.coords for loc in locations])
+    # a stand-in is the reference's drawing, unless built on one of them
+    switched = switched_back(font, promotion) - redrawn
+    switched -= gmap.stand.keys() - holding(font, gmap.stand, switched)
+    with _timed(report, "back reference"):
+        brought = None if back_ref is None or not switched else \
+            BackReference(font, Font(back_ref), ref, gmap, switched,
+                          locations, tolerances.position)
+
     # -- The table gate: every positioning value, by glyph -------------------
     with _timed(report, "GPOS"):
         cells = check_gpos(font, ref, gmap, locations, tolerances.position,
                            report)
         binding = Binding(font, ref, gmap, spacing, locations,
-                          tolerances.position, cells) \
+                          tolerances.position, cells, brought) \
             if promotion is not None else None
         if binding is not None:
             binding.bind(report)
@@ -233,12 +264,10 @@ def _run_diff(font_path: Path, ref_path: Path,
                       "max_delta_within_tolerance": 0.0}
     if shapes is not None:
         outline_stats_.update(same_shape=0, max_shape_mismatch_units=0.0)
-    redrawn = frozenset() if through is None else redrawn_composites(
-        font, ref, gmap, through, [loc.coords for loc in locations])
     _bind_redrawn(font, redrawn, report)
     shaping = ShapingComparison(
-        font, ref, gmap.f2r, tolerances.position, removals, redrawn,
-        binding)
+        font, ref, {**gmap.stand, **gmap.f2r}, tolerances.position,
+        removals, redrawn, binding, switched, _flip(through or {}))
     n_metrics = 0
 
     for loc in locations:
@@ -268,19 +297,25 @@ def _run_diff(font_path: Path, ref_path: Path,
             for run, (sf, sr) in zip(corpus.runs, pairs, strict=True):
                 shaping.compare(run, loc.id, sf, sr)
 
-    for diff in outline_diffs.values():
-        name = diff.detail["glyph"]["font"]
+    for diff in (*outline_diffs.values(), *metric_diffs.values()):
+        name = diff.detail.get("glyph", {}).get("font")
+        if name is None:
+            continue
         if font.gid_of[name] in redrawn:
             diff.detail["cause"] = {"promoted_composite": [name]}
+        elif _brought_back(brought, [name]):
+            diff.detail["cause"] = {"switched_back": [name]}
     for diff in (*outline_diffs.values(), *metric_diffs.values(),
                  *shaping.diffs.values()):
         report.add(diff)
-    removals.explain_tables(font, ref, report, redrawn)
+    _bind_switched_glyf(font, ref, gmap, brought, report)
+    removals.explain_tables(font, ref, report, redrawn | switched)
 
     # -- Coverage ------------------------------------------------------------
     n_loc = len(locations)
-    report.cover("outlines", len(gmap.f2r) * n_loc, "glyph x location",
-                 glyphs=len(gmap.f2r), locations=n_loc, **outline_stats_)
+    n_glyphs = len(gmap.compared())
+    report.cover("outlines", n_glyphs * n_loc, "glyph x location",
+                 glyphs=n_glyphs, locations=n_loc, **outline_stats_)
     report.cover("metrics", n_metrics, "metric x location")
     runs = corpus.runs
     for kind, check in (("chars", "shaping"), ("feature", "shaping"),
@@ -411,6 +446,14 @@ def _check_lookup_coverage(layouts: list[Layout], corpus: Corpus,
                  "lookups of both fonts", **totals)
 
 
+def _flip(through: dict[int, int]) -> dict[int, int]:
+    """Reference glyph to the other family's: each glyph the promotion
+    replaced to the one it shows, and back (`period` to `period.ss07`,
+    `period.ss07` to `period`)."""
+
+    return {**{v: k for k, v in through.items()}, **through}
+
+
 def _bind_redrawn(font: Font, redrawn: frozenset[int],
                   report: Report) -> None:
     """Give the gate's mark records of a redrawn composite (anchors
@@ -426,6 +469,33 @@ def _bind_redrawn(font: Font, redrawn: frozenset[int],
             diff.detail["cause"] = {"promoted_composite": [glyph]}
 
 
+def _brought_back(brought: BackReference | None,
+                  names: list[str]) -> bool:
+    """True if every one of ``names`` is a back glyph drawn otherwise
+    than its partner, as the back reference draws it."""
+
+    return brought is not None and all(
+        n in brought.redrawn and brought.holds(n) for n in names)
+
+
+def _bind_switched_glyf(font: Font, ref: Font, gmap: GlyphMap,
+                        brought: BackReference | None,
+                        report: Report) -> None:
+    """Give a `glyf` record whose glyphs are all brought back as the
+    back reference draws them (`_brought_back`) the cause
+    ``switched_back``: their partners are the other family's."""
+
+    for diff in report.differences:
+        if diff.check != "glyf" or "cause" in diff.detail:
+            continue
+        one = diff.detail.get("glyph")
+        names = [one["font"]] if one else [
+            font.glyph_order[gmap.r2f[ref.gid_of[n]]]
+            for n in diff.detail.get("glyphs", [])]
+        if names and _brought_back(brought, names):
+            diff.detail["cause"] = {"switched_back": sorted(names)}
+
+
 def _glyph_info(font: Font, ref: Font, gmap: GlyphMap, f: int,
                 r: int) -> dict:
     """A paired glyph as records name it: the characters are the font's,
@@ -438,7 +508,8 @@ def _glyph_info(font: Font, ref: Font, gmap: GlyphMap, f: int,
         "reference": ref.glyph_order[r],
         "codepoints": [f"U+{cp:04X}" for cp in cps],
         "chars": "".join(chr(cp) for cp in cps),
-        "paired_by": gmap.source.get(f),
+        "paired_by": gmap.source.get(
+            f, "stand-in" if f in gmap.stand else None),
     }
 
 
@@ -450,8 +521,9 @@ def _compare_glyphs(font, ref, gmap, loc_id, adv_f, adv_r, coord_tol,
     outline of other points matches when its shape does.
     """
 
-    for f, r in gmap.f2r.items():
-        name = ref.glyph_order[r]
+    for f, r in gmap.compared():
+        # a stand-in is named by its own name: its partner has a record
+        name = ref.glyph_order[r] if f in gmap.f2r else font.glyph_order[f]
 
         if abs(adv_f[f] - adv_r[r]) > pos_tol:
             key = f"advance:{name}"
@@ -524,7 +596,7 @@ def _check_glyph_set(font: Font, ref: Font, gmap: GlyphMap,
     """
 
     for f, name in enumerate(font.glyph_order):
-        if f not in gmap.f2r:
+        if f not in gmap.f2r and f not in gmap.stand:
             report.add(Difference(
                 check="glyphset", id=f"glyphset:font-only:{name}",
                 message=f"glyph {name} has no counterpart in reference",
@@ -542,13 +614,14 @@ def _check_glyph_set(font: Font, ref: Font, gmap: GlyphMap,
 
     renamed = [
         [font.glyph_order[f], ref.glyph_order[r]]
-        for f, r in sorted(gmap.f2r.items())
+        for f, r in gmap.compared()
         if font.glyph_order[f] != ref.glyph_order[r]
     ]
     if renamed:
         moved = through.keys() | set(through.values())
+        stand = {font.glyph_order[f] for f in gmap.stand}
         promoted = removals.promotion is not None and all(
-            ref.gid_of[r] in moved for _, r in renamed)
+            ref.gid_of[r] in moved or f in stand for f, r in renamed)
         report.add(Difference(
             check="glyphset", id="glyphset:names",
             message=f"{len(renamed)} paired glyphs have other names",
@@ -563,6 +636,7 @@ def _check_glyph_set(font: Font, ref: Font, gmap: GlyphMap,
     report.cover("glyphset", len(font.glyph_order), "glyphs in font",
                  reference_glyphs=len(ref.glyph_order),
                  paired=len(gmap.f2r), paired_by=by_source,
+                 stand_ins=len(gmap.stand),
                  other_glyph_id=moved)
 
 

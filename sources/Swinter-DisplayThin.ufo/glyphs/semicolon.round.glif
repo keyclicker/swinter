@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="semicolon.round" format="2">
+  <advance width="400"/>
+  <outline>
+    <component base="comma.round"/>
+    <component base="period.round" xOffset="-4" yOffset="912"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

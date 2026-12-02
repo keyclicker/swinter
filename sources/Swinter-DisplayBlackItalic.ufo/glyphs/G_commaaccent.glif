@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Gcommaaccent" format="2">
-  <advance width="1562"/>
+  <advance width="1517"/>
   <unicode hex="0122"/>
   <anchor x="666" y="6" name="bottom"/>
   <anchor x="1160" y="432" name="cross"/>
@@ -8,6 +8,6 @@
   <anchor x="1524" y="976" name="topr"/>
   <outline>
     <component base="G"/>
-    <component base="commaaccent" xOffset="496" yOffset="6"/>
+    <component base="commaaccent" xOffset="543" yOffset="6"/>
   </outline>
 </glyph>

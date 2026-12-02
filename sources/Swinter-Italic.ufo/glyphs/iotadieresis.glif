@@ -2,9 +2,9 @@
 <glyph name="iotadieresis" format="2">
   <advance width="565"/>
   <unicode hex="03CA"/>
-  <anchor x="412" y="1538" name="top"/>
+  <anchor x="404" y="1490" name="top"/>
   <outline>
     <component base="iota"/>
-    <component base="dieresiscomb" xOffset="-356"/>
+    <component base="dieresiscomb" xOffset="-355"/>
   </outline>
 </glyph>

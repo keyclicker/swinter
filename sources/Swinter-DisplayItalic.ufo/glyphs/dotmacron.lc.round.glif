@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotmacron.lc.round" format="2">
+  <advance width="424"/>
+  <guideline x="-21" y="1328" angle="0"/>
+  <guideline x="-21" y="1624" angle="0"/>
+  <anchor x="278" y="1056" name="_top"/>
+  <outline>
+    <component base="dotaccentcomb.round" xOffset="-30" yOffset="-50"/>
+    <component base="macroncomb" yScale="0.9" xOffset="-157" yOffset="413"/>
+  </outline>
+</glyph>

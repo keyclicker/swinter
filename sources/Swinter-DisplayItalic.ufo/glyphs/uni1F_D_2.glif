@@ -2,9 +2,9 @@
 <glyph name="uni1FD2" format="2">
   <advance width="470"/>
   <unicode hex="1FD2"/>
-  <anchor x="298" y="1056" name="top"/>
+  <anchor x="650" y="1490" name="top"/>
   <outline>
     <component base="iota"/>
-    <component base="dialytikavaria" xOffset="-430"/>
+    <component base="dialytikavaria" xOffset="-453"/>
   </outline>
 </glyph>

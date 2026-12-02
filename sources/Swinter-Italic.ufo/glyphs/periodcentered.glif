@@ -5,8 +5,8 @@
   <note>
 Sits right in between center of x-height and center of cap height
 </note>
-  <anchor x="56" y="708" name="_centerr"/>
+  <anchor x="19" y="704" name="_centerr"/>
   <outline>
-    <component base="period" xOffset="97" yOffset="586"/>
+    <component base="period" xOffset="97" yOffset="588"/>
   </outline>
 </glyph>

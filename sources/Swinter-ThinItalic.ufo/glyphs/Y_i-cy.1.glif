@@ -7,10 +7,10 @@
   <anchor x="556" y="0" name="ogonek"/>
   <anchor x="581" y="0" name="right"/>
   <anchor x="315" y="1490" name="tonos"/>
-  <anchor x="597" y="1839" name="top"/>
+  <anchor x="591" y="1806" name="top"/>
   <outline>
     <component base="I.1"/>
-    <component base="dieresiscomb" xOffset="-152" yOffset="372"/>
+    <component base="dieresiscomb" xOffset="-151" yOffset="372"/>
   </outline>
   <lib>
     <dict>

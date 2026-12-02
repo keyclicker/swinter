@@ -6,9 +6,9 @@
   <anchor x="126" y="0" name="cedilla"/>
   <anchor x="418" y="1262" name="cross"/>
   <anchor x="737" y="0" name="lfthook"/>
-  <anchor x="443" y="1928" name="top"/>
+  <anchor x="443" y="1924" name="top"/>
   <outline>
     <component base="h"/>
-    <component base="dotaccentcomb" xOffset="71" yOffset="434"/>
+    <component base="dotaccentcomb" xOffset="72" yOffset="434"/>
   </outline>
 </glyph>

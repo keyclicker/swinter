@@ -247,11 +247,13 @@ class Report:
         }
 
     def write_json(self, path: Path) -> None:
-        """Write the JSON report, creating parent directories."""
+        """Write the JSON report, creating parent directories. It is
+        streamed: a report of many records runs to a gigabyte."""
 
         path.parent.mkdir(parents=True, exist_ok=True)
-        text = json.dumps(self.to_json(), ensure_ascii=False, indent=1)
-        path.write_text(text + "\n", encoding="utf-8")
+        with path.open("w", encoding="utf-8") as out:
+            json.dump(self.to_json(), out, ensure_ascii=False, indent=1)
+            out.write("\n")
 
     def summary_text(self, examples: int = 5) -> str:
         """Return the short human summary printed to the terminal."""

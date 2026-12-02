@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="vdotbelow.round" format="2">
+  <advance width="1208"/>
+  <anchor x="604" y="0" name="bottom"/>
+  <anchor x="604" y="1056" name="top"/>
+  <outline>
+    <component base="v"/>
+    <component base="dotbelow.round" xOffset="284"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

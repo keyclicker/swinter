@@ -5,9 +5,9 @@
   <anchor x="489" y="0" name="bottom"/>
   <anchor x="999" y="0" name="cyrtic"/>
   <anchor x="871" y="0" name="right"/>
-  <anchor x="742" y="1531" name="top"/>
+  <anchor x="736" y="1490" name="top"/>
   <outline>
     <component base="x"/>
-    <component base="dotaccentcomb" xOffset="256"/>
+    <component base="dotaccentcomb" xOffset="257"/>
   </outline>
 </glyph>

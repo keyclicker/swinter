@@ -9,7 +9,7 @@
   <guideline y="1681"/>
   <anchor x="674" y="1118" name="_top"/>
   <outline>
-    <component base="dieresiscomb" xOffset="-5" yOffset="-28"/>
     <component base="caroncomb" xOffset="205" yOffset="333"/>
+    <component base="dieresiscomb" xOffset="-14" yOffset="16"/>
   </outline>
 </glyph>

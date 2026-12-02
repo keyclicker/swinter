@@ -5,10 +5,10 @@
   <anchor x="461" y="0" name="bottom"/>
   <anchor x="453" y="0" name="cedilla"/>
   <anchor x="80" y="316" name="rthook"/>
-  <anchor x="461" y="1425" name="top"/>
+  <anchor x="461" y="1362" name="top"/>
   <outline>
     <component base="s"/>
-    <component base="dotbelow" xOffset="339"/>
-    <component base="dotaccentcomb" xOffset="339"/>
+    <component base="dotbelow" xOffset="338"/>
+    <component base="dotaccentcomb" xOffset="338"/>
   </outline>
 </glyph>

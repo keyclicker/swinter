@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Gdotaccent.round" format="2">
+  <advance width="1497"/>
+  <anchor x="651" y="0" name="bottom"/>
+  <anchor x="1130" y="392" name="cross"/>
+  <anchor x="1002" y="1928" name="top"/>
+  <anchor x="1471" y="1008" name="topr"/>
+  <outline>
+    <component base="G"/>
+    <component base="dotaccentcomb.round" xOffset="630" yOffset="434"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

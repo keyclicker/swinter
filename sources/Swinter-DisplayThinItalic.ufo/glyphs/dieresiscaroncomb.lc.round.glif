@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresiscaroncomb.lc.round" format="2">
+  <advance width="1069"/>
+  <guideline x="1" y="1328" angle="0"/>
+  <guideline x="1" y="1520" angle="0"/>
+  <anchor x="622" y="1056" name="_top"/>
+  <outline>
+    <component base="dieresiscomb.round" xOffset="-8" yOffset="-50"/>
+    <component base="caroncomb" xOffset="229" yOffset="279"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="exclam.round" format="2">
+  <advance width="450"/>
+  <guideline x="225" y="1536" angle="80.6"/>
+  <outline>
+    <contour>
+      <point x="123" y="400" type="line"/>
+      <point x="283" y="400" type="line"/>
+      <point x="477" y="1490" type="line"/>
+      <point x="291" y="1490" type="line"/>
+    </contour>
+    <contour>
+      <point x="145" y="-17" type="curve" smooth="yes"/>
+      <point x="210" y="-17"/>
+      <point x="268" y="32"/>
+      <point x="279" y="97" type="curve" smooth="yes"/>
+      <point x="291" y="172"/>
+      <point x="241" y="233"/>
+      <point x="166" y="233" type="curve" smooth="yes"/>
+      <point x="101" y="233"/>
+      <point x="43" y="184"/>
+      <point x="32" y="119" type="curve" smooth="yes"/>
+      <point x="20" y="44"/>
+      <point x="70" y="-17"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

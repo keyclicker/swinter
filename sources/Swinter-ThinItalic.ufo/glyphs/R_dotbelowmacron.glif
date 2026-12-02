@@ -6,7 +6,7 @@
   <anchor x="834" y="1815" name="top"/>
   <outline>
     <component base="R"/>
-    <component base="dotbelow" xOffset="460"/>
+    <component base="dotbelow" xOffset="459"/>
     <component base="macroncomb" xOffset="287" yOffset="372"/>
   </outline>
 </glyph>

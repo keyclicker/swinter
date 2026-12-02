@@ -45,6 +45,12 @@ KEPT_ON = frozenset({"rvrn"})
 """Substitution features an isolated span keeps: `rvrn` follows the
 location, no reader switches it."""
 
+MAX_RANGES = 4000
+"""Feature ranges of an isolated run, all tags together. HarfBuzz fails a
+buffer of more than 4,095 (uharfbuzz 0.57: `MemoryError`); each tag a
+span names may take a range per segment, so a run takes at most this
+many segments per tag, and the next ones start a run of their own."""
+
 REACH_EXAMPLES = 5
 """Examples per reason of the tests not reachable by text."""
 
@@ -365,6 +371,19 @@ class Corpus:
             else:
                 marks[setting][parts].append(key)
 
+        def room(run: Run, feats: Features, need: int) -> bool:
+            """True if ``need`` more segments keep ``run`` within
+            `MAX_RANGES`: a merged run has no ranges."""
+
+            if not isolated:
+                return True
+            return (len(run.segments) + need) * max(1, len(feats)) \
+                <= MAX_RANGES
+
+        def chain(run: Run) -> None:
+            run.units = [(k, k + 2) for k in range(len(run.segments) - 1)]
+            self.runs.append(run)
+
         tests: list[Test] = []
         for (feats, script, lang), by_left in sorted(
                 pairs.items(), key=lambda kv: repr(kv[0])):
@@ -374,16 +393,23 @@ class Corpus:
                 for right, key in rights:
                     keys_of[right].append(key)
                 for right, found in sorted(keys_of.items()):
+                    if run.segments and not room(run, feats, 2):
+                        chain(run)
+                        run = self._new_run("kerning", feats, script, lang,
+                                            isolated)
                     unit = _append(run, left)
                     _append(run, right)
                     tests += [Test(key, len(self.runs), unit)
                               for key in found]
-            run.units = [(k, k + 2) for k in range(len(run.segments) - 1)]
-            self.runs.append(run)
+            chain(run)
         for (feats, script, lang), by_parts in sorted(
                 marks.items(), key=lambda kv: repr(kv[0])):
             run = self._new_run("marks", feats, script, lang, isolated)
             for parts, found in sorted(by_parts.items()):
+                if run.segments and not room(run, feats, len(parts)):
+                    self.runs.append(run)
+                    run = self._new_run("marks", feats, script, lang,
+                                        isolated)
                 first = len(run.segments)
                 for part in parts:
                     _append(run, part)

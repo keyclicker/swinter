@@ -10,6 +10,6 @@
   <outline>
     <component base="E"/>
     <component base="circumflexcomb" xOffset="339" yOffset="434"/>
-    <component base="dotbelow" xOffset="498"/>
+    <component base="dotbelow" xOffset="496"/>
   </outline>
 </glyph>

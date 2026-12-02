@@ -605,20 +605,20 @@
         <string>_zero_percent1</string>
         <string>f.1</string>
         <string>fdotaccent.1</string>
-        <string>fdotaccent.1.ss07</string>
+        <string>fdotaccent.1.round</string>
         <string>feng.1</string>
         <string>t.1</string>
         <string>tcaron.1</string>
         <string>tcedilla.1</string>
         <string>tcircumflexbelow.1</string>
         <string>tcommaaccent.1</string>
-        <string>tcommaaccent.1.ss07</string>
+        <string>tcommaaccent.1.round</string>
         <string>tdieresis.1</string>
-        <string>tdieresis.1.ss07</string>
+        <string>tdieresis.1.round</string>
         <string>tdotaccent.1</string>
-        <string>tdotaccent.1.ss07</string>
+        <string>tdotaccent.1.round</string>
         <string>tdotbelow.1</string>
-        <string>tdotbelow.1.ss07</string>
+        <string>tdotbelow.1.round</string>
         <string>tlinebelow.1</string>
         <string>tpalatalhook.1</string>
       </array>

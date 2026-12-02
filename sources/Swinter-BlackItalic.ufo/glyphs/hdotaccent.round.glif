@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="hdotaccent.round" format="2">
+  <advance width="1330"/>
+  <anchor x="571" y="0" name="bottom"/>
+  <anchor x="216" y="0" name="cedilla"/>
+  <anchor x="491" y="1304" name="cross"/>
+  <anchor x="733" y="0" name="lfthook"/>
+  <anchor x="529" y="1972" name="top"/>
+  <outline>
+    <component base="h"/>
+    <component base="dotaccentcomb.round" xOffset="22" yOffset="372"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

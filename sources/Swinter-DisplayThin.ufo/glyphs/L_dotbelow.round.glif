@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ldotbelow.round" format="2">
+  <advance width="1044"/>
+  <anchor x="564" y="0" name="bottom"/>
+  <anchor x="338" y="745" name="cross"/>
+  <anchor x="542" y="748" name="dot"/>
+  <anchor x="562" y="1490" name="raccent"/>
+  <anchor x="192" y="1490" name="top"/>
+  <outline>
+    <component base="L"/>
+    <component base="dotbelow.round" xOffset="442"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

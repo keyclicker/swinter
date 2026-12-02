@@ -3,9 +3,10 @@
   <advance width="1330"/>
   <unicode hex="E106"/>
   <guideline y="1632"/>
+  <guideline y="1392"/>
   <anchor x="665" y="1118" name="_top"/>
   <outline>
-    <component base="dieresiscomb" yOffset="-24"/>
+    <component base="dieresiscomb" yScale="0.8" yOffset="255"/>
     <component base="acute_compact" xScale="0.8" yScale="0.8" xOffset="416" yOffset="627"/>
   </outline>
   <lib>

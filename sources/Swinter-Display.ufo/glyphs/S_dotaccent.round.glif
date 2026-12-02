@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Sdotaccent.round" format="2">
+  <advance width="1258"/>
+  <anchor x="633" y="0" name="bottom"/>
+  <anchor x="633" y="0" name="cedilla"/>
+  <anchor x="624" y="1928" name="top"/>
+  <outline>
+    <component base="S"/>
+    <component base="dotaccentcomb.round" xOffset="412" yOffset="434"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -5,7 +5,7 @@
   <anchor x="603" y="0" name="bottom"/>
   <anchor x="605" y="0" name="cedilla"/>
   <anchor x="1076" y="260" name="ogonek"/>
-  <anchor x="603" y="1538" name="top"/>
+  <anchor x="603" y="1490" name="top"/>
   <outline>
     <component base="edieresis"/>
   </outline>

@@ -3,9 +3,9 @@
   <advance width="1088"/>
   <unicode hex="04DE"/>
   <anchor x="460" y="0" name="cedilla"/>
-  <anchor x="767" y="1859" name="top"/>
+  <anchor x="757" y="1796" name="top"/>
   <outline>
     <component base="afii10025"/>
-    <component base="dieresiscomb" xOffset="84" yOffset="434"/>
+    <component base="dieresiscomb" xOffset="85" yOffset="434"/>
   </outline>
 </glyph>

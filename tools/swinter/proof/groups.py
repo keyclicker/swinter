@@ -673,6 +673,7 @@ class _Builder:
                 item.note = NO_PARTNER
         if kind == "glyphs":
             item.rank = float("inf")
+            item.chars = _other_glyph_chars(diff, cps)
         return self.kinds[kind], item
 
     def _shaping_kind(self, detail, cps, rows_a, rows_b) -> str:
@@ -783,6 +784,26 @@ def _largest_cell(location: dict[str, Any]) -> float:
     return max((abs(a - b) for _, values in location.get("cells", [])
                 for name, (a, b) in values.items() if name != "attached"),
                default=0)
+
+
+def _other_glyph_chars(diff: dict[str, Any], cps: list[int]) -> list[int]:
+    """The characters of a tested text whose glyphs differ by name at
+    some location: `T¡` set with another `¡` marks `¡` alone. A glyph
+    that changed under its own name has a record of its own: `$` with
+    another dot below it combines otherwise, its glyph is the same."""
+
+    found: set[int] = set()
+    for loc in diff.get("locations", []):
+        by_side = [{}, {}]
+        for names, side in zip(by_side, ("font", "reference"), strict=True):
+            for row in _rows(loc, side):
+                names.setdefault(row.get("cluster"), []).append(row["glyph"])
+        for cluster in by_side[0].keys() | by_side[1].keys():
+            if by_side[0].get(cluster) != by_side[1].get(cluster) \
+                    and isinstance(cluster, int) and cluster < len(cps):
+                found.add(cluster)
+    return [cp for k, cp in enumerate(cps)
+            if k in found and not _is_mark(cp)]
 
 
 def _rows(location: dict[str, Any], side: str) -> list[dict[str, Any]]:

@@ -2,9 +2,9 @@
 <glyph name="Udieresiscyrillic" format="2">
   <advance width="1167"/>
   <unicode hex="04F0"/>
-  <anchor x="792" y="1839" name="top"/>
+  <anchor x="786" y="1806" name="top"/>
   <outline>
     <component base="U-cy"/>
-    <component base="dieresiscomb" xOffset="43" yOffset="372"/>
+    <component base="dieresiscomb" xOffset="44" yOffset="372"/>
   </outline>
 </glyph>

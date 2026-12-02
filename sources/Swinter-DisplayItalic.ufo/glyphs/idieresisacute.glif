@@ -9,6 +9,6 @@
   <anchor x="299" y="1056" name="top"/>
   <outline>
     <component base="idotless"/>
-    <component base="dieresisacutecomb.lc" xOffset="-356"/>
+    <component base="dieresisacutecomb.lc" xOffset="-357"/>
   </outline>
 </glyph>

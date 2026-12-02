@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresisgravecomb.lc.round" format="2">
+  <advance width="1330"/>
+  <guideline y="1632"/>
+  <guideline y="1392"/>
+  <guideline y="1765"/>
+  <anchor x="757" y="1118" name="_top"/>
+  <outline>
+    <component base="dieresiscomb.round" xOffset="-4" yOffset="-24"/>
+    <component base="grave_compact" xScale="0.8" yScale="0.8" xOffset="344" yOffset="627"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

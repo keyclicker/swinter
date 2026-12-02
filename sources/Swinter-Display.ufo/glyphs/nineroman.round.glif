@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="nineroman.round" format="2">
+  <advance width="1460"/>
+  <anchor x="211" y="0" name="bottom_1"/>
+  <anchor x="941" y="0" name="bottom_2"/>
+  <anchor x="212" y="594" name="cross"/>
+  <anchor x="1383" y="0" name="cyrtic"/>
+  <anchor x="296" y="0" name="ogonek"/>
+  <anchor x="1265" y="0" name="right"/>
+  <anchor x="211" y="1494" name="top_1"/>
+  <anchor x="941" y="1056" name="top_2"/>
+  <outline>
+    <component base="i.round"/>
+    <component base="x" xOffset="422"/>
+  </outline>
+</glyph>

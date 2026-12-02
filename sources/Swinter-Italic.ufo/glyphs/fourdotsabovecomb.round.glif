@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="fourdotsabovecomb.round" format="2">
+  <note>
+COMBINING FOUR DOTS ABOVE
+</note>
+  <outline>
+    <component base="period.round" xOffset="216" yOffset="1298"/>
+    <component base="period.round" xOffset="806" yOffset="1298"/>
+    <component base="period.round" xOffset="1396" yOffset="1298"/>
+    <component base="period.round" xOffset="1986" yOffset="1298"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

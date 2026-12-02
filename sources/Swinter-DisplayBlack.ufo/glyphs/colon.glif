@@ -2,9 +2,8 @@
 <glyph name="colon" format="2">
   <advance width="544"/>
   <unicode hex="003A"/>
-  <guideline y="816" name="Colon1 center"/>
   <outline>
     <component base="period"/>
-    <component base="period" yOffset="627"/>
+    <component base="period" yOffset="672"/>
   </outline>
 </glyph>

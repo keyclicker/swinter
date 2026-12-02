@@ -10,6 +10,6 @@
   <anchor x="1144" y="1490" name="topbar"/>
   <outline>
     <component base="d"/>
-    <component base="dotbelow" xOffset="410"/>
+    <component base="dotbelow" xOffset="408"/>
   </outline>
 </glyph>

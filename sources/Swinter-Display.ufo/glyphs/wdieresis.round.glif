@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="wdieresis.round" format="2">
+  <advance width="1540"/>
+  <anchor x="770" y="0" name="bottom"/>
+  <anchor x="770" y="1490" name="top"/>
+  <outline>
+    <component base="w"/>
+    <component base="dieresiscomb.round" xOffset="210"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

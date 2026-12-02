@@ -4,10 +4,10 @@
   <unicode hex="E10D"/>
   <guideline y="1624"/>
   <guideline y="1328"/>
-  <anchor x="568" y="1056" name="_top"/>
+  <anchor x="560" y="1056" name="_top"/>
   <outline>
-    <component base="dieresiscomb" yOffset="-50"/>
-    <component base="macroncomb" yScale="0.9" xOffset="152" yOffset="413"/>
+    <component base="macroncomb" yScale="0.9" xOffset="144" yOffset="413"/>
+    <component base="dieresiscomb" yOffset="-66"/>
   </outline>
   <lib>
     <dict>

@@ -8,9 +8,9 @@
   <anchor x="694" y="666" name="cross"/>
   <anchor x="793" y="0" name="cyrtic"/>
   <anchor x="738" y="0" name="right"/>
-  <anchor x="911" y="1965" name="top"/>
+  <anchor x="905" y="1924" name="top"/>
   <outline>
     <component base="T"/>
-    <component base="dotaccentcomb" xOffset="425" yOffset="434"/>
+    <component base="dotaccentcomb" xOffset="426" yOffset="434"/>
   </outline>
 </glyph>

@@ -128,3 +128,68 @@ def test_a_side_drawn_alike_keeps_its_own_pairs():
     assert ("public.kern1.", "l") not in same
     assert font.kerning[("T", "l")] == -7
     assert ("l", "T") not in font.kerning
+
+
+def test_orphans_pair_by_name_production_name_or_character():
+    """`.ss07` forms no rule names: `i.ss07` by its name, `Io-cy.ss07`
+    by its production name (the glyph is `afii10023`), `twodotenleader.ss07`
+    by the character its name gives (the glyph is `twodotleader`);
+    `nothing.ss07` pairs with nothing, and `ldot.ss07`, named by a rule,
+    is no orphan."""
+
+    font = _master()
+    for name in ("i", "i.ss07", "afii10023", "Io-cy.ss07", "twodotleader",
+                 "twodotenleader.ss07", "nothing.ss07"):
+        font.newGlyph(name)
+    font["twodotleader"].unicodes = [0x2025]
+    font.lib["public.postscriptNames"].update(
+        {"afii10023": "uni0401", "Io-cy.ss07": "uni0401.ss07"})
+
+    found, lost = promote_alternates.orphans(font, SUBS, ["ss07"])
+    assert found == {"i": "i.ss07", "afii10023": "Io-cy.ss07",
+                     "twodotleader": "twodotenleader.ss07"}
+    assert lost == ["nothing.ss07"]
+
+
+def test_a_kept_suffix_names_the_old_drawings():
+    p = promote_alternates.plan(SUBS, ["ss07"], {"ss07"}, suffix="round")
+    assert p.keep == {"ldot": "ldot.round", "ldot.ss02": "ldot.ss02.round"}
+
+
+def test_own_groups_keep_the_defaults_group_where_the_alternate_has_none():
+    """`ldot.ss07` is in no group: by default `ldot` joins the group of
+    what `ldot.ss07` is built on (`l`'s); with own groups it keeps its
+    own."""
+
+    font = _master()
+    font.groups["public.kern1.ldot"] = ["ldot"]
+    font.groups["public.kern1.l"] = ["l"]
+    p = promote_alternates.plan(SUBS, ["ss07"], set())
+
+    side = ("public.kern1.", "ldot")
+    assert promote_alternates.kerning_sides(font, p)[side].group == \
+        "public.kern1.l"
+    p.own_groups = True
+    assert promote_alternates.kerning_sides(font, p)[side].group == \
+        "public.kern1.ldot"
+
+
+def test_the_skip_list_follows_the_drawings():
+    p = promote_alternates.plan(SUBS, ["ss07"], {"ss07"}, suffix="round")
+    assert promote_alternates.skipped(
+        ["ldot", "ldot.ss07", "lcurl"], p) == ["ldot", "ldot.round", "lcurl"]
+
+
+def test_a_default_keeps_its_category_where_the_alternate_has_none():
+    """Inter left `dotbelow.ss07` without a `GDEF` class: the square
+    `dotbelow` stays a mark. Where the alternate has one, it moves."""
+
+    font = _master()
+    font.lib["public.openTypeCategories"] = {
+        "l": "base", "ldot": "mark", "ldot.ss02.ss07": "ligature"}
+    p = promote_alternates.plan(SUBS, ["cv05"], set())
+    promote_alternates.promote(font, p)
+
+    # `l.ss02` and `ldot.ss02` have none; `ldot.ss02.ss07` has one
+    assert font.lib["public.openTypeCategories"] == {
+        "l": "base", "ldot": "mark", "ldot.ss07": "ligature"}

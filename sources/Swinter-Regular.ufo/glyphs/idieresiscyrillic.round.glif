@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="idieresiscyrillic.round" format="2">
+  <advance width="1211"/>
+  <anchor x="1053" y="0" name="cyrtic"/>
+  <anchor x="605" y="1538" name="top"/>
+  <outline>
+    <component base="iicyrillic"/>
+    <component base="dieresiscomb.round"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

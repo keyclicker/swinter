@@ -2,11 +2,10 @@
 <glyph name="itildebelow" format="2">
   <advance width="422"/>
   <unicode hex="1E2D"/>
-  <guideline x="436" y="1508" angle="90"/>
   <anchor x="211" y="0" name="bottom"/>
   <anchor x="212" y="594" name="cross"/>
   <anchor x="296" y="0" name="ogonek"/>
-  <anchor x="211" y="1494" name="top"/>
+  <anchor x="211" y="1490" name="top"/>
   <outline>
     <component base="i"/>
     <component base="tildesubcomb" xOffset="779"/>

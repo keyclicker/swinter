@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="abrevedotbelow.round" format="2">
+  <advance width="1322"/>
+  <anchor x="563" y="0" name="bottom"/>
+  <anchor x="1127" y="0" name="bottomr"/>
+  <anchor x="1127" y="0" name="ogonek"/>
+  <anchor x="836" y="1582" name="top"/>
+  <anchor x="1312" y="1118" name="topr"/>
+  <outline>
+    <component base="a"/>
+    <component base="brevecomb" xOffset="187"/>
+    <component base="dotbelow.round" xOffset="322"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

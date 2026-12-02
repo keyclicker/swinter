@@ -7,6 +7,6 @@
   <anchor x="526" y="1118" name="top"/>
   <outline>
     <component base="a"/>
-    <component base="dieresismacroncomb.lc" xOffset="-56"/>
+    <component base="dieresismacroncomb.lc" xOffset="-72"/>
   </outline>
 </glyph>

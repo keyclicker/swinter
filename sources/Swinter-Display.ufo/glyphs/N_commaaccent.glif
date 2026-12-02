@@ -8,6 +8,6 @@
   <anchor x="727" y="1490" name="top"/>
   <outline>
     <component base="N"/>
-    <component base="commaaccent" xOffset="479"/>
+    <component base="commaaccent" xOffset="525"/>
   </outline>
 </glyph>

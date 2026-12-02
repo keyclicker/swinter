@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="quotedblbase" format="2">
-  <advance width="790"/>
+  <advance width="730"/>
   <unicode hex="201E"/>
   <outline>
-    <component base="quotedblright" xOffset="-221" yOffset="-1337"/>
+    <component base="quotedblright" xOffset="-232" yOffset="-1400"/>
   </outline>
 </glyph>

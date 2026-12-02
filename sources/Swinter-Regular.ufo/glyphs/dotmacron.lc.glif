@@ -2,11 +2,9 @@
 <glyph name="dotmacron.lc" format="2">
   <advance width="495"/>
   <unicode hex="E10C"/>
-  <guideline y="1392"/>
-  <guideline y="1717"/>
   <anchor x="244" y="1118" name="_top"/>
   <outline>
-    <component base="dotaccentcomb" yOffset="-28"/>
+    <component base="dotaccentcomb" xOffset="-5"/>
     <component base="macroncomb" yScale="0.9" xOffset="-244" yOffset="439"/>
   </outline>
   <lib>

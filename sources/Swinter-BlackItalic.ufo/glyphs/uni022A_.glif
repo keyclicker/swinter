@@ -10,6 +10,6 @@
   <anchor x="952" y="1510" name="tophorn"/>
   <outline>
     <component base="O"/>
-    <component base="dieresismacroncomb.uc" xOffset="130"/>
+    <component base="dieresismacroncomb.uc" xOffset="182"/>
   </outline>
 </glyph>

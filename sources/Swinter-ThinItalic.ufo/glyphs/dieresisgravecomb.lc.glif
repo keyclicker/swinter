@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dieresisgravecomb.lc" format="2">
-  <advance width="1164"/>
+  <advance width="1165"/>
   <unicode hex="E10E"/>
-  <guideline y="1616"/>
-  <guideline y="1392"/>
-  <guideline y="1681"/>
-  <anchor x="674" y="1118" name="_top"/>
+  <guideline x="1" y="1616" angle="0"/>
+  <guideline x="1" y="1392" angle="0"/>
+  <guideline x="1" y="1681" angle="0"/>
+  <anchor x="675" y="1118" name="_top"/>
   <outline>
-    <component base="dieresiscomb" xOffset="-5" yOffset="-28"/>
-    <component base="grave_compact" xOffset="260" yOffset="333"/>
+    <component base="grave_compact" xOffset="261" yOffset="333"/>
+    <component base="dieresiscomb" xOffset="-13" yOffset="16"/>
   </outline>
 </glyph>

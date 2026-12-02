@@ -18,40 +18,63 @@ lists say. Normal text and the switches themselves are unaffected. \
 SW-113 writes aalt by hand and tests every number."""
 
 [promoted_composite]
-issue = "SW-210"
-title = "Built on a new default letter, refitted"
+issue = "SW-270"
+title = "Drawn by rule on the square parts"
 text = """\
-Glyphs with no switch of their own, built on a letter that is now the \
-default: the fractions ½ ⅓ ¼ … ⅟ on the alternate 1; ǉ on the tailed l; \
-₲, Ⓖ and the squared G on the spurred G; ӓ, ą̊, ⎀, ℀ and ℁ on the tailed \
-a. Their parts moved by rule (each part at the previous part's offset \
-plus its advance, as before; ⎀ keeps its a centred) and their anchors \
-follow, so text and marks around them sit accordingly. Only where the \
-table gate finds no other value changed in the text. The base never \
-set them so: look at each."""
+Glyphs built on a dot, comma or quote that Inter's switches never \
+squared: ‼ ⁇ ⁈ ⁉ ǃ, ĳ Ŀ ǈ ǉ ǋ ǌ ɨ ḭ, ё і ї ј Ӓ ӓ Ӧ ӧ ӱ, Ϊ Ϋ ϳ Ͼ Ͽ, \
+Greek ; and the koronis, Ǡ ǡ Ȱ ȱ, Ḑ ḑ Ț, ¡ ¿ ‽ ⸘ ∶ ‧ ʘ, the circled \
+and squared ! ?, the roman numerals with an i (ⅰ ⅱ ⅲ ⅳ ⅵ ⅶ ⅷ ⅸ ⅺ ⅻ), \
+the numerator and denominator period. \
+Their parts moved by rule (D-43): a mark at its base's anchor, as \
+Glyphs aligns it; parts side by side by the change of the advances \
+before them (‼ ⁇ narrower); an enclosed part centred where it was; a \
+turned or scaled part as its base. Anchors follow. Only where the \
+table gate finds no other value changed. The base never set them so: \
+look at each."""
 
 [promoted_spacing]
-issue = "SW-210"
+issue = "SW-270"
 title = "Spacing the change states, glyph by glyph"
 text = """\
-The glyphs are those of the base with the switches on; the spacing is \
-not, where promoted-spacing.toml says so, and the diff checks each \
-value against what it says: the accented spurred G (Ĝ Ğ Ġ Ģ Ǥ Ǧ Ǵ Ḡ Ɠ) \
-and ₲ kern as G, where Inter's switch gave them nothing; ŀ keeps the \
-right side of its dot from the base; ä ã ā keep their pairs with T, V \
-and Y (without them Yä overlapped by 59 units in Display Black); ӓ \
-kerns as ӑ, ą̊ as ą; capital spacing (cpsp) gives G and its accented \
-forms +32, as it gave the base's G. Any other spacing change stays \
-open (D-38)."""
+The glyphs are those of the base with ss07 and ss08 on; the spacing \
+is not, where promoted-spacing.toml says so, and the diff checks each \
+value against what it says: the square ë ö ü ÿ ẅ Ḷ Ḹ Ṫ Ṭ Ṿ Ẏ Ỵ ẓ ʝ ! \
+keep the kerning exceptions of the round ones (Të, LẎ), which \
+Inter's square forms lacked; ä keeps its pairs with T V Y; the \
+numerator and denominator commas keep their groups; capital spacing \
+(cpsp) reaches the 80 square capitals, as it reached the round ones. \
+Any other spacing change stays open (D-44)."""
 
 [promoted_twin]
-issue = "SW-210"
-title = "A new default under another switch"
+issue = "SW-270"
+title = "A square form the base's switch never set"
 text = """\
-ss07 on ŀ, ļ and Ģ, and U+E247, the private-use ŀ: the square dot or \
-comma now sits on the tailed l or spurred G, the new default letters; \
-🄶, ss06's squared G, holds the spurred G (refitted, D-38). The base \
-never set this: under ss07 and ss06 its switches for them kept the \
-straight l and the plain G. Only where the text is set exactly as the \
-base less its removals, with the switches on and their ss07 forms \
-paired (ldot.ss07 as ldot.ss02.ss07): look at each."""
+Ȧ ȧ Ȫ ȫ Ȯ ȯ, Ё Ӛ ӛ Ӝ ӝ Ӟ ӟ Ӥ ӥ Ӫ ӫ Ӭ Ӱ Ӵ ӵ Ӹ ӹ, ϔ, ‥ and their \
+kind: Inter drew their square forms, but no rule of ss07 reached \
+them; they are merged by character now. And the square forms \
+combined with another switch or composed by ccmp (ì í î ï ỉ ị with \
+marks, ΰ ϊ ϋ, cv05's straight ŀ, cv11's single-storey a) where \
+Inter's ss07 had no rule for the pair. Set as the base sets the \
+square forms of the others, with the switches on: look at each."""
+
+[switched_back]
+issue = "SW-270"
+title = "The round switch: the other family"
+text = """\
+ss03 brings back the round family: the dots as the base's defaults, \
+the commas and quotes as old ss03 had them (94749118). The base has \
+Inter's wedge commas and quotes there, so these glyphs differ from \
+it, outline, kerning and marks: each such difference is explained \
+only where the build of 94749118 (--back-reference) draws, kerns and \
+positions the same glyphs alike. A round dot is checked against the \
+base, as any glyph. SW-250 redraws the terminals."""
+
+[switched_back_aalt]
+issue = "SW-272"
+title = "aalt offers the other family"
+text = """\
+Asked for alternates (aalt, a glyph palette), a dotted or punctuation \
+glyph now offers the round form where the base offered the square \
+one: the lists are the base's, the families swapped. Text set with \
+aalt shows the round family where the base showed the square one."""

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="slongdotaccent.round" format="2">
+  <advance width="543"/>
+  <anchor x="256" y="768" name="cross"/>
+  <anchor x="577" y="1897" name="top"/>
+  <outline>
+    <component base="longs"/>
+    <component base="dotaccentcomb.round" xOffset="240" yOffset="430"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="commaaccent.round" format="2">
+  <anchor x="152" y="0" name="_bottom"/>
+  <outline>
+    <component base="comma.round" xScale="0.9" yScale="0.9" xOffset="-24" yOffset="-328"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -2,7 +2,6 @@
 <glyph name="dotmacroncomb.uc" format="2">
   <advance width="244"/>
   <unicode hex="E122"/>
-  <guideline x="-848" y="2228" angle="80.6"/>
   <outline>
     <component base="dotmacron.lc"/>
   </outline>

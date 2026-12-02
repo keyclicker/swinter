@@ -1,36 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dieresiscomb" format="2">
   <unicode hex="0308"/>
+  <guideline y="1330"/>
   <anchor x="534" y="1056" name="_top"/>
-  <anchor x="534" y="1425" name="top"/>
+  <anchor x="534" y="1362" name="top"/>
   <outline>
-    <contour>
-      <point x="736" y="1331" type="curve" smooth="yes"/>
-      <point x="762" y="1331"/>
-      <point x="783" y="1352"/>
-      <point x="783" y="1378" type="curve" smooth="yes"/>
-      <point x="783" y="1404"/>
-      <point x="762" y="1425"/>
-      <point x="736" y="1425" type="curve" smooth="yes"/>
-      <point x="710" y="1425"/>
-      <point x="689" y="1404"/>
-      <point x="689" y="1378" type="curve" smooth="yes"/>
-      <point x="689" y="1352"/>
-      <point x="710" y="1331"/>
-    </contour>
-    <contour>
-      <point x="332" y="1331" type="curve" smooth="yes"/>
-      <point x="358" y="1331"/>
-      <point x="379" y="1352"/>
-      <point x="379" y="1378" type="curve" smooth="yes"/>
-      <point x="379" y="1404"/>
-      <point x="358" y="1425"/>
-      <point x="332" y="1425" type="curve" smooth="yes"/>
-      <point x="306" y="1425"/>
-      <point x="285" y="1404"/>
-      <point x="285" y="1378" type="curve" smooth="yes"/>
-      <point x="285" y="1352"/>
-      <point x="306" y="1331"/>
-    </contour>
+    <component base="dotaccentcomb" xOffset="225"/>
+    <component base="dotaccentcomb" xOffset="597"/>
   </outline>
 </glyph>

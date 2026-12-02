@@ -10,6 +10,6 @@
   <anchor x="409" y="1490" name="top"/>
   <outline>
     <component base="I"/>
-    <component base="dieresisacutecomb.uc" xOffset="-327"/>
+    <component base="dieresisacutecomb.uc" xOffset="-328"/>
   </outline>
 </glyph>

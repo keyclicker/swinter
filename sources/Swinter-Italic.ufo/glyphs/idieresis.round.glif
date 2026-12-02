@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="idieresis.round" format="2">
+  <advance width="497"/>
+  <guideline x="448" y="1440" angle="80.6"/>
+  <guideline x="348" y="1560" angle="80.6"/>
+  <anchor x="157" y="0" name="bottom"/>
+  <anchor x="255" y="595" name="cross"/>
+  <anchor x="246" y="0" name="ogonek"/>
+  <anchor x="412" y="1538" name="top"/>
+  <outline>
+    <component base="idotless"/>
+    <component base="dieresiscomb.round" xOffset="-356"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

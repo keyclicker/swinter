@@ -5,9 +5,9 @@
   <anchor x="466" y="0" name="bottom"/>
   <anchor x="912" y="0" name="cyrtic"/>
   <anchor x="779" y="0" name="right"/>
-  <anchor x="721" y="1538" name="top"/>
+  <anchor x="713" y="1490" name="top"/>
   <outline>
     <component base="x"/>
-    <component base="dieresiscomb" xOffset="-47"/>
+    <component base="dieresiscomb" xOffset="-46"/>
   </outline>
 </glyph>

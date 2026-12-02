@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ldot.round" format="2">
+  <advance width="1178"/>
+  <anchor x="509" y="0" name="bottom"/>
+  <anchor x="425" y="745" name="cross"/>
+  <anchor x="659" y="872" name="dot"/>
+  <anchor x="860" y="1490" name="raccent"/>
+  <anchor x="868" y="1051" name="top"/>
+  <outline>
+    <component base="L" xOffset="8"/>
+    <component base="dotaccentcomb.round" xOffset="382" yOffset="-480"/>
+  </outline>
+</glyph>

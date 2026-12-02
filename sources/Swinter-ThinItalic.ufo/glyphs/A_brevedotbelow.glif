@@ -9,6 +9,6 @@
   <outline>
     <component base="A"/>
     <component base="brevecomb" xOffset="365" yOffset="372"/>
-    <component base="dotbelow" xOffset="469"/>
+    <component base="dotbelow" xOffset="468"/>
   </outline>
 </glyph>

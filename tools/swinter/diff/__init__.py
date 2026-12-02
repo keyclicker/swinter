@@ -40,7 +40,13 @@ follows from the promotion when the font sets it as the reference less
 its removals sets it with those features on; one the font still has
 switches back, so a test that turns it on is set as the reference with
 it off. Glyphs pair through the promotion: the font's `a` is the
-reference's tailed `a.2`, not its old `a`. See `promotions`.
+reference's tailed `a.2`, not its old `a`. --switch-back names tags of
+the font that switch the whole promotion back (SW-19: ss03 brings back
+the round punctuation of --promoted ss07,ss08): a test that turns one
+on is set as the reference with the promoted features off. See
+`promotions`. What they bring back that the reference no longer has
+(old ss03's round commas, where the reference has wedges) is checked
+against --back-reference, a font that has it (94749118): see `back`.
 
 Exit code: 0 when every difference is accepted (or there is none) and
 every accept rule accepted exactly its expected number, 1 otherwise, 2
@@ -127,6 +133,17 @@ def add_parser(subparsers) -> None:
         "ignored",
     )
     p.add_argument(
+        "--switch-back", type=_tags, default=(), metavar="TAG,...",
+        help="with --promoted: tags of the font that switch the whole "
+        "promotion back",
+    )
+    p.add_argument(
+        "--back-reference", type=Path, metavar="PATH",
+        help="with --switch-back: a font, or a folder of fonts named as "
+        "the font's, that has what the back tags bring back and the "
+        "reference lacks; without it, those glyphs stay open",
+    )
+    p.add_argument(
         "--spacing", type=Path, metavar="TOML",
         help="with --promoted: the spacing the change makes on purpose, "
         "[[rule]] tables (see swinter.diff.spacing); only differences "
@@ -144,6 +161,12 @@ def run(args: argparse.Namespace) -> int:
         print(f"not a file: {args.accept}", file=sys.stderr)
         return 2
     args.rules = ()
+    if args.switch_back and not args.promoted:
+        print("--switch-back needs --promoted", file=sys.stderr)
+        return 2
+    if args.back_reference is not None and not args.switch_back:
+        print("--back-reference needs --switch-back", file=sys.stderr)
+        return 2
     if args.spacing is not None:
         if not args.promoted:
             print("--spacing needs --promoted", file=sys.stderr)
@@ -155,8 +178,8 @@ def run(args: argparse.Namespace) -> int:
             return 2
     if args.font.is_dir() and args.reference.is_dir():
         return run_folders(args)
-    for path in (args.font, args.reference):
-        if not path.is_file():
+    for path in (args.font, args.reference, args.back_reference):
+        if path is not None and not path.is_file():
             print(f"not a file: {path}", file=sys.stderr)
             return 2
 
@@ -164,7 +187,7 @@ def run(args: argparse.Namespace) -> int:
     try:
         outcome = diff_one(args.font, args.reference, args.accept, out,
                            _tolerances(args), args.examples, args.promoted,
-                           args.rules)
+                           args.rules, args.switch_back, args.back_reference)
     except ValueError as e:
         print(e, file=sys.stderr)
         return 2
@@ -229,7 +252,9 @@ class Outcome:
 def diff_one(font: Path, reference: Path, accept: Path | None, out: Path,
              tolerances: Tolerances, examples: int,
              promoted: tuple[str, ...] = (),
-             spacing: tuple[Rule, ...] = ()) -> Outcome:
+             spacing: tuple[Rule, ...] = (),
+             back: tuple[str, ...] = (),
+             back_ref: Path | None = None) -> Outcome:
     """Compare one pair and write its JSON.
 
     Raises:
@@ -237,7 +262,8 @@ def diff_one(font: Path, reference: Path, accept: Path | None, out: Path,
     """
 
     rules = load_accept_rules(accept, font.stem) if accept else []
-    report = run_diff(font, reference, tolerances, promoted, spacing)
+    report = run_diff(font, reference, tolerances, promoted, spacing, back,
+                      back_ref)
     report.apply_accept_rules(rules)
     report.write_json(out)
     total, open_ = len(report.differences), len(report.open_differences)
@@ -262,6 +288,14 @@ def paired_name(name: str, rename: tuple[str, str] | None) -> str:
     if rename is None or not name.startswith(rename[0]):
         return name
     return rename[1] + name[len(rename[0]):]
+
+
+def _back_of(args: argparse.Namespace, font: Path) -> Path | None:
+    """The back reference of ``font``: ``--back-reference``, or its file
+    of the same name where that is a folder."""
+
+    back = args.back_reference
+    return back / font.name if back is not None and back.is_dir() else back
 
 
 def run_folders(args: argparse.Namespace) -> int:
@@ -291,7 +325,8 @@ def run_folders(args: argparse.Namespace) -> int:
             name: pool.submit(diff_one, fonts[name], refs[name], args.accept,
                               out_dir / f"{fonts[name].stem}.json",
                               _tolerances(args), args.examples,
-                              args.promoted, args.rules)
+                              args.promoted, args.rules, args.switch_back,
+                              _back_of(args, fonts[name]))
             for name in pairs
         }
         results = {name: job.result() for name, job in jobs.items()}

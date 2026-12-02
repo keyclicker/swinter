@@ -1,60 +1,56 @@
-# Spacing that SW-18 changes on purpose, beyond what the promoted
-# switches did, read by `swinter diff --promoted cv01,cv05,cv10,cv16
-# --spacing promoted-spacing.toml` (`swinter.diff.spacing`). Each rule
-# is checked against the fonts: a difference it covers gets the cause
-# `promoted_spacing` only where the glyph equals the rule's model;
-# anything else stays open. The choices: D-38. Glyph names are the
-# built fonts' production names. Step 1c (SW-19) replaces this file.
+# Spacing that SW-19 changes on purpose, beyond what the promoted
+# switches did, read by `swinter diff --promoted ss07,ss08
+# --switch-back ss03 --spacing promoted-spacing.toml`
+# (`swinter.diff.spacing`). Each rule is checked against the fonts: a
+# difference it covers gets the cause `promoted_spacing` only where the
+# glyph equals the rule's model; anything else stays open. The choices:
+# D-44. Glyph names are the built fonts' production names; a name one
+# style lacks is skipped there.
 
 [[rule]]
-name = "accented spurred G kern as G"
-# Inter's switch gave these alternates no kerning at all
+name = "the square forms keep their own kerning pairs"
+# Inter's .ss07 forms had none of the exceptions of their round
+# defaults: Të, Tö, LẎ, ¡ and the like set as the base sets them
 glyphs = [
-    "Gbar", "Gbreve", "Gcaron", "Gcircumflex", "Gdotaccent",
-    "Gdotaccent.ss07", "uni0122", "uni0122.ss07", "uni0193", "uni01F4",
-    "uni1E20",
+    "edieresis", "exclam", "jcrosstail", "odieresis", "udieresis",
+    "uni0407.1", "uni1E36", "uni1E38", "uni1E39.1", "uni1E6A", "uni1E6C",
+    "uni1E7E", "uni1E8E", "uni1E93", "uni1EF4", "wdieresis", "ydieresis",
 ]
 side = "both"
-as = "G"
-
-[[rule]]
-name = "₲ kerns as G"
-glyphs = ["uni20B2"]
-side = "both"
-as = "G"
-
-[[rule]]
-name = "ŀ keeps the right side of its dot"
-# master's ŀ: public.kern1.H and three pairs of its own
-glyphs = ["ldot", "ldot.ss07"]
-side = "right"
 own = true
 
 [[rule]]
-name = "ä ã ā keep their pairs with T V Y"
-# Inter's tailed forms lack them: Yä overlapped by 59 units
-glyphs = ["adieresis", "atilde", "amacron"]
+name = "ä keeps its pairs with T V Y"
+# its right side is the tailed a's since SW-18 (D-38)
+glyphs = ["adieresis"]
 side = "left"
 own = true
 
 [[rule]]
-name = "ӓ kerns as ӑ"
-glyphs = ["uni04D3"]
+name = "the square numerator and denominator commas keep their groups"
+# Inter's comma.numr.ss07 and comma.dnom.ss07 were in no group
+glyphs = ["comma.dnom", "comma.numr"]
 side = "both"
-as = "uni04D1"
+own = true
 
 [[rule]]
-name = "ą̊ kerns as ą"
-glyphs = ["aringogonek"]
-side = "both"
-as = "aogonek"
-
-[[rule]]
-name = "cpsp reaches the spurred G"
-# master gave G and the accented G +32 (Regular), Inter's switch did not
+name = "cpsp reaches the square capitals"
+# Inter's .ss07 capitals were not in @Uppercase; the defaults were
 glyphs = [
-    "G", "Gbar", "Gbreve", "Gcaron", "Gcircumflex", "Gdotaccent",
-    "uni0122", "uni0193", "uni01F4", "uni1E20",
+    "Adieresis", "Cdotaccent", "Edieresis", "Edotaccent", "Gdotaccent",
+    "Idieresis", "Idotaccent", "Odieresis", "Udieresis", "Wdieresis",
+    "Ydieresis", "Zdotaccent", "uni01D5", "uni01D7", "uni01D9", "uni01DB",
+    "uni01DE", "uni0226", "uni022A", "uni022E", "uni03D4", "uni0401",
+    "uni0407", "uni04DA", "uni04DC", "uni04DE", "uni04E4", "uni04EA",
+    "uni04EC", "uni04F0", "uni04F4", "uni04F8", "uni1E02", "uni1E04",
+    "uni1E0A", "uni1E0C", "uni1E1E", "uni1E22", "uni1E24", "uni1E26",
+    "uni1E2E", "uni1E32", "uni1E36", "uni1E38", "uni1E40", "uni1E42",
+    "uni1E44", "uni1E46", "uni1E4E", "uni1E56", "uni1E58", "uni1E5A",
+    "uni1E5C", "uni1E60", "uni1E62", "uni1E66", "uni1E68", "uni1E6A",
+    "uni1E6C", "uni1E72", "uni1E7A", "uni1E7E", "uni1E86", "uni1E88",
+    "uni1E8A", "uni1E8C", "uni1E8E", "uni1E92", "uni1EA0", "uni1EAC",
+    "uni1EB6", "uni1EB8", "uni1EC6", "uni1ECA", "uni1ECC", "uni1ED8",
+    "uni1EE2", "uni1EE4", "uni1EF0", "uni1EF4",
 ]
 side = "right"
 feature = "cpsp"

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="diaeresistonoscomb" format="2">
-  <advance width="1378"/>
+  <advance width="1366"/>
   <unicode hex="EEB4"/>
   <outline>
     <component base="dieresistonos"/>

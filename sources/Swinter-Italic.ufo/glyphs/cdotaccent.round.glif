@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="cdotaccent.round" format="2">
+  <advance width="1171"/>
+  <anchor x="520" y="0" name="bottom"/>
+  <anchor x="520" y="0" name="cedilla"/>
+  <anchor x="613" y="559" name="center"/>
+  <anchor x="776" y="1539" name="top"/>
+  <anchor x="1107" y="818" name="topr"/>
+  <outline>
+    <component base="c"/>
+    <component base="dotaccentcomb.round" xOffset="366"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

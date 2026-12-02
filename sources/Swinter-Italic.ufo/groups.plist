@@ -5,6 +5,7 @@
     <key>public.kern1.A</key>
     <array>
       <string>A</string>
+      <string>Adieresis.round</string>
       <string>Adieresis</string>
       <string>Atilde</string>
       <string>Agrave</string>
@@ -17,23 +18,28 @@
       <string>Abreve</string>
       <string>Aogonek</string>
       <string>Acaron</string>
+      <string>Adieresismacron.round</string>
       <string>Adieresismacron</string>
-      <string>Adotmacron</string>
+      <string>Adotmacron.round</string>
       <string>Adblgrave</string>
       <string>Ainvertedbreve</string>
+      <string>uni0226.round</string>
       <string>uni0226</string>
       <string>Aringbelow</string>
+      <string>Adotbelow.round</string>
       <string>Adotbelow</string>
       <string>Ahookabove</string>
       <string>Acircumflexacute</string>
       <string>Acircumflexgrave</string>
       <string>Acircumflexhookabove</string>
       <string>Acircumflextilde</string>
+      <string>Acircumflexdotbelow.round</string>
       <string>Acircumflexdotbelow</string>
       <string>Abreveacute</string>
       <string>Abrevegrave</string>
       <string>Abrevehookabove</string>
       <string>Abrevetilde</string>
+      <string>Abrevedotbelow.round</string>
       <string>Abrevedotbelow</string>
       <string>Alpha</string>
       <string>Alphatonos</string>
@@ -52,6 +58,7 @@
       <string>uni1FBB</string>
       <string>afii10017</string>
       <string>Abrevecyrillic</string>
+      <string>Adieresiscyrillic.round</string>
       <string>Adieresiscyrillic</string>
       <string>uni1F88</string>
       <string>uni1F89</string>
@@ -68,22 +75,19 @@
       <string>backslash</string>
       <string>triagup</string>
       <string>warningSign</string>
-      <string>Abrevedotbelow.ss07</string>
-      <string>Acircumflexdotbelow.ss07</string>
-      <string>Adieresis.ss07</string>
-      <string>Adieresismacron.ss07</string>
-      <string>Adotaccent.ss07</string>
-      <string>Adotbelow.ss07</string>
       <string>a.sc</string>
       <string>Yuslittlecyrillic</string>
       <string>Yuslittleiotifiedcyrillic</string>
       <string>yuslittlecyrillic</string>
       <string>_part.A_frac</string>
+      <string>Adotmacron</string>
     </array>
     <key>public.kern1.B</key>
     <array>
       <string>B</string>
+      <string>Bdotaccent.round</string>
       <string>Bdotaccent</string>
+      <string>Bdotbelow.round</string>
       <string>Bdotbelow</string>
       <string>Blinebelow</string>
       <string>uni0243</string>
@@ -98,8 +102,6 @@
       <string>beta</string>
       <string>baht</string>
       <string>bitcoin</string>
-      <string>Bdotaccent.ss07</string>
-      <string>Bdotbelow.ss07</string>
       <string>Ezh</string>
       <string>Ksicyrillic</string>
     </array>
@@ -110,6 +112,7 @@
       <string>Ccedilla</string>
       <string>Cacute</string>
       <string>Ccircumflex</string>
+      <string>Cdotaccent.round</string>
       <string>Cdotaccent</string>
       <string>Ccaron</string>
       <string>Ccedillaacute</string>
@@ -117,7 +120,6 @@
       <string>uni03F9</string>
       <string>coloncurrency</string>
       <string>cedi</string>
-      <string>Cdotaccent.ss07</string>
       <string>afii10035</string>
       <string>Eiotifiedcyrillic</string>
       <string>Esdescendercyrillic</string>
@@ -132,13 +134,17 @@
       <string>D</string>
       <string>Dhook</string>
       <string>Dcaron</string>
+      <string>Ddotaccent.round</string>
       <string>Ddotaccent</string>
+      <string>Ddotbelow.round</string>
       <string>Ddotbelow</string>
       <string>Dlinebelow</string>
+      <string>Dcedilla.round</string>
       <string>Dcedilla</string>
       <string>Dcircumflexbelow</string>
       <string>Dbar1</string>
       <string>O</string>
+      <string>Odieresis.round</string>
       <string>Odieresis</string>
       <string>Otilde</string>
       <string>Oslash</string>
@@ -153,25 +159,32 @@
       <string>Oogonekmacron</string>
       <string>Odblgrave</string>
       <string>Oinvertedbreve</string>
+      <string>uni022A.round</string>
       <string>uni022A</string>
       <string>uni022C</string>
+      <string>uni022E.round</string>
       <string>uni022E</string>
+      <string>uni0230.round</string>
       <string>uni0230</string>
       <string>Otildeacute</string>
+      <string>Otildedieresis.round</string>
       <string>Otildedieresis</string>
       <string>Omacrongrave</string>
       <string>Omacronacute</string>
+      <string>Odotbelow.round</string>
       <string>Odotbelow</string>
       <string>Ohookabove</string>
       <string>Ocircumflexacute</string>
       <string>Ocircumflexgrave</string>
       <string>Ocircumflexhookabove</string>
       <string>Ocircumflextilde</string>
+      <string>Ocircumflexdotbelow.round</string>
       <string>Ocircumflexdotbelow</string>
       <string>Ohornacute</string>
       <string>Ohorngrave</string>
       <string>Ohornhookabove</string>
       <string>Ohorntilde</string>
+      <string>Ohorndotbelow.round</string>
       <string>Ohorndotbelow</string>
       <string>Oslashacute</string>
       <string>Omicron</string>
@@ -186,9 +199,11 @@
       <string>uni03F4</string>
       <string>uni1FF9</string>
       <string>afii10032</string>
+      <string>Odieresiscyrillic.round</string>
       <string>Odieresiscyrillic</string>
       <string>Obar</string>
       <string>Obarredcyrillic</string>
+      <string>Obarreddieresiscyrillic.round</string>
       <string>Obarreddieresiscyrillic</string>
       <string>Q</string>
       <string>Theta</string>
@@ -200,19 +215,9 @@
       <string>copyright</string>
       <string>circleblack</string>
       <string>circlewhite</string>
-      <string>Ddotaccent.ss07</string>
-      <string>Ddotbelow.ss07</string>
-      <string>Ocircumflexdotbelow.ss07</string>
-      <string>Odieresis.ss07</string>
-      <string>Odieresismacron.ss07</string>
-      <string>Odotaccent.ss07</string>
-      <string>Odotbelow.ss07</string>
-      <string>Ohorndotbelow.ss07</string>
-      <string>Otildedieresis.ss07</string>
-      <string>Schwadieresis-cy.ss07</string>
-      <string>Obarreddieresis-cy.ss07</string>
-      <string>Eth</string>
       <string>Schwadieresiscyrillic</string>
+      <string>Eth</string>
+      <string>Schwadieresiscyrillic.round</string>
       <string>note-musical</string>
     </array>
     <key>public.kern1.Decyrillic</key>
@@ -231,9 +236,11 @@
       <string>Egrave</string>
       <string>Eacute</string>
       <string>Ecircumflex</string>
+      <string>Edieresis.round</string>
       <string>Edieresis</string>
       <string>Emacron</string>
       <string>Ebreve</string>
+      <string>Edotaccent.round</string>
       <string>Edotaccent</string>
       <string>Eogonek</string>
       <string>Ecaron</string>
@@ -245,6 +252,7 @@
       <string>Ecircumflexbelow</string>
       <string>Etildebelow</string>
       <string>Ecedillabreve</string>
+      <string>Edotbelow.round</string>
       <string>Edotbelow</string>
       <string>Ehookabove</string>
       <string>Etilde</string>
@@ -252,6 +260,7 @@
       <string>Ecircumflexgrave</string>
       <string>Ecircumflexhookabove</string>
       <string>Ecircumflextilde</string>
+      <string>Ecircumflexdotbelow.round</string>
       <string>Ecircumflexdotbelow</string>
       <string>uni0246</string>
       <string>Epsilon</string>
@@ -266,17 +275,13 @@
       <string>uni1FC9</string>
       <string>afii10022</string>
       <string>uni0400</string>
+      <string>afii10023.round</string>
       <string>afii10023</string>
       <string>Iebrevecyrillic</string>
       <string>OE</string>
       <string>Xi</string>
       <string>option</string>
       <string>alternativekeysymbol</string>
-      <string>Ecircumflexdotbelow.ss07</string>
-      <string>Edieresis.ss07</string>
-      <string>Edotaccent.ss07</string>
-      <string>Edotbelow.ss07</string>
-      <string>Io-cy.ss07</string>
     </array>
     <key>public.kern1.Ecyrillic</key>
     <array>
@@ -290,8 +295,8 @@
     <array>
       <string>F</string>
       <string>Fhook</string>
+      <string>Fdotaccent.round</string>
       <string>Fdotaccent</string>
-      <string>Fdotaccent.ss07</string>
       <string>Digamma</string>
     </array>
     <key>public.kern1.H</key>
@@ -302,8 +307,11 @@
       <string>Hcedilla</string>
       <string>Hcircumflex</string>
       <string>uni021E</string>
+      <string>Hdotaccent.round</string>
       <string>Hdotaccent</string>
+      <string>Hdotbelow.round</string>
       <string>Hdotbelow</string>
+      <string>Hdieresis.round</string>
       <string>Hdieresis</string>
       <string>Hbrevebelow</string>
       <string>Hbar</string>
@@ -336,9 +344,10 @@
       <string>Igrave</string>
       <string>Iacute</string>
       <string>Iogonek</string>
-      <string>Idotaccent</string>
+      <string>Idotaccent.round</string>
       <string>Icaron</string>
       <string>Ihookabove</string>
+      <string>Idotbelow.round</string>
       <string>Idotbelow</string>
       <string>Iota</string>
       <string>IotaGreek</string>
@@ -357,7 +366,9 @@
       <string>I.1</string>
       <string>M</string>
       <string>Macute</string>
+      <string>Mdotaccent.round</string>
       <string>Mdotaccent</string>
+      <string>Mdotbelow.round</string>
       <string>Mdotbelow</string>
       <string>uni04CD</string>
       <string>Mu</string>
@@ -366,10 +377,13 @@
       <string>N</string>
       <string>Ntilde</string>
       <string>Nacute</string>
+      <string>Ncommaaccent.round</string>
       <string>Ncommaaccent</string>
       <string>Ncaron</string>
       <string>uni01F8</string>
+      <string>Ndotaccent.round</string>
       <string>Ndotaccent</string>
+      <string>Ndotbelow.round</string>
       <string>Ndotbelow</string>
       <string>Nlinebelow</string>
       <string>Ncircumflexbelow</string>
@@ -379,33 +393,43 @@
       <string>uni040D</string>
       <string>afii10027</string>
       <string>Imacroncyrillic</string>
+      <string>Idieresiscyrillic.round</string>
       <string>Idieresiscyrillic</string>
       <string>uni048A</string>
       <string>Pamphyliandigamma</string>
       <string>Nu</string>
       <string>d</string>
       <string>dtopbar</string>
+      <string>ddotaccent.round</string>
       <string>ddotaccent</string>
+      <string>ddotbelow.round</string>
       <string>ddotbelow</string>
       <string>dlinebelow</string>
+      <string>dcedilla.round</string>
       <string>dcedilla</string>
       <string>dcircumflexbelow</string>
       <string>l.1</string>
       <string>lslash.1</string>
       <string>lbar.1</string>
       <string>lmidtilde.1</string>
-      <string>ldot.1</string>
+      <string>ldot.1.round</string>
       <string>lacute.1</string>
+      <string>lcommaaccent.1.round</string>
       <string>lcommaaccent.1</string>
       <string>lcaron.1</string>
+      <string>ldotbelow.1.round</string>
       <string>ldotbelow.1</string>
+      <string>ldotbelowmacron.1.round</string>
       <string>ldotbelowmacron.1</string>
       <string>llinebelow.1</string>
       <string>lcircumflexbelow.1</string>
       <string>lacute</string>
+      <string>lcommaaccent.round</string>
       <string>lcommaaccent</string>
       <string>lcaron</string>
+      <string>ldotbelow.round</string>
       <string>ldotbelow</string>
+      <string>ldotbelowmacron.round</string>
       <string>ldotbelowmacron</string>
       <string>llinebelow</string>
       <string>lcircumflexbelow</string>
@@ -424,26 +448,8 @@
       <string>lowerHalfWhiteSquare</string>
       <string>topHalfWhiteSquare</string>
       <string>clear</string>
-      <string>Hdieresis.ss07</string>
-      <string>Hdotaccent.ss07</string>
-      <string>Hdotbelow.ss07</string>
-      <string>Idotaccent.ss07</string>
-      <string>Idotbelow.ss07</string>
-      <string>Mdotaccent.ss07</string>
-      <string>Mdotbelow.ss07</string>
-      <string>Ndotaccent.ss07</string>
-      <string>Ndotbelow.ss07</string>
-      <string>ddotaccent.ss07</string>
-      <string>ddotbelow.ss07</string>
-      <string>ldot.1.ss07</string>
-      <string>ldotbelow.1.ss07</string>
-      <string>ldotbelowmacron.1.ss07</string>
-      <string>ldotbelow.ss07</string>
-      <string>ldotbelowmacron.ss07</string>
-      <string>Idieresis-cy.ss07</string>
-      <string>Ncommaaccent.ss07</string>
-      <string>lcommaaccent.1.ss07</string>
-      <string>lcommaaccent.ss07</string>
+      <string>Idotaccent</string>
+      <string>ldot.1</string>
       <string>Pe-cy</string>
       <string>Omegacyrillic</string>
       <string>palochkacyrillic</string>
@@ -459,8 +465,8 @@
       <string>notedbl-musical</string>
       <string>exclamdown.case</string>
       <string>Pe-cy.turn</string>
+      <string>ldot.round</string>
       <string>ldot</string>
-      <string>ldot.ss07</string>
     </array>
     <key>public.kern1.H.sups</key>
     <array>
@@ -470,21 +476,22 @@
     </array>
     <key>public.kern1.Idieresis</key>
     <array>
-      <string>Idieresis</string>
-      <string>Idieresisacute</string>
+      <string>Idieresis.round</string>
+      <string>Idieresisacute.round</string>
       <string>Icircumflex</string>
       <string>Itilde</string>
       <string>Imacron</string>
       <string>Ibreve</string>
       <string>Idblgrave</string>
       <string>Iinvertedbreve</string>
-      <string>Iotadieresis</string>
+      <string>Iotadieresis.round</string>
       <string>uni1FD8</string>
       <string>uni1FD9</string>
+      <string>Yi-cy.round</string>
+      <string>Idieresis</string>
+      <string>Idieresisacute</string>
       <string>Yi-cy</string>
-      <string>Idieresis.ss07</string>
-      <string>Idieresisacute.ss07</string>
-      <string>Yi-cy.ss07</string>
+      <string>Iotadieresis</string>
     </array>
     <key>public.kern1.J</key>
     <array>
@@ -497,6 +504,7 @@
       <string>Ugrave</string>
       <string>Uacute</string>
       <string>Ucircumflex</string>
+      <string>Udieresis.round</string>
       <string>Udieresis</string>
       <string>Utilde</string>
       <string>Umacron</string>
@@ -505,35 +513,36 @@
       <string>Uhungarumlaut</string>
       <string>Uogonek</string>
       <string>Ucaron</string>
+      <string>Udieresismacron.round</string>
       <string>Udieresismacron</string>
+      <string>Udieresisacute.round</string>
       <string>Udieresisacute</string>
+      <string>Udieresiscaron.round</string>
       <string>Udieresiscaron</string>
+      <string>Udieresisgrave.round</string>
       <string>Udieresisgrave</string>
       <string>Udblgrave</string>
       <string>Uinvertedbreve</string>
+      <string>Udieresisbelow.round</string>
       <string>Udieresisbelow</string>
       <string>Utildebelow</string>
       <string>Ucircumflexbelow</string>
       <string>Utildeacute</string>
+      <string>Umacrondieresis.round</string>
       <string>Umacrondieresis</string>
+      <string>Udotbelow.round</string>
       <string>Udotbelow</string>
       <string>Uhookabove</string>
       <string>uni0244</string>
-      <string>Udieresis.ss07</string>
-      <string>Udieresisacute.ss07</string>
-      <string>Udieresisbelow.ss07</string>
-      <string>Udieresiscaron.ss07</string>
-      <string>Udieresisgrave.ss07</string>
-      <string>Udieresismacron.ss07</string>
-      <string>Udotbelow.ss07</string>
-      <string>Umacrondieresis.ss07</string>
     </array>
     <key>public.kern1.K</key>
     <array>
       <string>K</string>
+      <string>Kcommaaccent.round</string>
       <string>Kcommaaccent</string>
       <string>Kcaron</string>
       <string>Kacute</string>
+      <string>Kdotbelow.round</string>
       <string>Kdotbelow</string>
       <string>Klinebelow</string>
       <string>Kabashkircyrillic</string>
@@ -542,8 +551,6 @@
       <string>Kappa</string>
       <string>Kacyr</string>
       <string>Kaverticalstrokecyrillic</string>
-      <string>Kdotbelow.ss07</string>
-      <string>Kcommaaccent.ss07</string>
       <string>afii10061</string>
       <string>KaiSymbol</string>
     </array>
@@ -551,17 +558,17 @@
     <array>
       <string>L</string>
       <string>Lacute</string>
+      <string>Lcommaaccent.round</string>
       <string>Lcommaaccent</string>
       <string>Lcaron</string>
+      <string>Ldotbelow.round</string>
       <string>Ldotbelow</string>
+      <string>Ldotbelowmacron.round</string>
       <string>Ldotbelowmacron</string>
       <string>Llinebelow</string>
       <string>Lcircumflexbelow</string>
       <string>Lslash</string>
       <string>Lbar</string>
-      <string>Ldotbelow.ss07</string>
-      <string>Ldotbelowmacron.ss07</string>
-      <string>Lcommaaccent.ss07</string>
     </array>
     <key>public.kern1.Ohorn</key>
     <array>
@@ -575,13 +582,13 @@
     <array>
       <string>P</string>
       <string>Pacute</string>
+      <string>Pdotaccent.round</string>
       <string>Pdotaccent</string>
       <string>uni048E</string>
       <string>Phook</string>
       <string>Rho</string>
       <string>uni1FEC</string>
       <string>paragraphreversed</string>
-      <string>Pdotaccent.ss07</string>
       <string>afii10034</string>
     </array>
     <key>public.kern1.R</key>
@@ -589,33 +596,33 @@
       <string>G</string>
       <string>R</string>
       <string>Racute</string>
+      <string>Rcommaaccent.round</string>
       <string>Rcommaaccent</string>
       <string>Rcaron</string>
       <string>Rdblgrave</string>
       <string>Rinvertedbreve</string>
+      <string>Rdotaccent.round</string>
       <string>Rdotaccent</string>
+      <string>Rdotbelow.round</string>
       <string>Rdotbelow</string>
+      <string>Rdotbelowmacron.round</string>
       <string>Rdotbelowmacron</string>
       <string>Rlinebelow</string>
       <string>response</string>
       <string>Rx</string>
       <string>uni024C</string>
-      <string>Rdotaccent.ss07</string>
-      <string>Rdotbelow.ss07</string>
-      <string>Rdotbelowmacron.ss07</string>
-      <string>Rcommaaccent.ss07</string>
       <string>Gbar</string>
       <string>Ghook</string>
       <string>Gcircumflex</string>
       <string>Gbreve</string>
+      <string>Gdotaccent.round</string>
       <string>Gdotaccent</string>
-      <string>Gdotaccent.ss07</string>
-      <string>Gcommaaccent</string>
       <string>Gcaron</string>
       <string>Gacute</string>
       <string>Gmacron</string>
-      <string>Gcommaaccent.ss07</string>
+      <string>Gcommaaccent</string>
       <string>guarani</string>
+      <string>Gcommaaccent.round</string>
     </array>
     <key>public.kern1.S</key>
     <array>
@@ -624,20 +631,20 @@
       <string>Scircumflex</string>
       <string>Scedilla</string>
       <string>Scaron</string>
+      <string>Scommaaccent.round</string>
       <string>Scommaaccent</string>
+      <string>Sdotaccent.round</string>
       <string>Sdotaccent</string>
+      <string>Sdotbelow.round</string>
       <string>Sdotbelow</string>
       <string>Sacutedotaccent</string>
+      <string>Scarondotaccent.round</string>
       <string>Scarondotaccent</string>
+      <string>Sdotbelowdotaccent.round</string>
       <string>Sdotbelowdotaccent</string>
       <string>afii10054</string>
       <string>Germandbls</string>
       <string>dollar</string>
-      <string>Scarondotaccent.ss07</string>
-      <string>Sdotaccent.ss07</string>
-      <string>Sdotbelow.ss07</string>
-      <string>Sdotbelowdotaccent.ss07</string>
-      <string>Scommaaccent.ss07</string>
     </array>
     <key>public.kern1.T</key>
     <array>
@@ -645,8 +652,11 @@
       <string>T</string>
       <string>Tcommaaccent</string>
       <string>Tcaron</string>
+      <string>uni021A.round</string>
       <string>uni021A</string>
+      <string>Tdotaccent.round</string>
       <string>Tdotaccent</string>
+      <string>Tdotbelow.round</string>
       <string>Tdotbelow</string>
       <string>Tlinebelow</string>
       <string>Tcircumflexbelow</string>
@@ -658,8 +668,6 @@
       <string>Gamma</string>
       <string>Geupturn-cy</string>
       <string>uni04FA</string>
-      <string>Tdotaccent.ss07</string>
-      <string>Tdotbelow.ss07</string>
       <string>Tbar</string>
       <string>Ge-cy</string>
       <string>afii10052</string>
@@ -674,8 +682,8 @@
       <string>Uhorngrave</string>
       <string>Uhornhookabove</string>
       <string>Uhorntilde</string>
+      <string>Uhorndotbelow.round</string>
       <string>Uhorndotbelow</string>
-      <string>Uhorndotbelow.ss07</string>
     </array>
     <key>public.kern1.Uhorn</key>
     <array>
@@ -685,10 +693,10 @@
     <array>
       <string>V</string>
       <string>Vtilde</string>
+      <string>Vdotbelow.round</string>
       <string>Vdotbelow</string>
       <string>Gamma1</string>
       <string>afii10148</string>
-      <string>Vdotbelow.ss07</string>
       <string>romanfour</string>
       <string>romanfive</string>
     </array>
@@ -698,27 +706,27 @@
       <string>Wcircumflex</string>
       <string>Wgrave</string>
       <string>Wacute</string>
+      <string>Wdieresis.round</string>
       <string>Wdieresis</string>
+      <string>Wdotaccent.round</string>
       <string>Wdotaccent</string>
+      <string>Wdotbelow.round</string>
       <string>Wdotbelow</string>
-      <string>Wdieresis.ss07</string>
-      <string>Wdotaccent.ss07</string>
-      <string>Wdotbelow.ss07</string>
     </array>
     <key>public.kern1.X</key>
     <array>
       <string>X</string>
+      <string>Xdotaccent.round</string>
       <string>Xdotaccent</string>
+      <string>Xdieresis.round</string>
       <string>Xdieresis</string>
       <string>uni04FC</string>
       <string>Chi</string>
       <string>Zhe-cy</string>
-      <string>Xdieresis.ss07</string>
-      <string>Xdotaccent.ss07</string>
-      <string>Zhedieresis-cy.ss07</string>
+      <string>Zhedieresiscyrillic</string>
       <string>afii10039</string>
       <string>Zhebrevecyrillic</string>
-      <string>Zhedieresiscyrillic</string>
+      <string>Zhedieresiscyrillic.round</string>
       <string>uni04FE</string>
       <string>romannine</string>
       <string>romanten</string>
@@ -729,16 +737,20 @@
       <string>Yhook</string>
       <string>Yacute</string>
       <string>Ycircumflex</string>
+      <string>Ydieresis.round</string>
       <string>Ydieresis</string>
       <string>uni0232</string>
+      <string>Ydotaccent.round</string>
       <string>Ydotaccent</string>
       <string>Ygrave</string>
+      <string>Ydotbelow.round</string>
       <string>Ydotbelow</string>
       <string>Yhookabove</string>
       <string>Ytilde</string>
       <string>uni024E</string>
       <string>Upsilon</string>
       <string>Upsilontonos</string>
+      <string>Upsilondieresis.round</string>
       <string>Upsilondieresis</string>
       <string>uni1F59</string>
       <string>uni1F5B</string>
@@ -750,9 +762,6 @@
       <string>uni1FEB</string>
       <string>Yogonek</string>
       <string>U-cy</string>
-      <string>Ydieresis.ss07</string>
-      <string>Ydotaccent.ss07</string>
-      <string>Ydotbelow.ss07</string>
       <string>Ustraightcyrillic</string>
       <string>Ustraightstrokecyrillic</string>
     </array>
@@ -760,17 +769,17 @@
     <array>
       <string>Z</string>
       <string>Zacute</string>
+      <string>Zdotaccent.round</string>
       <string>Zdotaccent</string>
       <string>Zcaron</string>
       <string>Zcircumflex</string>
+      <string>Zdotbelow.round</string>
       <string>Zdotbelow</string>
       <string>Zlinebelow</string>
       <string>Zhook</string>
       <string>Zbar</string>
       <string>Zeta</string>
       <string>uni2C7F</string>
-      <string>Zdotaccent.ss07</string>
-      <string>Zdotbelow.ss07</string>
     </array>
     <key>public.kern1.a</key>
     <array>
@@ -778,6 +787,7 @@
       <string>aacute</string>
       <string>abreve</string>
       <string>abreveacute</string>
+      <string>abrevedotbelow.round</string>
       <string>abrevedotbelow</string>
       <string>abrevegrave</string>
       <string>abrevehookabove</string>
@@ -785,15 +795,21 @@
       <string>acaron</string>
       <string>acircumflex</string>
       <string>acircumflexacute</string>
+      <string>acircumflexdotbelow.round</string>
       <string>acircumflexdotbelow</string>
       <string>acircumflexgrave</string>
       <string>acircumflexhookabove</string>
       <string>acircumflextilde</string>
       <string>adblgrave</string>
+      <string>adieresis.round</string>
       <string>adieresis</string>
+      <string>adieresismacron.round</string>
       <string>adieresismacron</string>
+      <string>adotaccent.round</string>
       <string>adotaccent</string>
+      <string>adotbelow.round</string>
       <string>adotbelow</string>
+      <string>adotmacron.round</string>
       <string>adotmacron</string>
       <string>agrave</string>
       <string>ahookabove</string>
@@ -808,6 +824,7 @@
       <string>atilde</string>
       <string>acyrillic</string>
       <string>abrevecyrillic</string>
+      <string>adieresiscyrillic.round</string>
       <string>adieresiscyrillic</string>
       <string>feng.1</string>
       <string>feng</string>
@@ -820,8 +837,11 @@
       <string>hbar</string>
       <string>hcircumflex</string>
       <string>uni021F</string>
+      <string>hdotaccent.round</string>
       <string>hdotaccent</string>
+      <string>hdotbelow.round</string>
       <string>hdotbelow</string>
+      <string>hdieresis.round</string>
       <string>hdieresis</string>
       <string>hbrevebelow</string>
       <string>hlinebelow</string>
@@ -830,16 +850,21 @@
       <string>m</string>
       <string>mhook</string>
       <string>macute</string>
+      <string>mdotaccent.round</string>
       <string>mdotaccent</string>
+      <string>mdotbelow.round</string>
       <string>mdotbelow</string>
       <string>n</string>
       <string>ntilde</string>
       <string>nlfthook</string>
       <string>nacute</string>
+      <string>ncommaaccent.round</string>
       <string>ncommaaccent</string>
       <string>ncaron</string>
       <string>uni01F9</string>
+      <string>ndotaccent.round</string>
       <string>ndotaccent</string>
+      <string>ndotbelow.round</string>
       <string>ndotbelow</string>
       <string>nlinebelow</string>
       <string>ncircumflexbelow</string>
@@ -861,32 +886,18 @@
       <string>shacyrillic</string>
       <string>iacyrillic</string>
       <string>blackleftbullet</string>
-      <string>abrevedotbelow.ss07</string>
-      <string>acircumflexdotbelow.ss07</string>
-      <string>adieresis.ss07</string>
-      <string>adieresismacron.ss07</string>
-      <string>adotaccent.ss07</string>
-      <string>adotbelow.ss07</string>
-      <string>hdieresis.ss07</string>
-      <string>hdotaccent.ss07</string>
-      <string>hdotbelow.ss07</string>
-      <string>mdotaccent.ss07</string>
-      <string>mdotbelow.ss07</string>
-      <string>ndotaccent.ss07</string>
-      <string>ndotbelow.ss07</string>
-      <string>idieresis-cy.ss07</string>
-      <string>chedieresis-cy.ss07</string>
-      <string>yerudieresis-cy.ss07</string>
-      <string>ncommaaccent.ss07</string>
+      <string>idieresiscyrillic</string>
+      <string>chedieresiscyrillic</string>
+      <string>yerudieresiscyrillic</string>
       <string>lyogh</string>
       <string>h.sc</string>
       <string>iishortcyrillic</string>
       <string>uni045D</string>
       <string>chekhakassiancyrillic</string>
       <string>imacroncyrillic</string>
-      <string>idieresiscyrillic</string>
-      <string>chedieresiscyrillic</string>
-      <string>yerudieresiscyrillic</string>
+      <string>idieresiscyrillic.round</string>
+      <string>chedieresiscyrillic.round</string>
+      <string>yerudieresiscyrillic.round</string>
     </array>
     <key>public.kern1.a.sups</key>
     <array>
@@ -994,27 +1005,28 @@
     </array>
     <key>public.kern1.colon</key>
     <array>
+      <string>colon.round</string>
       <string>colon</string>
       <string>semicolon</string>
-      <string>colon.ss07</string>
-      <string>semicolon.ss07</string>
-      <string>reversedsemicolon.ss07</string>
       <string>reversedsemicolon</string>
+      <string>semicolon.round</string>
+      <string>reversedsemicolon.round</string>
     </array>
     <key>public.kern1.colon.case</key>
     <array>
+      <string>colon.case.round</string>
+      <string>ratio.round</string>
       <string>colon.case</string>
       <string>ratio</string>
-      <string>colon.case.ss07</string>
     </array>
     <key>public.kern1.comma</key>
     <array>
-      <string>comma</string>
+      <string>period.round</string>
+      <string>ellipsis.round</string>
       <string>period</string>
+      <string>comma</string>
       <string>ellipsis</string>
-      <string>period.ss07</string>
-      <string>comma.ss07</string>
-      <string>ellipsis.ss07</string>
+      <string>comma.round</string>
     </array>
     <key>public.kern1.dagger</key>
     <array>
@@ -1128,15 +1140,15 @@
     <array>
       <string>f</string>
       <string>f.1</string>
+      <string>fdotaccent.1.round</string>
       <string>fdotaccent.1</string>
+      <string>fdotaccent.round</string>
       <string>fdotaccent</string>
       <string>ghook</string>
       <string>ukcyrillic</string>
       <string>qhook</string>
       <string>yhook</string>
       <string>yturn</string>
-      <string>fdotaccent.ss07</string>
-      <string>fdotaccent.1.ss07</string>
     </array>
     <key>public.kern1.f.sups</key>
     <array>
@@ -1168,6 +1180,7 @@
       <string>gbar</string>
       <string>gcircumflex</string>
       <string>gbreve</string>
+      <string>gdotaccent.round</string>
       <string>gdotaccent</string>
       <string>gcommaaccent</string>
       <string>gcaron</string>
@@ -1177,7 +1190,6 @@
       <string>hturnlthook</string>
       <string>mturndescend</string>
       <string>q</string>
-      <string>gdotaccent.ss07</string>
     </array>
     <key>public.kern1.g.sc</key>
     <array>
@@ -1216,7 +1228,7 @@
       <string>asciitilde.case.tf</string>
       <string>hyphen</string>
       <string>hyphen.case</string>
-      <string>periodcentered</string>
+      <string>periodcentered.round</string>
       <string>plus</string>
       <string>minus</string>
       <string>divide</string>
@@ -1231,7 +1243,7 @@
       <string>leftArrow.case</string>
       <string>leftLongArrow.case</string>
       <string>leftLongArrow2.case</string>
-      <string>periodcentered.ss07</string>
+      <string>periodcentered</string>
     </array>
     <key>public.kern1.hyphen.dnom</key>
     <array>
@@ -1245,54 +1257,64 @@
     </array>
     <key>public.kern1.i</key>
     <array>
-      <string>Lj</string>
-      <string>Nj</string>
-      <string>i</string>
+      <string>Lj.round</string>
+      <string>Nj.round</string>
+      <string>i.round</string>
       <string>idotless</string>
       <string>idotless.double</string>
-      <string>itildebelow</string>
+      <string>itildebelow.round</string>
       <string>uni1E2D.ccmp</string>
       <string>igrave</string>
       <string>iacute</string>
       <string>icircumflex</string>
       <string>uni012F.ccmp</string>
-      <string>iogonek</string>
+      <string>iogonek.round</string>
       <string>icaron</string>
       <string>idblgrave</string>
       <string>ihookabove</string>
-      <string>idotbelow</string>
+      <string>idotbelow.round</string>
+      <string>uni1ECB.ccmp.round</string>
       <string>uni1ECB.ccmp</string>
       <string>jdotless</string>
-      <string>icyrillic</string>
-      <string>ij</string>
-      <string>j</string>
+      <string>icyrillic.round</string>
+      <string>ij.round</string>
+      <string>j.round</string>
       <string>jcrosstail.ccmp</string>
-      <string>jcrosstail</string>
+      <string>jcrosstail.round</string>
       <string>jcircumflex</string>
       <string>jcaron</string>
-      <string>yotgreek</string>
+      <string>yotgreek.round</string>
+      <string>jecyrillic.round</string>
+      <string>lj.round</string>
+      <string>nj.round</string>
+      <string>yericyrillic</string>
+      <string>i</string>
+      <string>idotbelow</string>
+      <string>iogonek</string>
+      <string>j</string>
+      <string>jcrosstail</string>
+      <string>Lj</string>
+      <string>Nj</string>
+      <string>icyrillic</string>
+      <string>ij</string>
+      <string>itildebelow</string>
       <string>jecyrillic</string>
       <string>lj</string>
       <string>nj</string>
-      <string>yericyrillic</string>
-      <string>i.ss07</string>
-      <string>idotbelow.ss07</string>
-      <string>iogonek.ss07</string>
-      <string>j.ss07</string>
-      <string>idotbelow.ccmp.ss07</string>
-      <string>jcrosstail.ss07</string>
+      <string>yotgreek</string>
     </array>
     <key>public.kern1.idieresis</key>
     <array>
-      <string>idieresis</string>
-      <string>idieresisacute</string>
+      <string>idieresis.round</string>
+      <string>idieresisacute.round</string>
       <string>itilde</string>
       <string>imacron</string>
       <string>ibreve</string>
       <string>iinvertedbreve</string>
+      <string>yi-cy.round</string>
+      <string>idieresis</string>
+      <string>idieresisacute</string>
       <string>yi-cy</string>
-      <string>idieresis.ss07</string>
-      <string>idieresisacute.ss07</string>
     </array>
     <key>public.kern1.idotless.sups</key>
     <array>
@@ -1310,7 +1332,7 @@
     <key>public.kern1.iotadieresisgreek</key>
     <array>
       <string>iotadieresistonos</string>
-      <string>iotadieresis</string>
+      <string>iotadieresis.round</string>
       <string>uni1F32</string>
       <string>uni1F33</string>
       <string>uni1F34</string>
@@ -1319,20 +1341,22 @@
       <string>uni1F37</string>
       <string>uni1FD0</string>
       <string>uni1FD1</string>
-      <string>uni1FD2</string>
+      <string>uni1FD2.round</string>
       <string>uni1FD6</string>
+      <string>uni1FD7.round</string>
+      <string>iotadieresis</string>
+      <string>uni1FD2</string>
       <string>uni1FD7</string>
-      <string>iotadieresis.ss07</string>
-      <string>iotadialytikavaria.ss07</string>
-      <string>iotadialytikaperispomeni.ss07</string>
     </array>
     <key>public.kern1.k</key>
     <array>
       <string>k</string>
       <string>khook</string>
+      <string>kcommaaccent.round</string>
       <string>kcommaaccent</string>
       <string>kcaron</string>
       <string>kacute</string>
+      <string>kdotbelow.round</string>
       <string>kdotbelow</string>
       <string>klinebelow</string>
       <string>k.base</string>
@@ -1340,8 +1364,6 @@
       <string>kadescendercyrillic</string>
       <string>kaverticalstrokecyrillic</string>
       <string>kabashkircyrillic</string>
-      <string>kdotbelow.ss07</string>
-      <string>kcommaaccent.ss07</string>
       <string>kgreenlandic</string>
       <string>kjecyrillic</string>
       <string>kaiSymbol</string>
@@ -1357,8 +1379,8 @@
     <key>public.kern1.longs</key>
     <array>
       <string>longs</string>
+      <string>slongdotaccent.round</string>
       <string>slongdotaccent</string>
-      <string>slongdotaccent.ss07</string>
     </array>
     <key>public.kern1.ltail</key>
     <array>
@@ -1386,7 +1408,9 @@
       <string>bbar</string>
       <string>btopbar</string>
       <string>bhook</string>
+      <string>bdotaccent.round</string>
       <string>bdotaccent</string>
+      <string>bdotbelow.round</string>
       <string>bdotbelow</string>
       <string>blinebelow</string>
       <string>thorn</string>
@@ -1396,19 +1420,21 @@
       <string>ccedilla</string>
       <string>cacute</string>
       <string>ccircumflex</string>
+      <string>cdotaccent.round</string>
       <string>cdotaccent</string>
       <string>ccaron</string>
       <string>ccedillaacute</string>
       <string>sigmalunatesymbolgreek</string>
       <string>escyrillic</string>
       <string>e</string>
-      <string>edieresis</string>
+      <string>edieresis.round</string>
       <string>uni0247</string>
       <string>egrave</string>
       <string>eacute</string>
       <string>ecircumflex</string>
       <string>emacron</string>
       <string>ebreve</string>
+      <string>edotaccent.round</string>
       <string>edotaccent</string>
       <string>eogonek</string>
       <string>ecaron</string>
@@ -1420,6 +1446,7 @@
       <string>ecircumflexbelow</string>
       <string>etildebelow</string>
       <string>ecedillabreve</string>
+      <string>edotbelow.round</string>
       <string>edotbelow</string>
       <string>ehookabove</string>
       <string>etilde</string>
@@ -1427,13 +1454,15 @@
       <string>ecircumflexgrave</string>
       <string>ecircumflexhookabove</string>
       <string>ecircumflextilde</string>
+      <string>ecircumflexdotbelow.round</string>
       <string>ecircumflexdotbelow</string>
       <string>iecyrillic</string>
       <string>uni0450</string>
-      <string>iocyrillic</string>
+      <string>iocyrillic.round</string>
       <string>iebrevecyrillic</string>
       <string>eturn</string>
       <string>o</string>
+      <string>odieresis.round</string>
       <string>odieresis</string>
       <string>otilde</string>
       <string>oslash</string>
@@ -1448,25 +1477,30 @@
       <string>oogonekmacron</string>
       <string>odblgrave</string>
       <string>oinvertedbreve</string>
-      <string>uni022B</string>
+      <string>uni022B.round</string>
       <string>uni022D</string>
+      <string>uni022F.round</string>
       <string>uni022F</string>
+      <string>uni0231.round</string>
       <string>uni0231</string>
       <string>otildeacute</string>
-      <string>otildedieresis</string>
+      <string>otildedieresis.round</string>
       <string>omacrongrave</string>
       <string>omacronacute</string>
+      <string>odotbelow.round</string>
       <string>odotbelow</string>
       <string>ohookabove</string>
       <string>ocircumflexacute</string>
       <string>ocircumflexgrave</string>
       <string>ocircumflexhookabove</string>
       <string>ocircumflextilde</string>
+      <string>ocircumflexdotbelow.round</string>
       <string>ocircumflexdotbelow</string>
       <string>ohornacute</string>
       <string>ohorngrave</string>
       <string>ohornhookabove</string>
       <string>ohorntilde</string>
+      <string>ohorndotbelow.round</string>
       <string>ohorndotbelow</string>
       <string>oslashacute</string>
       <string>omicron</string>
@@ -1481,12 +1515,14 @@
       <string>fitacyrillic</string>
       <string>obar</string>
       <string>ocyrillic</string>
+      <string>odieresiscyrillic.round</string>
       <string>odieresiscyrillic</string>
       <string>oe</string>
       <string>p</string>
       <string>uni048F</string>
       <string>phook</string>
       <string>pacute</string>
+      <string>pdotaccent.round</string>
       <string>pdotaccent</string>
       <string>ercyrillic</string>
       <string>afii10044</string>
@@ -1511,36 +1547,25 @@
       <string>cheabkhasiancyrillic</string>
       <string>cent</string>
       <string>drachma</string>
-      <string>bdotaccent.ss07</string>
-      <string>bdotbelow.ss07</string>
-      <string>cdotaccent.ss07</string>
-      <string>ecircumflexdotbelow.ss07</string>
-      <string>edieresis.ss07</string>
-      <string>edotaccent.ss07</string>
-      <string>edotbelow.ss07</string>
-      <string>ocircumflexdotbelow.ss07</string>
-      <string>odieresis.ss07</string>
-      <string>odieresismacron.ss07</string>
-      <string>odotaccent.ss07</string>
-      <string>odotbelow.ss07</string>
-      <string>ohorndotbelow.ss07</string>
-      <string>otildedieresis.ss07</string>
-      <string>pdotaccent.ss07</string>
-      <string>schwadieresis-cy.ss07</string>
-      <string>obarreddieresis-cy.ss07</string>
-      <string>edieresis-cy.ss07</string>
+      <string>edieresis</string>
+      <string>uni022B</string>
+      <string>otildedieresis</string>
+      <string>schwadieresiscyrillic</string>
+      <string>obarreddieresiscyrillic</string>
+      <string>edieresis-cy</string>
       <string>schwa</string>
       <string>afii10146</string>
       <string>uni048C</string>
       <string>eiotifiedcyrillic</string>
       <string>esdescendercyrillic</string>
       <string>schwacyrillic</string>
-      <string>schwadieresiscyrillic</string>
+      <string>schwadieresiscyrillic.round</string>
       <string>obarredcyrillic</string>
-      <string>obarreddieresiscyrillic</string>
-      <string>edieresis-cy</string>
+      <string>obarreddieresiscyrillic.round</string>
+      <string>edieresis-cy.round</string>
       <string>koppacyrillic</string>
       <string>_part.fita-cy_bar</string>
+      <string>iocyrillic</string>
     </array>
     <key>public.kern1.o.sups</key>
     <array>
@@ -1643,11 +1668,15 @@
     </array>
     <key>public.kern1.period.dnom</key>
     <array>
+      <string>period.dnom.round</string>
+      <string>comma.dnom.round</string>
       <string>period.dnom</string>
       <string>comma.dnom</string>
     </array>
     <key>public.kern1.period.numr</key>
     <array>
+      <string>period.numr.round</string>
+      <string>comma.numr.round</string>
       <string>period.numr</string>
       <string>comma.numr</string>
     </array>
@@ -1657,51 +1686,54 @@
     </array>
     <key>public.kern1.question</key>
     <array>
-      <string>question</string>
+      <string>question.round</string>
+      <string>interrobang.round</string>
       <string>interrobang</string>
-      <string>question.ss07</string>
+      <string>question</string>
     </array>
     <key>public.kern1.questiondown</key>
     <array>
+      <string>questiondown.round</string>
       <string>questiondown</string>
+      <string>invertedinterrobang.round</string>
       <string>invertedinterrobang</string>
     </array>
     <key>public.kern1.quotedbl</key>
     <array>
       <string>quotesingle</string>
       <string>quotedbl</string>
+      <string>anoteleia.round</string>
       <string>anoteleia</string>
-      <string>anoteleia.ss07</string>
     </array>
     <key>public.kern1.quotedblbase</key>
     <array>
-      <string>quotedblbase</string>
       <string>quotesinglbase</string>
-      <string>quotesinglbase.ss08</string>
-      <string>quotedblbase.ss08</string>
+      <string>quotedblbase</string>
+      <string>quotesinglbase.round</string>
+      <string>quotedblbase.round</string>
     </array>
     <key>public.kern1.quotedblleft</key>
     <array>
-      <string>quoteleft</string>
-      <string>quotedblleft</string>
+      <string>quotedblleft.round</string>
+      <string>quoteleft.round</string>
     </array>
     <key>public.kern1.quotedblright</key>
     <array>
-      <string>quoteright</string>
-      <string>quotedblright</string>
       <string>tripleprime</string>
+      <string>quotedblright.round</string>
+      <string>quoteright.round</string>
     </array>
     <key>public.kern1.quoteleft.ss08</key>
     <array>
-      <string>quotedblleft.ss08</string>
-      <string>quoteleft.ss08</string>
-      <string>quotereversed.ss08</string>
-      <string>quotedblreversed.ss08</string>
+      <string>quotedblleft</string>
+      <string>quoteleft</string>
+      <string>quotereversed</string>
+      <string>quotedblreversed</string>
     </array>
     <key>public.kern1.quoteright.ss08</key>
     <array>
-      <string>quotedblright.ss08</string>
-      <string>quoteright.ss08</string>
+      <string>quotedblright</string>
+      <string>quoteright</string>
     </array>
     <key>public.kern1.r</key>
     <array>
@@ -1711,12 +1743,16 @@
       <string>rfishhook</string>
       <string>rdescend</string>
       <string>racute</string>
+      <string>rcommaaccent.round</string>
       <string>rcommaaccent</string>
       <string>rcaron</string>
       <string>rdblgrave</string>
       <string>rinvertedbreve</string>
+      <string>rdotaccent.round</string>
       <string>rdotaccent</string>
+      <string>rdotbelow.round</string>
       <string>rdotbelow</string>
+      <string>rdotbelowmacron.round</string>
       <string>rdotbelowmacron</string>
       <string>rlinebelow</string>
       <string>sigma</string>
@@ -1726,10 +1762,6 @@
       <string>uni04FB</string>
       <string>enghecyrillic</string>
       <string>tecyrillic</string>
-      <string>rdotaccent.ss07</string>
-      <string>rdotbelow.ss07</string>
-      <string>rdotbelowmacron.ss07</string>
-      <string>rcommaaccent.ss07</string>
       <string>ezhreversed</string>
       <string>t.sc</string>
       <string>gjecyrillic</string>
@@ -1774,23 +1806,23 @@
       <string>scircumflex</string>
       <string>scedilla</string>
       <string>scaron</string>
+      <string>scommaaccent.round</string>
       <string>scommaaccent</string>
+      <string>sdotaccent.round</string>
       <string>sdotaccent</string>
+      <string>sdotbelow.round</string>
       <string>sdotbelow</string>
-      <string>sacutedotaccent</string>
+      <string>sacutedotaccent.round</string>
+      <string>scarondotaccent.round</string>
       <string>scarondotaccent</string>
+      <string>sdotbelowdotaccent.round</string>
       <string>sdotbelowdotaccent</string>
       <string>dzecyrillic</string>
       <string>tonetwo</string>
       <string>epsilon</string>
       <string>vecyrillic</string>
       <string>rupee</string>
-      <string>sacutedotaccent.ss07</string>
-      <string>scarondotaccent.ss07</string>
-      <string>sdotaccent.ss07</string>
-      <string>sdotbelow.ss07</string>
-      <string>sdotbelowdotaccent.ss07</string>
-      <string>scommaaccent.ss07</string>
+      <string>sacutedotaccent</string>
       <string>finalkaf</string>
     </array>
     <key>public.kern1.s.sups</key>
@@ -1841,8 +1873,10 @@
     <array>
       <string>Endescendercyrillic</string>
       <string>Entail-cy</string>
+      <string>ibar.round</string>
       <string>ibar</string>
       <string>jdotlessbar</string>
+      <string>uni0249.round</string>
       <string>uni0249</string>
       <string>uni0249.ccmp</string>
       <string>lbelt.1</string>
@@ -1858,22 +1892,28 @@
       <string>tbar</string>
       <string>tcedilla</string>
       <string>tcaron</string>
+      <string>tcommaaccent.round</string>
       <string>tcommaaccent</string>
+      <string>tdotaccent.round</string>
       <string>tdotaccent</string>
+      <string>tdotbelow.round</string>
       <string>tdotbelow</string>
       <string>tlinebelow</string>
       <string>tcircumflexbelow</string>
-      <string>tdieresis</string>
+      <string>tdieresis.round</string>
       <string>t.1</string>
       <string>tpalatalhook.1</string>
       <string>tcedilla.1</string>
       <string>tcaron.1</string>
+      <string>tcommaaccent.1.round</string>
       <string>tcommaaccent.1</string>
+      <string>tdotaccent.1.round</string>
       <string>tdotaccent.1</string>
+      <string>tdotbelow.1.round</string>
       <string>tdotbelow.1</string>
       <string>tlinebelow.1</string>
       <string>tcircumflexbelow.1</string>
-      <string>tdieresis.1</string>
+      <string>tdieresis.1.round</string>
       <string>pi</string>
       <string>uni048B</string>
       <string>uni04C6</string>
@@ -1882,15 +1922,8 @@
       <string>endescendercyrillic</string>
       <string>uni04CA</string>
       <string>chedescendercyrillic</string>
-      <string>jstroke.ss07</string>
-      <string>tdieresis.ss07</string>
-      <string>tdotaccent.ss07</string>
-      <string>tdotbelow.ss07</string>
-      <string>tdieresis.1.ss07</string>
-      <string>tdotaccent.1.ss07</string>
-      <string>tdotbelow.1.ss07</string>
-      <string>tcommaaccent.ss07</string>
-      <string>tcommaaccent.1.ss07</string>
+      <string>tdieresis</string>
+      <string>tdieresis.1</string>
     </array>
     <key>public.kern1.t.sups</key>
     <array>
@@ -1914,6 +1947,7 @@
       <string>hv</string>
       <string>mturn</string>
       <string>u</string>
+      <string>udieresis.round</string>
       <string>udieresis</string>
       <string>utilde</string>
       <string>micro</string>
@@ -1927,27 +1961,35 @@
       <string>uhungarumlaut</string>
       <string>uogonek</string>
       <string>ucaron</string>
+      <string>udieresismacron.round</string>
       <string>udieresismacron</string>
+      <string>udieresisacute.round</string>
       <string>udieresisacute</string>
+      <string>udieresiscaron.round</string>
       <string>udieresiscaron</string>
+      <string>udieresisgrave.round</string>
       <string>udieresisgrave</string>
       <string>udblgrave</string>
       <string>uinvertedbreve</string>
+      <string>udieresisbelow.round</string>
       <string>udieresisbelow</string>
       <string>utildebelow</string>
       <string>ucircumflexbelow</string>
       <string>utildeacute</string>
-      <string>umacrondieresis</string>
+      <string>umacrondieresis.round</string>
+      <string>udotbelow.round</string>
       <string>udotbelow</string>
       <string>uhookabove</string>
       <string>uhornacute</string>
       <string>uhorngrave</string>
       <string>uhornhookabove</string>
       <string>uhorntilde</string>
+      <string>uhorndotbelow.round</string>
       <string>uhorndotbelow</string>
       <string>u.1</string>
       <string>upsilon</string>
-      <string>upsilondieresistonos</string>
+      <string>upsilondieresistonos.round</string>
+      <string>upsilondieresis.round</string>
       <string>upsilondieresis</string>
       <string>upsilontonos</string>
       <string>uni1F50</string>
@@ -1961,22 +2003,13 @@
       <string>uni1F7A</string>
       <string>uni1FE0</string>
       <string>uni1FE1</string>
-      <string>uni1FE2</string>
+      <string>uni1FE2.round</string>
       <string>uni1FE6</string>
+      <string>uni1FE7.round</string>
+      <string>umacrondieresis</string>
+      <string>upsilondieresistonos</string>
+      <string>uni1FE2</string>
       <string>uni1FE7</string>
-      <string>udieresis.ss07</string>
-      <string>udieresisacute.ss07</string>
-      <string>udieresisbelow.ss07</string>
-      <string>udieresiscaron.ss07</string>
-      <string>udieresisgrave.ss07</string>
-      <string>udieresismacron.ss07</string>
-      <string>udotbelow.ss07</string>
-      <string>uhorndotbelow.ss07</string>
-      <string>umacrondieresis.ss07</string>
-      <string>upsilondieresis.ss07</string>
-      <string>upsilondieresistonos.ss07</string>
-      <string>upsilondialytikavaria.ss07</string>
-      <string>upsilondialytikaperispomeni.ss07</string>
       <string>pecyrillicturn</string>
     </array>
     <key>public.kern1.u.sups</key>
@@ -1991,31 +2024,32 @@
     <array>
       <string>v</string>
       <string>vtilde</string>
+      <string>vdotbelow.round</string>
       <string>vdotbelow</string>
       <string>y</string>
+      <string>ydieresis.round</string>
       <string>ydieresis</string>
       <string>uni024F</string>
       <string>yacute</string>
       <string>ycircumflex</string>
       <string>uni0233</string>
+      <string>ydotaccent.round</string>
       <string>ydotaccent</string>
       <string>yring</string>
       <string>ygrave</string>
+      <string>ydotbelow.round</string>
       <string>ydotbelow</string>
       <string>yhookabove</string>
       <string>ytilde</string>
       <string>ucyrillic</string>
       <string>ushortcyrillic</string>
       <string>umacroncyrillic</string>
+      <string>udieresiscyrillic.round</string>
       <string>udieresiscyrillic</string>
       <string>uhungarumlautcyrillic</string>
       <string>yogonek</string>
       <string>gamma1</string>
       <string>izhitsacyrillic</string>
-      <string>vdotbelow.ss07</string>
-      <string>ydieresis.ss07</string>
-      <string>ydotaccent.ss07</string>
-      <string>ydotbelow.ss07</string>
       <string>izhitsadblgravecyrillic</string>
       <string>ustraightcyrillic</string>
       <string>ustraightstrokecyrillic</string>
@@ -2029,16 +2063,16 @@
     <key>public.kern1.w</key>
     <array>
       <string>w</string>
+      <string>wdieresis.round</string>
       <string>wdieresis</string>
       <string>wcircumflex</string>
       <string>wgrave</string>
       <string>wacute</string>
+      <string>wdotaccent.round</string>
       <string>wdotaccent</string>
+      <string>wdotbelow.round</string>
       <string>wdotbelow</string>
       <string>wring</string>
-      <string>wdieresis.ss07</string>
-      <string>wdotaccent.ss07</string>
-      <string>wdotbelow.ss07</string>
     </array>
     <key>public.kern1.w.sups</key>
     <array>
@@ -2047,15 +2081,15 @@
     <key>public.kern1.x</key>
     <array>
       <string>x</string>
+      <string>xdotaccent.round</string>
       <string>xdotaccent</string>
+      <string>xdieresis.round</string>
       <string>xdieresis</string>
       <string>khacyrillic</string>
       <string>zhecyrillic</string>
       <string>zhedescendercyrillic</string>
       <string>hahook-cy</string>
       <string>hadescendercyrillic</string>
-      <string>xdieresis.ss07</string>
-      <string>xdotaccent.ss07</string>
       <string>uni04FF</string>
     </array>
     <key>public.kern1.x.sups</key>
@@ -2084,13 +2118,13 @@
       <string>zbar</string>
       <string>zhook</string>
       <string>zacute</string>
+      <string>zdotaccent.round</string>
       <string>zdotaccent</string>
       <string>zcaron</string>
       <string>zcircumflex</string>
+      <string>zdotbelow.round</string>
       <string>zdotbelow</string>
       <string>zlinebelow</string>
-      <string>zdotaccent.ss07</string>
-      <string>zdotbelow.ss07</string>
     </array>
     <key>public.kern1.z.sups</key>
     <array>
@@ -2152,6 +2186,7 @@
     <key>public.kern2.A</key>
     <array>
       <string>A</string>
+      <string>Adieresis.round</string>
       <string>Adieresis</string>
       <string>Atilde</string>
       <string>Agrave</string>
@@ -2164,23 +2199,29 @@
       <string>Abreve</string>
       <string>Aogonek</string>
       <string>Acaron</string>
+      <string>Adieresismacron.round</string>
       <string>Adieresismacron</string>
+      <string>Adotmacron.round</string>
       <string>Adotmacron</string>
       <string>Adblgrave</string>
       <string>Ainvertedbreve</string>
+      <string>uni0226.round</string>
       <string>uni0226</string>
       <string>Aringbelow</string>
+      <string>Adotbelow.round</string>
       <string>Adotbelow</string>
       <string>Ahookabove</string>
       <string>Acircumflexacute</string>
       <string>Acircumflexgrave</string>
       <string>Acircumflexhookabove</string>
       <string>Acircumflextilde</string>
+      <string>Acircumflexdotbelow.round</string>
       <string>Acircumflexdotbelow</string>
       <string>Abreveacute</string>
       <string>Abrevegrave</string>
       <string>Abrevehookabove</string>
       <string>Abrevetilde</string>
+      <string>Abrevedotbelow.round</string>
       <string>Abrevedotbelow</string>
       <string>Alpha</string>
       <string>Alphatonos</string>
@@ -2199,6 +2240,7 @@
       <string>uni1FBB</string>
       <string>afii10017</string>
       <string>Abrevecyrillic</string>
+      <string>Adieresiscyrillic.round</string>
       <string>Adieresiscyrillic</string>
       <string>uni1F88</string>
       <string>uni1F89</string>
@@ -2218,12 +2260,6 @@
       <string>Delta</string>
       <string>triagup</string>
       <string>warningSign</string>
-      <string>Abrevedotbelow.ss07</string>
-      <string>Acircumflexdotbelow.ss07</string>
-      <string>Adieresis.ss07</string>
-      <string>Adieresismacron.ss07</string>
-      <string>Adotaccent.ss07</string>
-      <string>Adotbelow.ss07</string>
       <string>a.sc</string>
       <string>Yuslittlecyrillic</string>
       <string>yuslittlecyrillic</string>
@@ -2234,7 +2270,9 @@
     <key>public.kern2.B</key>
     <array>
       <string>B</string>
+      <string>Bdotaccent.round</string>
       <string>Bdotaccent</string>
+      <string>Bdotbelow.round</string>
       <string>Bdotbelow</string>
       <string>Blinebelow</string>
       <string>uni0243</string>
@@ -2244,9 +2282,12 @@
       <string>D</string>
       <string>Dhook</string>
       <string>Dcaron</string>
+      <string>Ddotaccent.round</string>
       <string>Ddotaccent</string>
+      <string>Ddotbelow.round</string>
       <string>Ddotbelow</string>
       <string>Dlinebelow</string>
+      <string>Dcedilla.round</string>
       <string>Dcedilla</string>
       <string>Dcircumflexbelow</string>
       <string>Dbar1</string>
@@ -2256,9 +2297,11 @@
       <string>Egrave</string>
       <string>Eacute</string>
       <string>Ecircumflex</string>
+      <string>Edieresis.round</string>
       <string>Edieresis</string>
       <string>Emacron</string>
       <string>Ebreve</string>
+      <string>Edotaccent.round</string>
       <string>Edotaccent</string>
       <string>Eogonek</string>
       <string>Ecaron</string>
@@ -2270,6 +2313,7 @@
       <string>Ecircumflexbelow</string>
       <string>Etildebelow</string>
       <string>Ecedillabreve</string>
+      <string>Edotbelow.round</string>
       <string>Edotbelow</string>
       <string>Ehookabove</string>
       <string>Etilde</string>
@@ -2277,22 +2321,28 @@
       <string>Ecircumflexgrave</string>
       <string>Ecircumflexhookabove</string>
       <string>Ecircumflextilde</string>
+      <string>Ecircumflexdotbelow.round</string>
       <string>Ecircumflexdotbelow</string>
       <string>uni0246</string>
       <string>Epsilon</string>
       <string>uni1FC9</string>
       <string>afii10022</string>
       <string>uni0400</string>
+      <string>afii10023.round</string>
       <string>afii10023</string>
       <string>Iebrevecyrillic</string>
       <string>F</string>
+      <string>Fdotaccent.round</string>
       <string>Fdotaccent</string>
       <string>H</string>
       <string>Hcedilla</string>
       <string>Hcircumflex</string>
       <string>uni021E</string>
+      <string>Hdotaccent.round</string>
       <string>Hdotaccent</string>
+      <string>Hdotbelow.round</string>
       <string>Hdotbelow</string>
+      <string>Hdieresis.round</string>
       <string>Hdieresis</string>
       <string>Hbrevebelow</string>
       <string>Hbar</string>
@@ -2329,18 +2379,21 @@
       <string>Igrave</string>
       <string>Iacute</string>
       <string>Iogonek</string>
+      <string>Idotaccent.round</string>
       <string>Idotaccent</string>
       <string>Icaron</string>
       <string>Ihookabove</string>
-      <string>Idotbelow</string>
+      <string>Idotbelow.round</string>
       <string>Iota</string>
       <string>IotaGreek</string>
       <string>afii10055</string>
       <string>I.1</string>
       <string>K</string>
+      <string>Kcommaaccent.round</string>
       <string>Kcommaaccent</string>
       <string>Kcaron</string>
       <string>Kacute</string>
+      <string>Kdotbelow.round</string>
       <string>Kdotbelow</string>
       <string>Klinebelow</string>
       <string>Kadescendercyrillic</string>
@@ -2348,18 +2401,24 @@
       <string>Kappa</string>
       <string>L</string>
       <string>Lacute</string>
+      <string>Lcommaaccent.round</string>
       <string>Lcommaaccent</string>
       <string>Lcaron</string>
+      <string>Ldotbelow.round</string>
       <string>Ldotbelow</string>
+      <string>Ldotbelowmacron.round</string>
       <string>Ldotbelowmacron</string>
       <string>Llinebelow</string>
       <string>Lcircumflexbelow</string>
       <string>Lslash</string>
       <string>Lbar</string>
+      <string>Lj.round</string>
       <string>Lj</string>
       <string>M</string>
       <string>Macute</string>
+      <string>Mdotaccent.round</string>
       <string>Mdotaccent</string>
+      <string>Mdotbelow.round</string>
       <string>Mdotbelow</string>
       <string>uni04CD</string>
       <string>Mu</string>
@@ -2368,10 +2427,13 @@
       <string>N</string>
       <string>Ntilde</string>
       <string>Nacute</string>
+      <string>Ncommaaccent.round</string>
       <string>Ncommaaccent</string>
       <string>Ncaron</string>
       <string>uni01F8</string>
+      <string>Ndotaccent.round</string>
       <string>Ndotaccent</string>
+      <string>Ndotbelow.round</string>
       <string>Ndotbelow</string>
       <string>Nlinebelow</string>
       <string>Ncircumflexbelow</string>
@@ -2380,13 +2442,16 @@
       <string>uni040D</string>
       <string>afii10027</string>
       <string>Imacroncyrillic</string>
+      <string>Idieresiscyrillic.round</string>
       <string>Idieresiscyrillic</string>
       <string>uni048A</string>
       <string>Pamphyliandigamma</string>
       <string>Nu</string>
+      <string>Nj.round</string>
       <string>Nj</string>
       <string>P</string>
       <string>Pacute</string>
+      <string>Pdotaccent.round</string>
       <string>Pdotaccent</string>
       <string>uni048E</string>
       <string>Phook</string>
@@ -2394,12 +2459,16 @@
       <string>uni1FEC</string>
       <string>R</string>
       <string>Racute</string>
+      <string>Rcommaaccent.round</string>
       <string>Rcommaaccent</string>
       <string>Rcaron</string>
       <string>Rdblgrave</string>
       <string>Rinvertedbreve</string>
+      <string>Rdotaccent.round</string>
       <string>Rdotaccent</string>
+      <string>Rdotbelow.round</string>
       <string>Rdotbelow</string>
+      <string>Rdotbelowmacron.round</string>
       <string>Rdotbelowmacron</string>
       <string>Rlinebelow</string>
       <string>response</string>
@@ -2409,15 +2478,19 @@
       <string>b</string>
       <string>btopbar</string>
       <string>bhook</string>
+      <string>bdotaccent.round</string>
       <string>bdotaccent</string>
+      <string>bdotbelow.round</string>
       <string>bdotbelow</string>
       <string>blinebelow</string>
       <string>thorn</string>
       <string>_part.f_base</string>
       <string>f.1</string>
+      <string>fdotaccent.1.round</string>
       <string>fdotaccent.1</string>
       <string>feng.1</string>
       <string>longs</string>
+      <string>slongdotaccent.round</string>
       <string>slongdotaccent</string>
       <string>h</string>
       <string>hcedilla</string>
@@ -2429,18 +2502,24 @@
       <string>hbar</string>
       <string>hcircumflex</string>
       <string>uni021F</string>
+      <string>hdotaccent.round</string>
       <string>hdotaccent</string>
+      <string>hdotbelow.round</string>
       <string>hdotbelow</string>
+      <string>hdieresis.round</string>
       <string>hdieresis</string>
       <string>hbrevebelow</string>
       <string>hlinebelow</string>
       <string>shhacyrillic</string>
+      <string>lj.round</string>
       <string>lj</string>
       <string>k</string>
       <string>khook</string>
+      <string>kcommaaccent.round</string>
       <string>kcommaaccent</string>
       <string>kcaron</string>
       <string>kacute</string>
+      <string>kdotbelow.round</string>
       <string>kdotbelow</string>
       <string>klinebelow</string>
       <string>k.base</string>
@@ -2450,21 +2529,21 @@
       <string>lmidtilde.1</string>
       <string>lrthook</string>
       <string>lcurl</string>
+      <string>ldot.1.round</string>
       <string>ldot.1</string>
       <string>lacute.1</string>
-      <string>lcommaaccent.1</string>
       <string>lcaron.1</string>
-      <string>ldotbelow.1</string>
-      <string>ldotbelowmacron.1</string>
+      <string>ldotbelow.1.round</string>
+      <string>ldotbelowmacron.1.round</string>
       <string>llinebelow.1</string>
       <string>lcircumflexbelow.1</string>
       <string>l</string>
+      <string>ldot.round</string>
       <string>ldot</string>
       <string>lacute</string>
-      <string>lcommaaccent</string>
       <string>lcaron</string>
-      <string>ldotbelow</string>
-      <string>ldotbelowmacron</string>
+      <string>ldotbelow.round</string>
+      <string>ldotbelowmacron.round</string>
       <string>llinebelow</string>
       <string>lcircumflexbelow</string>
       <string>uni04CF</string>
@@ -2474,12 +2553,12 @@
       <string>tpalatalhook.1</string>
       <string>tcedilla.1</string>
       <string>tcaron.1</string>
-      <string>tcommaaccent.1</string>
+      <string>tdotaccent.1.round</string>
       <string>tdotaccent.1</string>
-      <string>tdotbelow.1</string>
+      <string>tdotbelow.1.round</string>
       <string>tlinebelow.1</string>
       <string>tcircumflexbelow.1</string>
-      <string>tdieresis.1</string>
+      <string>tdieresis.1.round</string>
       <string>Thorn</string>
       <string>Gamma</string>
       <string>Pi</string>
@@ -2511,58 +2590,16 @@
       <string>lowerHalfWhiteSquare</string>
       <string>topHalfWhiteSquare</string>
       <string>clear</string>
-      <string>Bdotaccent.ss07</string>
-      <string>Bdotbelow.ss07</string>
-      <string>Ddotaccent.ss07</string>
-      <string>Ddotbelow.ss07</string>
-      <string>Ecircumflexdotbelow.ss07</string>
-      <string>Edieresis.ss07</string>
-      <string>Edotaccent.ss07</string>
-      <string>Edotbelow.ss07</string>
-      <string>Fdotaccent.ss07</string>
-      <string>Hdieresis.ss07</string>
-      <string>Hdotaccent.ss07</string>
-      <string>Hdotbelow.ss07</string>
-      <string>Idotaccent.ss07</string>
-      <string>Idotbelow.ss07</string>
-      <string>Kdotbelow.ss07</string>
-      <string>Ldotbelow.ss07</string>
-      <string>Ldotbelowmacron.ss07</string>
-      <string>Mdotaccent.ss07</string>
-      <string>Mdotbelow.ss07</string>
-      <string>Ndotaccent.ss07</string>
-      <string>Ndotbelow.ss07</string>
-      <string>Pdotaccent.ss07</string>
-      <string>Rdotaccent.ss07</string>
-      <string>Rdotbelow.ss07</string>
-      <string>Rdotbelowmacron.ss07</string>
-      <string>bdotaccent.ss07</string>
-      <string>bdotbelow.ss07</string>
-      <string>hdieresis.ss07</string>
-      <string>hdotaccent.ss07</string>
-      <string>hdotbelow.ss07</string>
-      <string>kdotbelow.ss07</string>
-      <string>ldot.1.ss07</string>
-      <string>ldotbelow.1.ss07</string>
-      <string>ldotbelowmacron.1.ss07</string>
-      <string>fdotaccent.1.ss07</string>
-      <string>ldot.ss07</string>
-      <string>ldotbelow.ss07</string>
-      <string>ldotbelowmacron.ss07</string>
-      <string>tdieresis.1.ss07</string>
-      <string>tdotaccent.1.ss07</string>
-      <string>tdotbelow.1.ss07</string>
-      <string>Io-cy.ss07</string>
-      <string>Idieresis-cy.ss07</string>
-      <string>slongdotaccent.ss07</string>
-      <string>Kcommaaccent.ss07</string>
-      <string>Lcommaaccent.ss07</string>
-      <string>Ncommaaccent.ss07</string>
-      <string>Rcommaaccent.ss07</string>
-      <string>kcommaaccent.ss07</string>
-      <string>lcommaaccent.1.ss07</string>
-      <string>lcommaaccent.ss07</string>
-      <string>tcommaaccent.1.ss07</string>
+      <string>Idotbelow</string>
+      <string>ldotbelow.1</string>
+      <string>ldotbelowmacron.1</string>
+      <string>ldotbelow</string>
+      <string>ldotbelowmacron</string>
+      <string>tdieresis.1</string>
+      <string>tdotbelow.1</string>
+      <string>lcommaaccent.1</string>
+      <string>lcommaaccent</string>
+      <string>tcommaaccent.1</string>
       <string>finalkaf</string>
       <string>lyogh</string>
       <string>Ge-cy</string>
@@ -2586,6 +2623,9 @@
       <string>romanthousand</string>
       <string>exclamdown.case</string>
       <string>Pe-cy.turn</string>
+      <string>lcommaaccent.1.round</string>
+      <string>lcommaaccent.round</string>
+      <string>tcommaaccent.1.round</string>
     </array>
     <key>public.kern2.B.sups</key>
     <array>
@@ -2601,6 +2641,7 @@
       <string>Ccedilla</string>
       <string>Cacute</string>
       <string>Ccircumflex</string>
+      <string>Cdotaccent.round</string>
       <string>Cdotaccent</string>
       <string>Ccaron</string>
       <string>Ccedillaacute</string>
@@ -2609,6 +2650,7 @@
       <string>uni03F9</string>
       <string>G</string>
       <string>O</string>
+      <string>Odieresis.round</string>
       <string>Odieresis</string>
       <string>Otilde</string>
       <string>Oslash</string>
@@ -2624,25 +2666,32 @@
       <string>Oogonekmacron</string>
       <string>Odblgrave</string>
       <string>Oinvertedbreve</string>
+      <string>uni022A.round</string>
       <string>uni022A</string>
       <string>uni022C</string>
+      <string>uni022E.round</string>
       <string>uni022E</string>
+      <string>uni0230.round</string>
       <string>uni0230</string>
       <string>Otildeacute</string>
+      <string>Otildedieresis.round</string>
       <string>Otildedieresis</string>
       <string>Omacrongrave</string>
       <string>Omacronacute</string>
+      <string>Odotbelow.round</string>
       <string>Odotbelow</string>
       <string>Ohookabove</string>
       <string>Ocircumflexacute</string>
       <string>Ocircumflexgrave</string>
       <string>Ocircumflexhookabove</string>
       <string>Ocircumflextilde</string>
+      <string>Ocircumflexdotbelow.round</string>
       <string>Ocircumflexdotbelow</string>
       <string>Ohornacute</string>
       <string>Ohorngrave</string>
       <string>Ohornhookabove</string>
       <string>Ohorntilde</string>
+      <string>Ohorndotbelow.round</string>
       <string>Ohorndotbelow</string>
       <string>Oslashacute</string>
       <string>Omicron</string>
@@ -2657,9 +2706,11 @@
       <string>uni03F4</string>
       <string>uni1FF9</string>
       <string>afii10032</string>
+      <string>Odieresiscyrillic.round</string>
       <string>Odieresiscyrillic</string>
       <string>Obar</string>
       <string>Obarredcyrillic</string>
+      <string>Obarreddieresiscyrillic.round</string>
       <string>Obarreddieresiscyrillic</string>
       <string>OE</string>
       <string>Q</string>
@@ -2676,31 +2727,22 @@
       <string>copyright</string>
       <string>circleblack</string>
       <string>circlewhite</string>
-      <string>Cdotaccent.ss07</string>
-      <string>Ocircumflexdotbelow.ss07</string>
-      <string>Odieresis.ss07</string>
-      <string>Odieresismacron.ss07</string>
-      <string>Odotaccent.ss07</string>
-      <string>Odotbelow.ss07</string>
-      <string>Ohorndotbelow.ss07</string>
-      <string>Otildedieresis.ss07</string>
-      <string>Schwadieresis-cy.ss07</string>
-      <string>Obarreddieresis-cy.ss07</string>
+      <string>Schwadieresiscyrillic</string>
       <string>afii10035</string>
       <string>Ukcyrillic</string>
       <string>Esdescendercyrillic</string>
-      <string>Schwadieresiscyrillic</string>
+      <string>Schwadieresiscyrillic.round</string>
       <string>Gbar</string>
       <string>Ghook</string>
       <string>Gcircumflex</string>
       <string>Gbreve</string>
+      <string>Gdotaccent.round</string>
       <string>Gdotaccent</string>
-      <string>Gdotaccent.ss07</string>
+      <string>Gcommaaccent.round</string>
       <string>Gcommaaccent</string>
       <string>Gcaron</string>
       <string>Gacute</string>
       <string>Gmacron</string>
-      <string>Gcommaaccent.ss07</string>
       <string>guarani</string>
     </array>
     <key>public.kern2.C.001</key>
@@ -2719,7 +2761,9 @@
     </array>
     <key>public.kern2.Idieresis</key>
     <array>
+      <string>Idieresis.round</string>
       <string>Idieresis</string>
+      <string>Idieresisacute.round</string>
       <string>Idieresisacute</string>
       <string>Icircumflex</string>
       <string>Itilde</string>
@@ -2727,13 +2771,12 @@
       <string>Ibreve</string>
       <string>Idblgrave</string>
       <string>Iinvertedbreve</string>
+      <string>Iotadieresis.round</string>
       <string>Iotadieresis</string>
       <string>uni1FD8</string>
       <string>uni1FD9</string>
+      <string>Yi-cy.round</string>
       <string>Yi-cy</string>
-      <string>Idieresis.ss07</string>
-      <string>Idieresisacute.ss07</string>
-      <string>Yi-cy.ss07</string>
     </array>
     <key>public.kern2.J</key>
     <array>
@@ -2754,20 +2797,20 @@
       <string>Scircumflex</string>
       <string>Scedilla</string>
       <string>Scaron</string>
+      <string>Scommaaccent.round</string>
       <string>Scommaaccent</string>
+      <string>Sdotaccent.round</string>
       <string>Sdotaccent</string>
+      <string>Sdotbelow.round</string>
       <string>Sdotbelow</string>
       <string>Sacutedotaccent</string>
+      <string>Scarondotaccent.round</string>
       <string>Scarondotaccent</string>
+      <string>Sdotbelowdotaccent.round</string>
       <string>Sdotbelowdotaccent</string>
       <string>afii10054</string>
       <string>Tonetwo</string>
       <string>dollar</string>
-      <string>Scarondotaccent.ss07</string>
-      <string>Sdotaccent.ss07</string>
-      <string>Sdotbelow.ss07</string>
-      <string>Sdotbelowdotaccent.ss07</string>
-      <string>Scommaaccent.ss07</string>
     </array>
     <key>public.kern2.T</key>
     <array>
@@ -2775,8 +2818,11 @@
       <string>T</string>
       <string>Tcommaaccent</string>
       <string>Tcaron</string>
+      <string>uni021A.round</string>
       <string>uni021A</string>
+      <string>Tdotaccent.round</string>
       <string>Tdotaccent</string>
+      <string>Tdotbelow.round</string>
       <string>Tdotbelow</string>
       <string>Tlinebelow</string>
       <string>Tcircumflexbelow</string>
@@ -2789,8 +2835,6 @@
       <string>afii10044</string>
       <string>afii10051</string>
       <string>option</string>
-      <string>Tdotaccent.ss07</string>
-      <string>Tdotbelow.ss07</string>
       <string>Tbar</string>
       <string>Te-cy</string>
       <string>Tedescendercyrillic</string>
@@ -2802,6 +2846,7 @@
       <string>Ugrave</string>
       <string>Uacute</string>
       <string>Ucircumflex</string>
+      <string>Udieresis.round</string>
       <string>Udieresis</string>
       <string>Utilde</string>
       <string>Umacron</string>
@@ -2810,45 +2855,44 @@
       <string>Uhungarumlaut</string>
       <string>Uogonek</string>
       <string>Ucaron</string>
+      <string>Udieresismacron.round</string>
       <string>Udieresismacron</string>
+      <string>Udieresisacute.round</string>
       <string>Udieresisacute</string>
+      <string>Udieresiscaron.round</string>
       <string>Udieresiscaron</string>
+      <string>Udieresisgrave.round</string>
       <string>Udieresisgrave</string>
       <string>Udblgrave</string>
       <string>Uinvertedbreve</string>
+      <string>Udieresisbelow.round</string>
       <string>Udieresisbelow</string>
       <string>Utildebelow</string>
       <string>Ucircumflexbelow</string>
       <string>Utildeacute</string>
+      <string>Umacrondieresis.round</string>
       <string>Umacrondieresis</string>
+      <string>Udotbelow.round</string>
       <string>Udotbelow</string>
       <string>Uhookabove</string>
       <string>Uhornacute</string>
       <string>Uhorngrave</string>
       <string>Uhornhookabove</string>
       <string>Uhorntilde</string>
+      <string>Uhorndotbelow.round</string>
       <string>Uhorndotbelow</string>
       <string>uni0244</string>
-      <string>Udieresis.ss07</string>
-      <string>Udieresisacute.ss07</string>
-      <string>Udieresisbelow.ss07</string>
-      <string>Udieresiscaron.ss07</string>
-      <string>Udieresisgrave.ss07</string>
-      <string>Udieresismacron.ss07</string>
-      <string>Udotbelow.ss07</string>
-      <string>Uhorndotbelow.ss07</string>
-      <string>Umacrondieresis.ss07</string>
     </array>
     <key>public.kern2.V</key>
     <array>
       <string>V</string>
       <string>Vtilde</string>
+      <string>Vdotbelow.round</string>
       <string>Vdotbelow</string>
       <string>Gamma1</string>
       <string>U-cy</string>
       <string>afii10148</string>
       <string>backslash</string>
-      <string>Vdotbelow.ss07</string>
       <string>romanfive</string>
       <string>romansix</string>
       <string>romanseven</string>
@@ -2860,28 +2904,28 @@
       <string>Wcircumflex</string>
       <string>Wgrave</string>
       <string>Wacute</string>
+      <string>Wdieresis.round</string>
       <string>Wdieresis</string>
+      <string>Wdotaccent.round</string>
       <string>Wdotaccent</string>
+      <string>Wdotbelow.round</string>
       <string>Wdotbelow</string>
-      <string>Wdieresis.ss07</string>
-      <string>Wdotaccent.ss07</string>
-      <string>Wdotbelow.ss07</string>
     </array>
     <key>public.kern2.X</key>
     <array>
       <string>X</string>
+      <string>Xdotaccent.round</string>
       <string>Xdotaccent</string>
+      <string>Xdieresis.round</string>
       <string>Xdieresis</string>
       <string>Hadescendercyrillic</string>
       <string>uni04FC</string>
       <string>Chi</string>
       <string>Zhe-cy</string>
-      <string>Xdieresis.ss07</string>
-      <string>Xdotaccent.ss07</string>
-      <string>Zhedieresis-cy.ss07</string>
+      <string>Zhedieresiscyrillic</string>
       <string>afii10039</string>
       <string>Zhebrevecyrillic</string>
-      <string>Zhedieresiscyrillic</string>
+      <string>Zhedieresiscyrillic.round</string>
       <string>uni04FE</string>
       <string>romanten</string>
       <string>romaneleven</string>
@@ -2893,23 +2937,24 @@
       <string>Yhook</string>
       <string>Yacute</string>
       <string>Ycircumflex</string>
+      <string>Ydieresis.round</string>
       <string>Ydieresis</string>
       <string>uni0232</string>
+      <string>Ydotaccent.round</string>
       <string>Ydotaccent</string>
       <string>Ygrave</string>
+      <string>Ydotbelow.round</string>
       <string>Ydotbelow</string>
       <string>Yhookabove</string>
       <string>Ytilde</string>
       <string>uni024E</string>
       <string>Upsilon</string>
       <string>Upsilontonos</string>
+      <string>Upsilondieresis.round</string>
       <string>Upsilondieresis</string>
       <string>uni1FE8</string>
       <string>uni1FE9</string>
       <string>Yogonek</string>
-      <string>Ydieresis.ss07</string>
-      <string>Ydotaccent.ss07</string>
-      <string>Ydotbelow.ss07</string>
       <string>Ustraightcyrillic</string>
       <string>Ustraightstrokecyrillic</string>
     </array>
@@ -2917,23 +2962,24 @@
     <array>
       <string>Z</string>
       <string>Zacute</string>
+      <string>Zdotaccent.round</string>
       <string>Zdotaccent</string>
       <string>Zcaron</string>
       <string>Zcircumflex</string>
+      <string>Zdotbelow.round</string>
       <string>Zdotbelow</string>
       <string>Zlinebelow</string>
       <string>Zhook</string>
       <string>Zbar</string>
       <string>Zeta</string>
       <string>uni2C7F</string>
-      <string>Zdotaccent.ss07</string>
-      <string>Zdotbelow.ss07</string>
     </array>
     <key>public.kern2.a</key>
     <array>
       <string>aacute</string>
       <string>abreve</string>
       <string>abreveacute</string>
+      <string>abrevedotbelow.round</string>
       <string>abrevedotbelow</string>
       <string>abrevegrave</string>
       <string>abrevehookabove</string>
@@ -2941,15 +2987,21 @@
       <string>acaron</string>
       <string>acircumflex</string>
       <string>acircumflexacute</string>
+      <string>acircumflexdotbelow.round</string>
       <string>acircumflexdotbelow</string>
       <string>acircumflexgrave</string>
       <string>acircumflexhookabove</string>
       <string>acircumflextilde</string>
       <string>adblgrave</string>
+      <string>adieresis.round</string>
       <string>adieresis</string>
+      <string>adieresismacron.round</string>
       <string>adieresismacron</string>
+      <string>adotaccent.round</string>
       <string>adotaccent</string>
+      <string>adotbelow.round</string>
       <string>adotbelow</string>
+      <string>adotmacron.round</string>
       <string>adotmacron</string>
       <string>agrave</string>
       <string>ahookabove</string>
@@ -2964,6 +3016,7 @@
       <string>atilde</string>
       <string>acyrillic</string>
       <string>abrevecyrillic</string>
+      <string>adieresiscyrillic.round</string>
       <string>adieresiscyrillic</string>
       <string>ae</string>
       <string>aemacron</string>
@@ -2971,12 +3024,6 @@
       <string>aiecyrillic</string>
       <string>chedescendercyrillic</string>
       <string>cheverticalstrokecyrillic</string>
-      <string>abrevedotbelow.ss07</string>
-      <string>acircumflexdotbelow.ss07</string>
-      <string>adieresis.ss07</string>
-      <string>adieresismacron.ss07</string>
-      <string>adotaccent.ss07</string>
-      <string>adotbelow.ss07</string>
     </array>
     <key>public.kern2.approxequal</key>
     <array>
@@ -3050,24 +3097,25 @@
     </array>
     <key>public.kern2.colon</key>
     <array>
+      <string>colon.round</string>
+      <string>colon.case.round</string>
+      <string>ratio.round</string>
       <string>colon</string>
-      <string>colon.case</string>
-      <string>ratio</string>
       <string>semicolon</string>
-      <string>colon.ss07</string>
-      <string>semicolon.ss07</string>
-      <string>reversedsemicolon.ss07</string>
-      <string>colon.case.ss07</string>
       <string>reversedsemicolon</string>
+      <string>colon.case</string>
+      <string>semicolon.round</string>
+      <string>reversedsemicolon.round</string>
+      <string>ratio</string>
     </array>
     <key>public.kern2.comma</key>
     <array>
-      <string>comma</string>
+      <string>period.round</string>
+      <string>ellipsis.round</string>
       <string>period</string>
+      <string>comma</string>
       <string>ellipsis</string>
-      <string>period.ss07</string>
-      <string>comma.ss07</string>
-      <string>ellipsis.ss07</string>
+      <string>comma.round</string>
     </array>
     <key>public.kern2.dagger</key>
     <array>
@@ -3135,9 +3183,9 @@
     <key>public.kern2.f</key>
     <array>
       <string>f</string>
+      <string>fdotaccent.round</string>
       <string>fdotaccent</string>
       <string>feng</string>
-      <string>fdotaccent.ss07</string>
     </array>
     <key>public.kern2.f.sups</key>
     <array>
@@ -3190,7 +3238,7 @@
       <string>asciitilde.case.tf</string>
       <string>hyphen</string>
       <string>hyphen.case</string>
-      <string>periodcentered</string>
+      <string>periodcentered.round</string>
       <string>plus</string>
       <string>minus</string>
       <string>divide</string>
@@ -3203,7 +3251,7 @@
       <string>rightArrow</string>
       <string>rightLongArrow</string>
       <string>rightLongArrow2</string>
-      <string>periodcentered.ss07</string>
+      <string>periodcentered</string>
     </array>
     <key>public.kern2.hyphen.dnom</key>
     <array>
@@ -3217,27 +3265,30 @@
     </array>
     <key>public.kern2.i</key>
     <array>
+      <string>i.round</string>
       <string>i</string>
       <string>idotless</string>
       <string>idotless.double</string>
+      <string>itildebelow.round</string>
       <string>itildebelow</string>
       <string>uni1E2D.ccmp</string>
       <string>igrave</string>
       <string>iacute</string>
       <string>icircumflex</string>
       <string>uni012F.ccmp</string>
+      <string>iogonek.round</string>
       <string>iogonek</string>
       <string>icaron</string>
       <string>ihookabove</string>
-      <string>idotbelow</string>
-      <string>uni1ECB.ccmp</string>
+      <string>idotbelow.round</string>
+      <string>uni1ECB.ccmp.round</string>
+      <string>icyrillic.round</string>
       <string>icyrillic</string>
+      <string>ij.round</string>
       <string>ij</string>
       <string>yericyrillic</string>
-      <string>i.ss07</string>
-      <string>idotbelow.ss07</string>
-      <string>iogonek.ss07</string>
-      <string>idotbelow.ccmp.ss07</string>
+      <string>idotbelow</string>
+      <string>uni1ECB.ccmp</string>
     </array>
     <key>public.kern2.idblgrave</key>
     <array>
@@ -3245,15 +3296,16 @@
     </array>
     <key>public.kern2.idieresis</key>
     <array>
-      <string>idieresis</string>
-      <string>idieresisacute</string>
+      <string>idieresis.round</string>
+      <string>idieresisacute.round</string>
       <string>itilde</string>
       <string>imacron</string>
       <string>ibreve</string>
       <string>iinvertedbreve</string>
+      <string>yi-cy.round</string>
+      <string>idieresis</string>
+      <string>idieresisacute</string>
       <string>yi-cy</string>
-      <string>idieresis.ss07</string>
-      <string>idieresisacute.ss07</string>
     </array>
     <key>public.kern2.idotless.sups</key>
     <array>
@@ -3270,7 +3322,7 @@
     <key>public.kern2.iotadieresisgreek</key>
     <array>
       <string>iotadieresistonos</string>
-      <string>iotadieresis</string>
+      <string>iotadieresis.round</string>
       <string>uni1F32</string>
       <string>uni1F33</string>
       <string>uni1F34</string>
@@ -3279,12 +3331,12 @@
       <string>uni1F37</string>
       <string>uni1FD0</string>
       <string>uni1FD1</string>
-      <string>uni1FD2</string>
+      <string>uni1FD2.round</string>
       <string>uni1FD6</string>
+      <string>uni1FD7.round</string>
+      <string>iotadieresis</string>
+      <string>uni1FD2</string>
       <string>uni1FD7</string>
-      <string>iotadieresis.ss07</string>
-      <string>iotadialytikavaria.ss07</string>
-      <string>iotadialytikaperispomeni.ss07</string>
     </array>
     <key>public.kern2.j</key>
     <array>
@@ -3292,14 +3344,16 @@
       <string>Nhook</string>
       <string>jdotless</string>
       <string>jdotlessbar</string>
+      <string>j.round</string>
       <string>j</string>
       <string>jcircumflex</string>
       <string>jcaron</string>
+      <string>yotgreek.round</string>
       <string>yotgreek</string>
+      <string>jecyrillic.round</string>
       <string>jecyrillic</string>
       <string>nlfthook</string>
       <string>integral</string>
-      <string>j.ss07</string>
       <string>esh</string>
     </array>
     <key>public.kern2.jdotless.sups</key>
@@ -3316,7 +3370,9 @@
       <string>m</string>
       <string>mhook</string>
       <string>macute</string>
+      <string>mdotaccent.round</string>
       <string>mdotaccent</string>
+      <string>mdotbelow.round</string>
       <string>mdotbelow</string>
       <string>n</string>
       <string>ntilde</string>
@@ -3325,18 +3381,23 @@
       <string>ncurl</string>
       <string>nlegrightlong</string>
       <string>nacute</string>
+      <string>ncommaaccent.round</string>
       <string>ncommaaccent</string>
       <string>ncaron</string>
       <string>uni01F9</string>
+      <string>ndotaccent.round</string>
       <string>ndotaccent</string>
+      <string>ndotbelow.round</string>
       <string>ndotbelow</string>
       <string>nlinebelow</string>
       <string>ncircumflexbelow</string>
+      <string>nj.round</string>
       <string>nj</string>
       <string>p</string>
       <string>uni048F</string>
       <string>phook</string>
       <string>pacute</string>
+      <string>pdotaccent.round</string>
       <string>pdotaccent</string>
       <string>ercyrillic</string>
       <string>qrthook</string>
@@ -3346,13 +3407,13 @@
       <string>rfishhook</string>
       <string>rdescend</string>
       <string>racute</string>
-      <string>rcommaaccent</string>
       <string>rcaron</string>
       <string>rdblgrave</string>
       <string>rinvertedbreve</string>
+      <string>rdotaccent.round</string>
       <string>rdotaccent</string>
-      <string>rdotbelow</string>
-      <string>rdotbelowmacron</string>
+      <string>rdotbelow.round</string>
+      <string>rdotbelowmacron.round</string>
       <string>rlinebelow</string>
       <string>u.1</string>
       <string>beta</string>
@@ -3385,7 +3446,9 @@
       <string>uni1FE5</string>
       <string>uni03FC</string>
       <string>upsilon</string>
+      <string>upsilondieresistonos.round</string>
       <string>upsilondieresistonos</string>
+      <string>upsilondieresis.round</string>
       <string>upsilondieresis</string>
       <string>upsilontonos</string>
       <string>uni1F50</string>
@@ -3399,8 +3462,10 @@
       <string>uni1F7A</string>
       <string>uni1FE0</string>
       <string>uni1FE1</string>
+      <string>uni1FE2.round</string>
       <string>uni1FE2</string>
       <string>uni1FE6</string>
+      <string>uni1FE7.round</string>
       <string>uni1FE7</string>
       <string>vecyrillic</string>
       <string>ge-cy</string>
@@ -3429,22 +3494,11 @@
       <string>ghemiddlehookcyrillic</string>
       <string>pemiddlehookcyrillic</string>
       <string>blackrightbullet</string>
-      <string>mdotaccent.ss07</string>
-      <string>mdotbelow.ss07</string>
-      <string>ndotaccent.ss07</string>
-      <string>ndotbelow.ss07</string>
-      <string>pdotaccent.ss07</string>
-      <string>rdotaccent.ss07</string>
-      <string>rdotbelow.ss07</string>
-      <string>rdotbelowmacron.ss07</string>
-      <string>idieresis-cy.ss07</string>
-      <string>yerudieresis-cy.ss07</string>
-      <string>upsilondieresis.ss07</string>
-      <string>upsilondieresistonos.ss07</string>
-      <string>upsilondialytikavaria.ss07</string>
-      <string>upsilondialytikaperispomeni.ss07</string>
-      <string>ncommaaccent.ss07</string>
-      <string>rcommaaccent.ss07</string>
+      <string>rdotbelow</string>
+      <string>rdotbelowmacron</string>
+      <string>idieresiscyrillic</string>
+      <string>yerudieresiscyrillic</string>
+      <string>rcommaaccent</string>
       <string>h.sc</string>
       <string>gjecyrillic</string>
       <string>gedescender-cy</string>
@@ -3453,10 +3507,11 @@
       <string>kjecyrillic</string>
       <string>eiotifiedcyrillic</string>
       <string>imacroncyrillic</string>
-      <string>idieresiscyrillic</string>
-      <string>yerudieresiscyrillic</string>
+      <string>idieresiscyrillic.round</string>
+      <string>yerudieresiscyrillic.round</string>
       <string>digamma</string>
       <string>kaiSymbol</string>
+      <string>rcommaaccent.round</string>
     </array>
     <key>public.kern2.m.sups</key>
     <array>
@@ -3482,6 +3537,7 @@
       <string>ccedilla</string>
       <string>cacute</string>
       <string>ccircumflex</string>
+      <string>cdotaccent.round</string>
       <string>cdotaccent</string>
       <string>ccaron</string>
       <string>ccedillaacute</string>
@@ -3494,9 +3550,12 @@
       <string>dtopbar</string>
       <string>dcurl</string>
       <string>dcaron</string>
+      <string>ddotaccent.round</string>
       <string>ddotaccent</string>
+      <string>ddotbelow.round</string>
       <string>ddotbelow</string>
       <string>dlinebelow</string>
+      <string>dcedilla.round</string>
       <string>dcedilla</string>
       <string>dcircumflexbelow</string>
       <string>dz</string>
@@ -3504,6 +3563,7 @@
       <string>dyogh</string>
       <string>dong</string>
       <string>e</string>
+      <string>edieresis.round</string>
       <string>edieresis</string>
       <string>uni0247</string>
       <string>egrave</string>
@@ -3511,6 +3571,7 @@
       <string>ecircumflex</string>
       <string>emacron</string>
       <string>ebreve</string>
+      <string>edotaccent.round</string>
       <string>edotaccent</string>
       <string>eogonek</string>
       <string>ecaron</string>
@@ -3522,6 +3583,7 @@
       <string>ecircumflexbelow</string>
       <string>etildebelow</string>
       <string>ecedillabreve</string>
+      <string>edotbelow.round</string>
       <string>edotbelow</string>
       <string>ehookabove</string>
       <string>etilde</string>
@@ -3529,9 +3591,11 @@
       <string>ecircumflexgrave</string>
       <string>ecircumflexhookabove</string>
       <string>ecircumflextilde</string>
+      <string>ecircumflexdotbelow.round</string>
       <string>ecircumflexdotbelow</string>
       <string>iecyrillic</string>
       <string>uni0450</string>
+      <string>iocyrillic.round</string>
       <string>iocyrillic</string>
       <string>iebrevecyrillic</string>
       <string>eturn</string>
@@ -3540,12 +3604,14 @@
       <string>gbar</string>
       <string>gcircumflex</string>
       <string>gbreve</string>
+      <string>gdotaccent.round</string>
       <string>gdotaccent</string>
       <string>gcommaaccent</string>
       <string>gcaron</string>
       <string>gacute</string>
       <string>gmacron</string>
       <string>o</string>
+      <string>odieresis.round</string>
       <string>odieresis</string>
       <string>otilde</string>
       <string>oslash</string>
@@ -3561,25 +3627,32 @@
       <string>oogonekmacron</string>
       <string>odblgrave</string>
       <string>oinvertedbreve</string>
+      <string>uni022B.round</string>
       <string>uni022B</string>
       <string>uni022D</string>
+      <string>uni022F.round</string>
       <string>uni022F</string>
+      <string>uni0231.round</string>
       <string>uni0231</string>
       <string>otildeacute</string>
+      <string>otildedieresis.round</string>
       <string>otildedieresis</string>
       <string>omacrongrave</string>
       <string>omacronacute</string>
+      <string>odotbelow.round</string>
       <string>odotbelow</string>
       <string>ohookabove</string>
       <string>ocircumflexacute</string>
       <string>ocircumflexgrave</string>
       <string>ocircumflexhookabove</string>
       <string>ocircumflextilde</string>
+      <string>ocircumflexdotbelow.round</string>
       <string>ocircumflexdotbelow</string>
       <string>ohornacute</string>
       <string>ohorngrave</string>
       <string>ohornhookabove</string>
       <string>ohorntilde</string>
+      <string>ohorndotbelow.round</string>
       <string>ohorndotbelow</string>
       <string>oslashacute</string>
       <string>omicron</string>
@@ -3594,6 +3667,7 @@
       <string>fitacyrillic</string>
       <string>obar</string>
       <string>ocyrillic</string>
+      <string>odieresiscyrillic.round</string>
       <string>odieresiscyrillic</string>
       <string>oe</string>
       <string>ukcyrillic</string>
@@ -3635,32 +3709,17 @@
       <string>ecyrillic</string>
       <string>haabkhasiancyrillic</string>
       <string>cent</string>
-      <string>cdotaccent.ss07</string>
-      <string>ddotaccent.ss07</string>
-      <string>ddotbelow.ss07</string>
-      <string>ecircumflexdotbelow.ss07</string>
-      <string>edieresis.ss07</string>
-      <string>edotaccent.ss07</string>
-      <string>edotbelow.ss07</string>
-      <string>gdotaccent.ss07</string>
-      <string>ocircumflexdotbelow.ss07</string>
-      <string>odieresis.ss07</string>
-      <string>odieresismacron.ss07</string>
-      <string>odotaccent.ss07</string>
-      <string>odotbelow.ss07</string>
-      <string>ohorndotbelow.ss07</string>
-      <string>otildedieresis.ss07</string>
-      <string>schwadieresis-cy.ss07</string>
-      <string>obarreddieresis-cy.ss07</string>
-      <string>edieresis-cy.ss07</string>
+      <string>schwadieresiscyrillic</string>
+      <string>obarreddieresiscyrillic</string>
+      <string>edieresis-cy</string>
       <string>schwa</string>
       <string>schwahook</string>
       <string>esdescendercyrillic</string>
       <string>schwacyrillic</string>
-      <string>schwadieresiscyrillic</string>
+      <string>schwadieresiscyrillic.round</string>
       <string>obarredcyrillic</string>
-      <string>obarreddieresiscyrillic</string>
-      <string>edieresis-cy</string>
+      <string>obarreddieresiscyrillic.round</string>
+      <string>edieresis-cy.round</string>
       <string>koppacyrillic</string>
       <string>uni1F71</string>
       <string>_part.fita-cy_bar</string>
@@ -3768,11 +3827,15 @@
     </array>
     <key>public.kern2.period.dnom</key>
     <array>
+      <string>period.dnom.round</string>
+      <string>comma.dnom.round</string>
       <string>period.dnom</string>
       <string>comma.dnom</string>
     </array>
     <key>public.kern2.period.numr</key>
     <array>
+      <string>period.numr.round</string>
+      <string>comma.numr.round</string>
       <string>period.numr</string>
       <string>comma.numr</string>
     </array>
@@ -3782,54 +3845,57 @@
     </array>
     <key>public.kern2.question</key>
     <array>
-      <string>question</string>
+      <string>question.round</string>
+      <string>interrobang.round</string>
       <string>interrobang</string>
-      <string>question.ss07</string>
+      <string>question</string>
     </array>
     <key>public.kern2.questiondown</key>
     <array>
-      <string>questiondown</string>
+      <string>questiondown.round</string>
+      <string>invertedinterrobang.round</string>
       <string>invertedinterrobang</string>
+      <string>questiondown</string>
     </array>
     <key>public.kern2.quotedbl</key>
     <array>
       <string>quotesingle</string>
       <string>quotedbl</string>
+      <string>anoteleia.round</string>
       <string>anoteleia</string>
-      <string>anoteleia.ss07</string>
     </array>
     <key>public.kern2.quotedblbase</key>
     <array>
-      <string>quotedblbase</string>
       <string>quotesinglbase</string>
-      <string>quotesinglbase.ss08</string>
-      <string>quotedblbase.ss08</string>
+      <string>quotedblbase</string>
+      <string>quotesinglbase.round</string>
+      <string>quotedblbase.round</string>
     </array>
     <key>public.kern2.quotedblleft</key>
     <array>
-      <string>quoteleft</string>
-      <string>quotedblleft</string>
+      <string>quotedblleft.round</string>
+      <string>quoteleft.round</string>
     </array>
     <key>public.kern2.quotedblright</key>
     <array>
-      <string>quoteright</string>
-      <string>quotedblright</string>
       <string>tripleprime</string>
+      <string>quotedblright.round</string>
+      <string>quoteright.round</string>
     </array>
     <key>public.kern2.quoteleft.ss08</key>
     <array>
-      <string>quotedblleft.ss08</string>
-      <string>quoteleft.ss08</string>
+      <string>quotedblleft</string>
+      <string>quoteleft</string>
     </array>
     <key>public.kern2.quotereversed.ss08</key>
     <array>
-      <string>quotereversed.ss08</string>
-      <string>quotedblreversed.ss08</string>
+      <string>quotereversed</string>
+      <string>quotedblreversed</string>
     </array>
     <key>public.kern2.quoteright.ss08</key>
     <array>
-      <string>quotedblright.ss08</string>
-      <string>quoteright.ss08</string>
+      <string>quotedblright</string>
+      <string>quoteright</string>
     </array>
     <key>public.kern2.registered</key>
     <array>
@@ -3845,23 +3911,23 @@
       <string>scircumflex</string>
       <string>scedilla</string>
       <string>scaron</string>
+      <string>scommaaccent.round</string>
       <string>scommaaccent</string>
+      <string>sdotaccent.round</string>
       <string>sdotaccent</string>
+      <string>sdotbelow.round</string>
       <string>sdotbelow</string>
+      <string>sacutedotaccent.round</string>
       <string>sacutedotaccent</string>
+      <string>scarondotaccent.round</string>
       <string>scarondotaccent</string>
+      <string>sdotbelowdotaccent.round</string>
       <string>sdotbelowdotaccent</string>
       <string>dzecyrillic</string>
       <string>tonetwo</string>
       <string>epsilon</string>
       <string>epsilonclosed</string>
       <string>iacyrillic</string>
-      <string>sacutedotaccent.ss07</string>
-      <string>scarondotaccent.ss07</string>
-      <string>sdotaccent.ss07</string>
-      <string>sdotbelow.ss07</string>
-      <string>sdotbelowdotaccent.ss07</string>
-      <string>scommaaccent.ss07</string>
     </array>
     <key>public.kern2.s.sups</key>
     <array>
@@ -3925,7 +3991,9 @@
     <array>
       <string>hturnlthook</string>
       <string>hturnhook2</string>
+      <string>ibar.round</string>
       <string>ibar</string>
+      <string>uni0249.round</string>
       <string>uni0249</string>
       <string>uni0249.ccmp</string>
       <string>lbelt.1</string>
@@ -3942,11 +4010,13 @@
       <string>tbar</string>
       <string>tcedilla</string>
       <string>tcaron</string>
-      <string>tcommaaccent</string>
+      <string>tdotaccent.round</string>
       <string>tdotaccent</string>
+      <string>tdotbelow.round</string>
       <string>tdotbelow</string>
       <string>tlinebelow</string>
       <string>tcircumflexbelow</string>
+      <string>tdieresis.round</string>
       <string>tdieresis</string>
       <string>pi</string>
       <string>tau</string>
@@ -3959,16 +4029,13 @@
       <string>cheabkhasiancyrillic</string>
       <string>dzeabkhasiancyrillic</string>
       <string>etTironian</string>
-      <string>jstroke.ss07</string>
-      <string>tdieresis.ss07</string>
-      <string>tdotaccent.ss07</string>
-      <string>tdotbelow.ss07</string>
-      <string>tcommaaccent.ss07</string>
+      <string>tcommaaccent</string>
       <string>ezh</string>
       <string>ezhcaron</string>
       <string>t.sc</string>
       <string>ghestrokecyrillic</string>
       <string>tedescendercyrillic</string>
+      <string>tcommaaccent.round</string>
     </array>
     <key>public.kern2.t.sups</key>
     <array>
@@ -4006,6 +4073,7 @@
       <string>mturn</string>
       <string>mturndescend</string>
       <string>u</string>
+      <string>udieresis.round</string>
       <string>udieresis</string>
       <string>utilde</string>
       <string>uhorn</string>
@@ -4020,33 +4088,32 @@
       <string>uhungarumlaut</string>
       <string>uogonek</string>
       <string>ucaron</string>
+      <string>udieresismacron.round</string>
       <string>udieresismacron</string>
+      <string>udieresisacute.round</string>
       <string>udieresisacute</string>
+      <string>udieresiscaron.round</string>
       <string>udieresiscaron</string>
+      <string>udieresisgrave.round</string>
       <string>udieresisgrave</string>
       <string>udblgrave</string>
       <string>uinvertedbreve</string>
+      <string>udieresisbelow.round</string>
       <string>udieresisbelow</string>
       <string>utildebelow</string>
       <string>ucircumflexbelow</string>
       <string>utildeacute</string>
+      <string>umacrondieresis.round</string>
       <string>umacrondieresis</string>
+      <string>udotbelow.round</string>
       <string>udotbelow</string>
       <string>uhookabove</string>
       <string>uhornacute</string>
       <string>uhorngrave</string>
       <string>uhornhookabove</string>
       <string>uhorntilde</string>
+      <string>uhorndotbelow.round</string>
       <string>uhorndotbelow</string>
-      <string>udieresis.ss07</string>
-      <string>udieresisacute.ss07</string>
-      <string>udieresisbelow.ss07</string>
-      <string>udieresiscaron.ss07</string>
-      <string>udieresisgrave.ss07</string>
-      <string>udieresismacron.ss07</string>
-      <string>udotbelow.ss07</string>
-      <string>uhorndotbelow.ss07</string>
-      <string>umacrondieresis.ss07</string>
       <string>pecyrillicturn</string>
     </array>
     <key>public.kern2.u.sups</key>
@@ -4057,33 +4124,34 @@
     <array>
       <string>v</string>
       <string>vtilde</string>
+      <string>vdotbelow.round</string>
       <string>vdotbelow</string>
       <string>chi</string>
       <string>y</string>
+      <string>ydieresis.round</string>
       <string>ydieresis</string>
       <string>yhook</string>
       <string>uni024F</string>
       <string>yacute</string>
       <string>ycircumflex</string>
       <string>uni0233</string>
+      <string>ydotaccent.round</string>
       <string>ydotaccent</string>
       <string>yring</string>
       <string>ygrave</string>
+      <string>ydotbelow.round</string>
       <string>ydotbelow</string>
       <string>yhookabove</string>
       <string>ytilde</string>
       <string>ucyrillic</string>
       <string>ushortcyrillic</string>
       <string>umacroncyrillic</string>
+      <string>udieresiscyrillic.round</string>
       <string>udieresiscyrillic</string>
       <string>uhungarumlautcyrillic</string>
       <string>yogonek</string>
       <string>gamma1</string>
       <string>izhitsacyrillic</string>
-      <string>vdotbelow.ss07</string>
-      <string>ydieresis.ss07</string>
-      <string>ydotaccent.ss07</string>
-      <string>ydotbelow.ss07</string>
       <string>izhitsadblgravecyrillic</string>
       <string>ustraightcyrillic</string>
       <string>ustraightstrokecyrillic</string>
@@ -4097,16 +4165,16 @@
     <key>public.kern2.w</key>
     <array>
       <string>w</string>
+      <string>wdieresis.round</string>
       <string>wdieresis</string>
       <string>wcircumflex</string>
       <string>wgrave</string>
       <string>wacute</string>
+      <string>wdotaccent.round</string>
       <string>wdotaccent</string>
+      <string>wdotbelow.round</string>
       <string>wdotbelow</string>
       <string>wring</string>
-      <string>wdieresis.ss07</string>
-      <string>wdotaccent.ss07</string>
-      <string>wdotbelow.ss07</string>
     </array>
     <key>public.kern2.w.sups</key>
     <array>
@@ -4116,15 +4184,15 @@
     <array>
       <string>kturn</string>
       <string>x</string>
+      <string>xdotaccent.round</string>
       <string>xdotaccent</string>
+      <string>xdieresis.round</string>
       <string>xdieresis</string>
       <string>khacyrillic</string>
       <string>zhecyrillic</string>
       <string>zhedescendercyrillic</string>
       <string>hahook-cy</string>
       <string>hadescendercyrillic</string>
-      <string>xdieresis.ss07</string>
-      <string>xdotaccent.ss07</string>
       <string>uni04FF</string>
     </array>
     <key>public.kern2.x.sups</key>
@@ -4143,13 +4211,13 @@
       <string>uni0240</string>
       <string>zrthook</string>
       <string>zacute</string>
+      <string>zdotaccent.round</string>
       <string>zdotaccent</string>
       <string>zcaron</string>
       <string>zcircumflex</string>
+      <string>zdotbelow.round</string>
       <string>zdotbelow</string>
       <string>zlinebelow</string>
-      <string>zdotaccent.ss07</string>
-      <string>zdotbelow.ss07</string>
     </array>
     <key>public.kern2.z.sups</key>
     <array>

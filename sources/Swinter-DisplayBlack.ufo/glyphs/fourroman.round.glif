@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="fourroman.round" format="2">
+  <advance width="1780"/>
+  <anchor x="286" y="0" name="bottom_1"/>
+  <anchor x="1176" y="0" name="bottom_2"/>
+  <anchor x="286" y="594" name="cross"/>
+  <anchor x="486" y="0" name="ogonek"/>
+  <anchor x="285" y="1531" name="top_1"/>
+  <anchor x="1176" y="1056" name="top_2"/>
+  <outline>
+    <component base="i.round"/>
+    <component base="v" xOffset="572"/>
+  </outline>
+</glyph>

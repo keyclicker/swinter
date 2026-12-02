@@ -324,11 +324,36 @@ def _gaps(font: ufoLib2.Font, name: str) -> list[float]:
     return [*out, glyph.width - edge]
 
 
-REFITTED = (*FRACTIONS, "accountof", "addresssubject", "lj", "guarani",
-            "G.circled", "G.squared", "adieresiscyrillic", "aringogonek",
-            "insertionsymbol")
+SQUARED = (
+    "Adieresiscyrillic", "Adotmacron", "Dcedilla", "Iotadieresis", "Ldot",
+    "adieresiscyrillic.1", "adotmacron.1",
+    "Lj", "Nj", "Odieresiscyrillic", "Upsilondieresis", "adieresiscyrillic",
+    "adotmacron", "bullseye", "dcedilla", "dotmacron.lc",
+    "dotmacroncomb.uc", "eightroman", "elevenroman", "exclam.circled",
+    "exclam.squared", "exclam1", "exclamdbl", "exclamdown", "fourroman",
+    "hyphendot", "ibar", "icyrillic", "ij", "interrobang",
+    "invertedinterrobang", "iocyrillic", "itildebelow", "jecyrillic",
+    "koroniscmb", "lj", "nineroman", "nj", "odieresiscyrillic", "oneroman",
+    "period.dnom", "period.numr", "question.circled", "question.squared",
+    "questiondown", "questiongreek", "ratio", "sevenroman", "sixroman",
+    "threeroman", "twelveroman", "tworoman", "udieresiscyrillic", "uni021A",
+    "uni0230", "uni0231", "uni03FE", "uni03FF", "uni2047", "uni2048",
+    "uni2049", "yi-cy", "yotgreek",
+    "Dcedilla.round", "dcedilla.round", "koroniscmb.round", "uni021A.round",
+    "comma.tf.round", "questiongreek.round", "semicolon.tf.round",
+)
+"""Forms SW-19 drew by rule, where Inter's switches drew none
+(`scripts/complete_twins.py`): the square default of each glyph built
+on a dot, comma or quote without a twin (`‼ ĳ Ț Ё…`, `¡` as `!`
+turned), and the round twins old `ss03` missed (`Ḑ ḑ Ț`, the koronis,
+Greek `;`, tabular `,` and `;`)."""
+
+REFITTED = tuple(dict.fromkeys((
+    *FRACTIONS, "accountof", "addresssubject", "lj", "guarani",
+    "G.circled", "G.squared", "adieresiscyrillic", "aringogonek",
+    "insertionsymbol", *SQUARED)))
 """Composed glyphs SW-18 refitted on the new default letters (D-38,
-call 5): `½ … ⅟ ℀ ℁ ǉ ₲ Ⓖ 🄶 ӓ ą̊ ⎀`."""
+call 5): `½ … ⅟ ℀ ℁ ǉ ₲ Ⓖ 🄶 ӓ ą̊ ⎀`; and SW-19's `SQUARED`."""
 
 REFITS = ROOT / "tests" / "refits"
 
@@ -336,7 +361,8 @@ REFITS = ROOT / "tests" / "refits"
 def _pinned_lines(masters: list[ufoLib2.Font],
                   names: Iterable[str]) -> list[str]:
     """Each named glyph of each master: its advance, every part with its
-    offset, every anchor; one line each."""
+    offset and, where it is scaled or turned, its matrix; every anchor;
+    one line each."""
 
     out = []
     for font in masters:
@@ -347,12 +373,21 @@ def _pinned_lines(masters: list[ufoLib2.Font],
             glyph = font[name]
             parts = " ".join(
                 f"{c.baseGlyph}@{c.transformation.dx:g},"
-                f"{c.transformation.dy:g}" for c in glyph.components)
+                f"{c.transformation.dy:g}" + _matrix(c.transformation)
+                for c in glyph.components)
             anchors = " ".join(f"{a.name}@{a.x:g},{a.y:g}"
                                for a in glyph.anchors)
             out.append(f"{master} {name} width={glyph.width:g} "
                        f"contours={len(glyph.contours)} {parts} | {anchors}")
     return out
+
+
+def _matrix(t) -> str:
+    """`` x(xx,xy,yx,yy)`` of a scaled or turned part; none plain."""
+
+    m = tuple(t[:4])
+    return "" if m == (1, 0, 0, 1) else "x(" + ",".join(
+        f"{v:g}" for v in m) + ")"
 
 
 def _style(masters: list[ufoLib2.Font]) -> str:

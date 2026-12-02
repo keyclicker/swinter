@@ -2,8 +2,8 @@
 <glyph name="dotdblsubcomb" format="2">
   <advance width="1197"/>
   <unicode hex="EEB5"/>
-  <anchor x="505" y="0" name="_bottom"/>
+  <anchor x="506" y="0" name="_bottom"/>
   <outline>
-    <component base="dieresiscomb" xOffset="-280" yOffset="-1686"/>
+    <component base="dieresiscomb" xOffset="-279" yOffset="-1686"/>
   </outline>
 </glyph>

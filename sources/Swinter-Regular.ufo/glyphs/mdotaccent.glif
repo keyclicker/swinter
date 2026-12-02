@@ -4,9 +4,9 @@
   <unicode hex="1E41"/>
   <anchor x="896" y="0" name="bottom"/>
   <anchor x="1456" y="0" name="lfthook"/>
-  <anchor x="896" y="1539" name="top"/>
+  <anchor x="896" y="1490" name="top"/>
   <outline>
     <component base="m"/>
-    <component base="dotaccentcomb" xOffset="649"/>
+    <component base="dotaccentcomb" xOffset="648"/>
   </outline>
 </glyph>

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ydotaccent.round" format="2">
+  <advance width="1390"/>
+  <anchor x="695" y="0" name="bottom"/>
+  <anchor x="695" y="388" name="cross"/>
+  <anchor x="790" y="0" name="ogonek"/>
+  <anchor x="52" y="1490" name="tonos"/>
+  <anchor x="695" y="1911" name="top"/>
+  <outline>
+    <component base="Y"/>
+    <component base="dotaccentcomb.round" xOffset="448" yOffset="372"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

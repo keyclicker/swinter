@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="periodcentered.round" format="2">
+  <advance width="764"/>
+  <note>
+Sits right in between center of x-height and center of cap height
+</note>
+  <anchor x="48" y="705" name="_centerr"/>
+  <outline>
+    <component base="period.round" yOffset="526"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

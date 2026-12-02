@@ -2,13 +2,13 @@
 <glyph name="i" format="2">
   <advance width="497"/>
   <unicode hex="0069"/>
-  <guideline x="322" y="2136" angle="80.6"/>
+  <guideline x="393" y="2136" angle="80.6"/>
   <anchor x="157" y="0" name="bottom"/>
   <anchor x="255" y="595" name="cross"/>
   <anchor x="246" y="0" name="ogonek"/>
-  <anchor x="412" y="1539" name="top"/>
+  <anchor x="404" y="1490" name="top"/>
   <outline>
     <component base="idotless"/>
-    <component base="dotaccentcomb" xOffset="2"/>
+    <component base="dotaccentcomb" xOffset="1"/>
   </outline>
 </glyph>

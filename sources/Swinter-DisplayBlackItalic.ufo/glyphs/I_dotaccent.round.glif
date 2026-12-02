@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Idotaccent.round" format="2">
+  <advance width="577"/>
+  <anchor x="201" y="0" name="bottom"/>
+  <anchor x="332" y="788" name="cross"/>
+  <anchor x="409" y="0" name="ogonek"/>
+  <anchor x="435" y="0" name="right"/>
+  <anchor x="240" y="1490" name="tonos"/>
+  <anchor x="526" y="1965" name="top"/>
+  <outline>
+    <component base="I"/>
+    <component base="dotaccentcomb.round" xOffset="40" yOffset="434"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

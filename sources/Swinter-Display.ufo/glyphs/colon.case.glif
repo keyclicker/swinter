@@ -4,7 +4,7 @@
   <unicode hex="E092"/>
   <guideline x="-2072" y="960" angle="0"/>
   <outline>
-    <component base="colon" yOffset="245"/>
+    <component base="colon" yOffset="216"/>
   </outline>
   <lib>
     <dict>

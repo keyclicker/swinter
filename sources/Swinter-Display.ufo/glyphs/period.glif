@@ -4,18 +4,10 @@
   <unicode hex="002E"/>
   <outline>
     <contour>
-      <point x="225" y="-17" type="curve" smooth="yes"/>
-      <point x="295" y="-17"/>
-      <point x="350" y="38"/>
-      <point x="350" y="108" type="curve" smooth="yes"/>
-      <point x="350" y="178"/>
-      <point x="295" y="233"/>
-      <point x="225" y="233" type="curve" smooth="yes"/>
-      <point x="155" y="233"/>
-      <point x="100" y="178"/>
-      <point x="100" y="108" type="curve" smooth="yes"/>
-      <point x="100" y="38"/>
-      <point x="155" y="-17"/>
+      <point x="117" y="0" type="line"/>
+      <point x="333" y="0" type="line"/>
+      <point x="333" y="216" type="line"/>
+      <point x="117" y="216" type="line"/>
     </contour>
   </outline>
 </glyph>

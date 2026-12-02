@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="carondot.lc.round" format="2">
+  <advance width="730"/>
+  <guideline x="1" y="1625" angle="0"/>
+  <guideline x="1" y="1465" angle="0"/>
+  <anchor x="453" y="1056" name="_top"/>
+  <outline>
+    <component base="caroncomb" xOffset="11" yOffset="-13"/>
+    <component base="dotaccentcomb.round" xOffset="284" yOffset="247"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -7,6 +7,6 @@
   <anchor x="901" y="1924" name="top"/>
   <outline>
     <component base="Che-cy"/>
-    <component base="dieresiscomb" xOffset="181" yOffset="434"/>
+    <component base="dieresiscomb" xOffset="182" yOffset="434"/>
   </outline>
 </glyph>

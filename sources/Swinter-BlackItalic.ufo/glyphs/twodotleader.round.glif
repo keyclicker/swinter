@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="twodotleader.round" format="2">
+  <advance width="1528"/>
+  <guideline x="704" y="248" angle="0"/>
+  <outline>
+    <component base="period.round"/>
+    <component base="period.round" xOffset="764"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="otildedieresis.round" format="2">
+  <advance width="1280"/>
+  <anchor x="547" y="0" name="bottom"/>
+  <anchor x="640" y="559" name="center"/>
+  <anchor x="1218" y="556" name="ogonek"/>
+  <anchor x="733" y="1118" name="top"/>
+  <anchor x="735" y="1132" name="tophorn"/>
+  <outline>
+    <component base="o"/>
+    <component base="tildedieresiscomb.lc.round" xOffset="140"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

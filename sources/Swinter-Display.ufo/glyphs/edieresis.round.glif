@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="edieresis.round" format="2">
+  <advance width="1098"/>
+  <guideline x="812" y="1180" angle="90"/>
+  <anchor x="550" y="0" name="bottom"/>
+  <anchor x="556" y="0" name="cedilla"/>
+  <anchor x="1012" y="316" name="ogonek"/>
+  <anchor x="550" y="1490" name="top"/>
+  <outline>
+    <component base="e"/>
+    <component base="dieresiscomb.round" xOffset="-10"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

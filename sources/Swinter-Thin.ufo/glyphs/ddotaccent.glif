@@ -5,7 +5,7 @@
   <anchor x="992" y="0" name="bottomr"/>
   <anchor x="946" y="1304" name="cross"/>
   <anchor x="1122" y="1490" name="raccent"/>
-  <anchor x="560" y="1653" name="top"/>
+  <anchor x="560" y="1620" name="top"/>
   <anchor x="992" y="1490" name="topbar"/>
   <outline>
     <component base="d"/>

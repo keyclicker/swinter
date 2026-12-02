@@ -5,9 +5,9 @@
   <anchor x="547" y="0" name="bottom"/>
   <anchor x="544" y="0" name="cedilla"/>
   <anchor x="1131" y="360" name="ogonek"/>
-  <anchor x="796" y="1531" name="top"/>
+  <anchor x="790" y="1490" name="top"/>
   <outline>
     <component base="e"/>
-    <component base="dotaccentcomb" xOffset="310"/>
+    <component base="dotaccentcomb" xOffset="311"/>
   </outline>
 </glyph>

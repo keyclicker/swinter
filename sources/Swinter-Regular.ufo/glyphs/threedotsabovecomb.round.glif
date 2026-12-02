@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="threedotsabovecomb.round" format="2">
+  <outline>
+    <component base="period.round" yOffset="1298"/>
+    <component base="period.round" xOffset="590" yOffset="1298"/>
+    <component base="period.round" xOffset="1180" yOffset="1298"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

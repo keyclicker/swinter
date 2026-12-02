@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="iocyrillic.round" format="2">
+  <advance width="1200"/>
+  <anchor x="547" y="0" name="bottom"/>
+  <anchor x="544" y="0" name="cedilla"/>
+  <anchor x="1131" y="360" name="ogonek"/>
+  <anchor x="790" y="1490" name="top"/>
+  <outline>
+    <component base="edieresis.round"/>
+  </outline>
+</glyph>

@@ -4,9 +4,9 @@
   <unicode hex="04F5"/>
   <anchor x="573" y="436" name="cross"/>
   <anchor x="934" y="0" name="cyrtic"/>
-  <anchor x="756" y="1538" name="top"/>
+  <anchor x="748" y="1490" name="top"/>
   <outline>
     <component base="checyrillic"/>
-    <component base="dieresiscomb" xOffset="-12"/>
+    <component base="dieresiscomb" xOffset="-11"/>
   </outline>
 </glyph>

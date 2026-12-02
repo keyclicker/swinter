@@ -4,7 +4,7 @@
   <unicode hex="1E1F"/>
   <anchor x="251" y="0" name="bottom"/>
   <anchor x="251" y="768" name="cross"/>
-  <anchor x="348" y="1901" name="top"/>
+  <anchor x="348" y="1868" name="top"/>
   <outline>
     <component base="f"/>
     <component base="dotaccentcomb" xOffset="162" yOffset="434"/>

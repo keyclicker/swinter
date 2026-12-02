@@ -9,7 +9,7 @@
   <anchor x="293" y="1344" name="top"/>
   <outline>
     <component base="t.1"/>
-    <component base="dotbelow" xOffset="157"/>
+    <component base="dotbelow" xOffset="155"/>
   </outline>
   <lib>
     <dict>

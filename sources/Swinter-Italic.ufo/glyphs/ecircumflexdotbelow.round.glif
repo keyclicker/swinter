@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ecircumflexdotbelow.round" format="2">
+  <advance width="1179"/>
+  <anchor x="521" y="0" name="bottom"/>
+  <anchor x="516" y="0" name="cedilla"/>
+  <anchor x="1030" y="261" name="ogonek"/>
+  <anchor x="778" y="1558" name="top"/>
+  <outline>
+    <component base="e"/>
+    <component base="circumflexcomb" xOffset="189"/>
+    <component base="dotbelow.round" xOffset="370"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

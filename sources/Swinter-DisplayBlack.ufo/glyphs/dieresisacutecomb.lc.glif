@@ -5,7 +5,7 @@
   <guideline y="1552"/>
   <anchor x="649" y="1056" name="_top"/>
   <outline>
-    <component base="dieresiscomb"/>
+    <component base="dieresiscomb" xOffset="16"/>
     <component base="acute_compact" xScale="0.9" yScale="0.9" xOffset="467" yOffset="489"/>
   </outline>
   <lib>

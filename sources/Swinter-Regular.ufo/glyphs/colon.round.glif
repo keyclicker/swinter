@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="colon.round" format="2">
+  <advance width="590"/>
+  <guideline y="928" name="Colon1 center"/>
+  <outline>
+    <component base="period.round"/>
+    <component base="period.round" yOffset="809"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

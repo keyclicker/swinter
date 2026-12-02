@@ -4,7 +4,7 @@
   <unicode hex="1E60"/>
   <anchor x="628" y="0" name="bottom"/>
   <anchor x="628" y="0" name="cedilla"/>
-  <anchor x="628" y="1839" name="top"/>
+  <anchor x="628" y="1806" name="top"/>
   <outline>
     <component base="S"/>
     <component base="dotaccentcomb" xOffset="442" yOffset="372"/>

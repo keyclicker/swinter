@@ -5,7 +5,7 @@
   <anchor x="559" y="0" name="bottom"/>
   <anchor x="1005" y="0" name="cyrtic"/>
   <anchor x="872" y="0" name="right"/>
-  <anchor x="559" y="1538" name="top"/>
+  <anchor x="559" y="1490" name="top"/>
   <outline>
     <component base="x"/>
     <component base="dieresiscomb" xOffset="-46"/>

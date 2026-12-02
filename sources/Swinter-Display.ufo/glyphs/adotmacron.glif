@@ -7,6 +7,6 @@
   <anchor x="524" y="1056" name="top"/>
   <outline>
     <component base="a"/>
-    <component base="dotmacron.lc" xOffset="312"/>
+    <component base="dotmacron.lc" xOffset="320"/>
   </outline>
 </glyph>

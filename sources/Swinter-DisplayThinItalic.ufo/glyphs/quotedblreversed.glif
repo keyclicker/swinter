@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="quotedblreversed" format="2">
-  <advance width="568"/>
+  <advance width="480"/>
   <unicode hex="201F"/>
   <outline>
     <component base="quotereversed"/>
-    <component base="quotereversed" xOffset="176"/>
+    <component base="quotereversed" xOffset="200"/>
   </outline>
 </glyph>

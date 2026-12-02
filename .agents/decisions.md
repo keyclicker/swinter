@@ -10,6 +10,155 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
+### D-44 Kerning of the square and round families (SW-19)
+
+Needed before: SW-270. SW-19 took the first option of each; each is
+stated in `promoted-spacing.toml` and checked value by value by
+`swinter diff`. Sizes: HarfBuzz, the Roman variable font against
+`master` with `ss07`, `ss08` on.
+
+1. The square forms keep their default's kerning exceptions where
+   Inter's `.ss07` forms had none: `ë ö ü ÿ ẅ Ḷ Ḹ ḹ Ṫ Ṭ Ṿ Ẏ Ỵ ẓ ʝ`,
+   the Roman `!`, the Italic serif `Ї`; `ä` its pairs with `T V Y`
+   (D-38 call 2). 127 of 853,776 pairs tested differ from `master`
+   with the switches on (letters, figures and punctuation of Latin,
+   Cyrillic, Greek), all of them `ä ë ö ü ÿ` after `T`-, `V`- and
+   `Y`-like letters (HarfBuzz, default instance; 126 in the Italic;
+   108 to 130 in each static font, some also `…! ,! .!`): `Tä` -81
+   where the switch set -150,
+   `Të` -104 for -160, as `master` sets them by default. Option: the
+   switch's kerning.
+2. The square numerator and denominator commas keep their groups
+   (`public.kern1/2.period.numr`, `.dnom`); Inter's were in none.
+   Option: no kerning, as the switch.
+3. `cpsp` reaches the 80 square capitals (`Ä Ė Ḃ Ẏ Ё …`): +32 units
+   of advance, 16 on each side, as it gave the round ones; Inter's
+   `.ss07` capitals were not in `@Uppercase`. Option: none, as the
+   switch.
+4. The round family kerns as old `ss03` did (HarfBuzz: equal to
+   `94749118` with `ss03`): `‛ ‟` have no kerning, where Inter's
+   wedges had `L‛` -93, `,‛` and `…‛` -279 (Regular); `L’` -120 for
+   the wedge's -80 (Display). Option: the wedges' kerning on the round
+   forms.
+5. A twin drawn by rule (D-43) takes its glyph's groups and pairs, in
+   both families. Option: none.
+
+Recommendation: as taken: 1 to 3 keep the kerning of `master`'s
+default text; 4 is old `ss03` as Inter set it; SW-270 measures them
+with the rest.
+
+### D-43 How SW-19 drew and set what Inter's switches did not
+
+Needed before: SW-270. Inter's `ss07` and `ss08` square 220 glyphs
+per style by rule and leave the ones built on them (`‼ ĳ Ț Ё`) round;
+old `ss03` missed `Ḑ ḑ Ț`, the koronis, Greek `;` and the tabular
+`, ;`. SW-19 drew 63 square forms in the Roman, 61 in the Italic, and
+7 round ones per style, by rule, from existing drawings only
+(`scripts/complete_twins.py`); every part, advance and anchor is
+pinned in `tests/refits/`. The rule, checked on Inter's own twins
+(`complete_twins.py --check`): it gives the offset of every mark of
+1,946 of 1,946, and every part of 1,293 of 1,500 composite twins
+(Roman, all masters); the others differ by 1 to 5 units, Inter's
+hand corrections, or are spacing punctuation. One call per kind:
+
+1. A mark sits where Glyphs' automatic alignment puts it: its base's
+   anchor less its own `_anchor`; a stacked mark follows. Square marks
+   sit lower (`dotaccentcomb` top 1539, square 1490, Regular).
+2. A new choice. Inter's `ss07` has no rule for `‼ ⁇ ⁈ ⁉ ǃ`: they
+   stay round with it on. SW-19 squares them, the parts side by side
+   moving by the change of the advances before them, the advance
+   taking the sum: `‼` 0 to -70 units across the 12 masters, `⁈ ⁉ ǃ`
+   0 to -35, `⁇` 0 to -2 (the square `!` is up to 35 narrower).
+3. A new choice. A part inside the first one keeps its ink centred:
+   the circled and squared `!` move 0 to 18 units right, `?` 0 to 1,
+   their frames unchanged (D-42); `Ŀ` keeps its dot's centre, not an
+   anchor (no anchor holds it). Inter's `ss07` left all of them round.
+4. `Ǡ ǡ Ȱ ȱ` move their dot and macron as Inter's square `ǟ`
+   (`dieresismacroncomb.lc`) moved its dieresis and macron, scale
+   included: in Black the square dieresis is squashed to 0.8 and
+   raised, so is the dot. In every master the dot sits at `ǟ`'s
+   dots, 110 to 208 units below the macron.
+5. The square U+0323 (combining dot below) stays a mark: zero
+   advance, attached under its base, as the round one is in
+   `master`'s default text. Inter's `dotbelow.ss07` has no `GDEF`
+   class: with `ss07` on, `master` sets U+0323 as a 496-unit spacing
+   dot after the letter (Regular), in 579 of 52,140 letter + mark
+   pairs (HarfBuzz, each of the 38 fonts); the precomposed `ạ ḍ ṣ`
+   are composites and do not change. `swinter diff` keeps them open:
+   in the Roman variable font 1,396 `GPOS` records (the bases that
+   carry it, and the marks stacked over it), 1,224 mark and 5
+   shaping records, 3 `GDEF`.
+
+Option for 1 to 4: none drawn, the glyph stays round in the square
+family (as Inter's switches have it); or drawn by hand. For 5:
+Inter's spacing dot.
+
+Recommendation: as taken; SW-270 looks at each.
+
+### D-42 Circled and squared `! ?` square by default
+
+Needed before: SW-270. A new choice. Inter's `ss07` has no rule for
+the circled and squared `! ?` (`ss05`, `ss06`): they stay round with
+it on. SW-19 squares them by default, 4 new round twins per style
+(`exclam.circled exclam.squared question.circled question.squared`).
+The square `!` is up to 35 units narrower: it moves 0 to 18 units
+right to keep its ink centred in the frame, `?` 0 to 1 (D-43 call
+3); frames, advances and baseline unchanged. Option: round in both
+families, as Inter's switch has them.
+
+Recommendation: as taken: no mixed families (D-15).
+
+### D-41 `¡` is `!` turned
+
+Needed before: SW-270. A new choice. Inter drew `¡` as contours, and
+its `ss07` has no rule for it: it stays round with the switch on.
+SW-19 builds the square `¡` from components, the square `!` turned, as
+`¿` is `?` turned, placed as today's `¡` fits the round `!` turned
+(`complete_twins.py --turned exclamdown=exclam`); today's drawing is
+the round twin. Today's `¡` is not exactly `!` turned everywhere (3 of
+12 masters), so the square one differs beyond its dot. Its advance
+changes as the square `!`'s does: 589 to 554 Regular, 462 to 428
+Display (`!` 450 to 416), 0 to -35 across the masters; in the Display
+ExtraLight static it tips `xAvgCharWidth` (1176 to 1174: the advances
+stated give 1175, `¡` the last unit). In the Display Regular master
+`¡` sits 12 units off-centre: advance 428 against `!`'s 416, side
+bearings 100 and 112, as today's `¡` is 12 wider than its `!`; the
+other Roman masters are symmetric (`ufoLib2`). Option: keep `¡` round in both
+families (as D-40) until it is drawn.
+
+Recommendation: as taken: the rule SW-19 names, from drawings only.
+
+### D-40 Round dots that have no square form
+
+Needed before: SW-271. Round dots drawn as contours, with no square
+form in Inter, found by a search of every master's outlines
+(`_round_dots` in `tests/test_features.py`: near-circular ink
+contours of dot size; `⚠`'s dot, a hole, by eye): `÷` (and its
+`.case`, `.tf`, circled `⨸` and squared forms), `⁒ ※ ⚠ ͼ ͽ`, the
+combining `͒ ᷀ ᷁ ͋ ͥ ᷲ ᷳ ᷴ`, the tittles of `ⁱ ᵢ ʲ ⱼ` and of the
+numerator `i`, the candrabindu above, `¡` in capitals
+(`exclamdown.case`), the dots of `ΐ ΐ` (`dieresistonos_narrow`) and
+of `Ṥ` (`acutedotcomb.cn`). Inter's `ss07` left all of them round.
+SW-19 leaves them round in both families: no rule, no twin
+(`ROUND_IN_BOTH`; the test fails on any other round dot), and draws
+nothing: none can be had by rule from an existing drawing. So default
+text mixes the families in 22 characters (`÷ ⨸ ⁒ ※ ⚠ ͼ ͽ ͒ ᷀ ᷁ ͋ ͥ
+ᷲ ᷳ ᷴ ⁱ ᵢ ʲ ⱼ ΐ ΐ Ṥ`) and 8 private-use ones (the forms of `÷`,
+capital `¡`, the dots of `ΐ`, the numerator `i`, the candrabindu),
+counted in the sources' `cmap`. Two of the private-use forms come
+with standard features, not by code point: `case` sets the round
+capital `¡` beside square `! ?` (`¡HOLA!`), and `sups`, `subs` and
+`numr` give `i` and `j` a round tittle.
+
+How often a reader meets the mix, most often first (the review's
+ranking): Greek `ΐ` (U+0390) beside square `ΰ ϊ ϋ`, in everyday
+words; `÷` beside square `. : ;`; `¡` under `case`; `i j` under
+`sups subs numr`, and `ⁱ ʲ ᵢ ⱼ`; `⚠ ※ ⁒ ⨸`; `Ṥ`, `ͼ ͽ`, the
+combining marks.
+Option: square forms drawn by hand (SW-271).
+
+Recommendation: draw them (SW-271); until then, as Inter.
+
 ### D-39 Calls of taste in SW-251
 
 Needed before: SW-113 renames `cv11`. SW-251 took the first option

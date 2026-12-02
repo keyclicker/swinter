@@ -9,7 +9,7 @@
   <outline>
     <component base="a.1"/>
     <component base="brevecomb" xOffset="178"/>
-    <component base="dotbelow" xOffset="408"/>
+    <component base="dotbelow" xOffset="407"/>
   </outline>
   <lib>
     <dict>

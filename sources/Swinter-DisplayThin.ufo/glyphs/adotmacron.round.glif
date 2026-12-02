@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="adotmacron.round" format="2">
+  <advance width="1026"/>
+  <anchor x="490" y="0" name="bottom"/>
+  <anchor x="996" y="0" name="ogonek"/>
+  <anchor x="486" y="1056" name="top"/>
+  <outline>
+    <component base="a"/>
+    <component base="dotmacron.lc.round" xOffset="364"/>
+  </outline>
+</glyph>

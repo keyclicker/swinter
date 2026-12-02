@@ -6,10 +6,10 @@
   <anchor x="898" y="0" name="bottomr"/>
   <anchor x="1061" y="1262" name="cross"/>
   <anchor x="1252" y="1490" name="raccent"/>
-  <anchor x="714" y="1631" name="top"/>
+  <anchor x="704" y="1568" name="top"/>
   <anchor x="1144" y="1490" name="topbar"/>
   <outline>
     <component base="d"/>
-    <component base="dotaccentcomb" xOffset="443" yOffset="206"/>
+    <component base="dotaccentcomb" xOffset="442" yOffset="206"/>
   </outline>
 </glyph>

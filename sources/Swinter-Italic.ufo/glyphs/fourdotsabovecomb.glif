@@ -5,9 +5,9 @@
 COMBINING FOUR DOTS ABOVE
 </note>
   <outline>
-    <component base="period" xOffset="216" yOffset="1298"/>
-    <component base="period" xOffset="806" yOffset="1298"/>
-    <component base="period" xOffset="1396" yOffset="1298"/>
-    <component base="period" xOffset="1986" yOffset="1298"/>
+    <component base="period" xOffset="216" yOffset="1304"/>
+    <component base="period" xOffset="806" yOffset="1304"/>
+    <component base="period" xOffset="1396" yOffset="1304"/>
+    <component base="period" xOffset="1986" yOffset="1304"/>
   </outline>
 </glyph>

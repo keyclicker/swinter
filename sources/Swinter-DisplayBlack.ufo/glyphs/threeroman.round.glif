@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="threeroman.round" format="2">
+  <advance width="1716"/>
+  <anchor x="286" y="0" name="bottom_1"/>
+  <anchor x="858" y="0" name="bottom_2"/>
+  <anchor x="1430" y="0" name="bottom_3"/>
+  <anchor x="286" y="594" name="cross_1"/>
+  <anchor x="858" y="594" name="cross_2"/>
+  <anchor x="1430" y="594" name="cross_3"/>
+  <anchor x="486" y="0" name="ogonek_1"/>
+  <anchor x="1058" y="0" name="ogonek_2"/>
+  <anchor x="1630" y="0" name="ogonek_3"/>
+  <anchor x="285" y="1531" name="top_1"/>
+  <anchor x="857" y="1531" name="top_2"/>
+  <anchor x="1429" y="1531" name="top_3"/>
+  <outline>
+    <component base="i.round"/>
+    <component base="i.round" xOffset="572"/>
+    <component base="i.round" xOffset="1144"/>
+  </outline>
+</glyph>

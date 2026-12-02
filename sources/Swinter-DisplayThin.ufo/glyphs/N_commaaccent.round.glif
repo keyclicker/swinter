@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ncommaaccent.round" format="2">
+  <advance width="1452"/>
+  <anchor x="726" y="0" name="bottom"/>
+  <anchor x="168" y="0" name="lfthook"/>
+  <anchor x="1284" y="0" name="lfthook2"/>
+  <anchor x="726" y="1490" name="top"/>
+  <outline>
+    <component base="N"/>
+    <component base="commaaccent.round" xOffset="510"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

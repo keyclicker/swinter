@@ -10,7 +10,7 @@
   <anchor x="539" y="1490" name="top"/>
   <outline>
     <component base="I.1"/>
-    <component base="dieresisacutecomb.uc" xOffset="-197"/>
+    <component base="dieresisacutecomb.uc" xOffset="-198"/>
   </outline>
   <lib>
     <dict>

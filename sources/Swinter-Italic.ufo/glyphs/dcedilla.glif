@@ -10,6 +10,6 @@
   <anchor x="1251" y="1490" name="topbar"/>
   <outline>
     <component base="d"/>
-    <component base="commaaccent" xOffset="304"/>
+    <component base="commaaccent" xOffset="311"/>
   </outline>
 </glyph>

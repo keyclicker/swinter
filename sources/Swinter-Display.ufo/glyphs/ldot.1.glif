@@ -9,7 +9,7 @@
   <anchor x="211" y="1490" name="top"/>
   <outline>
     <component base="l.1"/>
-    <component base="periodcentered" xOffset="320" yOffset="36"/>
+    <component base="periodcentered" xOffset="320" yOffset="41"/>
   </outline>
   <lib>
     <dict>

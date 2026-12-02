@@ -1,13 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="commaaccent" format="2">
   <unicode hex="F6C3"/>
-  <anchor x="190" y="0" name="_bottom"/>
+  <anchor x="183" y="0" name="_bottom"/>
   <outline>
-    <contour>
-      <point x="-66" y="-493" type="line"/>
-      <point x="74" y="-493" type="line"/>
-      <point x="263" y="-118" type="line"/>
-      <point x="78" y="-118" type="line"/>
-    </contour>
+    <component base="comma" xScale="0.9" yScale="0.9" xOffset="-70" yOffset="-368"/>
   </outline>
 </glyph>

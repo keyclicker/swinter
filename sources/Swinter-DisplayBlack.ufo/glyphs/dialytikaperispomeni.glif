@@ -5,7 +5,7 @@
   <guideline y="1704"/>
   <anchor x="496" y="1056" name="_top"/>
   <outline>
-    <component base="dieresiscomb" xOffset="-153"/>
-    <component base="tildecomb" yScale="0.9" xOffset="-8" yOffset="495"/>
+    <component base="dieresiscomb" xOffset="-137"/>
+    <component base="tildecomb" yScale="0.9" xOffset="-16" yOffset="495"/>
   </outline>
 </glyph>

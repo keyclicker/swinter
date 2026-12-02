@@ -1268,3 +1268,238 @@ def test_twins_follow_the_promoted_glyph_into_other_features():
     assert _twins(lookups, frozenset({"cv05"})) == {"cv05": {3: 4}}
     assert _twins(lookups, frozenset({"ss07"})) == {}
 
+
+
+def test_isolated_runs_split_before_harfbuzz_runs_out_of_ranges(
+        make_font, monkeypatch):
+    """HarfBuzz fails a buffer of more than 4,095 feature ranges
+    (`corpus.MAX_RANGES`). With room for one pair per run, each of the
+    two isolated pairs gets a run of its own, and the diff finds the
+    same."""
+
+    from swinter.diff import corpus
+
+    both = NUMR_SS07 + "\nfeature kern { pos seven.numr.ss07 comma.numr " \
+        "%d; } kern;"
+    font = make_font("font", extra=FIGURES, fea=both % (-300, -300))
+    ref = make_font("ref", extra=FIGURES, fea=both % (-10, -10))
+    whole = run_diff(font, ref)
+
+    made = []
+    new_run = corpus.Corpus._new_run
+
+    def counted(self, kind, feats, script, lang, isolated):
+        run = new_run(self, kind, feats, script, lang, isolated)
+        made.append(run)
+        return run
+
+    monkeypatch.setattr(corpus, "MAX_RANGES", 4)
+    monkeypatch.setattr(corpus.Corpus, "_new_run", counted)
+    split = run_diff(font, ref)
+
+    isolated = [r for r in made if r.spans is not None and r.segments]
+    assert len(isolated) > 1
+    assert all(len(r.segments) * max(1, len({t for s in r.spans
+                                             for t, _ in s})) <= 4
+               for r in isolated)
+    assert [d.id for d in split.differences] == [
+        d.id for d in whole.differences]
+
+
+# ---------------------------------------------------------------------------
+# A promotion switched back (SW-19)
+
+
+BACK_REF = dict(
+    extra=(("b", 0x62), ("c", 0x63), ("c.ss01", None), ("d", None),
+           ("d.ss01", None), ("e", 0x65), ("e.ss01", None)),
+    fea="feature ss01 { sub c by c.ss01; sub d by d.ss01; } ss01;")
+"""The base: `c` and `d` have an `ss01` form, `d` reached by no text;
+`e.ss01` by no rule (an orphan); `b` has none."""
+
+BACK_FONT = dict(
+    names={"a.ss01": "a.1"}, wide_a=20, wide_alt=-20,
+    extra=(("b.1", None), ("c.round", None), ("c", 0x63),
+           ("d.round", None), ("d", None), ("e.round", None), ("e", 0x65),
+           ("b", 0x62)),
+    fea="feature ss03 { sub a by a.1; sub b by b.1; sub c by c.round; "
+        "sub d by d.round; sub e by e.round; } ss03;")
+"""`ss01` promoted, `ss03` brings every old drawing back: `X.round`
+holds the base's `X`, `X` its alternate's; `b` is drawn new and `b.1`
+holds the base's `b` (boxes are drawn by their slot in ``extra``)."""
+
+
+def test_a_switch_back_pairs_every_old_drawing(make_font):
+    from swinter.diff.engine import run_diff as run
+
+    base, font = make_font("base", **BACK_REF), make_font("font", **BACK_FONT)
+    report = run(font, base, promoted=("ss01", "cv01"), back=("ss03",))
+    diffs = _by_id(report)
+
+    # Every glyph pairs: `d` by the rule no text reaches, `d.round` with
+    # the `d` it replaced, `e` with its orphan, `b.1` stands for `b`.
+    assert not [d.id for d in report.differences if d.check == "glyphset"
+                and d.id != "glyphset:names"]
+    for name in ("c", "c.round", "d", "d.round", "e", "e.round", "b.1"):
+        assert f"outline:{name}" not in diffs
+
+    # `b` is drawn new: open; set with `ss03`, the stand-in is the base.
+    assert "cause" not in diffs["outline:b"].detail
+    assert "shaping:ss03=on:b" not in diffs
+    for text in ("a", "c"):
+        found = diffs.get(f"shaping:ss03=on:{text}")
+        assert found is None or found.detail.get("follows_from")
+
+    # The orphan shows a form the base's switch never set.
+    assert diffs["cmap:U+0065"].detail["cause"] == {"promoted_twin": ["e"]}
+
+
+BACK_OLD = dict(
+    extra=(*BACK_REF["extra"], ("filler", None), ("c.ss03", None)),
+    fea=BACK_REF["fea"] + " feature ss03 { sub c by c.ss03; } ss03;"
+    " feature kern { pos A c.ss03 -50; } kern;")
+"""The back reference: the base with old `ss03`, whose `c.ss03` is drawn
+otherwise than the base's `c` and kerns with `A`."""
+
+
+def _back_font(make_font, kern_c: int = -50, kern_d: int = 0) -> Path:
+    """The font of `BACK_FONT`, with `c.round` drawn as `BACK_OLD`'s
+    `c.ss03` (in its slot) and kerned ``kern_c`` with `A`; `d.round`,
+    the base's `d`, kerned ``kern_d``."""
+
+    extra = BACK_FONT["extra"]
+    fea = BACK_FONT["fea"] + f" feature kern {{ pos A c.round {kern_c};"
+    if kern_d:
+        fea += f" pos A d.round {kern_d};"
+    return make_font("font", **{
+        **BACK_FONT,
+        "extra": (extra[0], ("filler", None), *extra[2:], ("c.round", None)),
+        "fea": fea + " } kern;"})
+
+
+def _back_diff(make_font, font: Path, old: bool = True):
+    from swinter.diff.engine import run_diff as run
+
+    back_ref = make_font("old", **BACK_OLD) if old else None
+    return _by_id(run(font, make_font("base", **BACK_REF),
+                      promoted=("ss01", "cv01"), back=("ss03",),
+                      back_ref=back_ref))
+
+
+def test_what_the_switch_back_brings_back_is_checked_against_it(make_font):
+    """`c.round` is drawn otherwise than the base's `c` (as old `ss03`'s
+    round commas differ from Inter's wedges) and kerns with `A`: as the
+    back reference has it, its outline and the gate's pair get the
+    cause ``switched_back``; without the back reference, both stay
+    open."""
+
+    diffs = _back_diff(make_font, _back_font(make_font))
+    assert diffs["outline:c"].detail["glyph"]["font"] == "c.round"
+    assert diffs["outline:c"].detail["cause"] == {"switched_back": ["c.round"]}
+    assert diffs["GPOS:kern:A"].detail["cause"] == {
+        "switched_back": ["c.round"]}
+
+    alone = _back_diff(make_font, _back_font(make_font), old=False)
+    assert "cause" not in alone["outline:c"].detail
+    assert "cause" not in alone["GPOS:kern:A"].detail
+
+
+def test_a_planted_fault_on_the_brought_back_glyphs_stays_open(make_font):
+    """`A` + `c.round` 6 units tighter than the back reference's `A` +
+    `c.ss03`, as `L` + U+2019 was planted in review: open, though the
+    base kerns the wedge otherwise anyway."""
+
+    diffs = _back_diff(make_font, _back_font(make_font, kern_c=-56))
+    assert "cause" not in diffs["GPOS:kern:A"].detail
+    assert diffs["outline:c"].detail["cause"] == {"switched_back": ["c.round"]}
+
+
+def test_a_back_glyph_drawn_as_the_base_has_no_pass(make_font):
+    """`d.round` is the base's `d`: kerned with `A` where the base's `d`
+    is not, it stays open, whatever the back reference says."""
+
+    diffs = _back_diff(make_font, _back_font(make_font, kern_d=-30))
+    assert "cause" not in diffs["GPOS:kern:A"].detail
+
+
+def _ops(*points: tuple[float, float]) -> list:
+    """One closed contour through ``points``, as `font.OutlinePen`
+    records it."""
+
+    return [("M", (points[0],)), *[("L", (p,)) for p in points[1:]],
+            ("Z", ())]
+
+
+def test_a_part_is_found_scaled_or_turned_as_its_partner_holds_it():
+    """`period.numr` holds `period` at 0.8, `¿` holds `?` turned: the
+    map is read off the reference and the font must hold its part by
+    the same one, to the unit the build rounds to."""
+
+    from swinter.diff.promotions import _contours, _without
+
+    part = _contours(_ops((0, 0), (0, 100), (60, 110), (100, 0)))
+    bar = _contours(_ops((300, 0), (300, 50), (350, 50)))
+    scaled = _contours(_ops((10, 650), (10, 730), (58, 738), (90, 650)))
+    turned = _contours(_ops((500, 700), (500, 600), (440, 590), (400, 700)))
+
+    rest, linear = _without([*bar, *scaled], part)
+    assert rest == bar and linear == (0.8, 0.0, 0.0, 0.8)
+    rest, linear = _without([*turned, *bar], part)
+    assert rest == bar and linear == (-1.0, 0.0, 0.0, -1.0)
+
+    # The same map, moved as a whole: found; another map: not.
+    moved = _contours(_ops((40, 700), (40, 780), (88, 788), (120, 701)))
+    assert _without(moved, part, (0.8, 0.0, 0.0, 0.8))[0] == []
+    assert _without(moved, part, (-1.0, 0.0, 0.0, -1.0)) is None
+
+
+def test_a_lookup_is_keyed_by_the_glyphs_it_skips():
+    """SW-19: the font exempts its square `dotbelow`, a mark again, from
+    the kerning's mark filtering set; the reference's square form was no
+    mark at all. Both skip `grave` alone: one group, compared value by
+    value, not two tables in one font each."""
+
+    from types import SimpleNamespace as NS
+
+    from swinter.diff.gpos import _signature
+
+    def side(classes: dict[str, int], exempt: list[str]):
+        gdef = NS(GlyphClassDef=NS(classDefs=classes),
+                  MarkGlyphSetsDef=NS(Coverage=[NS(glyphs=exempt)]))
+        names = ["a", "dot", "dot.sq", "grave"]
+        return NS(font=NS(tt={"GDEF": NS(table=gdef)}),
+                  index={g: (i,) for i, g in enumerate(names)})
+
+    lookup = NS(LookupFlag=0x10, MarkFilteringSet=0)
+    font = side({"a": 1, "dot": 3, "dot.sq": 3, "grave": 3},
+                ["dot", "dot.sq"])
+    ref = side({"a": 1, "dot": 3, "dot.sq": 1, "grave": 3}, ["dot"])
+    assert _signature(font, lookup) == _signature(ref, lookup) == (
+        0x10, frozenset({3}))
+    # a mark it no longer exempts is skipped: another group
+    assert _signature(side({"a": 1, "dot": 3, "dot.sq": 3, "grave": 3},
+                           ["dot"]), lookup) != _signature(ref, lookup)
+
+
+def test_the_average_advance_counts_every_glyph_the_font_holds():
+    """SW-19: `xAvgCharWidth` follows when every font glyph counts: a
+    stand-in (`i.round`, paired one way) at its partner's advance, a
+    glyph switched back (`quoteleft.round`, the round quote for Inter's
+    wedge) at its own."""
+
+    from types import SimpleNamespace as NS
+
+    from swinter.diff.removals import _average_advance
+
+    def side(widths: dict[str, int]):
+        return NS(tt={"hmtx": NS(metrics={n: (w, 0) for n, w in
+                                          widths.items()})},
+                  glyph_order=list(widths))
+
+    ref = side({"i": 500, "quoteleft": 400, "space": 0})
+    font = side({"i": 500, "i.round": 500, "quoteleft.round": 600,
+                 "space": 0})
+    pairs = [(0, 0), (2, 1), (3, 2), (1, 0)]  # f2r, then the stand-in
+
+    assert _average_advance(font, ref, pairs, frozenset()) == 467
+    assert _average_advance(font, ref, pairs, frozenset({2})) == 533

@@ -4,11 +4,10 @@
   <note>
 COMBINING FOUR DOTS ABOVE
 </note>
-  <guideline x="-233" y="1378" angle="0"/>
   <outline>
-    <component base="period" xOffset="211" yOffset="1270"/>
-    <component base="period" xOffset="661" yOffset="1270"/>
-    <component base="period" xOffset="1111" yOffset="1270"/>
-    <component base="period" xOffset="1561" yOffset="1270"/>
+    <component base="period" xOffset="210" yOffset="1270"/>
+    <component base="period" xOffset="660" yOffset="1270"/>
+    <component base="period" xOffset="1110" yOffset="1270"/>
+    <component base="period" xOffset="1560" yOffset="1270"/>
   </outline>
 </glyph>

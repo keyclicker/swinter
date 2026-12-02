@@ -38,11 +38,23 @@ CMAP_WEIGHT = 1_000_000
 
 @dataclass
 class GlyphMap:
-    """Font glyph id <-> reference glyph id, and how each pair was found."""
+    """Font glyph id <-> reference glyph id, and how each pair was found.
+
+    ``stand`` holds font glyphs paired one way only, with a reference
+    glyph that is paired already (`promotions.stand_ins`): compared
+    with it, never reported as unpaired.
+    """
 
     f2r: dict[int, int] = field(default_factory=dict)
     r2f: dict[int, int] = field(default_factory=dict)
     source: dict[int, str] = field(default_factory=dict)
+    stand: dict[int, int] = field(default_factory=dict)
+
+    def compared(self) -> list[tuple[int, int]]:
+        """Every ``(font, reference)`` pair to compare: the map's, then
+        the stand-ins'."""
+
+        return [*sorted(self.f2r.items()), *sorted(self.stand.items())]
 
     def pair(self, f: int, r: int, source: str) -> None:
         """Record one pair."""

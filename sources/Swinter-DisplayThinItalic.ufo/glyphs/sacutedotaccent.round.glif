@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="sacutedotaccent.round" format="2">
+  <advance width="915"/>
+  <anchor x="372" y="0" name="bottom"/>
+  <anchor x="374" y="0" name="cedilla"/>
+  <anchor x="44" y="316" name="rthook"/>
+  <anchor x="549" y="1056" name="top"/>
+  <outline>
+    <component base="s"/>
+    <component base="acutedotcomb.lc.round" xOffset="360"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

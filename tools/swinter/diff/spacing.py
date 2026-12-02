@@ -37,6 +37,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from .back import BackReference
 from .font import Font
 from .glyphmap import GlyphMap
 from .gpos import Cell, differing_cells
@@ -107,19 +108,25 @@ class Binding:
         rules: The rules.
         differing: Every cell the gate found differing, by the font's
             glyph names.
+        back: What the back tags bring back that the reference lacks,
+            checked against the back reference (`back`); None without
+            one.
     """
 
     def __init__(self, font: Font, ref: Font, gmap: GlyphMap,
                  rules: Sequence[Rule], locations: list[NamedLocation],
-                 tolerance: float, cells: dict[str, set[Cell]]) -> None:
+                 tolerance: float, cells: dict[str, set[Cell]],
+                 back: BackReference | None = None) -> None:
         self.rules = list(rules)
         self.differing = {c for found in cells.values() for c in found}
+        self.back = back
         self._cells = cells
         self._ruled: dict[tuple[str, str, str], str] = {}
         self._off: dict[tuple[str, str], set[Cell]] = {}
+        partners = {**gmap.stand, **gmap.f2r}
         for side in SIDES:
             for feature in sorted({r.feature for r in self.rules}):
-                pairs = dict(gmap.f2r)
+                pairs = dict(partners)
                 for rule in self.rules:
                     if rule.feature != feature or not rule.covers(side):
                         continue
@@ -130,7 +137,7 @@ class Binding:
                             continue
                         pairs[f] = model
                         self._ruled[(feature, name, side)] = rule.name
-                if pairs != gmap.f2r:
+                if pairs != partners:
                     self._off[(side, feature)] = differing_cells(
                         font, ref, sorted(pairs.items()), locations,
                         tolerance, feature)
@@ -154,6 +161,35 @@ class Binding:
                 return name
         return None
 
+    def brought_back(self, cell: Cell) -> list[str]:
+        """The redrawn back glyphs of ``cell``, if the back reference
+        explains it (`back.BackReference.explains`); else none."""
+
+        if self.back is None or not self.back.explains(cell):
+            return []
+        return sorted(n for n in cell[1:] if n in self.back.redrawn)
+
+    def causes(self, cells: Iterable[Cell]) -> dict[str, list[str]] | None:
+        """What explains the gate's differing cells among ``cells``:
+        ``promoted_spacing`` with the rules, ``switched_back`` with the
+        redrawn back glyphs; None if a cell is explained by neither."""
+
+        rules: set[str] = set()
+        back: set[str] = set()
+        for cell in cells:
+            if cell not in self.differing:
+                continue
+            name = self.explains(cell)
+            glyphs = [] if name else self.brought_back(cell)
+            if not name and not glyphs:
+                return None
+            rules |= {name} - {None}
+            back |= set(glyphs)
+        cause = {"promoted_spacing": sorted(rules)} if rules else {}
+        if back:
+            cause["switched_back"] = sorted(back)
+        return cause
+
     def explain_unit(self, cells: Iterable[Cell]) -> set[str] | None:
         """The rules that explain the gate's differing cells among
         ``cells``, a shaped unit's; None if there is none, or one no
@@ -166,21 +202,24 @@ class Binding:
     def clear(self, cells: Iterable[Cell],
               redrawn: frozenset[str] = frozenset()) -> bool:
         """True if every one of ``cells`` the gate found differing is
-        explained: by a rule, or as a mark on a ``redrawn`` composite,
-        whose anchors moved with its parts. None differing is clear."""
+        explained: by a rule, by the back reference, or as a mark on a
+        ``redrawn`` composite, whose anchors moved with its parts. None
+        differing is clear."""
 
-        return all(self.explains(c) or (c[0] in MARK_FEATURES
-                                        and c[1] in redrawn)
+        return all(self.explains(c) or self.brought_back(c)
+                   or (c[0] in MARK_FEATURES and c[1] in redrawn)
                    for c in cells if c in self.differing)
 
     def bind(self, report: Report) -> None:
-        """Give each gate record whose cells the rules all explain the
-        cause ``promoted_spacing``."""
+        """Give each gate record whose cells are all explained its
+        causes (`causes`). A cell of a glyph only the back tags reach
+        that the reference draws alike (`period.round`, its `period`)
+        is compared as any: only a rule explains it."""
 
         for diff in report.differences:
             cells = self._cells.get(diff.id)
             if diff.check != "GPOS" or not cells:
                 continue
-            names = self.explain_unit(cells)
-            if names:
-                diff.detail["cause"] = {"promoted_spacing": sorted(names)}
+            cause = self.causes(cells)
+            if cause:
+                diff.detail["cause"] = cause

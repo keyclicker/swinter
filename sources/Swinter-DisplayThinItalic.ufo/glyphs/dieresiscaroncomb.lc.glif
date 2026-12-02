@@ -6,7 +6,7 @@
   <guideline x="1" y="1520" angle="0"/>
   <anchor x="622" y="1056" name="_top"/>
   <outline>
-    <component base="dieresiscomb" xOffset="-8" yOffset="-50"/>
     <component base="caroncomb" xOffset="229" yOffset="279"/>
+    <component base="dieresiscomb" xOffset="1" yOffset="2"/>
   </outline>
 </glyph>

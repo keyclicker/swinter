@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="rdotbelowmacron.round" format="2">
+  <advance width="852"/>
+  <anchor x="286" y="0" name="bottom"/>
+  <anchor x="486" y="0" name="bottomr"/>
+  <anchor x="286" y="528" name="cross"/>
+  <anchor x="466" y="1436" name="top"/>
+  <outline>
+    <component base="r"/>
+    <component base="dotbelow.round" xOffset="-34"/>
+    <component base="macroncomb" xOffset="82"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

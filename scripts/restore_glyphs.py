@@ -2,14 +2,17 @@
 style, with every trace they had there.
 
     uv run scripts/restore_glyphs.py STYLE REV NAME... [--from FILE]
-        [--rename OLD=NEW...]
+        [--rename OLD=NEW...] [--since OLD=NEW...]
 
 STYLE is `Roman` or `Italic`: the masters of
 `sources/Swinter-STYLE.designspace`, each matched by its file name in
 REV's `sources/`. Names are REV's source names; `--from` reads more,
 one per line, `#` comments. `--rename OLD=NEW` restores OLD as NEW,
 and every component, note, group and pair of the restored glyphs that
-named OLD names NEW.
+named OLD names NEW. `--since OLD=NEW` reads REV through a rename made
+since of a glyph that stays: components, notes and pairs of the
+restored glyphs that named OLD name NEW (SW-19: `G.1` is `G` since
+SW-18).
 
 The counterpart of `delete_glyphs.py`. In each master it restores the
 glyphs in every layer REV had them in (outline, components, width,
@@ -62,9 +65,11 @@ def is_private(code: int) -> bool:
 
 
 def blockers(old: ufoLib2.Font, font: ufoLib2.Font,
-             names: dict[str, str]) -> list[str]:
+             names: dict[str, str],
+             since: dict[str, str] | None = None) -> list[str]:
     """What stops the restore of ``names`` (REV's name to the restored
-    one) from ``old`` into ``font``."""
+    one) from ``old`` into ``font``, read through the renames ``since``
+    REV of glyphs that stay."""
 
     out = [f"no glyph {n} at the revision" for n in sorted(names)
            if n not in old]
@@ -91,15 +96,16 @@ def blockers(old: ufoLib2.Font, font: ufoLib2.Font,
         if hits and layer.name not in font.layers:
             out.append(f"no layer {layer.name} (for {hits[0]})")
             continue
+        seen = {**(since or {}), **names}
         for name in hits:
             glyph = layer[name]
             out += [f"{layer.name}/{names[name]} holds {c.baseGlyph}, "
                     "which is not there" for c in glyph.components
-                    if names.get(c.baseGlyph, c.baseGlyph)
+                    if seen.get(c.baseGlyph, c.baseGlyph)
                     not in there | restored]
             out += [f"{names[name]}'s note names /{ref}, which is not "
                     "there" for ref in sorted(note_refs(glyph.note))
-                    if names.get(ref, ref) not in there | restored]
+                    if seen.get(ref, ref) not in there | restored]
 
     for group, members in sorted(old.groups.items()):
         if set(members) & set(names) and group not in font.groups:
@@ -107,7 +113,8 @@ def blockers(old: ufoLib2.Font, font: ufoLib2.Font,
     for pair in old.kerning:
         if set(pair) & set(names):
             out += [f"no kerning partner {side}" for side in pair
-                    if side not in names and side not in there
+                    if side not in names
+                    and (since or {}).get(side, side) not in there
                     and side not in font.groups]
     return out
 
@@ -133,16 +140,19 @@ def _production_clashes(old: ufoLib2.Font, font: ufoLib2.Font,
 
 
 def restore(old: ufoLib2.Font, font: ufoLib2.Font,
-            names: dict[str, str]) -> dict[str, int]:
-    """Restore ``names`` from ``old`` into ``font``; return what came
-    back, by kind."""
+            names: dict[str, str],
+            since: dict[str, str] | None = None) -> dict[str, int]:
+    """Restore ``names`` from ``old`` into ``font``, read through the
+    renames ``since`` REV; return what came back, by kind."""
+
+    seen = {**(since or {}), **names}
 
     counts = {"glyphs": 0, "code points dropped": 0, "group members": 0,
               "pairs": 0}
 
     for layer in old.layers:
         for name in sorted(set(names) & set(layer.keys())):
-            glyph = _renamed(layer[name], names)
+            glyph = _renamed(layer[name], seen)
             dropped = [u for u in glyph.unicodes if is_private(u)]
             glyph.unicodes = [u for u in glyph.unicodes if u not in dropped]
             font.layers[layer.name].insertGlyph(glyph, glyph.name,
@@ -161,8 +171,8 @@ def restore(old: ufoLib2.Font, font: ufoLib2.Font,
 
     for (left, right), value in old.kerning.items():
         if {left, right} & set(names):
-            font.kerning[(names.get(left, left),
-                          names.get(right, right))] = value
+            font.kerning[(seen.get(left, left),
+                          seen.get(right, right))] = value
             counts["pairs"] += 1
     return counts
 
@@ -246,6 +256,9 @@ def main() -> None:
                         help="a file of names, one per line")
     parser.add_argument("--rename", nargs="+", default=[],
                         metavar="OLD=NEW", help="restore OLD as NEW")
+    parser.add_argument("--since", nargs="+", default=[],
+                        metavar="OLD=NEW",
+                        help="OLD, a glyph that stays, is NEW since REV")
     args = parser.parse_args()
 
     wanted = set(args.names)
@@ -262,6 +275,9 @@ def main() -> None:
         raise SystemExit(f"--rename names {sorted(set(renames) - wanted)}, "
                          "which is not restored")
     names = {n: renames.get(n, n) for n in sorted(wanted)}
+    since = dict(r.split("=", 1) for r in args.since)
+    if set(since) & wanted:
+        raise SystemExit("--since names a restored glyph: use --rename")
 
     doc = DesignSpaceDocument.fromfile(
         SOURCES / f"Swinter-{args.style}.designspace")
@@ -273,12 +289,12 @@ def main() -> None:
 
     problems = [f"{Path(f.path).name}: {p}"
                 for old, f in zip(olds, masters, strict=True)
-                for p in blockers(old, f, names)]
+                for p in blockers(old, f, names, since)]
     if problems:
         raise SystemExit("nothing written:\n  " + "\n  ".join(problems))
 
     for old, font in zip(olds, masters, strict=True):
-        counts = restore(old, font, names)
+        counts = restore(old, font, names, since)
         font.save(overwrite=True)
         print(f"{Path(font.path).name}: " + ", ".join(
             f"{n} {kind}" for kind, n in counts.items()))

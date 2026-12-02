@@ -4,7 +4,7 @@
   <unicode hex="0120"/>
   <anchor x="689" y="0" name="bottom"/>
   <anchor x="1180" y="434" name="cross"/>
-  <anchor x="1030" y="1972" name="top"/>
+  <anchor x="1028" y="1958" name="top"/>
   <anchor x="1524" y="998" name="topr"/>
   <outline>
     <component base="G"/>

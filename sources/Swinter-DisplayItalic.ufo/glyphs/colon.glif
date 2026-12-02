@@ -1,10 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="colon" format="2">
-  <advance width="451"/>
+  <advance width="450"/>
   <unicode hex="003A"/>
-  <guideline x="1" y="888" angle="0" name="Colon1 center"/>
   <outline>
-    <component base="period" xOffset="1"/>
-    <component base="period" xOffset="130" yOffset="784"/>
+    <component base="period"/>
+    <component base="period" xOffset="139" yOffset="840"/>
   </outline>
 </glyph>

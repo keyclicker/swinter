@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="period.numr.round" format="2">
+  <advance width="381"/>
+  <outline>
+    <component base="period.round" xScale="0.7" yScale="0.7" xOffset="75" yOffset="613"/>
+  </outline>
+</glyph>

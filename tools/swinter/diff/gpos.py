@@ -480,7 +480,9 @@ def check_gpos(font: Font, ref: Font, gmap: GlyphMap,
     Args:
         font: The font under test.
         ref: The reference.
-        gmap: Pairs the glyphs; unpaired ones are not compared.
+        gmap: Pairs the glyphs; unpaired ones are not compared. A
+            stand-in (`GlyphMap.stand`) is, and its records go by its
+            own name.
         locations: Where to compare values that vary.
         tolerance: Largest difference per field that still matches,
             in font units.
@@ -493,7 +495,9 @@ def check_gpos(font: Font, ref: Font, gmap: GlyphMap,
 
     if "GPOS" not in font.tt or "GPOS" not in ref.tt:
         return {}
-    sides = _sides(font, ref, [(gmap.r2f[r], r) for r in sorted(gmap.r2f)])
+    sides = _sides(font, ref, [(gmap.r2f[r], r) for r in sorted(gmap.r2f)]
+                   + sorted(gmap.stand.items()))
+    own = frozenset(font.glyph_order[f] for f in gmap.stand)
     unmodelled = {side: _unmodelled(s.font)
                   for side, s in zip(SIDES, sides, strict=True)}
     for side, things in unmodelled.items():
@@ -509,7 +513,8 @@ def check_gpos(font: Font, ref: Font, gmap: GlyphMap,
     stats = {"pair": 0, "mark": 0, "single": 0}
     for group, first, second, loc, values, delta in _differing(
             sides, locations, tolerance, stats):
-        diff = _add(found, sides, group, first, second, loc, values, delta)
+        diff = _add(found, sides, group, first, second, loc, values, delta,
+                    own)
         cells[diff.id].add((group.feature, sides[0].names[first],
                             None if second is None
                             else sides[0].names[second]))
@@ -675,23 +680,34 @@ def _systems(font: Font) -> dict[tuple[str, str], dict[str, list[int]]]:
 
 
 def _signature(side: Side, lookup) -> tuple:
-    """What decides which glyphs a lookup skips, by shared glyph index:
-    flags, mark attachment class, mark filtering set."""
+    """What decides which glyphs a lookup skips: its flags and the
+    shared indices of the glyphs it skips, as HarfBuzz reads them (the
+    `GDEF` class of each glyph against the ignore flags, a mark outside
+    the mark filtering set or the mark attachment class). Two fonts
+    whose sets differ by name skip alike if they skip the same glyphs:
+    a mark the set exempts and a glyph that is no mark are both set."""
 
     flags = lookup.LookupFlag
+    kept = flags & (IGNORE_FLAGS | MARK_FILTERING | MARK_ATTACHMENT)
     gdef = side.font.tt["GDEF"].table if "GDEF" in side.font.tt else None
-    attach = filtering = None
-    if flags & MARK_ATTACHMENT and gdef is not None:
-        cls = flags >> 8
-        attach = frozenset(i for g, c in
-                           gdef.MarkAttachClassDef.classDefs.items()
-                           if c == cls for i in side.index.get(g, ()))
-    if flags & MARK_FILTERING and gdef is not None:
+    if not kept or gdef is None or gdef.GlyphClassDef is None:
+        return (kept, frozenset())
+    classes = gdef.GlyphClassDef.classDefs
+    ignored = {cls for bit, cls in ((0x2, 1), (0x4, 2), (0x8, 3))
+               if flags & bit}
+    marks = None
+    if flags & MARK_FILTERING:
         cov = gdef.MarkGlyphSetsDef.Coverage[lookup.MarkFilteringSet]
-        filtering = frozenset(i for g in cov.glyphs
-                              for i in side.index.get(g, ()))
-    return (flags & (IGNORE_FLAGS | MARK_FILTERING | MARK_ATTACHMENT),
-            attach, filtering)
+        marks = set(cov.glyphs)
+    elif flags & MARK_ATTACHMENT:
+        cls = flags >> 8
+        marks = {g for g, c in gdef.MarkAttachClassDef.classDefs.items()
+                 if c == cls}
+    skipped = frozenset(
+        i for g, c in classes.items()
+        if c in ignored or (c == 3 and marks is not None and g not in marks)
+        for i in side.index.get(g, ()))
+    return (kept, skipped)
 
 
 def _stacks(sides: list[Side], group: _Group, records: Records
@@ -777,11 +793,18 @@ KIND_WORDS = {"pair": "kerns otherwise with",
 
 def _add(found: dict[str, Difference], sides: list[Side], group: _Group,
          first: int, second: int | None, location: str,
-         values: dict[str, list], delta: float) -> Difference:
+         values: dict[str, list], delta: float,
+         own: frozenset[str] = frozenset()) -> Difference:
     """Add one cell at one location to its record: one per feature,
-    first glyph (the base, for marks) and lookup flags; return it."""
+    first glyph (the base, for marks) and lookup flags; return it. The
+    record goes by the reference's name of the first glyph, or by the
+    font's where that is in ``own``; so does each second glyph."""
 
-    name = sides[1].names[first]
+    def named(i: int) -> str:
+        return sides[0].names[i] if sides[0].names[i] in own \
+            else sides[1].names[i]
+
+    name = named(first)
     key = f"GPOS:{group.feature}:{name}" + (
         f":flags={group.flags}" if group.flags else "")
     diff = found.get(key)
@@ -795,14 +818,15 @@ def _add(found: dict[str, Difference], sides: list[Side], group: _Group,
                 "kind": group.category,
                 "flags": group.flags,
                 "systems": group.systems,
-                "glyph": {"font": sides[0].names[first], "reference": name,
+                "glyph": {"font": sides[0].names[first],
+                          "reference": sides[1].names[first],
                           "codepoints": [f"U+{cp:04X}" for cp in cps],
                           "chars": "".join(chr(cp) for cp in cps)},
                 "seconds": [],
                 "max_delta": 0,
             })
     detail = diff.detail
-    other = None if second is None else sides[1].names[second]
+    other = None if second is None else named(second)
     if other is not None and other not in detail["seconds"]:
         detail["seconds"].append(other)
     detail["max_delta"] = max(detail["max_delta"], delta)

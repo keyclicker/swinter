@@ -5,6 +5,6 @@
   <anchor x="396" y="1118" name="top"/>
   <outline>
     <component base="iota"/>
-    <component base="dialytikaperispomeni" xOffset="-176"/>
+    <component base="dialytikaperispomeni" xOffset="-136"/>
   </outline>
 </glyph>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="macrondieresiscomb.lc.round" format="2">
+  <advance width="800"/>
+  <guideline y="1681"/>
+  <guideline y="1392"/>
+  <guideline y="1681"/>
+  <anchor x="400" y="1118" name="_top"/>
+  <outline>
+    <component base="macroncomb" yOffset="-28"/>
+    <component base="dieresiscomb.round" xOffset="-182" yOffset="261"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.schriftgestaltung.Glyphs.category</key>
+      <string>Mark</string>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

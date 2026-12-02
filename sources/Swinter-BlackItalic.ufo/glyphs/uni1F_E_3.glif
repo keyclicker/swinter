@@ -7,6 +7,6 @@
   <anchor x="757" y="1118" name="top"/>
   <outline>
     <component base="upsilon"/>
-    <component base="dialytikaoxia" xOffset="-117"/>
+    <component base="dialytikaoxia" xOffset="-131"/>
   </outline>
 </glyph>

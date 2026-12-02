@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="i.round" format="2">
+  <advance width="497"/>
+  <guideline x="322" y="2136" angle="80.6"/>
+  <anchor x="157" y="0" name="bottom"/>
+  <anchor x="255" y="595" name="cross"/>
+  <anchor x="246" y="0" name="ogonek"/>
+  <anchor x="412" y="1539" name="top"/>
+  <outline>
+    <component base="idotless"/>
+    <component base="dotaccentcomb.round" xOffset="2"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

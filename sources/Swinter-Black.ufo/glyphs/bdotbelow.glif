@@ -8,6 +8,6 @@
   <anchor x="102" y="1490" name="topbar"/>
   <outline>
     <component base="b"/>
-    <component base="dotbelow" xOffset="336"/>
+    <component base="dotbelow" xOffset="335"/>
   </outline>
 </glyph>

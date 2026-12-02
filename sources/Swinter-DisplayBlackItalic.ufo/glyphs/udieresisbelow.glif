@@ -2,7 +2,6 @@
 <glyph name="udieresisbelow" format="2">
   <advance width="1266"/>
   <unicode hex="1E73"/>
-  <guideline x="928" y="-412" angle="90"/>
   <anchor x="569" y="0" name="bottom"/>
   <anchor x="1092" y="0" name="ogonek"/>
   <anchor x="867" y="1056" name="rtophorn"/>

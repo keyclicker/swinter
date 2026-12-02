@@ -2,11 +2,11 @@
 <glyph name="macrondieresiscomb.lc" format="2">
   <advance width="832"/>
   <unicode hex="E111"/>
-  <guideline y="1328"/>
-  <guideline y="1648"/>
-  <anchor x="503" y="1056" name="_top"/>
+  <guideline x="1" y="1328" angle="0"/>
+  <guideline x="1" y="1648" angle="0"/>
+  <anchor x="504" y="1056" name="_top"/>
   <outline>
-    <component base="macroncomb" xOffset="-3" yOffset="-18"/>
-    <component base="dieresiscomb" xOffset="-108" yOffset="270"/>
+    <component base="macroncomb" xOffset="-2" yOffset="-18"/>
+    <component base="dieresiscomb" xOffset="-107" yOffset="270"/>
   </outline>
 </glyph>

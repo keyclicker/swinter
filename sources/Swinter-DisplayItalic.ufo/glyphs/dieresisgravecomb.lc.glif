@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dieresisgravecomb.lc" format="2">
-  <advance width="1136"/>
+  <advance width="1137"/>
   <unicode hex="E10E"/>
-  <guideline y="1328"/>
-  <guideline y="1520"/>
-  <anchor x="656" y="1056" name="_top"/>
+  <guideline x="1" y="1328" angle="0"/>
+  <guideline x="1" y="1520" angle="0"/>
+  <anchor x="657" y="1056" name="_top"/>
   <outline>
-    <component base="dieresiscomb" xOffset="-9" yOffset="-50"/>
-    <component base="grave_compact" xOffset="263" yOffset="279"/>
+    <component base="grave_compact" xOffset="264" yOffset="279"/>
+    <component base="dieresiscomb" xOffset="-2" yOffset="-66"/>
   </outline>
 </glyph>

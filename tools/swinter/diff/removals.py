@@ -246,8 +246,9 @@ class Removals:
         replaced: Of `intended`, the reference glyphs the promotion shows
             another glyph for, wherever they show.
         switched_names: The names the FeatureParams of a promoted tag
-            the font switches back with give in either font, to the tag:
-            the switch now says what it brings back.
+            the font switches back with, or of a back tag
+            (`promotions.Promotion.back`), give in either font, to the
+            tag: the switch now says what it brings back.
     """
 
     glyphs: frozenset[int]
@@ -308,7 +309,8 @@ class Removals:
             promotion=promotion,
             replaced=replaced,
             switched_names={
-                name: tag for tag in sorted(promotion.inverted)
+                name: tag for tag in sorted(promotion.inverted
+                                            | promotion.back)
                 for f in (font, ref) for name in _param_names(f, {tag})}
             if promotion else {},
         )
@@ -387,16 +389,17 @@ class Removals:
                                       "sets it so"]}
 
     def explain_tables(self, font: Font, ref: Font, report: Report,
-                       redrawn: frozenset[int] = frozenset()) -> None:
+                       own: frozenset[int] = frozenset()) -> None:
         """Say what follows from the removals in table records.
 
         Feature lists and FeatureParams of removed features, their names
         in `name`, a reference lookup that only removed features used,
         or that nothing used and the font does not have, and
         `xAvgCharWidth`, which is the average advance of the glyphs
-        that stay; a glyph a promotion refitted (``redrawn``, font
-        glyph ids, `promotions.redrawn_composites`) counts at its own
-        advance, which its advance records report.
+        that stay, stand-ins included; a glyph a promotion refitted or
+        switched back (``own``, font glyph ids,
+        `promotions.redrawn_composites`, `promotions.switched_back`)
+        counts at its own advance, which its advance records report.
         """
 
         dead = {(d.detail["table"], _lookup_xml(font.tt, d.detail["table"],
@@ -405,18 +408,18 @@ class Removals:
                 if d.check == "coverage" and d.detail.get("side") == "font"
                 and d.detail.get("dead")}
         for diff in report.differences:
-            found = self._table_cause(diff, font, ref, dead, redrawn)
+            found = self._table_cause(diff, font, ref, dead, own)
             if found:
                 diff.detail["follows_from"] = found
 
     def _table_cause(self, diff: Difference, font: Font, ref: Font,
                      dead: set[tuple[str, str]],
-                     redrawn: frozenset[int]) -> dict[str, list[str]]:
+                     own: frozenset[int]) -> dict[str, list[str]]:
         """What a table record follows from; empty if no removal.
 
         Args:
             dead: ``(table, XML)`` of the font's dead lookups.
-            redrawn: Font glyphs a promotion refitted.
+            own: Font glyphs counted at their own advance.
         """
 
         detail = diff.detail
@@ -441,13 +444,13 @@ class Removals:
                     ref.tt, table, li)) not in dead:
                 return {"lookups": [f"{table} {li} (dead, not in the "
                                     "font)"]}
-        if diff.id == "OS/2:xAvgCharWidth" and self.gmap is not None \
-                and _average_advance(font, ref, self.gmap.r2f,
-                                     redrawn) == detail.get("font"):
-            refitted = (f", {len(redrawn)} of them refitted"
-                        if redrawn else "")
-            return {"average": [f"advance of the {len(self.gmap.r2f)} "
-                                f"glyphs that stay{refitted}"]}
+        if diff.id == "OS/2:xAvgCharWidth" and self.gmap is not None:
+            pairs = self.gmap.compared()
+            if _average_advance(font, ref, pairs, own) == detail.get("font"):
+                mine = (f", {len(own)} of them at their own advance"
+                        if own else "")
+                return {"average": [f"advance of the {len(pairs)} "
+                                    f"glyphs that stay{mine}"]}
         return {}
 
     def _feature_cause(self, detail: dict[str, Any]) -> dict[str, list[str]]:
@@ -461,6 +464,10 @@ class Removals:
         elif isinstance(detail.get("reference"), list):  # a feature list
             tags = set(detail["reference"]) ^ set(detail.get("font") or [])
             gone = bool(tags)
+            back = tags & (self.promotion.back if self.promotion else set())
+            if back and tags - back and tags - back <= self.features:
+                return {"features": sorted(tags - back),
+                        "switched_back": sorted(back)}
         else:  # ``features:<table> <tag> params``
             tags = set(detail.get("key", "").split()[1:2])
             gone = detail.get("font") is None
@@ -534,17 +541,17 @@ def _param_names(font: Font, tags: Iterable[str]) -> set[str]:
     return out - {None}
 
 
-def _average_advance(font: Font, ref: Font, kept: dict[int, int],
-                     redrawn: frozenset[int]) -> int:
-    """`xAvgCharWidth` over the reference glyphs in ``kept`` (reference
-    to font glyph id): the mean of their nonzero default advances,
-    rounded; a font glyph in ``redrawn`` at its own advance."""
+def _average_advance(font: Font, ref: Font, pairs: list[tuple[int, int]],
+                     own: frozenset[int]) -> int:
+    """`xAvgCharWidth` over the font glyphs of ``pairs`` (font,
+    reference glyph id; `GlyphMap.compared`): the mean of their
+    nonzero default advances, rounded; each at its reference glyph's
+    advance, a font glyph in ``own`` at its own."""
 
-    def advance(r: int) -> int:
-        f = kept[r]
-        if f in redrawn:
+    def advance(f: int, r: int) -> int:
+        if f in own:
             return font.tt["hmtx"].metrics[font.glyph_order[f]][0]
         return ref.tt["hmtx"].metrics[ref.glyph_order[r]][0]
 
-    widths = [w for r in kept if (w := advance(r))]
+    widths = [w for f, r in pairs if (w := advance(f, r))]
     return round(sum(widths) / len(widths)) if widths else 0

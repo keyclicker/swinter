@@ -4,9 +4,9 @@
   <unicode hex="1FE2"/>
   <anchor x="544" y="0" name="bottom"/>
   <anchor x="1166" y="446" name="ogonek"/>
-  <anchor x="720" y="1056" name="top"/>
+  <anchor x="1036" y="1490" name="top"/>
   <outline>
     <component base="upsilon"/>
-    <component base="dialytikavaria" xOffset="155"/>
+    <component base="dialytikavaria" xOffset="-103"/>
   </outline>
 </glyph>

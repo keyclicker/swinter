@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="comma.numr" format="2">
-  <advance width="474"/>
+  <advance width="475"/>
   <outline>
-    <component base="comma" xOffset="76" yOffset="701"/>
+    <component base="comma.dnom" xOffset="116" yOffset="699"/>
   </outline>
 </glyph>

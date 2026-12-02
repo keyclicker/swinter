@@ -9,7 +9,7 @@
   <anchor x="303" y="1904" name="top"/>
   <outline>
     <component base="l.1"/>
-    <component base="dotbelow" xOffset="-32"/>
+    <component base="dotbelow" xOffset="-33"/>
     <component base="macroncomb" xOffset="-113" yOffset="372"/>
   </outline>
   <lib>

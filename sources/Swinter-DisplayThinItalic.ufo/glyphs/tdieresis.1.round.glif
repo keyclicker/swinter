@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tdieresis.1.round" format="2">
+  <advance width="443"/>
+  <anchor x="191" y="0" name="bottom"/>
+  <anchor x="184" y="0" name="cedilla"/>
+  <anchor x="325" y="0" name="lfthook"/>
+  <anchor x="481" y="1490" name="raccent"/>
+  <anchor x="354" y="1713" name="top"/>
+  <outline>
+    <component base="t.1"/>
+    <component base="dieresiscomb.round" xOffset="-329" yOffset="288"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

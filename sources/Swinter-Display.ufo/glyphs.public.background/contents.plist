@@ -76,8 +76,8 @@
     <string>_part.q_big.glif</string>
     <key>_part.tcurl_base</key>
     <string>_part.tcurl_base.glif</string>
-    <key>acutedotcomb.lc.ss07</key>
-    <string>acutedotcomb.lc.ss07.glif</string>
+    <key>acutedotcomb.lc</key>
+    <string>acutedotcomb.lc.glif</string>
     <key>ae</key>
     <string>ae.glif</string>
     <key>afii10018</key>
@@ -126,14 +126,12 @@
     <string>caroncomb.glif</string>
     <key>circumflexcomb</key>
     <string>circumflexcomb.glif</string>
-    <key>colon.ss07</key>
-    <string>colon.ss07.glif</string>
-    <key>comma</key>
-    <string>comma.glif</string>
+    <key>colon</key>
+    <string>colon.glif</string>
+    <key>comma.round</key>
+    <string>comma.round.glif</string>
     <key>comma.tf</key>
     <string>comma.tf.glif</string>
-    <key>comma.tf.ss07</key>
-    <string>comma.tf.ss07.glif</string>
     <key>copyright</key>
     <string>copyright.glif</string>
     <key>cstretch</key>
@@ -144,16 +142,16 @@
     <string>dblgravecmb.glif</string>
     <key>deltaturn</key>
     <string>deltaturn.glif</string>
-    <key>dieresis.three.ss07</key>
-    <string>dieresis.three.ss07.glif</string>
-    <key>dieresiscomb.ss07</key>
-    <string>dieresiscomb.ss07.glif</string>
-    <key>dieresistonos.ss07</key>
-    <string>dieresistonos.ss07.glif</string>
+    <key>dieresis.three</key>
+    <string>dieresis.three.glif</string>
+    <key>dieresiscomb</key>
+    <string>dieresiscomb.glif</string>
+    <key>dieresistonos</key>
+    <string>dieresistonos.glif</string>
     <key>dngb_ballotx</key>
     <string>dngb_ballotx.glif</string>
-    <key>dotaccentcomb.ss07</key>
-    <string>dotaccentcomb.ss07.glif</string>
+    <key>dotaccentcomb</key>
+    <string>dotaccentcomb.glif</string>
     <key>e</key>
     <string>e.glif</string>
     <key>eight</key>
@@ -170,8 +168,8 @@
     <string>eshlooprev.glif</string>
     <key>eta</key>
     <string>eta.glif</string>
-    <key>exclam.ss07</key>
-    <string>exclam.ss07.glif</string>
+    <key>exclam</key>
+    <string>exclam.glif</string>
     <key>five</key>
     <string>five.glif</string>
     <key>florin</key>
@@ -200,12 +198,12 @@
     <string>hookabovecomb.glif</string>
     <key>hyphen</key>
     <string>hyphen.glif</string>
-    <key>i.ss07</key>
-    <string>i.ss07.glif</string>
+    <key>i</key>
+    <string>i.glif</string>
     <key>iicyrillic</key>
     <string>iicyrillic.glif</string>
-    <key>interrobang</key>
-    <string>interrobang.glif</string>
+    <key>interrobang.round</key>
+    <string>interrobang.round.glif</string>
     <key>izhitsacyrillic</key>
     <string>izhitsacyrillic.glif</string>
     <key>jcrosstail.ccmp</key>
@@ -230,8 +228,8 @@
     <string>minus.glif</string>
     <key>nine</key>
     <string>nine.glif</string>
-    <key>odieresis.ss07</key>
-    <string>odieresis.ss07.glif</string>
+    <key>odieresis</key>
+    <string>odieresis.glif</string>
     <key>oe.sc</key>
     <string>oe.sc.glif</string>
     <key>ogonek.A</key>
@@ -268,20 +266,20 @@
     <string>p.glif</string>
     <key>pemiddlehookcyrillic</key>
     <string>pemiddlehookcyrillic.glif</string>
-    <key>period.ss07</key>
-    <string>period.ss07.glif</string>
+    <key>period</key>
+    <string>period.glif</string>
     <key>philatin</key>
     <string>philatin.glif</string>
     <key>pi</key>
     <string>pi.glif</string>
     <key>pisymbolgreek</key>
     <string>pisymbolgreek.glif</string>
-    <key>quotedblbase</key>
-    <string>quotedblbase.glif</string>
+    <key>quotedblbase.round</key>
+    <string>quotedblbase.round.glif</string>
     <key>quotedblreversed</key>
     <string>quotedblreversed.glif</string>
-    <key>quotedblreversed.ss08</key>
-    <string>quotedblreversed.ss08.glif</string>
+    <key>quoteright.round</key>
+    <string>quoteright.round.glif</string>
     <key>returnsymbol</key>
     <string>returnsymbol.glif</string>
     <key>rfishhook</key>
@@ -292,8 +290,8 @@
     <string>rho1.glif</string>
     <key>rturnascend</key>
     <string>rturnascend.glif</string>
-    <key>semicolon.ss07</key>
-    <string>semicolon.ss07.glif</string>
+    <key>semicolon</key>
+    <string>semicolon.glif</string>
     <key>semisoftsign-cy</key>
     <string>semisoftsign-cy.glif</string>
     <key>seven</key>

@@ -11,6 +11,6 @@
   <anchor x="785" y="1490" name="top"/>
   <outline>
     <component base="T"/>
-    <component base="commaaccent" xOffset="352"/>
+    <component base="commaaccent" xOffset="371"/>
   </outline>
 </glyph>

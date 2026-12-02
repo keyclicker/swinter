@@ -9,6 +9,6 @@
   <anchor x="613" y="1132" name="tophorn"/>
   <outline>
     <component base="o"/>
-    <component base="dotbelow" xOffset="369"/>
+    <component base="dotbelow" xOffset="365"/>
   </outline>
 </glyph>

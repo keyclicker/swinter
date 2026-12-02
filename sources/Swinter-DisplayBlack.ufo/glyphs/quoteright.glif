@@ -1,14 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="quoteright" format="2">
-  <advance width="527"/>
+  <advance width="504"/>
   <unicode hex="2019"/>
   <unicode hex="02BC"/>
   <outline>
-    <contour>
-      <point x="64" y="880" type="line"/>
-      <point x="339" y="880" type="line"/>
-      <point x="495" y="1490" type="line"/>
-      <point x="125" y="1490" type="line"/>
-    </contour>
+    <component base="comma" xOffset="-20" yOffset="1106"/>
   </outline>
 </glyph>

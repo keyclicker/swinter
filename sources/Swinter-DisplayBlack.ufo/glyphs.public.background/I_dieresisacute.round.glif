@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Idieresisacute.round" format="2">
+  <outline>
+    <contour>
+      <point x="86" y="46" type="line"/>
+      <point x="510" y="46" type="line"/>
+      <point x="510" y="1490" type="line"/>
+      <point x="86" y="1490" type="line"/>
+    </contour>
+    <contour>
+      <point x="344" y="2254" type="line"/>
+      <point x="142" y="1972" type="line"/>
+      <point x="428" y="1972" type="line"/>
+      <point x="666" y="2254" type="line"/>
+    </contour>
+    <contour>
+      <point x="76" y="1582" type="curve" smooth="yes"/>
+      <point x="167" y="1583"/>
+      <point x="233" y="1651"/>
+      <point x="234" y="1732" type="curve" smooth="yes"/>
+      <point x="235" y="1815"/>
+      <point x="167" y="1883"/>
+      <point x="76" y="1884" type="curve" smooth="yes"/>
+      <point x="-17" y="1884"/>
+      <point x="-83" y="1815"/>
+      <point x="-82" y="1732" type="curve" smooth="yes"/>
+      <point x="-83" y="1651"/>
+      <point x="-17" y="1583"/>
+    </contour>
+    <contour>
+      <point x="520" y="1582" type="curve" smooth="yes"/>
+      <point x="612" y="1583"/>
+      <point x="678" y="1651"/>
+      <point x="678" y="1732" type="curve" smooth="yes"/>
+      <point x="678" y="1815"/>
+      <point x="612" y="1883"/>
+      <point x="520" y="1884" type="curve" smooth="yes"/>
+      <point x="428" y="1884"/>
+      <point x="361" y="1815"/>
+      <point x="362" y="1732" type="curve" smooth="yes"/>
+      <point x="363" y="1651"/>
+      <point x="428" y="1583"/>
+    </contour>
+  </outline>
+</glyph>

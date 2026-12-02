@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tworoman.round" format="2">
+  <advance width="886"/>
+  <anchor x="128" y="0" name="bottom_1"/>
+  <anchor x="571" y="0" name="bottom_2"/>
+  <anchor x="224" y="582" name="cross_1"/>
+  <anchor x="667" y="582" name="cross_2"/>
+  <anchor x="152" y="0" name="ogonek_1"/>
+  <anchor x="595" y="0" name="ogonek_2"/>
+  <anchor x="371" y="1467" name="top_1"/>
+  <anchor x="814" y="1467" name="top_2"/>
+  <outline>
+    <component base="i.round"/>
+    <component base="i.round" xOffset="443"/>
+  </outline>
+</glyph>

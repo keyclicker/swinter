@@ -30,8 +30,13 @@ or regenerates anything here (SW-32).
 - `cv11-single-storey-a.fea` turns every `a` single-storey (SW-251):
   each glyph that is `a` or built on it has its twin built on `a.1`
   (`tests/test_features.py`). The Italic `a` is single-storey already.
-- The set is D-15's after Stage 1b (SW-150, SW-18) and SW-251; SW-19
-  and SW-113 still swap or rename some. `tests/test_features.py`
+- `ss03` in each style's file turns the square punctuation, the
+  default since SW-19, round: one rule per glyph that carries a dot,
+  comma or quote, to its `.round` twin (`tests/test_features.py`).
+  The `cv05`, `cv08` and `cv11` rules name the `.round` forms too, so
+  the switches combine.
+- The set is D-15's after Stage 1c (SW-150, SW-18, SW-19) and SW-251;
+  SW-113 still renames some. `tests/test_features.py`
   pins the set, `tests/test_switches.py` what each switch does to
   each character and which features `aalt` names; a change on
   purpose rewrites the snapshot with `--write-switches`. No feature
@@ -45,7 +50,8 @@ or regenerates anything here (SW-32).
 In Inter's Glyphs sources the app rebuilt these blocks from glyph
 names at every export: the classes `@Uppercase`, `@Lowercase` and
 `@All`, and 12 features (`aalt locl sinf numr dnom case subs sups tnum
-ordn ss07 ss08`). The conversion wrote their code out once.
+ordn ss07 ss08`; SW-19 made the last two `ss03`). The conversion
+wrote their code out once.
 The marker now only says where the code came from: nothing rebuilds
 it. A new glyph (`X.tf`, `X.case`, `X.ss07`, a new capital) joins a
 feature or a class only when someone adds it by hand, and nothing

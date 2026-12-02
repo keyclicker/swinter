@@ -2,11 +2,10 @@
 <glyph name="ibar" format="2">
   <advance width="572"/>
   <unicode hex="0268"/>
-  <guideline x="523.875"/>
   <anchor x="286" y="0" name="bottom"/>
   <anchor x="286" y="594" name="cross"/>
   <anchor x="486" y="0" name="ogonek"/>
-  <anchor x="285" y="1531" name="top"/>
+  <anchor x="286" y="1490" name="top"/>
   <outline>
     <component base="i"/>
     <component base="crossbar" xOffset="-210" yOffset="-151"/>

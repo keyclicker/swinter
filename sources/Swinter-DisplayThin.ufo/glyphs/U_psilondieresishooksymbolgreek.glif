@@ -3,7 +3,7 @@
   <advance width="1092"/>
   <unicode hex="03D4"/>
   <anchor x="60" y="1490" name="tonos"/>
-  <anchor x="546" y="1859" name="top"/>
+  <anchor x="546" y="1796" name="top"/>
   <outline>
     <component base="Upsilonhooksymbol"/>
     <component base="dieresiscomb" xOffset="12" yOffset="434"/>

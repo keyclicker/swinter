@@ -1,36 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dieresistonos" format="2">
-  <advance width="1562"/>
+  <advance width="1592"/>
   <unicode hex="0385"/>
-  <anchor x="781" y="1118" name="_top"/>
+  <anchor x="796" y="1118" name="_top"/>
+  <anchor x="443" y="1586" name="top"/>
   <outline>
     <contour>
-      <point x="1128" y="1247" type="curve" smooth="yes"/>
-      <point x="1225" y="1247"/>
-      <point x="1304" y="1323"/>
-      <point x="1304" y="1416" type="curve" smooth="yes"/>
-      <point x="1304" y="1509"/>
-      <point x="1225" y="1585"/>
-      <point x="1128" y="1585" type="curve" smooth="yes"/>
-      <point x="1031" y="1585"/>
-      <point x="952" y="1509"/>
-      <point x="952" y="1416" type="curve" smooth="yes"/>
-      <point x="952" y="1323"/>
-      <point x="1031" y="1247"/>
+      <point x="273" y="1256" type="line"/>
+      <point x="613" y="1256" type="line"/>
+      <point x="613" y="1586" type="line"/>
+      <point x="273" y="1586" type="line"/>
     </contour>
     <contour>
-      <point x="434" y="1247" type="curve" smooth="yes"/>
-      <point x="531" y="1247"/>
-      <point x="610" y="1323"/>
-      <point x="610" y="1416" type="curve" smooth="yes"/>
-      <point x="610" y="1509"/>
-      <point x="531" y="1585"/>
-      <point x="434" y="1585" type="curve" smooth="yes"/>
-      <point x="337" y="1585"/>
-      <point x="258" y="1509"/>
-      <point x="258" y="1416" type="curve" smooth="yes"/>
-      <point x="258" y="1323"/>
-      <point x="337" y="1247"/>
+      <point x="979" y="1256" type="line"/>
+      <point x="1319" y="1256" type="line"/>
+      <point x="1319" y="1586" type="line"/>
+      <point x="979" y="1586" type="line"/>
     </contour>
     <component base="tonos.top" xOffset="408" yOffset="235"/>
   </outline>

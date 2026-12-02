@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Xdotaccent.round" format="2">
+  <advance width="1610"/>
+  <anchor x="709" y="-6" name="bottom"/>
+  <anchor x="833" y="744" name="cross"/>
+  <anchor x="1392" y="0" name="cyrtic"/>
+  <anchor x="1037" y="1972" name="top"/>
+  <outline>
+    <component base="X"/>
+    <component base="dotaccentcomb.round" xOffset="530" yOffset="372"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

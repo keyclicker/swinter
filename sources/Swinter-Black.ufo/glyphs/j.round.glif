@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="j.round" format="2">
+  <advance width="606"/>
+  <outline>
+    <component base="jdotless"/>
+    <component base="dotaccentcomb.round" xOffset="-31"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

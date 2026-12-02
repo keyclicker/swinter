@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="elevenroman.round" format="2">
+  <advance width="1460"/>
+  <anchor x="519" y="0" name="bottom_1"/>
+  <anchor x="1249" y="0" name="bottom_2"/>
+  <anchor x="1250" y="594" name="cross"/>
+  <anchor x="961" y="0" name="cyrtic"/>
+  <anchor x="1334" y="0" name="ogonek"/>
+  <anchor x="843" y="0" name="right"/>
+  <anchor x="519" y="1056" name="top_1"/>
+  <anchor x="1249" y="1494" name="top_2"/>
+  <outline>
+    <component base="x"/>
+    <component base="i.round" xOffset="1038"/>
+  </outline>
+</glyph>

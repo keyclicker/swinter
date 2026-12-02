@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="oneroman.round" format="2">
+  <advance width="512"/>
+  <anchor x="108" y="0" name="bottom"/>
+  <anchor x="204" y="582" name="cross"/>
+  <anchor x="132" y="0" name="ogonek"/>
+  <anchor x="351" y="1467" name="top"/>
+  <outline>
+    <component base="i.round" xOffset="-20"/>
+  </outline>
+</glyph>

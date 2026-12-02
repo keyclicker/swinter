@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dieresisgravecomb.uc" format="2">
-  <advance width="1298"/>
+  <advance width="1303"/>
   <unicode hex="E124"/>
   <outline>
     <component base="dieresisgravecomb.lc" xOffset="72" yOffset="434"/>

@@ -3,10 +3,6 @@
   <advance width="400"/>
   <unicode hex="2236"/>
   <unicode hex="EE01"/>
-  <note>
-mathematical ratio operator.
-EE01 is a codepoint Android OS uses for the same glyph. See https://github.com/rsms/inter/pull/212
-</note>
   <outline>
     <component base="colon.case"/>
   </outline>

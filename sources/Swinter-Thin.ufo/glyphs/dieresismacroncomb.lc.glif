@@ -5,10 +5,10 @@
   <guideline y="1681"/>
   <guideline y="1392"/>
   <guideline y="1681"/>
-  <anchor x="582" y="1118" name="_top"/>
+  <anchor x="598" y="1118" name="_top"/>
   <outline>
-    <component base="dieresiscomb" yOffset="-28"/>
-    <component base="macroncomb" xOffset="182" yOffset="261"/>
+    <component base="macroncomb" xOffset="198" yOffset="261"/>
+    <component base="dieresiscomb" yOffset="16"/>
   </outline>
   <lib>
     <dict>

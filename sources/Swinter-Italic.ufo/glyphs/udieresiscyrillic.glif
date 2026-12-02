@@ -4,7 +4,7 @@
   <unicode hex="04F1"/>
   <anchor x="764" y="0" name="bottom"/>
   <anchor x="574" y="0" name="ogonek"/>
-  <anchor x="738" y="1538" name="top"/>
+  <anchor x="730" y="1490" name="top"/>
   <outline>
     <component base="ydieresis"/>
   </outline>

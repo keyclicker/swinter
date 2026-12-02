@@ -11,6 +11,6 @@
   <anchor x="957" y="1924" name="top"/>
   <outline>
     <component base="H"/>
-    <component base="dieresiscomb" xOffset="237" yOffset="434"/>
+    <component base="dieresiscomb" xOffset="238" yOffset="434"/>
   </outline>
 </glyph>
