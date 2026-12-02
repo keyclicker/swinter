@@ -502,19 +502,50 @@ in the source. Check: default text renders like the fork's build.
 `rsms/inter#797` (bad kerning between the `G` spur and round letters)
 then hits the default `G`.
 
+The five clash where a letter has two of them; no glyph has both
+(`hb-shape`, variable fonts): `cv05,ss07` gives `ŀ ļ` square
+accents but no tail (`ldot.ss07`, `uni013C.ss07`, `l` is `l.ss02`);
+`cv10,ss07` gives `Ģ` without the spur (`uni0122.ss07`). Draw the
+combined glyphs. `ss08` is built from `comma.ss07`
+(`quoteright.ss08`, `quotedblright.ss08`).
+
 ### SW-19 Redo the `ss07` coverage fix (task)
 
 In Inter, 50 glyphs keep round dots with `ss07` on, e.g. `Ёёіїј¡¿`.
-Causes, from `keyclicker/inter@c567373f1`:
+That undercounts: in the variable fonts, 81 encoded characters per
+style (the same in both) have no `ss07` rule but a component that
+`ss07` squares (`period`, `exclam`, `question`, `uni0307`, `uni0308`,
+`uni0326`, `dieresistonos`, 10 `*.lc` marks), e.g. `ĳ Ŀ Ț Ё і ї ј
+Ӓ Ӧ ‼ ⅰ ∶` and 8 PUA glyphs. Counted with fontTools over composite
+components, so dots drawn as contours (`¡ ¿`) are not in it; another
+count of the same kind gave 82. Causes, from
+`keyclicker/inter@c567373f1`:
 
 - 31 `.ss07` glyphs are named after a glyph that does not exist
   (`Io-cy.ss07`, but the base is `afii10023`), so nothing maps to them.
+  Still 31 in each built style (no `ss07` rule outputs them).
 - 16 alias glyphs have no twin (`icyrillic` is `i`).
 - `questiondown`, `exclamdown`, `exclamdown.case` have none.
 
 Still without a twin in the fork: composites of several parts (`ij`,
 `‼`, `Ldot`, roman numerals). Moot for every glyph whose `ss07` form
 becomes the default in SW-18.
+
+### SW-113 Tidy the feature list after D-15 (task)
+
+Once D-15 says which features stay. Read from the feature code and
+the variable fonts (`hb-shape`, fontTools):
+
+- `aalt` lists 13 features (`locl` to `ss08`), no `cv`; `salt`
+  holds 14 of the 16 `cv` rule sets in Roman, not `cv11` and `cv15`
+  (13 in Italic, which has no `cv11`, `cv16`). Make both match the
+  features that stay.
+- `case` is nearly redundant with `calt`: of the 52 glyphs `case`
+  maps, 51 come out the same with `calt` alone between capitals
+  (`H?H`); only `¡` becomes `exclamdown.case`.
+- Features share glyphs, so a dropped feature's glyphs may still be
+  needed: `ss08` is built from `comma.ss07`; `dlig` outputs `cv12`
+  and `cv13` glyphs (`f.1`, `t.1`).
 
 ## Stage 2: shaping
 
@@ -607,6 +638,29 @@ same in Roman and Italic.
   Kako, Marshallese and others. `latn` has `mark`, so these have
   another cause, not looked at: probably base letters without the
   anchor.
+
+### SW-110 `pnum` never fires (bug)
+
+Its 61 rules map `.tf` figures back (`one.tf` by `one`), but only
+`tnum` makes `.tf` glyphs, and its lookups come after `pnum`'s. So
+`pnum` alone changes nothing and `pnum,tnum` gives `one.tf`
+(`hb-shape`, variable fonts). Inherited from Inter. Fix the lookup
+order or drop the feature (D-15).
+
+### SW-111 `cv08` skips plain Greek, `Ĳ`, `Ӏ` and roman numerals (bug)
+
+`cv08` (I with serifs) maps `I` and polytonic `Ἰ Ἱ …`
+(`uni1F38.1`), but not `Ι Ί Ϊ`, `Ĳ`, `Ӏ` (U+04C0) or `Ⅰ Ⅱ …`
+(`hb-shape`, Roman). Add the missing glyphs and rules, every master.
+
+### SW-112 Capital `Ţ` has no `locl` rule and a swapped name (bug)
+
+The source glyph `Tcommaaccent` is U+0162, `T` + `cedillacomb`;
+`uni021A` is U+021A, `T` + `commaaccent`. Their production names
+collide: `Tcommaaccent` is built as `uni021A`, the real U+021A as
+`uni021A.1` (cmap of the variable fonts). `locl` for `ROM` and `MOL`
+maps `Scedilla`, `scedilla`, `tcedilla`, not the capital `Ţ`. Rename
+the glyph (`Tcedilla`), then add `sub Tcedilla by uni021A;`.
 
 ## Stage 3: outlines
 
@@ -907,6 +961,10 @@ mark with an advance (495 in Regular). A shaper that classes glyphs by
 GDEF treats them as bases: no mark positioning, no zeroed advance.
 Check each with `hb-shape` before and after; it is a visual change.
 
+89 rules of `ccmp.fea` wait for marks with private-use code points
+only, so only text typed in PUA reaches them (reported, not
+re-checked).
+
 ### SW-47 Letters without their other case (bug)
 
 Found by `swinter lint` (#9), inherited from Inter. 15 letters have no
@@ -921,12 +979,21 @@ language" goal; draw the missing partners.
 
 Found by `swinter lint` (#9), inherited from Inter. In Roman,
 `uni0430.1` (single-storey `а`), `uni04D1.1` (`ӑ`) and `aturn.1`
-exist but no feature maps to them: `cv11` switches Latin `a` only.
+exist but no feature maps to them. `cv11` does switch Cyrillic `а`,
+to the Latin `a.1`; `ӑ ӓ ɐ` stay two-storey. `cv16` maps `а ӑ ɐ` but
+misses `ӓ` (`hb-shape`, Roman).
 Both styles carry five `.cn` marks no lookup uses (`uni1DC4.cn`,
 `uni1DC6.cn`, `koronisaccentleft.cn`, `macrondieresiscomb.cn`,
-`tildemacroncomb.cn`). Decide per glyph: join the feature (Cyrillic
-`а` with `cv11` is likely what Inter meant) or drop it. Related:
-SW-32, D-15.
+`tildemacroncomb.cn`), and two parts no glyph uses as a component,
+`_part.t_base` and `_part.tcurl_base`: 10 glyphs in Roman, 7 in
+Italic, without a code point, a GSUB output or a composite using
+them (fontTools, variable fonts). No GSUB rule outputs any of the 21
+`.cn` glyphs, so 24 of the 620 `sub` rules of `ccmp.fea`
+(`sub a circumflexacutecomb.cn by acircumflexacute;`) never match.
+Counting feature reach from Unicode text, 124 glyphs per style are
+reached by nothing (reported, not re-checked). Decide per glyph: join
+the feature (`ӑ ɐ` with `cv11`, like `а`) or drop it. Related: SW-32,
+D-15.
 
 ### SW-49 Windows clips tall stacks (bug)
 
