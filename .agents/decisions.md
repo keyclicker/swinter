@@ -10,6 +10,48 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
+### D-39 Calls of taste in SW-251
+
+Needed before: SW-113 renames `cv11`. SW-251 took the first option
+of each. Inter's `cv11` (`94749118`) set `a.1`, 33 composites and `ᵃ ₐ`
+as it drew and kerned them; #32 keeps all of that (HarfBuzz, 18
+instances, every letter it covered alone, with every mark, and both
+ways with every encoded partner that SW-18 left as it was, with and
+without `ss07`: equal but for the accented spurred G, D-38 call 3).
+The calls are where Inter's switch did not reach. Sizes: kerning
+with every encoded partner, both orders, per Roman master, from the
+sources (`ufoLib2`, `lookupKerningValue`); "looser" counts pairs
+#32 sets wider than the option.
+
+1. `ӑ` turns into `abrevecyrillic.1`, `а` into `acyrillic.1`; both
+   kern as their Latin twins `ă.1` and `a.1` (`public.kern1.u`,
+   `public.kern2.o`). Inter's switch gave `а` `a.1` itself, so `а`
+   kerns as Inter set it. For `ӑ` Inter's switch did nothing: it
+   stayed double-storey, so either option is new there. Option: the
+   groups Inter stored for the two glyphs it never reached,
+   `public.kern1.a` and `public.kern2.a` (today the right side of
+   `n m h`, the left of the tailed `a`): per glyph 595 to 692 pairs
+   per master, -150 to +160 units, 121 to 233 looser; for both
+   glyphs 1,190 to 1,384 pairs, 242 to 466 looser.
+2. `ɐ` turns into `aturn.1` (`a.1` turned) and keeps the groups
+   Inter stored for it: `public.kern1.e`, `public.kern2.m`. Option:
+   the default `ɐ`'s since SW-18, `kern1.e` and `kern2.t` (D-38
+   call 8): 348 to 531 pairs, -170 to +130, 112 to 232 looser.
+3. `ӓ` and `ą̊`, which have no twin at Inter, are built as their
+   defaults are, on the single-storey parts: `ӓ.1` is `ä.1`, as `ӓ`
+   is `ä`; `ą̊.1` is `å.1` with the ogonek of `ą.1` at its offset,
+   with `ą.1`'s advance and anchors, as `ą̊` has `ą`'s. They kern as
+   `ä.1` and `ą.1`. Option: none drawn; no other construction was
+   tried.
+
+Seen, not a call of SW-251: under `cv11`, `Ĝ Ğ Ġ Ģ Ǥ Ǧ Ǵ Ḡ Ɠ` kern
+with every single-storey `a` as `G` does, -20 to -80 units against
+Inter's `cv10` with `cv11`, which gave them no kerning (D-38 call 3).
+
+Recommendation: as taken. 1 and 3 give one `a` one spacing in both
+scripts; 2 is Inter's data for a glyph whose sides fit its groups
+(a stem on the left as `m`, a bowl on the right).
+
 ### D-38 Calls of taste in SW-18
 
 Needed before: SW-210's redo of the new letters' kerning and refits.

@@ -1306,6 +1306,10 @@
     <string>a.glif</string>
     <key>a.1</key>
     <string>a.1.glif</string>
+    <key>a.1.subs</key>
+    <string>a.1.subs.glif</string>
+    <key>a.1.sups</key>
+    <string>a.1.sups.glif</string>
     <key>a.sc</key>
     <string>a.sc.glif</string>
     <key>a.subs</key>
@@ -1314,40 +1318,74 @@
     <string>a.sups.glif</string>
     <key>aacute</key>
     <string>aacute.glif</string>
+    <key>aacute.1</key>
+    <string>aacute.1.glif</string>
     <key>abreve</key>
     <string>abreve.glif</string>
+    <key>abreve.1</key>
+    <string>abreve.1.glif</string>
     <key>abreveacute</key>
     <string>abreveacute.glif</string>
+    <key>abreveacute.1</key>
+    <string>abreveacute.1.glif</string>
     <key>abrevecyrillic</key>
     <string>abrevecyrillic.glif</string>
+    <key>abrevecyrillic.1</key>
+    <string>abrevecyrillic.1.glif</string>
     <key>abrevedotbelow</key>
     <string>abrevedotbelow.glif</string>
+    <key>abrevedotbelow.1</key>
+    <string>abrevedotbelow.1.glif</string>
+    <key>abrevedotbelow.1.ss07</key>
+    <string>abrevedotbelow.1.ss07.glif</string>
     <key>abrevedotbelow.ss07</key>
     <string>abrevedotbelow.ss07.glif</string>
     <key>abrevegrave</key>
     <string>abrevegrave.glif</string>
+    <key>abrevegrave.1</key>
+    <string>abrevegrave.1.glif</string>
     <key>abrevehookabove</key>
     <string>abrevehookabove.glif</string>
+    <key>abrevehookabove.1</key>
+    <string>abrevehookabove.1.glif</string>
     <key>abrevetilde</key>
     <string>abrevetilde.glif</string>
+    <key>abrevetilde.1</key>
+    <string>abrevetilde.1.glif</string>
     <key>acaron</key>
     <string>acaron.glif</string>
+    <key>acaron.1</key>
+    <string>acaron.1.glif</string>
     <key>accountof</key>
     <string>accountof.glif</string>
     <key>acircumflex</key>
     <string>acircumflex.glif</string>
+    <key>acircumflex.1</key>
+    <string>acircumflex.1.glif</string>
     <key>acircumflexacute</key>
     <string>acircumflexacute.glif</string>
+    <key>acircumflexacute.1</key>
+    <string>acircumflexacute.1.glif</string>
     <key>acircumflexdotbelow</key>
     <string>acircumflexdotbelow.glif</string>
+    <key>acircumflexdotbelow.1</key>
+    <string>acircumflexdotbelow.1.glif</string>
+    <key>acircumflexdotbelow.1.ss07</key>
+    <string>acircumflexdotbelow.1.ss07.glif</string>
     <key>acircumflexdotbelow.ss07</key>
     <string>acircumflexdotbelow.ss07.glif</string>
     <key>acircumflexgrave</key>
     <string>acircumflexgrave.glif</string>
+    <key>acircumflexgrave.1</key>
+    <string>acircumflexgrave.1.glif</string>
     <key>acircumflexhookabove</key>
     <string>acircumflexhookabove.glif</string>
+    <key>acircumflexhookabove.1</key>
+    <string>acircumflexhookabove.1.glif</string>
     <key>acircumflextilde</key>
     <string>acircumflextilde.glif</string>
+    <key>acircumflextilde.1</key>
+    <string>acircumflextilde.1.glif</string>
     <key>acute</key>
     <string>acute.glif</string>
     <key>acute_compact</key>
@@ -1370,30 +1408,54 @@
     <string>acutesubcomb.glif</string>
     <key>acyrillic</key>
     <string>acyrillic.glif</string>
+    <key>acyrillic.1</key>
+    <string>acyrillic.1.glif</string>
     <key>adblgrave</key>
     <string>adblgrave.glif</string>
+    <key>adblgrave.1</key>
+    <string>adblgrave.1.glif</string>
     <key>addresssubject</key>
     <string>addresssubject.glif</string>
     <key>adieresis</key>
     <string>adieresis.glif</string>
+    <key>adieresis.1</key>
+    <string>adieresis.1.glif</string>
+    <key>adieresis.1.ss07</key>
+    <string>adieresis.1.ss07.glif</string>
     <key>adieresis.ss07</key>
     <string>adieresis.ss07.glif</string>
     <key>adieresiscyrillic</key>
     <string>adieresiscyrillic.glif</string>
+    <key>adieresiscyrillic.1</key>
+    <string>adieresiscyrillic.1.glif</string>
     <key>adieresismacron</key>
     <string>adieresismacron.glif</string>
+    <key>adieresismacron.1</key>
+    <string>adieresismacron.1.glif</string>
+    <key>adieresismacron.1.ss07</key>
+    <string>adieresismacron.1.ss07.glif</string>
     <key>adieresismacron.ss07</key>
     <string>adieresismacron.ss07.glif</string>
     <key>adotaccent</key>
     <string>adotaccent.glif</string>
+    <key>adotaccent.1</key>
+    <string>adotaccent.1.glif</string>
+    <key>adotaccent.1.ss07</key>
+    <string>adotaccent.1.ss07.glif</string>
     <key>adotaccent.ss07</key>
     <string>adotaccent.ss07.glif</string>
     <key>adotbelow</key>
     <string>adotbelow.glif</string>
+    <key>adotbelow.1</key>
+    <string>adotbelow.1.glif</string>
+    <key>adotbelow.1.ss07</key>
+    <string>adotbelow.1.ss07.glif</string>
     <key>adotbelow.ss07</key>
     <string>adotbelow.ss07.glif</string>
     <key>adotmacron</key>
     <string>adotmacron.glif</string>
+    <key>adotmacron.1</key>
+    <string>adotmacron.1.glif</string>
     <key>ae</key>
     <string>ae.glif</string>
     <key>aeacute</key>
@@ -1478,12 +1540,18 @@
     <string>afii57636.glif</string>
     <key>agrave</key>
     <string>agrave.glif</string>
+    <key>agrave.1</key>
+    <string>agrave.1.glif</string>
     <key>ahookabove</key>
     <string>ahookabove.glif</string>
+    <key>ahookabove.1</key>
+    <string>ahookabove.1.glif</string>
     <key>aiecyrillic</key>
     <string>aiecyrillic.glif</string>
     <key>ainvertedbreve</key>
     <string>ainvertedbreve.glif</string>
+    <key>ainvertedbreve.1</key>
+    <string>ainvertedbreve.1.glif</string>
     <key>alpha</key>
     <string>alpha.glif</string>
     <key>alphatonos</key>
@@ -1492,6 +1560,8 @@
     <string>alternativekeysymbol.glif</string>
     <key>amacron</key>
     <string>amacron.glif</string>
+    <key>amacron.1</key>
+    <string>amacron.1.glif</string>
     <key>ampersand</key>
     <string>ampersand.glif</string>
     <key>anglesupcomb</key>
@@ -1506,6 +1576,8 @@
     <string>anticlockwiseO_penC_ircleA_rrow.glif</string>
     <key>aogonek</key>
     <string>aogonek.glif</string>
+    <key>aogonek.1</key>
+    <string>aogonek.1.glif</string>
     <key>approxequal</key>
     <string>approxequal.glif</string>
     <key>approxequal.case</key>
@@ -1518,14 +1590,24 @@
     <string>archdblsubcomb.glif</string>
     <key>arighthalfring</key>
     <string>arighthalfring.glif</string>
+    <key>arighthalfring.1</key>
+    <string>arighthalfring.1.glif</string>
     <key>aring</key>
     <string>aring.glif</string>
+    <key>aring.1</key>
+    <string>aring.1.glif</string>
     <key>aringacute</key>
     <string>aringacute.glif</string>
+    <key>aringacute.1</key>
+    <string>aringacute.1.glif</string>
     <key>aringbelow</key>
     <string>aringbelow.glif</string>
+    <key>aringbelow.1</key>
+    <string>aringbelow.1.glif</string>
     <key>aringogonek</key>
     <string>aringogonek.glif</string>
+    <key>aringogonek.1</key>
+    <string>aringogonek.1.glif</string>
     <key>arrowheaddownmod</key>
     <string>arrowheaddownmod.glif</string>
     <key>arrowheadleftmod</key>
@@ -1572,8 +1654,12 @@
     <string>at.case.glif</string>
     <key>atilde</key>
     <string>atilde.glif</string>
+    <key>atilde.1</key>
+    <string>atilde.1.glif</string>
     <key>aturn</key>
     <string>aturn.glif</string>
+    <key>aturn.1</key>
+    <string>aturn.1.glif</string>
     <key>austral</key>
     <string>austral.glif</string>
     <key>b</key>
@@ -3318,6 +3404,8 @@
     <string>ogonek.O_.glif</string>
     <key>ogonek.U</key>
     <string>ogonek.U_.glif</string>
+    <key>ogonek.a.1</key>
+    <string>ogonek.a.1.glif</string>
     <key>ogonek.a.2</key>
     <string>ogonek.a.2.glif</string>
     <key>ogonek.e</key>

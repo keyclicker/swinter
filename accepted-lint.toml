@@ -1988,8 +1988,10 @@ ids = [
     "overlaps_bit:no-overlaps-bit:adieresis.ss07",
     "overlaps_bit:no-overlaps-bit:agrave",
     "overlaps_bit:no-overlaps-bit:amacron",
+    "overlaps_bit:no-overlaps-bit:aogonek.1",
     "overlaps_bit:no-overlaps-bit:aring",
     "overlaps_bit:no-overlaps-bit:aringacute",
+    "overlaps_bit:no-overlaps-bit:aringogonek.1",
     "overlaps_bit:no-overlaps-bit:atilde",
     "overlaps_bit:no-overlaps-bit:aturn",
     "overlaps_bit:no-overlaps-bit:eight.dnom",
@@ -2036,7 +2038,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni2380",
     "overlaps_bit:no-overlaps-bit:uni24CF",
 ]
-hits = 66
+hits = 68
 kind = "defect"
 cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
 
@@ -2210,6 +2212,23 @@ ids = [
     "overlaps_bit:no-overlaps-bit:zbar",
 ]
 hits = 132
+kind = "defect"
+cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
+
+[[accept]]
+font = [
+    "Swinter-Black", "Swinter-Bold", "Swinter-ExtraBold", "Swinter-ExtraLight",
+    "Swinter-Light", "Swinter-Medium", "Swinter-Regular", "Swinter-SemiBold",
+    "Swinter-Thin", "SwinterDisplay-Black", "SwinterDisplay-Bold",
+    "SwinterDisplay-ExtraBold", "SwinterDisplay-ExtraLight",
+    "SwinterDisplay-Light", "SwinterDisplay-Medium", "SwinterDisplay-Regular",
+    "SwinterDisplay-SemiBold", "SwinterDisplay-Thin",
+]
+ids = [
+    "overlaps_bit:no-overlaps-bit:aogonek.1",
+    "overlaps_bit:no-overlaps-bit:aringogonek.1",
+]
+hits = 2
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 

@@ -17,8 +17,6 @@ here (D-28):
    the tag `v0.2`.
 2. Stage 2, SW-33 first (it brings `cpsp` to Cyrillic and Greek).
 
-SW-251 (single-storey `a`) fits between SW-18 and SW-113.
-
 Any time, on the maintainer's word only: SW-151 (the kerning that
 fuses `ff`, `ft`).
 
@@ -781,45 +779,41 @@ the feature blocks.
   (`tests/test_sources.py` checks they agree); the round switch
   joins `aalt`, where single alternates chain (SW-190).
 
-### SW-251 The single-storey `a` as an option again (task)
+### SW-260 Square and round forms of the dotted single-storey `a` (task)
 
-D-15 as amended 2026-12-02. A small PR of its own, after SW-18
-(it changes `a`) and before SW-113 (it numbers the switches).
+Found in SW-251, which lands before SW-19 (SW-251's plan: whichever
+of the two lands second counts them). `cv11`'s twins that carry a
+dot, Roman, counted in the sources (`ufoLib2`, Regular): 14. Seven
+defaults (`adieresis.1 adotaccent.1 adieresismacron.1 adotbelow.1
+abrevedotbelow.1 acircumflexdotbelow.1 adotmacron.1`), six of them
+with an `.ss07` twin, and `adieresiscyrillic.1` (`ӓ`, new in
+SW-251). `adotmacron.1` and `adieresiscyrillic.1` have no `.ss07`
+twin, as `ǡ` and `ӓ` have none (SW-19's 81).
 
-- Restore what #28 deleted with old `cv11` from `94749118`, Roman
-  only. Counted with `ufoLib2`, glyphs in the parent and not in
-  `5ad74581`, per Roman master, the same in all 6: 41 glyphs, 40
-  composites and 1 drawn (`a.1.sups`); `a.1`, the other drawing,
-  stayed (`ascript ascriptturn dhook qrthook` use it). Of the 41, 35
-  are rule targets, 6 were reached by nothing: `acyrillic.1
-  abrevecyrillic.1 aturn.1` (SW-48) and `abrevedotbelow.1.ss07
-  acircumflexdotbelow.1.ss07 adotbelow.1.ss07`.
-- With them: 37 rules (`cv11-single-storey-a.fea`, 36 targets, `a`
-  and `acyrillic` both to `a.1`); 0 kerning pairs; 80 members of 9
-  groups (`public.kern1.u` 34, `public.kern2.o` 36, the rest in
-  `kern1.H kern1.a kern1.a.sups kern1.e kern1.zero.subs kern2.a
-  kern2.m`); 205 anchors on all 41; 39 glyph libs; lib entries
-  `public.glyphOrder` and `public.openTypeCategories` (41 each),
-  `public.postscriptNames` (27); 36 PUA code points (drop them,
-  D-15).
-- Reach every `a`: 42 exported glyphs of `5ad74581` (Roman) are `a`
-  or built on it; 7 have no `cv11` rule. Rules for `ӑ ɐ` and the 3
-  dotted `.ss07` forms, whose glyphs come back; new glyphs and rules
-  for `ӓ` (`adieresiscyrillic`) and `aringogonek`. Inter's switch
-  left `ӑ ӓ ɐ` two-storey.
-- A test fails when a glyph built on `a` has no single-storey twin
-  or no rule.
-- Against SW-18's new default `a` (the tailed one, old `a.2`): the
-  single-storey form is its own drawing, `a.1`, and the tail does
-  not touch it. Its rules start from the default names, so they
-  replace the tailed forms as they replaced the plain ones.
-- Against SW-19: the dotted forms (`adieresis.1 adotaccent.1
-  adieresismacron.1 adotbelow.1 abrevedotbelow.1
-  acircumflexdotbelow.1 adotmacron.1`) need square and round forms
-  like every dotted glyph; whichever of the two lands second counts
-  them.
-- A reader sees: no change by default; a new switch. A visual change
-  for his approval.
+- SW-19 makes them square by default and gives them round twins, as
+  every dotted glyph.
+- `cv11` names the `.ss07` forms (`sub adieresis.ss07 by
+  adieresis.1.ss07`), so `promote_alternates.py ss07` moves their
+  drawings as twins (`adieresis.1` takes `adieresis.1.ss07`).
+- Ends with SW-19.
+
+### SW-261 `ª ℀ ℁ ⎀` keep their default `a` under `cv11` (task)
+
+Found in SW-251. `cv11` turns every letter `a`, Latin and Cyrillic
+(D-15's amendment), and `ᵃ ₐ` (`a.1.sups`, `a.1.subs`, as Inter's
+switch did). Four symbols keep their `a`, as in Inter's switch:
+`℀ ℁ ⎀` are built on `a.sups`, the tailed one since SW-18 (refitted,
+D-38 call 5); `ª` is drawn (2 contours), Inter's double-storey `a`
+(SW-210).
+
+- `ordn` runs before `cv11` and sets `ª` for an `a` after a figure:
+  with `cv11` and `ordn`, `1a` still gives the double-storey `ª`
+  (HarfBuzz, #32's build: `one ordfeminine`; `cv11` alone gives
+  `one a.1`).
+- Twins would be composites of `a.1.sups`, refitted by SW-18's rule,
+  and a single-storey `ª` (a drawing, or `a.1.sups` and the bar).
+- The maintainer decides whether "every `a`" includes them; look at
+  them with SW-210's `ª`.
 
 ### SW-113 Stage 1d: rebuild the switches (task)
 

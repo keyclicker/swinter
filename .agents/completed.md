@@ -58,3 +58,5 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   lacks (41 names); the built fonts differ in build time only.
 - SW-192, 2026-12-02, #30: every kerning and mark test sets its glyphs
   or counts as not reachable by text; a `GPOS` gate compares every value.
+- SW-251, 2026-12-02, #32: the single-storey `a` is `cv11` again, every
+  `a` of the Roman: 41 glyphs back, `ӓ ą̊` new; default text unchanged.

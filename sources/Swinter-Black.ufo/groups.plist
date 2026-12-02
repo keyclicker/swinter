@@ -466,6 +466,8 @@
       <string>Pe-cy.turn</string>
       <string>ldot</string>
       <string>ldot.ss07</string>
+      <string>acircumflexacute.1</string>
+      <string>acircumflexhookabove.1</string>
     </array>
     <key>public.kern1.H.sups</key>
     <array>
@@ -858,6 +860,7 @@
       <string>m.sups</string>
       <string>n.sups</string>
       <string>a.sups</string>
+      <string>a.1.sups</string>
     </array>
     <key>public.kern1.alphagreek</key>
     <array>
@@ -1012,6 +1015,7 @@
       <string>tccurl</string>
       <string>haabkhasiancyrillic</string>
       <string>chedescenderabkhasiancyrillic</string>
+      <string>aturn.1</string>
     </array>
     <key>public.kern1.eight</key>
     <array>
@@ -1974,6 +1978,44 @@
       <string>upsilondialytikaperispomeni.ss07</string>
       <string>pecyrillicturn</string>
       <string>aringogonek</string>
+      <string>aacute.1</string>
+      <string>abreve.1</string>
+      <string>abreveacute.1</string>
+      <string>abrevedotbelow.1</string>
+      <string>abrevegrave.1</string>
+      <string>abrevehookabove.1</string>
+      <string>abrevetilde.1</string>
+      <string>acaron.1</string>
+      <string>acircumflex.1</string>
+      <string>acircumflexdotbelow.1</string>
+      <string>acircumflexgrave.1</string>
+      <string>acircumflextilde.1</string>
+      <string>adblgrave.1</string>
+      <string>adieresis.1</string>
+      <string>adieresismacron.1</string>
+      <string>adotaccent.1</string>
+      <string>adotbelow.1</string>
+      <string>adotmacron.1</string>
+      <string>agrave.1</string>
+      <string>ahookabove.1</string>
+      <string>ainvertedbreve.1</string>
+      <string>amacron.1</string>
+      <string>aogonek.1</string>
+      <string>arighthalfring.1</string>
+      <string>aring.1</string>
+      <string>aringacute.1</string>
+      <string>aringbelow.1</string>
+      <string>atilde.1</string>
+      <string>abrevedotbelow.1.ss07</string>
+      <string>acircumflexdotbelow.1.ss07</string>
+      <string>adieresis.1.ss07</string>
+      <string>adieresismacron.1.ss07</string>
+      <string>adotaccent.1.ss07</string>
+      <string>adotbelow.1.ss07</string>
+      <string>acyrillic.1</string>
+      <string>abrevecyrillic.1</string>
+      <string>adieresiscyrillic.1</string>
+      <string>aringogonek.1</string>
     </array>
     <key>public.kern1.u.sups</key>
     <array>
@@ -2134,6 +2176,7 @@
       <string>minus.subs</string>
       <string>equal.subs</string>
       <string>a.subs</string>
+      <string>a.1.subs</string>
     </array>
     <key>public.kern1.zero.sups</key>
     <array>
@@ -3452,6 +3495,7 @@
       <string>yerudieresiscyrillic</string>
       <string>digamma</string>
       <string>kaiSymbol</string>
+      <string>aturn.1</string>
     </array>
     <key>public.kern2.m.sups</key>
     <array>
@@ -3657,6 +3701,46 @@
       <string>koppacyrillic</string>
       <string>uni1F71</string>
       <string>_part.fita-cy_bar</string>
+      <string>aacute.1</string>
+      <string>abreve.1</string>
+      <string>abreveacute.1</string>
+      <string>abrevedotbelow.1</string>
+      <string>abrevegrave.1</string>
+      <string>abrevehookabove.1</string>
+      <string>abrevetilde.1</string>
+      <string>acaron.1</string>
+      <string>acircumflex.1</string>
+      <string>acircumflexacute.1</string>
+      <string>acircumflexdotbelow.1</string>
+      <string>acircumflexgrave.1</string>
+      <string>acircumflexhookabove.1</string>
+      <string>acircumflextilde.1</string>
+      <string>adblgrave.1</string>
+      <string>adieresis.1</string>
+      <string>adieresismacron.1</string>
+      <string>adotaccent.1</string>
+      <string>adotbelow.1</string>
+      <string>adotmacron.1</string>
+      <string>agrave.1</string>
+      <string>ahookabove.1</string>
+      <string>ainvertedbreve.1</string>
+      <string>amacron.1</string>
+      <string>aogonek.1</string>
+      <string>arighthalfring.1</string>
+      <string>aring.1</string>
+      <string>aringacute.1</string>
+      <string>aringbelow.1</string>
+      <string>atilde.1</string>
+      <string>abrevedotbelow.1.ss07</string>
+      <string>acircumflexdotbelow.1.ss07</string>
+      <string>adieresis.1.ss07</string>
+      <string>adieresismacron.1.ss07</string>
+      <string>adotaccent.1.ss07</string>
+      <string>adotbelow.1.ss07</string>
+      <string>acyrillic.1</string>
+      <string>abrevecyrillic.1</string>
+      <string>adieresiscyrillic.1</string>
+      <string>aringogonek.1</string>
     </array>
     <key>public.kern2.o.sups</key>
     <array>

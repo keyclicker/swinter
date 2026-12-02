@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import filecmp
 import xml.etree.ElementTree as ET
+from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -332,14 +333,15 @@ call 5): `½ … ⅟ ℀ ℁ ǉ ₲ Ⓖ 🄶 ӓ ą̊ ⎀`."""
 REFITS = ROOT / "tests" / "refits"
 
 
-def _refit_lines(masters: list[ufoLib2.Font]) -> list[str]:
-    """Each refitted glyph of each master: its advance, every part with
-    its offset, every anchor; one line each."""
+def _pinned_lines(masters: list[ufoLib2.Font],
+                  names: Iterable[str]) -> list[str]:
+    """Each named glyph of each master: its advance, every part with its
+    offset, every anchor; one line each."""
 
     out = []
     for font in masters:
         master = Path(font.path).stem
-        for name in REFITTED:
+        for name in names:
             if name not in font:
                 continue
             glyph = font[name]
@@ -353,28 +355,42 @@ def _refit_lines(masters: list[ufoLib2.Font]) -> list[str]:
     return out
 
 
+def _style(masters: list[ufoLib2.Font]) -> str:
+    """`Roman` or `Italic`, from the masters' file names."""
+
+    return "Italic" if "Italic" in Path(masters[0].path).name else "Roman"
+
+
+def _check_snapshot(lines: list[str], folder: Path, style: str,
+                    option: str, request) -> None:
+    """Fail unless ``lines`` are the snapshot of ``style`` in ``folder``;
+    with ``option``, rewrite it and fail once, for a review of its git
+    diff."""
+
+    snapshot = folder / f"Swinter-{style}.txt"
+    pinned = snapshot.read_text(encoding="utf-8").splitlines() \
+        if snapshot.is_file() else []
+    if lines == pinned:
+        return
+    changed = sorted(set(lines) ^ set(pinned))[:20]
+    if request.config.getoption(option):
+        folder.mkdir(exist_ok=True)
+        snapshot.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        pytest.fail(f"rewrote {snapshot.name}; review `git diff "
+                    f"tests/{folder.name}/`, then run the tests again",
+                    pytrace=False)
+    pytest.fail(f"{snapshot.name} differs; on purpose: {option}\n"
+                + "\n".join(changed), pytrace=False)
+
+
 def test_refitted_glyphs_are_what_the_snapshot_says(masters, request):
     """Pins every part's offset, the advance and the anchors of the
     refitted glyphs in every master, so no part moves unseen. A refit on
     purpose: ``pytest tests/test_sources.py --write-refits``, then read
     `git diff tests/refits/`."""
 
-    style = "Italic" if "Italic" in Path(masters[0].path).name \
-        else "Roman"
-    lines = _refit_lines(masters)
-    snapshot = REFITS / f"Swinter-{style}.txt"
-    pinned = snapshot.read_text(encoding="utf-8").splitlines() \
-        if snapshot.is_file() else []
-    if lines == pinned:
-        return
-    changed = sorted(set(lines) ^ set(pinned))[:20]
-    if request.config.getoption("--write-refits"):
-        REFITS.mkdir(exist_ok=True)
-        snapshot.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        pytest.fail(f"rewrote {snapshot.name}; review `git diff "
-                    "tests/refits/`, then run the tests again", pytrace=False)
-    pytest.fail(f"{snapshot.name} differs; on purpose: --write-refits\n"
-                + "\n".join(changed), pytrace=False)
+    _check_snapshot(_pinned_lines(masters, REFITTED), REFITS,
+                    _style(masters), "--write-refits", request)
 
 
 def test_composed_glyphs_keep_their_parts_side_by_side(masters):
@@ -396,3 +412,63 @@ def test_composed_glyphs_keep_their_parts_side_by_side(masters):
             slash.add(gaps[cut])
         assert len(slash) == 1, (font.path, slash)
         assert _gaps(font, "lj") == [0, 0, 0], font.path
+
+
+# ---------------------------------------------------------------------------
+# Twins of the single-storey `a` (SW-251; `test_features` checks each
+# `a` has one)
+
+BUILT_LIKE = {"adieresiscyrillic": "adieresis", "aringogonek": "aogonek"}
+"""Composites built as the glyph they follow, the single-storey twins
+SW-251 added too: `ӓ` is `ä`; `ą̊` is `å` with the ogonek, the advance
+and the anchors of `ą`."""
+
+TWINS = ROOT / "tests" / "twins"
+
+
+def _placed(font: ufoLib2.Font, name: str) -> list[tuple]:
+    """The parts of ``name``, each with its offset."""
+
+    return [(c.baseGlyph, c.transformation.dx, c.transformation.dy)
+            for c in font[name].components]
+
+
+def _anchors(font: ufoLib2.Font, name: str) -> list[tuple]:
+    return [(a.name, a.x, a.y) for a in font[name].anchors]
+
+
+def test_new_twins_are_built_as_the_glyph_they_follow(masters,
+                                                      single_storey_rules):
+    """`BUILT_LIKE`, the default and its twin alike: the glyph is the
+    one it follows at the origin (`ӓ`), or its own first part with the
+    other parts of that glyph at their offsets (`ą̊`); the advance and
+    every anchor are that glyph's."""
+
+    if _style(masters) == "Italic":
+        pytest.skip("no `cv11` in the Italic")
+    rules = single_storey_rules
+    for font in masters:
+        for name, like in BUILT_LIKE.items():
+            for x, b in ((name, like), (rules[name], rules[like])):
+                parts, model = _placed(font, x), _placed(font, b)
+                assert parts == [(b, 0, 0)] or (
+                    parts[0][1:] == (0, 0) and parts[1:] == model[1:]), (
+                    font.path, x)
+                assert font[x].width == font[b].width, (font.path, x)
+                assert _anchors(font, x) == _anchors(font, b), (
+                    font.path, x)
+
+
+def test_twins_are_what_the_snapshot_says(masters, single_storey_rules,
+                                          request):
+    """Pins every part's offset, the advance and the anchors of each
+    `cv11` twin in every master: Inter drew most of them, by no one
+    rule (`a.1`'s composites carry anchors `a`'s lack). On purpose:
+    ``pytest tests/test_sources.py --write-twins``, then read `git diff
+    tests/twins/`."""
+
+    style = _style(masters)
+    twins = sorted(set(single_storey_rules.values())) \
+        if style == "Roman" else []
+    _check_snapshot(_pinned_lines(masters, twins), TWINS, style,
+                    "--write-twins", request)

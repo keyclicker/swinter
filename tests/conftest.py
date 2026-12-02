@@ -74,12 +74,16 @@ def pytest_addoption(parser) -> None:
     """``--write-switches``: rewrite `tests/switches/` from the built
     fonts, for a change to a switch on purpose (`test_switches`);
     ``--write-refits``: rewrite `tests/refits/` from the sources, for a
-    refit of a composed glyph on purpose (`test_sources`)."""
+    refit of a composed glyph on purpose (`test_sources`);
+    ``--write-twins``: rewrite `tests/twins/`, for a change to a twin of
+    the single-storey `a` on purpose (`test_sources`)."""
 
     parser.addoption("--write-switches", action="store_true",
                      help="rewrite the switch snapshots of tests/switches")
     parser.addoption("--write-refits", action="store_true",
                      help="rewrite the refit snapshots of tests/refits")
+    parser.addoption("--write-twins", action="store_true",
+                     help="rewrite the twin snapshots of tests/twins")
 
 
 def _box(x0: int, y0: int, x1: int, y1: int, *more: tuple[int, ...]):
@@ -248,6 +252,22 @@ def compile_target(index: int, tmp_path_factory) -> Path:
     compile_font(repo_root(Path(__file__).parent) / target.source, out,
                  work / "fontc")
     return out
+
+
+@pytest.fixture(scope="session")
+def single_storey_rules() -> dict[str, str]:
+    """`cv11`'s rules, Roman only (SW-251): each `a` to its single-storey
+    twin, ``sub X by Y;`` as X to Y."""
+
+    import re
+
+    from swinter.paths import repo_root
+
+    path = repo_root(Path(__file__).parent) / "sources" / "features" \
+        / "cv11-single-storey-a.fea"
+    rule = re.compile(r"^sub (\S+) by (\S+);$")
+    return dict(m.groups() for line in path.read_text().splitlines()
+                if (m := rule.match(line.split("#")[0].strip())))
 
 
 @pytest.fixture(scope="session")

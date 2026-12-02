@@ -46,8 +46,10 @@ less 16 switches (SW-150), with the tailed `l`, spurred `G`, tailed
 - `scripts/glyphs_to_ufo.py`: the one-off conversion, for the record;
   `clear_background_unicodes.py`: after Fontra (SW-64);
   `delete_glyphs.py`: delete glyphs from every master of a style, with
-  their kerning, groups and lib entries; `promote_alternates.py`: make
-  a switch's alternates the default glyphs (SW-18)
+  their kerning, groups and lib entries; `restore_glyphs.py`: bring
+  them back from a git revision, the same way (SW-251);
+  `promote_alternates.py`: make a switch's alternates the default
+  glyphs (SW-18)
 
 ## Commands
 
@@ -92,6 +94,9 @@ it.
 - Delete glyphs with `scripts/delete_glyphs.py`: every layer, kerning,
   groups and lib of a style's masters at once; it refuses while a
   glyph that stays holds one. Rules that name them are edited by hand.
+- Bring deleted glyphs back with `scripts/restore_glyphs.py REV`:
+  every layer, kerning, groups and lib they had at REV, less their
+  private-use code points (D-15). Rules are written by hand.
 - Make alternates the default with `scripts/promote_alternates.py`:
   the drawing moves to the default's name, kerning follows it; it
   prints the feature lines to rewrite by hand.

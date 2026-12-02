@@ -7,7 +7,7 @@ or regenerates anything here (SW-32).
 | ----------------------------- | ---------------------------------------- |
 | `Swinter-Roman.fea`           | the whole feature file of the Roman      |
 | `Swinter-Italic.fea`          | the same for the Italic                  |
-| the 11 they include           | one feature's rules each, no wrapper     |
+| the 12 they include           | one feature's rules each, no wrapper     |
 | `subs.fea`, `sups.fea`        | nothing the build reads (see below)      |
 
 ## How it is wired
@@ -23,16 +23,19 @@ or regenerates anything here (SW-32).
   either includes a file from here or holds its rules itself.
 - A `cvNN` file holds rules only; its block in the style's file
   carries the name (`cvParameters`).
-- Both styles have the same features. `cv05-l-straight.fea` goes
-  back from the tailed `l`, the default since SW-18, to the straight
-  one (`l.1`); `cv01`, `cv10` and `cv16` went when their alternates
-  became the default glyphs.
-- The set is D-15's after Stage 1b (SW-150, SW-18); SW-19 and SW-113
-  still swap or rename some. `tests/test_features.py` pins the set,
-  `tests/test_switches.py` what each switch does to each character
-  and which features `aalt` names; a change on purpose rewrites the
-  snapshot with `--write-switches`. No feature names the 18 compact
-  `f` and `t` glyphs: the masters keep them,
+- Both styles have the same features, but `cv11`: the Roman only.
+  `cv05-l-straight.fea` goes back from the tailed `l`, the default
+  since SW-18, to the straight one (`l.1`); `cv01`, `cv10` and `cv16`
+  went when their alternates became the default glyphs.
+- `cv11-single-storey-a.fea` turns every `a` single-storey (SW-251):
+  each glyph that is `a` or built on it has its twin built on `a.1`
+  (`tests/test_features.py`). The Italic `a` is single-storey already.
+- The set is D-15's after Stage 1b (SW-150, SW-18) and SW-251; SW-19
+  and SW-113 still swap or rename some. `tests/test_features.py`
+  pins the set, `tests/test_switches.py` what each switch does to
+  each character and which features `aalt` names; a change on
+  purpose rewrites the snapshot with `--write-switches`. No feature
+  names the 18 compact `f` and `t` glyphs: the masters keep them,
   `public.skipExportGlyphs` keeps them out of the fonts (SW-152).
 - Not here: `kern`, `mark` and `mkmk`. `fontc` writes them from each
   master's `kerning.plist`, `groups.plist` and anchors.
