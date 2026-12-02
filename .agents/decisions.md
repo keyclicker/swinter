@@ -165,6 +165,41 @@ Agent's readings, to confirm in passing:
 The decision page of all alternates (D-28) was built locally for him
 and answered there.
 
+Amended 2026-12-02, punctuation, after he saw Inter's styles and the
+classic Swiss fonts side by side. His words: "agree with you: full
+square and full rounded."
+
+- Two complete families, no third. Default: the full square family
+  (old `ss07` + `ss08`): square dots, square-headed commas and
+  quotes, as above. One option, one switch: the full round family:
+  Inter's round dots with the round commas and quotes of old `ss03`.
+  That brings old `ss03`'s glyphs back (no longer "Dropped"); the
+  work is SW-19.
+- Inter's wedge commas and quotes go with step 1c (SW-19): no third
+  style.
+- The switch takes the next free `ssNN` after the table above;
+  SW-113 assigns it.
+- The round commas and quotes do not end in straight terminals: a
+  redraw for later, SW-250.
+- On purpose, so nobody "fixes" it: the alternate lowercase `ß`
+  stays an option (`cv03`) and the alternate capital `ẞ` stays
+  dropped. Inter's "Disambiguation" sets (old `ss02`, `ss04`, at
+  `inter-baseline`) hold `germandbls.1` next to the tailed `l`, the
+  serif `I` and the slashed zero, and no `Germandbls.1`: the
+  lowercase is an ambiguity fix (the two-bowl `ß` against `B` and
+  Greek `β`), the capital (old `cv14`) a taste alternate.
+
+Amended 2026-12-02, the single-storey `a` (old `cv11`) comes back as
+an option, no longer "Dropped". His words: "yes, let's do it as an
+option." Geist, Onest and Fixel offer one as an alternate (one
+upright file per family checked); it serves learning material and a
+more geometric voice, and costs little.
+
+- The switch covers every `a`, Latin and Cyrillic, upright only: the
+  Italic `a` is single-storey already.
+- It takes the next free `cvNN` after the four of the table above;
+  SW-113 assigns it. The work: SW-251.
+
 ### D-34 The designer credit
 
 2026-12-01: option 2, now rather than from the first design change.

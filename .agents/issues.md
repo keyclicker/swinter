@@ -17,6 +17,8 @@ here (D-28):
    `v0.2`.
 2. Stage 2, SW-33 first (it brings `cpsp` to Cyrillic and Greek).
 
+SW-251 (single-storey `a`) fits between SW-18 and SW-113.
+
 Any time, on the maintainer's word only: SW-151 (the kerning that
 fuses `ff`, `ft`).
 
@@ -648,56 +650,163 @@ features' lookups to `ccmp` at build time
   Italic `a`; every text without these letters.
 - The note of `pi` names `/l.ss02` (tested): point it at `/l`.
 
-### SW-19 Stage 1c: square dots and quotes as the default (task)
+### SW-19 Stage 1c: square by default, round as a switch (task)
 
-D-15: square dots (old `ss07`), square quotes (`ss08`), done as in
-SW-18. Includes Inter's coverage gap of `ss07`: 81 encoded
-characters per style have no `ss07` rule but a component that
-`ss07` squares (`ĳ Ŀ Ț Ё і ї ј Ӓ Ӧ ‼ ⅰ ∶`; counted in the variable
-fonts, and again from the sources: 81 / 81). They follow once the
-components are swapped.
+D-15 as amended 2026-12-02: the full square family (old `ss07` +
+`ss08`) becomes the default, done as in SW-18; the full round family
+becomes one switch; Inter's wedge commas and quotes go. Includes
+Inter's coverage gap of `ss07`: 81 encoded characters per style have
+no `ss07` rule but a component that `ss07` squares (`ĳ Ŀ Ț Ё і ї ј
+Ӓ Ӧ ‼ ⅰ ∶`; counted in the variable fonts, and again from the
+sources: 81 / 81). They follow once the components are swapped.
 
-- Counts, Roman / Italic, after SW-150 and SW-18: rules 232 / 226;
-  own outlines swapped 7 / 11 (`period comma exclam question
-  dotaccentcomb dieresistonos acutedotcomb.lc`; Italic also
-  `dieresiscomb dialytikavaria quotereversed reversedsemicolon`);
-  `.ss07` and `.ss08` glyphs merged 263 / 257, PUA code points freed
-  232 / 232.
+Counts, Roman / Italic, from the sources at `5ad74581` (`ufoLib2`,
+the Regular and Italic masters; the masters of a style share glyphs)
+and its parent `94749118` for old `ss03`; rules as `sub A by B` in
+the feature blocks.
+
+- Square, unchanged by the amendment: rules 232 / 226 (`ss07` 224 /
+  218, `ss08` 8 / 8); own outlines swapped 7 / 11 (`period comma
+  exclam question dotaccentcomb dieresistonos acutedotcomb.lc`;
+  Italic also `dieresiscomb dialytikavaria quotereversed
+  reversedsemicolon`); `.ss07` and `.ss08` glyphs merged 263 / 257,
+  PUA code points freed 232 / 232.
 - 33 of the merged per style are reached by nothing today: 31 named
   after a glyph that does not exist (`Io-cy.ss07`, the glyph is
   `afii10023`), 2 without a rule. They hold the right square form
   of their character: merge them by character, as the others.
-- The 81 / 81 without a rule (the 33 above serve some of them)
-  change through a component, but their anchors are written out
-  (SW-31) and their offsets were set for round marks; square marks
-  sit lower (`dotaccentcomb` top anchor 1539, square 1490, Regular).
-  Fix offsets and anchors, so a mark stacked above lands where the
-  `.ss07` twins put it.
+- Round dots, kept, no longer deleted: the sources of `ss07` rules
+  without an old `ss03` twin, 204 / 198, move to the round switch's
+  names. Drawn: 8 / 9 (`period exclam question dieresiscomb
+  dotaccentcomb dieresis.three acutedotcomb.lc`, `dieresistonos`
+  contours plus a component; Italic also `dialytikavaria`); the rest,
+  196 / 189, composites. Two of them, `comma.tf semicolon.tf`, carry
+  the wedge comma and no `ss03` twin: build them on the round comma.
+- Round commas and quotes, back from `94749118`: #28 deleted old
+  `ss03`, 29 rules and 29 glyphs per style (composites 28 / 25;
+  drawn `quoteright.ss03`, Italic also `reversedsemicolon.ss03
+  quotereversed.ss03 quotedblreversed.ss03`). They are the round
+  twins of 20 `ss07` sources (`comma semicolon reversedsemicolon
+  commaaccent`, `comma.numr comma.dnom`, 14 `*commaaccent`), all 8
+  `ss08` sources and `tcommaaccent.1` (SW-152). Those 28 old
+  defaults, wedge, are deleted. With them come back, per master:
+  2 kerning pairs (`public.kern1.L` / `quoteright.ss03`,
+  `quoteright.ss03` / `public.kern2.m`), 50 members of 31 groups,
+  61 anchors on 16 glyphs, 25 PUA code points (drop them, D-15), 27
+  glyph libs, 3 to 5 background glyphs, and the lib entries
+  `public.glyphOrder` (29), `public.postscriptNames` (17),
+  `public.openTypeCategories` (16); in the feature code the class
+  `@All` and the `aalt` list. After SW-18, `Gcommaaccent.1.ss03`
+  goes with `G.1` and `lcommaaccent.ss02.ss03` follows the tailed
+  `l`'s name.
+- No rule today: 92 / 91 glyphs (82 / 82 with a code point outside
+  the PUA) carry a dot, comma or quote through a component and have
+  no `ss07`, `ss08` or `ss03` rule: the 81 above, and `Ț`
+  (`uni021A`), `Ḑ ḑ`, Greek `;` and the koronis, which old `ss03`
+  missed too. Each needs a round twin, a composite of today's glyph.
+- Combinations with the kept options, each a glyph of its own and a
+  rule: straight `l` (D-15 `cv01`) with `ldot lcommaaccent ldotbelow
+  ldotbelowmacron`, today's defaults; serif `I` (`cv02`) with
+  `Idieresis.1 Idieresisacute.1 Idotaccent.1 Idotbelow.1 Yi-cy.1`,
+  today's; tabular `period colon comma semicolon colon.case` `.tf`,
+  `comma.tf semicolon.tf` new as above; `colon.case`; `comma.numr
+  comma.dnom` (`.ss03`), `period.numr period.dnom` (new: no `ss07`
+  twin today); `exclam question` circled and squared (`ss01`,
+  `ss02`), 4 new: Inter's `ss07` left them round. Inter reaches its
+  combinations by rules of the option on the `.ss07` glyph (`sub
+  Idieresis.ss07 by Idieresis.1.ss07`, 11 such rules in `cv05 cv08
+  cv10 cv16`); SW-113 settles the order.
+- The round switch then covers 324 / 317 glyphs (270 / 270 with a
+  code point outside the PUA), counted as the glyphs whose components
+  reach a drawn dot, comma or quote. Its suffix is the agent's call;
+  its tag comes in SW-113.
+- A test fails when a glyph that carries a dot, comma or quote, by
+  its components or as a drawing in a list, has no round twin or no
+  rule, or a round twin that still carries a square or wedge part.
 - Dots drawn as contours, with no twin: `¡`, `exclamdown.case`,
-  `‽`, `dieresistonos_narrow`, `acutedotcomb.cn`: redraw, or build
-  from components as `¿` is (`question` turned). `÷` keeps round
-  dots in Inter's `ss07`: ask the maintainer.
+  `‽`, `dieresistonos_narrow`, `acutedotcomb.cn`: redraw square, or
+  build from components as `¿` is (`question` turned); today's
+  drawing becomes the round twin. `÷` keeps round dots in Inter's
+  `ss07`: ask the maintainer.
+- The 81 / 81 without a rule (the 33 above serve some of them)
+  change through a component, but their
+  anchors are written out (SW-31) and their offsets were set for
+  round marks; square marks sit lower (`dotaccentcomb` top anchor
+  1539, square 1490, Regular). Fix offsets and anchors, so a mark
+  stacked above lands where the `.ss07` twins put it; their round
+  twins keep today's.
 - The clashes of two defaults, `ŀ ļ Ģ`: no combined drawing is
   needed. `ldot` is `l` + `periodcentered`, `lcommaaccent` `l` +
   `commaaccent`, `Gcommaaccent` `G` + `commaaccent`: after SW-18
   the letter is final; swap the mark, keep the letter's offsets.
 - Kerning: quotes join their `.ss08` groups (`quoteright.ss08`,
-  `quoteleft.ss08`); `period` and `comma` share theirs already.
-- The SW-152 glyphs get square dots too, though skipped.
-- A reader sees: every dot, comma, colon, `! ?` and quote of default
-  text; the switches `ss07 ss08` gone.
+  `quoteleft.ss08`); `period` and `comma` share theirs already. The
+  round twins keep the groups of the glyphs they were.
+- The SW-152 glyphs get square dots too, though skipped; their round
+  forms stay with them.
+- A reader sees, by default: every dot, comma, colon, `! ?` and
+  quote of default text; the switches `ss07 ss08` gone. Unchanged by
+  the amendment. With the new switch: the round family, the dots as
+  Inter's default, the commas and quotes as old `ss03`.
 - Prove unchanged: the base with `ss07,ss08` on equals the PR's
   default, but for the 81 / 81 glyphs above, which change on
-  purpose.
+  purpose; the base with `ss03` (`94749118`) equals the PR with the
+  round switch, but for the glyphs that gain a round twin.
+- Risks: the restore touches every master's kerning, groups and lib
+  (`tests/test_sources.py` checks they agree); the round switch
+  joins `aalt`, where single alternates chain (SW-190).
+
+### SW-251 The single-storey `a` as an option again (task)
+
+D-15 as amended 2026-12-02. A small PR of its own, after SW-18
+(it changes `a`) and before SW-113 (it numbers the switches).
+
+- Restore what #28 deleted with old `cv11` from `94749118`, Roman
+  only. Counted with `ufoLib2`, glyphs in the parent and not in
+  `5ad74581`, per Roman master, the same in all 6: 41 glyphs, 40
+  composites and 1 drawn (`a.1.sups`); `a.1`, the other drawing,
+  stayed (`ascript ascriptturn dhook qrthook` use it). Of the 41, 35
+  are rule targets, 6 were reached by nothing: `acyrillic.1
+  abrevecyrillic.1 aturn.1` (SW-48) and `abrevedotbelow.1.ss07
+  acircumflexdotbelow.1.ss07 adotbelow.1.ss07`.
+- With them: 37 rules (`cv11-single-storey-a.fea`, 36 targets, `a`
+  and `acyrillic` both to `a.1`); 0 kerning pairs; 80 members of 9
+  groups (`public.kern1.u` 34, `public.kern2.o` 36, the rest in
+  `kern1.H kern1.a kern1.a.sups kern1.e kern1.zero.subs kern2.a
+  kern2.m`); 205 anchors on all 41; 39 glyph libs; lib entries
+  `public.glyphOrder` and `public.openTypeCategories` (41 each),
+  `public.postscriptNames` (27); 36 PUA code points (drop them,
+  D-15).
+- Reach every `a`: 42 exported glyphs of `5ad74581` (Roman) are `a`
+  or built on it; 7 have no `cv11` rule. Rules for `ӑ ɐ` and the 3
+  dotted `.ss07` forms, whose glyphs come back; new glyphs and rules
+  for `ӓ` (`adieresiscyrillic`) and `aringogonek`. Inter's switch
+  left `ӑ ӓ ɐ` two-storey.
+- A test fails when a glyph built on `a` has no single-storey twin
+  or no rule.
+- Against SW-18's new default `a` (the tailed one, old `a.2`): the
+  single-storey form is its own drawing, `a.1`, and the tail does
+  not touch it. Its rules start from the default names, so they
+  replace the tailed forms as they replaced the plain ones.
+- Against SW-19: the dotted forms (`adieresis.1 adotaccent.1
+  adieresismacron.1 adotbelow.1 abrevedotbelow.1
+  acircumflexdotbelow.1 adotmacron.1`) need square and round forms
+  like every dotted glyph; whichever of the two lands second counts
+  them.
+- A reader sees: no change by default; a new switch. A visual change
+  for his approval.
 
 ### SW-113 Stage 1d: rebuild the switches (task)
 
-D-15's new tags, after SW-150, SW-18, SW-19.
+D-15's new tags, after SW-150, SW-18, SW-19, SW-251.
 
 - Renamed, rules as left by 1a to 1c: `cv05` (inverted) to
   `cv01`, 15; `cv08` to `cv02`, 34; `cv07` to `cv03`, 1; `cv15` to
   `cv04`, 2; `ss05` to `ss01`, 67; `ss06` to `ss02`, 68. Each gets
   its name (`cvParameters`, `featureNames`).
+- New since D-15's amendments of 2026-12-02: the round punctuation
+  of SW-19 takes `ss04`; the single-storey `a` of SW-251 takes
+  `cv05`. Each with its name.
 - `ss03`, arrows: the 36 arrow statements of `calt.fea` (34 rules,
   2 `ignore`), 0 glyphs of their own. They read `hyphen.case` and
   `greater.case`, so `ss03` with `case` still works: test it.
@@ -711,7 +820,7 @@ D-15's new tags, after SW-150, SW-18, SW-19.
   dropping before a capital, the smiley, the unused `@Punctuation`,
   `Tonefive` twice in `@UC`.
 - `aalt`: today 11 features, no `cv`. Rebuild for the single and
-  alternate substitutions that stay: `cv01`-`cv04`, `ss01`-`ss03`,
+  alternate substitutions that stay: `cv01`-`cv05`, `ss01`-`ss04`,
   `zero`, `case`, `tnum`, `sinf`, `numr`, `dnom`, `sups`, `subs`,
   `ordn`, `locl`. Design it explicitly against SW-190 and test it at
   the shaping level, at every number.
@@ -1204,6 +1313,18 @@ that way by default? without calt".
 A lower hyphen takes its dashes along, and every glyph built from
 them; the arrows of `ss03` (SW-113) read the hyphen too. A visual
 change for his approval.
+
+### SW-250 Straight terminals for the round commas and quotes (task)
+
+D-15 as amended 2026-12-02. The round commas and quotes of old
+`ss03`, restored as the round family's in SW-19, do not end in
+straight terminals; the square ones and the classic Swiss fonts do.
+His words: "the only problem, rounded has not straight terminals,
+they need to be redrawn in next stages". Redraw the drawn ones
+(`quoteright.ss03`, Italic also `reversedsemicolon.ss03
+quotereversed.ss03 quotedblreversed.ss03`, names before SW-19); the
+composites follow. With the punctuation work (SW-23, SW-155). A
+visual change for his approval.
 
 ## Stage 5: Cyrillic
 
