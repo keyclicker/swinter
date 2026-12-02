@@ -2,9 +2,6 @@
 <glyph name="Phook" format="2">
   <advance width="1534"/>
   <unicode hex="01A4"/>
-  <note>
-!post:RemoveOverlap
-</note>
   <anchor x="554" y="1490" name="tonos"/>
   <anchor x="1056" y="1490" name="top"/>
   <anchor x="588" y="1490" name="topl"/>

@@ -2,9 +2,6 @@
 <glyph name="Zhook" format="2">
   <advance width="1113"/>
   <unicode hex="0224"/>
-  <note>
-!post:RemoveOverlap
-</note>
   <anchor x="469" y="0" name="bottom"/>
   <anchor x="939" y="0" name="bottomr"/>
   <anchor x="592" y="744" name="cross"/>

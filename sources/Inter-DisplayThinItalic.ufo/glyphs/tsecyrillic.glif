@@ -2,9 +2,6 @@
 <glyph name="tsecyrillic" format="2">
   <advance width="1065"/>
   <unicode hex="0446"/>
-  <note>
-!post:RemoveOverlap
-</note>
   <anchor x="827" y="0" name="cyrtic"/>
   <anchor x="437" y="0" name="cyrtic_center"/>
   <outline>

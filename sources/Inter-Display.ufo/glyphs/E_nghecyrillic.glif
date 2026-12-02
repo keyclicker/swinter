@@ -2,9 +2,6 @@
 <glyph name="Enghecyrillic" format="2">
   <advance width="1938"/>
   <unicode hex="04A4"/>
-  <note>
-!post:RemoveOverlap
-</note>
   <anchor x="725" y="0" name="bottom"/>
   <anchor x="237" y="0" name="cedilla"/>
   <anchor x="1302" y="0" name="cyrtic"/>

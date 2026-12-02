@@ -3,7 +3,7 @@
 - ufoLib2 load + save changes no byte, so a scripted edit makes a
   minimal git diff.
 - Values that must agree across masters do; the lib holds no editor
-  state.
+  state. Glyph notes agree too and name real glyphs.
 - Each master declares its own weight, not the default master's.
 - Masters are interpolation-compatible, glyph by glyph.
 - Each static designspace is its variable one with other instances.
@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import filecmp
+import re
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -171,6 +172,34 @@ def test_features_live_in_one_file(masters):
     assert text.startswith("include(features/") and text.endswith(");")
     included = SOURCES / text[len("include("):-len(");")]
     assert included.is_file()
+
+
+# A glyph a note names: `/name` at a line start or after a space or `(`.
+# Skips URLs, `HTML/XML`, `x=120/y=86` and bare names (`acute`).
+NOTE_REF = re.compile(r"(?<![^\s(])/([A-Za-z_][\w.\-]*)")
+
+
+def test_glyph_notes_agree(masters):
+    """A note holds design intent: the same in every master, or in none."""
+
+    notes = {glyph.name: glyph.note for glyph in masters[0]}
+    for font in masters[1:]:
+        differ = sorted(n for n, note in notes.items()
+                        if font[n].note != note)
+        assert differ == [], font.path
+
+
+def test_glyph_notes_name_real_glyphs(masters):
+    """Every `/name` in a note is a glyph of the style, not a stale one."""
+
+    missing = set()
+    for font in masters:
+        for glyph in font:
+            # A sentence may end on the name: "Match /dblgravecmb."
+            refs = NOTE_REF.findall(glyph.note or "")
+            missing |= {(glyph.name, "/" + ref) for ref in refs
+                        if ref.rstrip(".") not in font}
+    assert sorted(missing) == []
 
 
 # ---------------------------------------------------------------------------

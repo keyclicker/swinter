@@ -2,7 +2,7 @@
 <glyph name="circumflexcomb" format="2">
   <unicode hex="0302"/>
   <note>
-Harmonize with /breveinvnosp
+Harmonize with /breveinvcomb
 </note>
   <anchor x="432" y="1118" name="_top"/>
   <anchor x="432" y="1563" name="top"/>

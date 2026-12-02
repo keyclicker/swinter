@@ -2,9 +2,6 @@
 <glyph name="Yhook" format="2">
   <advance width="1460"/>
   <unicode hex="01B3"/>
-  <note>
-!post:RemoveOverlap
-</note>
   <guideline x="1496" y="1588" angle="238.6031"/>
   <guideline x="1304" y="1724" angle="239.3277"/>
   <outline>

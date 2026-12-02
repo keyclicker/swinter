@@ -2,9 +2,6 @@
 <glyph name="btopbar" format="2">
   <advance width="1321"/>
   <unicode hex="0183"/>
-  <note>
-!post:RemoveOverlap
-</note>
   <anchor x="609" y="0" name="bottom"/>
   <anchor x="507" y="1304" name="cross"/>
   <anchor x="930" y="1304" name="top"/>
