@@ -12,9 +12,8 @@ Not a fork to send back: nothing here is meant to be PR'd to
 
 Ported to the stack in `.agents/general-plan.md`, merged into `master`
 and accepted by the maintainer (2026-12-01); the design is still Inter
-`353b61b9f` (family name `Inter Variable`). Next, in this order
-(D-28): Stage 1, from the page of all alternates (D-15); Stage 2. The
-list is at the top of `.agents/issues.md`.
+`353b61b9f` (family name `Inter Variable`). What comes next: "Next" in
+`.agents/issues.md`.
 
 - `sources/Inter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -89,7 +88,7 @@ it.
 
 The maintainer's debug view of the sources first, then a way for him
 to make manual edits that an agent stages. Agents do not edit with
-it. What it writes: SW-13.
+it. What it writes: SW-13 in `notes/stage-0-record.md`.
 
 - It serves a sandbox checkout only (branch `agents/hand-edits`, never
   pushed), never a worktree an agent works in. Keep the sandbox at
@@ -120,7 +119,7 @@ Agents keep no memory between sessions. `.agents/` is the project's.
 | ----------------- | ------------------------------------------------ |
 | `general-plan.md` | the manifest: goals, rules, stack, stages        |
 | `issues.md`       | open work: tasks and found bugs                  |
-| `completed.md`    | finished issues, moved here from `issues.md`     |
+| `completed.md`    | finished issues, one entry each, sorted by id    |
 | `decisions.md`    | every decision: open ones first, then the made   |
 
 - Read `general-plan.md`, `issues.md` and `decisions.md` before you
@@ -128,14 +127,20 @@ Agents keep no memory between sessions. `.agents/` is the project's.
 - Change `general-plan.md` only when the maintainer changes direction.
 - Found a bug, a risk or an open question? Add an issue, even if you
   will not fix it now.
-- Finished an issue? Move it to `completed.md` in the same PR: date,
-  PR, outcome in a few lines.
+- Finished an issue? In the same PR, delete it from `issues.md` (and
+  from "Next") and add its entry to `completed.md` at its place by id:
+  id, date, PR, outcome in at most two lines. Details go into the PR
+  body and the commit message.
+- A PR edits memory files only where its own issues and decisions
+  live: no drive-by edits of other entries. That keeps two unrelated
+  PRs from conflicting.
 - Need the maintainer's call? Add it under "Open" in `decisions.md`:
   options, facts, a recommendation. Take the conservative path until
   it is decided; when it is, move it to "Decided" with the date.
 - Issue ids (`SW-12`) and decision ids (`D-7`) are never reused or
-  renumbered. Next issue id: the highest in `issues.md`,
-  `completed.md` and the "was SW-" notes of `decisions.md`, plus one.
+  renumbered; they need not be consecutive. A new issue takes the next
+  id of the range its task was handed out with; without a range, the
+  highest issue id anywhere in `.agents/`, plus one.
 - Write facts, with numbers and how they were measured. No session
   narration.
 
