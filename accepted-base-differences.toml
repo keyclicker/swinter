@@ -3,6 +3,10 @@
 # accepted-base-differences.toml`. Same format as
 # `accepted-differences.toml`. A rule that stops matching shows up as
 # open in the job summary: fix the rule in the same PR.
+#
+# Compare builds of two commits (a dirty tree counts, its stamp ends in
+# `-dirty`): two builds of one commit carry the same name ids, the first
+# rule then accepts 0 of 2 and the diff exits 1.
 
 [[accept]]
 ids = ["name:3/1/0x409/3", "name:3/1/0x409/5"]

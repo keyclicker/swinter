@@ -83,7 +83,9 @@ def read_instances(designspace: Path) -> list[StaticInstance]:
     """Read the static instances of a designspace, in its order.
 
     Point axes (minimum equals maximum, such as `ital` here) are not in
-    `fvar`; an instance must sit on them.
+    `fvar`; an instance must sit on them. `ital` is one because `fontc`
+    2.0.1 panics on a discrete axis (SW-29); as a point it still gets
+    its `STAT` label.
 
     Raises:
         ValueError: An instance misses a name, is off a point axis, or

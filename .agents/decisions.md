@@ -25,6 +25,38 @@ Stage 1 starts (D-28).
 
 All by the maintainer, unless the entry says otherwise.
 
+### D-30 Good documentation, not total documentation
+
+2026-12-01. The maintainer: "what i want is not TOTAL documentation, i
+want a GOOD documentation. best practices and reason".
+
+What that means here:
+
+- Document the practice to follow and the reason behind it, at the
+  place where a reader needs it.
+- A hint where something is not obvious: why a file exists twice, why
+  a value is what it is.
+- No comment that restates its line, and nothing written just so that
+  everything has a comment.
+- No general tutorial in the repo: an introduction to font
+  development or a glossary of type terms is not about this project.
+  Such a guide is a local page for the maintainer, as the proof page
+  is (D-21).
+- Decided the same day, and it stands: test functions carry no doc
+  comment when their name reads as a sentence. The maintainer: "test
+  functions leave undocumented". Doc comments on other declarations
+  stay.
+
+His words on the guide, earlier that day: "i don't think we need it in
+the repo [...] when i told about doccumentation, i ment doccumenting
+project stuff in places when it's not obvious. like a real code: you
+dont comment: a = b + c; // adding variable b and variable c".
+
+An agent's note on where a hint can live: `designspaceLib` and
+`ufoLib2` drop XML comments when they write a file (both tried), so a
+comment in a designspace or a UFO is lost with the next scripted
+edit. Such a file gets its hint in the code or the test that reads it.
+
 ### D-29 Keep the background layers
 
 2026-12-01, option 1. The maintainer: "when editing we may understand
