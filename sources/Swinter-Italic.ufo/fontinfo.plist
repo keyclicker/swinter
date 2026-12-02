@@ -7,7 +7,8 @@
     <key>capHeight</key>
     <integer>1490</integer>
     <key>copyright</key>
-    <string>Copyright 2016 The Inter Project Authors</string>
+    <string>Copyright 2016 The Inter Project Authors
+Copyright 2026 The Swinter Project Authors (https://github.com/keyclicker/swinter)</string>
     <key>descender</key>
     <integer>-494</integer>
     <key>familyName</key>
@@ -75,13 +76,17 @@
     <key>openTypeHheaLineGap</key>
     <integer>0</integer>
     <key>openTypeNameDesigner</key>
-    <string>Rasmus Andersson</string>
+    <string>Rasmus Andersson, Nick Levitsky</string>
     <key>openTypeNameDesignerURL</key>
     <string>https://rsms.me/</string>
     <key>openTypeNameLicense</key>
     <string>This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL</string>
     <key>openTypeNameLicenseURL</key>
     <string>http://scripts.sil.org/OFL</string>
+    <key>openTypeNameManufacturer</key>
+    <string>The Swinter Project Authors</string>
+    <key>openTypeNameManufacturerURL</key>
+    <string>https://github.com/keyclicker/swinter</string>
     <key>openTypeNameRecords</key>
     <array>
       <dict>

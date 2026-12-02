@@ -63,5 +63,7 @@ Both write a PNG and a JSON into `build/`; `--help` has the rest.
 ## Credits and licence
 
 Swinter is a derivative of [Inter](https://rsms.me/inter/) by Rasmus
-Andersson and the Inter Project Authors. Fonts and tools are licensed
-under the [SIL Open Font License 1.1](LICENSE.txt), as Inter is.
+Andersson and the Inter Project Authors, made by the Swinter Project
+Authors; its designers are Rasmus Andersson and Nick Levitsky. Fonts
+and tools are licensed under the
+[SIL Open Font License 1.1](LICENSE.txt), as Inter is.
