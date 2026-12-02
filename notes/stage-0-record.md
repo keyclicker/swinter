@@ -227,8 +227,8 @@ folders SW-9 removed.
 
 Done 2026-11-30, #6.
 
-`sources/Inter-Roman-Static.designspace` and
-`Inter-Italic-Static.designspace` hold the 18 static fonts per style
+`sources/Swinter-Roman-Static.designspace` and
+`Swinter-Italic-Static.designspace` hold the 18 static fonts per style
 (9 text, 9 Display): family, style, style map, PostScript name and
 location, panose and WWS names in the instance lib's
 `public.fontInfo`. Axes, masters and lib are those of the variable

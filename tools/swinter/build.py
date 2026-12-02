@@ -60,10 +60,10 @@ class Target:
 
 
 TARGETS = (
-    Target("sources/Inter-Roman.designspace", "InterVariable",
-           "sources/Inter-Roman-Static.designspace"),
-    Target("sources/Inter-Italic.designspace", "InterVariable-Italic",
-           "sources/Inter-Italic-Static.designspace"),
+    Target("sources/Swinter-Roman.designspace", "InterVariable",
+           "sources/Swinter-Roman-Static.designspace"),
+    Target("sources/Swinter-Italic.designspace", "InterVariable-Italic",
+           "sources/Swinter-Italic-Static.designspace"),
 )
 
 # Everything else comes from the sources, e.g. the decomposition of

@@ -15,9 +15,9 @@ and accepted by the maintainer (2026-12-01); the design is still Inter
 `353b61b9f` (family name `Inter Variable`). What comes next: "Next" in
 `.agents/issues.md`.
 
-- `sources/Inter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
+- `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
-- `sources/Inter-{Roman,Italic}.designspace`: the variable fonts, axes
+- `sources/Swinter-{Roman,Italic}.designspace`: the variable fonts, axes
   `wght` 100-900 and `opsz` 14-32; `-Static.designspace`: the 18
   static instances per style (SW-36)
 - `sources/features/`: feature code; the masters only `include` it

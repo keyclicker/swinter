@@ -34,21 +34,21 @@
     </axis>
   </axes>
   <sources>
-    <source filename="Inter-Thin.ufo" name="Inter Thin" familyname="Inter Variable" stylename="Thin">
+    <source filename="Swinter-Thin.ufo" name="Inter Thin" familyname="Inter Variable" stylename="Thin">
       <location>
         <dimension name="Optical size" xvalue="14"/>
         <dimension name="Weight" xvalue="100"/>
         <dimension name="Italic" xvalue="0"/>
       </location>
     </source>
-    <source filename="Inter-DisplayThin.ufo" name="Inter Display Thin" familyname="Inter Variable" stylename="Display Thin">
+    <source filename="Swinter-DisplayThin.ufo" name="Inter Display Thin" familyname="Inter Variable" stylename="Display Thin">
       <location>
         <dimension name="Optical size" xvalue="32"/>
         <dimension name="Weight" xvalue="100"/>
         <dimension name="Italic" xvalue="0"/>
       </location>
     </source>
-    <source filename="Inter-Regular.ufo" name="Inter Regular" familyname="Inter Variable" stylename="Regular">
+    <source filename="Swinter-Regular.ufo" name="Inter Regular" familyname="Inter Variable" stylename="Regular">
       <lib copy="1"/>
       <groups copy="1"/>
       <features copy="1"/>
@@ -59,21 +59,21 @@
         <dimension name="Italic" xvalue="0"/>
       </location>
     </source>
-    <source filename="Inter-Display.ufo" name="Inter Display" familyname="Inter Variable" stylename="Display">
+    <source filename="Swinter-Display.ufo" name="Inter Display" familyname="Inter Variable" stylename="Display">
       <location>
         <dimension name="Optical size" xvalue="32"/>
         <dimension name="Weight" xvalue="400"/>
         <dimension name="Italic" xvalue="0"/>
       </location>
     </source>
-    <source filename="Inter-Black.ufo" name="Inter Black" familyname="Inter Variable" stylename="Black">
+    <source filename="Swinter-Black.ufo" name="Inter Black" familyname="Inter Variable" stylename="Black">
       <location>
         <dimension name="Optical size" xvalue="14"/>
         <dimension name="Weight" xvalue="900"/>
         <dimension name="Italic" xvalue="0"/>
       </location>
     </source>
-    <source filename="Inter-DisplayBlack.ufo" name="Inter Display Black" familyname="Inter Variable" stylename="Display Black">
+    <source filename="Swinter-DisplayBlack.ufo" name="Inter Display Black" familyname="Inter Variable" stylename="Display Black">
       <location>
         <dimension name="Optical size" xvalue="32"/>
         <dimension name="Weight" xvalue="900"/>

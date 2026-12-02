@@ -477,23 +477,18 @@ bit nor name IDs 21/22 (Regular and Italic fonts), `opsz` named
 names over 27 characters: `InterDisplay-ExtraBoldItalic` has 28, and
 `SwinterDisplay-ExtraBoldItalic` would have 30.
 
-### SW-82 Rename the source files with the family (task)
+### SW-100 What the source rename (SW-82) left for SW-17 (task)
 
-With SW-17, as a PR of its own that only renames files: `swinter
-diff` shows nothing, and the PR that renames the family stays small:
+The source files are `Swinter-*` since SW-82; the built fonts are
+still `Inter*`. With the family rename:
 
-- `sources/Inter-*.ufo` (12), `sources/Inter-*.designspace` (4),
-  `sources/features/Inter-*.fea` (2);
-- what names them: `TARGETS` in `tools/swinter/build.py`, the
-  `filename` of every source in the designspaces, the `include` line
-  of every master's `features.fea`, the fixtures of
-  `tests/test_render.py`;
 - the font file stems in `accepted-lint.toml` (64 rules) follow the
-  output names, which SW-17 changes.
-
-To decide then: `accepted-differences.toml` lists the differences from
-Inter's own build. Once the fonts are no longer Inter's, it moves to
-`notes/inter/` or goes.
+  output names;
+- `accepted-differences.toml` lists the differences from Inter's own
+  build. Once the fonts are no longer Inter's, it moves to
+  `notes/inter/` or goes;
+- the entries of SW-6 and SW-32 above still name the sources
+  `Inter-*`: fix them with SW-17's own memory edits.
 
 ### SW-18 Make the fork's default alternates the default glyphs (task)
 

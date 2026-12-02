@@ -15,7 +15,8 @@
 Reads `src/Inter-{Roman,Italic}.glyphspackage` and `src/features/`,
 writes `sources/`: one UFO per master, one designspace per style, and
 the feature code in `sources/features/`. `glyphsLib` is used here only;
-it is not a dependency of the project.
+it is not a dependency of the project. The files it writes are named
+`Inter-*`, as they were; SW-82 renamed them to `Swinter-*` since.
 
 `glyphsLib` is pinned to 6.7.1, the version in Inter's own pipeline
 (`fontmake` 3.9, `Pipfile.lock` at `4f5f496`). Its output is the

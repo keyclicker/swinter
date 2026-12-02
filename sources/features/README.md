@@ -5,15 +5,15 @@ or regenerates anything here (SW-32).
 
 | File                          | Holds                                    |
 | ----------------------------- | ---------------------------------------- |
-| `Inter-Roman.fea`             | the whole feature file of the Roman      |
-| `Inter-Italic.fea`            | the same for the Italic                  |
+| `Swinter-Roman.fea`           | the whole feature file of the Roman      |
+| `Swinter-Italic.fea`          | the same for the Italic                  |
 | the 26 they include           | one feature's rules each, no wrapper     |
 | `subs.fea`, `sups.fea`        | nothing the build reads (see below)      |
 
 ## How it is wired
 
 - Every master's `features.fea` is one line,
-  `include(features/Inter-Roman.fea);` (`Inter-Italic.fea` in the
+  `include(features/Swinter-Roman.fea);` (`Swinter-Italic.fea` in the
   Italic masters). `tests/test_sources.py` keeps the six of a style
   equal.
 - `include()` paths count from `sources/`, the folder that holds the

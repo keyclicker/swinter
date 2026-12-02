@@ -36,6 +36,12 @@ DESIGNSPACES = {
 }
 """The designspace of each style in the sources folder, by "is italic"."""
 
+OLD_DESIGNSPACES = {
+    False: "Inter-Roman.designspace",
+    True: "Inter-Italic.designspace",
+}
+"""The names before SW-82, for ``--before`` an older revision."""
+
 
 class SourceError(Exception):
     """The sources cannot give what was asked for; the message says why."""
@@ -218,7 +224,7 @@ class Master(GlyphSource):
 
     Args:
         read: Reader of the sources folder.
-        ufo: The UFO's folder name, ``Inter-Regular.ufo``.
+        ufo: The UFO's folder name, ``Swinter-Regular.ufo``.
         label: Short name.
         location: Its place on the axes.
         origin: Path or ``revision:path`` for the report.
@@ -343,6 +349,8 @@ class Designspace:
         self.origin = origin
         filename = DESIGNSPACES[italic]
         data = read(filename)
+        if data is None:
+            data = read(OLD_DESIGNSPACES[italic])
         if data is None:
             raise SourceError(f"missing {origin}/{filename}")
         self.doc = DesignSpaceDocument.fromstring(data)

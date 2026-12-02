@@ -107,13 +107,13 @@ def sources(tmp_path: Path) -> Path:
     axis.minimum, axis.default, axis.maximum = 400, 400, 900
     doc.addAxis(axis)
     for style, weight, stem in (("Regular", 400, 80), ("Black", 900, 200)):
-        _master(folder / f"Inter-{style}.ufo", style, stem)
+        _master(folder / f"Swinter-{style}.ufo", style, stem)
         source = SourceDescriptor()
-        source.filename = f"Inter-{style}.ufo"
+        source.filename = f"Swinter-{style}.ufo"
         source.path = str(folder / source.filename)
         source.styleName, source.location = style, {"Weight": weight}
         doc.addSource(source)
-    doc.write(folder / "Inter-Roman.designspace")
+    doc.write(folder / "Swinter-Roman.designspace")
     return folder
 
 
@@ -210,7 +210,7 @@ def test_locations_outside_the_space_are_refused(sources: Path):
 
 
 def test_smooth_flags_may_differ_between_masters(sources: Path):
-    font = ufoLib2.Font.open(sources / "Inter-Black.ufo")
+    font = ufoLib2.Font.open(sources / "Swinter-Black.ufo")
     font["o"].contours[0].points[0].smooth = False
     font.save()
     glyph = _space(sources).at({"wght": 650}).glyph("o")
@@ -220,7 +220,7 @@ def test_smooth_flags_may_differ_between_masters(sources: Path):
 
 
 def test_incompatible_masters_do_not_interpolate(sources: Path):
-    font = ufoLib2.Font.open(sources / "Inter-Black.ufo")
+    font = ufoLib2.Font.open(sources / "Swinter-Black.ufo")
     del font["H"].contours[0].points[-1]
     font.save()
 
@@ -237,7 +237,7 @@ def test_a_git_revision_reads_like_a_folder(sources: Path):
     subprocess.run([*git, "commit", "--quiet", "-m", "sources"], check=True)
 
     # Edit on disk; the revision must still give the old glyph.
-    font = ufoLib2.Font.open(sources / "Inter-Regular.ufo")
+    font = ufoLib2.Font.open(sources / "Swinter-Regular.ufo")
     font["H"].width = 999
     font.save()
 
@@ -246,6 +246,13 @@ def test_a_git_revision_reads_like_a_folder(sources: Path):
     assert _space(sources).master("Regular").glyph("H").advance == 999
     with pytest.raises(SourceError, match="not a git revision"):
         open_tree(repo, sources, "no-such-revision")
+
+
+def test_sources_from_before_the_rename_still_read(sources: Path):
+    (sources / "Swinter-Roman.designspace").rename(
+        sources / "Inter-Roman.designspace")
+
+    assert _space(sources).master("Black").glyph("H").advance == 400
 
 
 # ---------------------------------------------------------------------------
@@ -480,7 +487,7 @@ def test_cli_says_when_the_reference_lacks_the_character(
 def test_cli_compares_with_the_sources_before(sources: Path, tmp_path: Path):
     before = tmp_path / "before"
     shutil.copytree(sources, before)
-    font = ufoLib2.Font.open(sources / "Inter-Regular.ufo")
+    font = ufoLib2.Font.open(sources / "Swinter-Regular.ufo")
     font["H"].contours[0].points[2].x += 12
     font["H"].width += 5
     font.save()
