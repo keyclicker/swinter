@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 import bisect
+import gc
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
 from . import tables
-from .corpus import Corpus, build_corpus
+from .corpus import KINDS, SIDES, Corpus, build_corpus
 from .font import Font
 from .glyphmap import GlyphMap, build_glyph_map
+from .gpos import check_gpos
 from .layout import Layout
 from .locations import compare_locations, unsupported
 from .outlines import (
@@ -86,6 +88,26 @@ def _timed(report: Report, name: str):
     )
 
 
+@contextmanager
+def _collector_paused():
+    """Pause Python's cycle collector while the diff runs.
+
+    The diff builds millions of small objects (recipes, examples, runs)
+    that all live until it ends. The collector rescans them each time
+    they grow by a quarter: 2.8 of 12.4 s on a Swinter variable font,
+    for no garbage (measured on `master`, 2026-12-02). What cycles the
+    diff leaves are collected once it is enabled again.
+    """
+
+    was = gc.isenabled()
+    gc.disable()
+    try:
+        yield
+    finally:
+        if was:
+            gc.enable()
+
+
 def run_diff(font_path: Path, ref_path: Path,
              tolerances: Tolerances = EXACT) -> Report:
     """Compare ``font_path`` against ``ref_path`` by behaviour.
@@ -100,6 +122,12 @@ def run_diff(font_path: Path, ref_path: Path,
         The report; nothing is printed or written.
     """
 
+    with _collector_paused():
+        return _run_diff(font_path, ref_path, tolerances)
+
+
+def _run_diff(font_path: Path, ref_path: Path,
+              tolerances: Tolerances) -> Report:
     report = Report(font={}, reference={},
                     tolerances=_tolerance_record(tolerances))
     start = time.perf_counter()
@@ -127,9 +155,16 @@ def run_diff(font_path: Path, ref_path: Path,
         tables.check_layout_features(font, ref, report)
         tables.check_table_set(font, ref, report)
 
+    # -- Corpus, settled at the default location -----------------------------
     with _timed(report, "corpus"):
         layouts = [Layout(font), Layout(ref)]
         corpus = build_corpus(font, ref, layouts)
+        default = {tag: d for tag, _, d, _ in ref.axes}
+        font.set_location(default)
+        ref.set_location(default)
+        fonts, advances = (font, ref), (_advances(font), _advances(ref))
+        shaped = corpus.settle(lambda side, run: shape_run(
+            fonts[side], run, advances[side]))
         _check_lookup_coverage(layouts, corpus, report)
         locations = compare_locations(font, ref)
         for side, f in (("font", font), ("reference", ref)):
@@ -144,12 +179,6 @@ def run_diff(font_path: Path, ref_path: Path,
 
     # -- Glyph map, from shaping at the default location ---------------------
     with _timed(report, "glyph map"):
-        default = {tag: d for tag, _, d, _ in ref.axes}
-        font.set_location(default)
-        ref.set_location(default)
-        adv_f, adv_r = _advances(font), _advances(ref)
-        shaped = [(shape_run(font, run, adv_f), shape_run(ref, run, adv_r))
-                  for run in corpus.runs]
         gmap = build_glyph_map(font, ref, _aligned(corpus.runs, shaped))
         removals = Removals.find(font, ref, gmap)
         report.removed = removals.to_json(ref)
@@ -158,6 +187,10 @@ def run_diff(font_path: Path, ref_path: Path,
         tables.check_gdef(font, ref, gmap, report)
         tables.check_glyf(font, ref, gmap, report)
         tables.check_hinting(font, ref, gmap, report)
+
+    # -- The table gate: every positioning value, by glyph -------------------
+    with _timed(report, "GPOS"):
+        check_gpos(font, ref, gmap, locations, tolerances.position, report)
 
     # -- Per location: outlines, metrics, shaping ----------------------------
     outline_diffs: dict[str, Difference] = {}
@@ -214,19 +247,23 @@ def run_diff(font_path: Path, ref_path: Path,
         characters=corpus.counts["chars"],
         features=corpus.counts["features"],
         feature_examples=corpus.counts["feature_examples"],
-        feature_states=2,
+        feature_tests=corpus.counts["feature_tests"],
         runs=len(runs),
     )
+    laid = {kind: len({(t.run, t.unit) for t in corpus.tests
+                       if t.key[0] == kind}) for kind in KINDS}
+    reach = {kind: {side: corpus.reach[kind][side].to_json()
+                    for side in SIDES} for kind in KINDS}
     report.coverage["kerning"].extra.update(
-        pairs=corpus.counts["kerning_pairs"],
+        pairs=laid["kerning"],
         adjacent_pairs=sum(len(r.units) for r in runs
                            if r.kind == "kerning"),
         cross_script_pairs_skipped=corpus.counts[
             "kerning_cross_script_skipped"],
+        reach=reach["kerning"],
     )
     report.coverage["marks"].extra.update(
-        sequences=corpus.counts["mark_sequences"]
-    )
+        sequences=laid["marks"], reach=reach["marks"])
     report.coverage["not_compared"] = CheckStats(
         compared=0, unit="", extra={"items": tables.NOT_COMPARED}
     )

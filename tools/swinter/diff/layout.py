@@ -16,16 +16,24 @@ rule that exists in only one font is still exercised in the other.
 
 Each example remembers the lookups it exercises (`Layout.reach`), so
 the diff can prove that every lookup of both fonts is reached by some
-test, and fail on one that is not.
+test, and fail on one that is not. A kerning or mark example also
+remembers the glyphs it was made for (`Layout.targets`): the corpus
+checks that its text sets them.
+
+A feature of alternate substitutions (`aalt`) picks by number: its
+examples remember how many each glyph's list holds
+(`Layout.feature_numbers`), and are shaped at every number.
 """
 
 from __future__ import annotations
 
+import itertools
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cache
 
+from .alternates import ALTERNATE, EXTENSION, feature_outputs
 from .font import Font
 
 Features = tuple[tuple[str, int], ...]
@@ -43,6 +51,9 @@ DEFAULT_LANG = "dflt"
 
 # GPOS features HarfBuzz turns on by default for horizontal text.
 GPOS_DEFAULT_ON = {"kern", "mark", "mkmk", "dist", "abvm", "blwm", "curs"}
+
+RESPELL = 3
+"""Recipes per glyph `Layout.respell` combines: the cheapest ones."""
 
 # Bases for mark-to-mark tests, first one in the font wins. They have
 # few or no precomposed forms, so HarfBuzz rarely composes the first
@@ -67,6 +78,15 @@ class Recipe:
     text: tuple[int, ...]
     features: Features = ()
     language: str = DEFAULT_LANG
+    _hash: int = field(init=False, repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        # Recipes key every example: hashed millions of times per diff.
+        object.__setattr__(self, "_hash", hash(
+            (self.text, self.features, self.language)))
+
+    def __hash__(self) -> int:
+        return self._hash
 
     def cost(self) -> tuple:
         """Sort key: fewer features, then shorter text, then lower."""
@@ -247,7 +267,7 @@ def _context_rules(lt: int, st, universe: list[str]
 CONTEXT_TYPES = {"GSUB": {5: 5, 6: 6}, "GPOS": {7: 5, 8: 6}}
 
 
-def _nested_lookups(tag: str, lookups, ext_type: int) -> set[int]:
+def nested_lookups(tag: str, lookups, ext_type: int) -> set[int]:
     """Indices of the lookups that some context rule calls."""
 
     out = set()
@@ -270,6 +290,22 @@ class Layout:
 
     Args:
         font: The font to analyse.
+
+    Attributes:
+        feature_examples: Per `GSUB` feature, and single positioning
+            (`cpsp`), the texts it acts on.
+        feature_numbers: Per feature of alternate substitutions, how
+            many numbers to shape each example at: the longest list of
+            its glyph, plus one past the end, where a single
+            substitution still applies. Examples not listed take 1.
+        pairs: Kerning examples: left and right recipe, feature tag.
+        mark_tests: Mark examples: base and mark recipes, feature tag.
+        reach: The lookups each example exercises.
+        targets: The glyph ids each kerning and mark example was made
+            for, in text order; more than one tuple where glyphs share a
+            recipe.
+        options: Every recipe derived for a glyph, the cheapest kept in
+            `recipes`: `respell` tries the others.
     """
 
     MAX_ROUNDS = 5
@@ -287,9 +323,16 @@ class Layout:
         )
 
         self.feature_examples: dict[str, set[Recipe]] = defaultdict(set)
+        self.feature_numbers: dict[str, dict[Recipe, int]] = defaultdict(
+            dict)
         self.pairs: set[tuple[Recipe, Recipe, str]] = set()
         self.mark_tests: set[tuple[tuple[Recipe, ...], str]] = set()
         self.reach: dict[ExampleKey, set[LookupRef]] = defaultdict(set)
+        self.targets: dict[ExampleKey, set[tuple[int, ...]]] = \
+            defaultdict(set)
+        self.options: dict[str, set[Recipe]] = defaultdict(set)
+        self._settings: dict[ExampleKey, tuple[str, str]] = {}
+        self._list_lengths = self._alternate_lists()
 
         self._seed_recipes()
         self._close_recipes()
@@ -309,7 +352,7 @@ class Layout:
             if table is None or table.LookupList is None:
                 continue
             lookups = table.LookupList.Lookup
-            nested = _nested_lookups(tag, lookups, ext)
+            nested = nested_lookups(tag, lookups, ext)
             for li, lookup in enumerate(lookups):
                 types = {lt for lt, _ in _subtables(lookup, ext)}
                 features = sorted(f for f, lis in by_feature.items()
@@ -326,11 +369,28 @@ class Layout:
 
         self.reach[key].add((table, li))
 
+    def _alternate_lists(self) -> dict[str, dict[str, int]]:
+        """Per feature with an alternate substitution, the length of each
+        glyph's list (`alternates.feature_outputs`)."""
+
+        if self.gsub is None:
+            return {}
+        lookups = self.gsub.LookupList.Lookup
+        out = {}
+        for tag, by_lookup in self.gsub_features.items():
+            if any(lt == ALTERNATE
+                   for li in by_lookup
+                   for lt, _ in _subtables(lookups[li], EXTENSION)):
+                out[tag] = {g: len(xs) for g, xs in
+                            feature_outputs(self.font.tt, tag).items()}
+        return out
+
     # -- Recipes -------------------------------------------------------------
 
     def _offer(self, glyph: str, recipe: Recipe) -> bool:
         """Keep ``recipe`` for ``glyph`` if it is cheaper; report change."""
 
+        self.options[glyph].add(recipe)
         old = self.recipes.get(glyph)
         if old is None or recipe.cost() < old.cost():
             self.recipes[glyph] = recipe
@@ -422,7 +482,12 @@ class Layout:
         def note_example(g: str) -> None:
             r = self.recipes.get(g)
             if record and not nested and r is not None:
-                add_example(self._localize(r.without_feature(tag), lang))
+                ex = self._localize(r.without_feature(tag), lang)
+                add_example(ex)
+                lengths = self._list_lengths.get(tag)
+                if lengths and g in lengths:
+                    numbers = self.feature_numbers[tag]
+                    numbers[ex] = max(numbers.get(ex, 1), lengths[g] + 1)
 
         for lt, st in _subtables(lookups[li], ext_type=7):
             if lt in (1, 2, 3):
@@ -581,6 +646,7 @@ class Layout:
             return
         owner = self._gpos_feature_of()
         lookups = self.gpos.LookupList.Lookup
+        gid_of = self.font.gid_of
         for li, (tag, lang) in sorted(owner.items()):
             for lt, st in _subtables(lookups[li], ext_type=9):
                 if lt == 1:
@@ -601,19 +667,59 @@ class Layout:
                                 self._with_gpos_feature(rr, tag, lang),
                                 tag,
                             )
+                            key = ("kerning", pair)
                             self.pairs.add(pair)
-                            self._reach(("kerning", pair), "GPOS", li)
+                            self._reach(key, "GPOS", li)
+                            self._settings.setdefault(key, (tag, lang))
+                            self.targets[key].add((gid_of[left],
+                                                   gid_of[right]))
                 elif lt in (4, 5, 6):
                     for seq in _mark_rules(lt, st):
                         rs = [self.recipes.get(g) for g in seq]
+                        gids = tuple(gid_of[g] for g in seq)
                         if lt == 6 and self.mark_base is not None:
                             rs = [Recipe((self.mark_base,)), *rs]
+                            gids = (self.font.cmap[self.mark_base], *gids)
                         if all(rs):
                             rs = [self._with_gpos_feature(r, tag, lang)
                                   for r in rs]
                             test = (tuple(rs), tag)
+                            key = ("marks", test)
                             self.mark_tests.add(test)
-                            self._reach(("marks", test), "GPOS", li)
+                            self._reach(key, "GPOS", li)
+                            self._settings.setdefault(key, (tag, lang))
+                            self.targets[key].add(gids)
+
+
+    # -- Other spellings -----------------------------------------------------
+
+    def respell(self, key: ExampleKey, target: tuple[int, ...]
+                ) -> list[ExampleKey]:
+        """Other kerning or mark examples for one target of ``key``.
+
+        A glyph's cheapest recipe may set another glyph beside its
+        neighbour: `aalt` by number reaches what the packing of its
+        lists allows, not always the alternate the recipe names. So
+        each glyph's `RESPELL` cheapest recipes are combined; every new
+        example has the target, and reaches the lookups ``key`` did.
+        """
+
+        tag, lang = self._settings[key]
+        names = [self.font.glyph_order[g] for g in target]
+        choices = [sorted(self.options.get(name, ()), key=Recipe.cost)
+                   [:RESPELL] for name in names]
+        out = []
+        for combo in itertools.product(*choices):
+            rs = tuple(self._with_gpos_feature(r, tag, lang) for r in combo)
+            new = ("kerning", (*rs, tag)) if key[0] == "kerning" \
+                else ("marks", (rs, tag))
+            if new == key:
+                continue
+            self.targets[new].add(target)
+            self.reach[new] |= self.reach[key]
+            self._settings.setdefault(new, (tag, lang))
+            out.append(new)
+        return out
 
 
 def _value_is_set(value) -> bool:

@@ -3,14 +3,17 @@
 What it compares, at every named instance and every place a variation
 of either font bends (`locations`): glyph set and `cmap`, variation
 sequences included; outlines and advances; shaping of every character
-and of each feature on and off (`GSUB`, and `GPOS` single positioning
-such as `cpsp`); kerning; every mark on every base; `name`, `fvar`,
-`avar`, `STAT`, `MVAR`, `GDEF`, FeatureParams, `head`, `hhea`, `OS/2`,
-`post`; component depth and the rendering flags of `glyf`; hinting:
-glyph programs, `fpgm`, `prep`, `cvt `, `cvar`, `gasp` and the limits
-in `maxp`; any other table byte for byte. Every `GSUB` and `GPOS`
-lookup of both fonts must be reached by a test. See the modules for
-how each check works.
+and of each feature on and off, alternates at each number (`GSUB`,
+and `GPOS` single positioning such as `cpsp`); kerning; every mark on
+every base; every positioning value of `GPOS` glyph by glyph, the
+table gate; `name`, `fvar`, `avar`, `STAT`, `MVAR`, `GDEF`,
+FeatureParams, `head`, `hhea`, `OS/2`, `post`; component depth and the
+rendering flags of `glyf`; hinting: glyph programs, `fpgm`, `prep`,
+`cvt `, `cvar`, `gasp` and the limits in `maxp`; any other table byte
+for byte. Every `GSUB` and `GPOS` lookup of both fonts must be reached
+by a test, and every kerning and mark test sets the glyphs it was made
+for or is counted not reachable by text. See the modules for how each
+check works.
 
 Exact by default: a moved point, a dropped contour, a unit of kerning
 is a difference, however small. A PR's list of visual changes is this

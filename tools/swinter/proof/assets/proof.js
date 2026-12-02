@@ -484,6 +484,7 @@ function renderVerdict() {
     alerts,
     staticList(D.static),
     styles.length > 0 && matchTable(styles),
+    styles.length > 0 && unreachableLine(styles[0]),
     styles.length > 0 && h("p", { class: "fine" },
       h("b", null, "Mode: "), `${styles[0].diff.mode}. `,
       locationsLine(styles[0])),
@@ -508,6 +509,20 @@ function matchTable(styles) {
     h("tbody", null, styles[0].diff.match.map((row, i) => h("tr", null,
       h("th", null, row.label),
       styles.map((s) => cell(s, s.diff.match[i]))))));
+}
+
+// "Not reachable by text: 13,362 of 75,162 kerning pairs (two scripts
+// 13,362)…": what the tables position but no shaped text sets.
+function unreachableLine(s) {
+  const parts = (s.diff.unreachable || []).map((u) => {
+    const why = Object.entries(u.reasons)
+      .map(([reason, n]) => `${reason} ${fmt(n)}`).join(", ");
+    return `${fmt(u.count)} of ${fmt(u.of)} ${u.what} (${why})`;
+  });
+  if (!parts.length) return null;
+  return h("p", { class: "fine" }, h("b", null, "Not reachable by text: "),
+    `${parts.join("; ")}. Their values are compared all the same, `,
+    "under positioning values.");
 }
 
 // "Compared at 18 locations: opsz 14, 32 × wght 100…900."

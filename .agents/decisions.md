@@ -37,31 +37,6 @@ and feature lists, and the `sub_tt2` rule (1 hit of 2).
 Recommendation: 1. The base diffs, each approved, already are the
 record; 2 does not scale, 3 is a mechanism to accept by kind.
 
-### D-36 The nine glyphs PR #10's list missed
-
-Needed before: nothing waits on it; #10 is merged.
-
-#10 (SW-44, static overlap removal) listed "198 glyphs in 21 static
-fonts" as its visual changes. Measured again 2026-12-01: `swinter
-diff` (exact) of the static builds of `381a040c^` and `381a040c`,
-each built with its own tools: 207 outline differences in 18 fonts,
-nothing else. The PR's own per-font list has 18 fonts; "21" was a
-slip.
-
-The nine more are composites of `s.sups` (ˢ), whose stray speck #10
-removed in five bold Italic fonts: each holds `s.sups` and so loses
-the same speck. The PR listed 6 of these 15; missing: `ₛ` (`s.subs`)
-in Bold Italic, and `⅍` (U+214D) and `℁` (U+2101) in Bold
-Italic, ExtraBold Italic, Display Bold Italic and Display ExtraBold
-Italic. Each moves as `ˢ` does in that font (0.00 to 1.00 unit).
-
-The maintainer, asked to approve them: "what is that?". Not approved.
-
-1. Approve them: the same change as the 198, through a component.
-2. Ask for them on a proof page first.
-
-Recommendation: 1.
-
 ### D-35 Names over the recommended lengths
 
 Needed before: the first release (SW-26).
@@ -89,6 +64,18 @@ Recommendation: 1, and revisit only if Word breaks.
 ## Decided
 
 All by the maintainer, unless the entry says otherwise.
+
+### D-36 The nine glyphs PR #10's list missed
+
+2026-12-01: option 1, approved, his words: "i approve pr10 nine",
+after seeing them pixel-identical before and after. #10 (SW-44)
+listed "198 glyphs in 21 static fonts"; the exact diff of its two
+static builds has 207 in 18 fonts ("21" was a slip). The nine more
+are composites of `s.sups` (ˢ), whose stray speck #10 removed in the
+bold Italic fonts: `ₛ` (`s.subs`) in Bold Italic, and `⅍` (U+214D)
+and `℁` (U+2101) in Bold Italic, ExtraBold Italic, Display Bold
+Italic and Display ExtraBold Italic. Each moves as `ˢ` does in that
+font, 0.00 to 1.00 unit.
 
 ### D-15 Which features stay (was SW-16)
 

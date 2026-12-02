@@ -178,6 +178,29 @@ class Report:
 
     # -- Rendering -----------------------------------------------------------
 
+    def _reach_lines(self, examples: int) -> list[str]:
+        """Whether the kerning and mark tests set the glyphs the
+        reference's tables position, and why some cannot."""
+
+        lines = []
+        for check, what in (("kerning", "pairs"), ("marks", "attachments")):
+            stats = self.coverage.get(check)
+            reach = stats.extra.get("reach", {}).get("reference") \
+                if stats else None
+            if not reach:
+                continue
+            set_ = reach["merged"] + reach["isolated"] + reach["respelled"]
+            lines.append(
+                f"  {check} tests set {set_} of {reach['targets']} {what} "
+                f"in the tables ({reach['isolated']} isolated, "
+                f"{reach['respelled']} respelled); {reach['unreachable']} "
+                "not reachable by text")
+            for reason, found in reach["unreachable_by_reason"].items():
+                shown = ", ".join(" ".join(e["glyphs"]) for e in
+                                  found["examples"][:examples])
+                lines.append(f"    {reason}: {found['count']} ({shown})")
+        return ["", "reach (reference):", *lines] if lines else []
+
     def to_json(self) -> dict[str, Any]:
         """Return the whole report as plain JSON data."""
 
@@ -244,6 +267,7 @@ class Report:
         ]
         for name, s in self.coverage.items():
             lines.append(f"  {name:<10} {s.compared:>8} {s.unit}")
+        lines += self._reach_lines(examples)
 
         lines += ["", "differences:"]
         checks = sorted({d.check for d in self.differences})

@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import bisect
 from collections.abc import Sequence
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 
 from .alternates import AGGREGATE
 from .corpus import Run
@@ -56,7 +56,7 @@ def shape_run(font: Font, run: Run, advances: Sequence[int]) -> RunResult:
         advances: Nominal advance per glyph id at that location.
     """
 
-    s: Shaped = font.shape(run.codepoints, run.features, run.script,
+    s: Shaped = font.shape(run.codepoints, run.hb_features, run.script,
                            run.bcp47)
     return RunResult(
         gids=s.gids,
@@ -73,20 +73,39 @@ def _text(cps) -> str:
     return "".join(chr(cp) for cp in cps)
 
 
-def unit_key(run: Run, text: tuple[int, ...]) -> str:
-    """Return the stable difference id of one unit."""
+def unit_key(run: Run, unit: int) -> str:
+    """Return the stable difference id of one unit.
 
+    ``shaping:aalt=2:A``, ``kerning:AV:ss01=1``; an isolated unit names
+    the features of each span: ``kerning:,7:spans=numr=1+ss07=1|numr=1``.
+    """
+
+    lo, hi = run.unit_spans[unit]
     parts = [CHECK_OF_KIND[run.kind]]
     if run.kind == "feature":
-        parts.append(f"{run.feature}={'on' if run.state else 'off'}")
-    parts.append(_text(text))
+        parts.append(f"{run.feature}={_state(run.state)}")
+    parts.append(_text(run.codepoints[lo:hi]))
     extra = sorted((t, v) for t, v in run.features.items()
                    if t != run.feature)
     if extra:
-        parts.append("+".join(f"{t}={v}" for t, v in extra))
+        parts.append(_features_key(extra))
+    if run.spans is not None:
+        parts.append("spans=" + "|".join(
+            _features_key(f) for f in run.spans_of(unit)))
     if run.language != "dflt":
         parts.append(f"lang={run.language}")
     return ":".join(parts)
+
+
+def _features_key(features) -> str:
+    return "+".join(f"{t}={v}" for t, v in features)
+
+
+def _state(value: int) -> str:
+    """A feature test's value as ids and messages say it: ``on``,
+    ``off``, or an alternate's number."""
+
+    return {0: "off", 1: "on"}.get(value, str(value))
 
 
 class ShapingComparison:
@@ -147,16 +166,21 @@ class ShapingComparison:
                                     self.tolerance,
                                     trailing=run.kind != "kerning")
             if verdict is not None:
-                self._record(run, lo, hi, location_id, *verdict, sf, sr)
+                self._record(run, u, location_id, *verdict, sf, sr)
 
-    def _record(self, run, lo, hi, location_id, kind, delta, sf, sr):
+    def _record(self, run, unit, location_id, kind, delta, sf, sr):
+        lo, hi = run.unit_spans[unit]
         text = tuple(run.codepoints[lo:hi])
-        key = unit_key(run, text)
+        key = unit_key(run, unit)
         diff = self.diffs.get(key)
         if diff is None:
             label = _text(text)
             if run.kind == "feature":
-                label += f" with {run.feature} {'on' if run.state else 'off'}"
+                label += f" with {run.feature} {_state(run.state)}"
+            elif run.spans is not None:
+                label += " isolated, " + " | ".join(
+                    " ".join(f"{t}={v}" for t, v in span) or "-"
+                    for span in run.spans_of(unit))
             diff = Difference(
                 check=CHECK_OF_KIND[run.kind],
                 id=key,
@@ -177,6 +201,8 @@ class ShapingComparison:
                     "language": run.language,
                     "kind": kind,
                     "max_delta": delta,
+                    **({} if run.spans is None else {"spans": [
+                        dict(f) for f in run.spans_of(unit)]}),
                 },
             )
             self.diffs[key] = diff
@@ -206,6 +232,7 @@ class ShapingComparison:
         verdict = self._verdicts.setdefault(diff.id, _Verdict())
         expected = self.removals.expected
         se = self._shape(expected, run)
+        setting = run.setting(lo, hi)
         same = self._same_unit(run, lo, hi, sf, se)
         if same:
             for key, values in self.removals.touched(
@@ -218,7 +245,7 @@ class ShapingComparison:
                 verdict.order = False
             else:
                 verdict.chars |= order
-                verdict.features |= {t for t, v in run.features.items()
+                verdict.features |= {t for t, v in setting.items()
                                      if v and t in AGGREGATE}
 
         diff.detail.pop("follows_from", None)
@@ -239,14 +266,14 @@ class ShapingComparison:
         that feature off the unit is set as expected; with it on, only
         glyphs differ, every position is the expected one. Else None."""
 
-        active = {t for t, v in run.features.items() if v} & AGGREGATE
+        active = frozenset(t for t, v in run.setting(lo, hi).items()
+                           if v) & AGGREGATE
         if not active or active & self.removals.disagree.keys():
             return None
-        off = replace(run, features={**run.features,
-                                     **dict.fromkeys(active, 0)})
         if not self._same_unit(run, lo, hi,
-                               self._shape(self.font, off),
-                               self._shape(self.removals.expected, off)):
+                               self._shape(self.font, run, active),
+                               self._shape(self.removals.expected, run,
+                                           active)):
             return None
 
         (f_rows, f_trail) = _rows(sf, self._mapped(sf), lo, hi)
@@ -279,12 +306,17 @@ class ShapingComparison:
             self._mapped_of[id(s)] = hit
         return hit[1]
 
-    def _shape(self, font: Font, run: Run) -> RunResult:
-        """``run`` shaped in ``font`` at the current location, once."""
+    def _shape(self, font: Font, run: Run,
+               off: frozenset[str] = frozenset()) -> RunResult:
+        """``run`` shaped in ``font`` at the current location, with the
+        features ``off`` turned off, once. Keyed by the corpus run, which
+        lives as long as the diff: a run made here would leave its id to
+        the next one."""
 
-        key = (id(font), id(run), tuple(sorted(run.features.items())))
+        key = (id(font), id(run), off)
         if key not in self._shaped:
-            self._shaped[key] = shape_run(font, run, _Advances(font))
+            variant = run.turned_off(off) if off else run
+            self._shaped[key] = shape_run(font, variant, _Advances(font))
         return self._shaped[key]
 
 

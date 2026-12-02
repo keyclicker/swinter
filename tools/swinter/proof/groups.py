@@ -37,6 +37,10 @@ BELOW = frozenset({202, 218, 220, 222, 233})
 """Canonical combining classes of marks drawn above and below."""
 
 NO_PARTNER = "no next character shows it in a browser"
+
+ISOLATED = ("set with each part's own features, others off: a browser "
+            "draws it otherwise, the glyph rows show it")
+"""Note on an isolated test (`swinter.diff.corpus.Run.spans`)."""
 """Note on a kerning sample without a partner: the pair kerns only with
 characters a browser puts into another script run."""
 
@@ -116,6 +120,11 @@ KINDS = (
     Kind("kern-mark", "Kerning across a mark",
          "A letter with a mark now kerns with the next letter, or "
          "stopped: the mark no longer blocks the pair, or blocks it now."),
+    Kind("positioning", "Positioning values, glyph by glyph",
+         "Kerning, mark and positioning values of the tables, compared "
+         "glyph by glyph at every location, whether or not a tested "
+         "text sets them. Each record is a glyph (the base, for marks) "
+         "and what it is positioned with.", samples=False),
     Kind("metrics", "Line metrics",
          "Ascender, descender or other font-wide measures differ.",
          samples=False),
@@ -546,6 +555,12 @@ class _Builder:
             self._per_location(diff, item, lambda loc: abs(
                 (loc.get("font") or 0) - (loc.get("reference") or 0)))
             return self.kinds["metrics"], item
+        if check == "GPOS" and "glyph" in detail:
+            cps = [int(cp[2:], 16) for cp in detail["glyph"]["codepoints"]]
+            item.codepoints = item.chars = cps[:1]
+            item.caption = detail["glyph"]["reference"]
+            self._per_location(diff, item, _largest_cell)
+            return self.kinds["positioning"], item
         return _table_kind(check), item
 
     # -- Shaping: marks, kerning, substitutions ------------------------------
@@ -578,6 +593,11 @@ class _Builder:
         kind = self._shaping_kind(detail, cps, rows_a, rows_b)
         item.text = _standalone(cps)
         item.caption = _caption(cps, item.features)
+        if "spans" in detail:
+            item.caption += " " + " | ".join(
+                " ".join(f"{t}={v}" for t, v in sorted(span.items())) or "-"
+                for span in detail["spans"])
+            item.note = ISOLATED
         if kind == "kern-mark" and self.partner and item.worst is not None:
             coords = self.locations[item.worst]["coords"]
             item.partner = self.partner(cps, item.features, coords)
@@ -690,6 +710,14 @@ class _Builder:
 
 # ---------------------------------------------------------------------------
 # Helpers
+
+
+def _largest_cell(location: dict[str, Any]) -> float:
+    """Largest field difference of a positioning record at a location."""
+
+    return max((abs(a - b) for _, values in location.get("cells", [])
+                for name, (a, b) in values.items() if name != "attached"),
+               default=0)
 
 
 def _rows(location: dict[str, Any], side: str) -> list[dict[str, Any]]:

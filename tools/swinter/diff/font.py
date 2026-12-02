@@ -164,7 +164,7 @@ class Font:
     def shape(
         self,
         codepoints: list[int],
-        features: dict[str, int],
+        features: dict[str, int | list[tuple[int, int, int]]],
         script: str | None = None,
         language: str | None = None,
     ) -> Shaped:
@@ -172,6 +172,8 @@ class Font:
 
         Clusters are kept per character, so a mark keeps its own cluster
         and differences can be traced to the character that caused them.
+        A feature's value applies to the whole text, or is given per
+        cluster range as ``(start, end, value)`` triples.
         """
 
         buf = hb.Buffer()

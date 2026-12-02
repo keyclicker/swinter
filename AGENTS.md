@@ -57,12 +57,15 @@ it.
   `build/fonts`; `--static` (6 s) when the 36 static fonts matter
 - `swinter shape TEXT...` (0.2 s): see how a built font sets a text:
   glyphs, positions, gaps; two fonts on one text
-- `swinter diff FONT REFERENCE` (7 s): prove what a change did, and
+- `swinter diff FONT REFERENCE` (10 s): prove what a change did, and
   did not do, to the font's behaviour; exact, `--other-compiler`
-  against Inter's own build only, with `--rename Inter=Swinter`. A
-  test follows from removed glyphs, private-use characters or features
-  only where the font sets it exactly as the reference less those
-  removals; a glyph that something kept reached stays open.
+  against Inter's own build only, with `--rename Inter=Swinter`. Each
+  kerning and mark test sets the glyphs it was made for, or is counted
+  not reachable by text; besides, the `GPOS` gate compares every
+  kerning, mark and positioning value glyph by glyph. A test follows
+  from removed glyphs, private-use characters or features only where
+  the font sets it exactly as the reference less those removals; a
+  glyph that something kept reached stays open.
   Against the base, diff both folders of a `--static` build, `var`
   and `static` (23 s)
 - `swinter lint` (2 s): `fontspector` on the built fonts (`build

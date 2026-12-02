@@ -48,7 +48,8 @@ TABLES = {
     "GDEF": "glyph classes, mark classes and sets, carets; the rest by "
             "shaping",
     "GSUB": "by shaping; every lookup must be reached by a test",
-    "GPOS": "by shaping, kerning and marks",
+    "GPOS": "by shaping, kerning and marks; every value by glyph "
+            "(`gpos`)",
     "glyf": "outlines at every location, component depth, flags and "
             "instructions per glyph",
     "gvar": "outlines at every location",

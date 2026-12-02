@@ -41,6 +41,7 @@ MATCH_ROWS = (
     ("Kerning pairs", ("kerning",), ("kerning", "pairs")),
     ("Features and shaping", ("shaping",), ("shaping", "tests")),
     ("Mark sequences", ("marks",), ("marks", "sequences")),
+    ("Positioning values", ("GPOS",), ("GPOS", "compared")),
     ("Line metrics", ("metrics",), None),
 )
 """Rows of the verdict table. Checks not listed make the last row,
@@ -259,9 +260,37 @@ def _diff_data(report: dict[str, Any], grouped: Grouped) -> dict[str, Any]:
             for loc in report.get("locations", [])
         ],
         "match": match_rows(report, grouped),
+        "unreachable": unreachable(report),
         "causes": grouped.causes,
         "groups": [g.to_json() for g in grouped.groups],
     }
+
+
+UNREACHABLE_WORDS = {"kerning": "kerning pairs",
+                     "marks": "mark attachments"}
+
+
+def unreachable(report: dict[str, Any]) -> list[dict[str, Any]]:
+    """What the tables position but no text sets, in the reference:
+    per kind, the count and the reasons, with counts.
+
+    The positioning values row compares those values all the same.
+    """
+
+    out = []
+    for kind, words in UNREACHABLE_WORDS.items():
+        reach = report.get("coverage", {}).get(kind, {}).get(
+            "reach", {}).get("reference")
+        if not reach or not reach.get("unreachable"):
+            continue
+        out.append({
+            "what": words,
+            "count": reach["unreachable"],
+            "of": reach["targets"],
+            "reasons": {reason: found["count"] for reason, found in
+                        reach["unreachable_by_reason"].items()},
+        })
+    return out
 
 
 def match_rows(report: dict[str, Any],
@@ -278,7 +307,7 @@ def match_rows(report: dict[str, Any],
     shaping = coverage.get("shaping", {})
     if shaping:
         tests = shaping.get("characters", 0) + shaping.get(
-            "feature_examples", 0) * shaping.get("feature_states", 1)
+            "feature_tests", 0)
         coverage["shaping"] = {**shaping, "tests": tests}
 
     rows, listed = [], set()

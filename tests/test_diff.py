@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import pytest
+from fontTools.ttLib import TTFont
 
 from swinter.accept import AcceptRule, load_accept_rules
 from swinter.cli import main
@@ -24,6 +25,10 @@ def _checks(report) -> dict[str, list[str]]:
 
 def _by_id(report) -> dict[str, Difference]:
     return {d.id: d for d in report.differences}
+
+
+def _by_id_json(data: dict) -> dict[str, dict]:
+    return {d["id"]: d for d in data["differences"]}
 
 
 def test_same_font_has_no_differences(make_font):
@@ -287,6 +292,192 @@ def test_outline_change_is_found_with_glyph_info(make_font):
     assert set(ids) == {"outline"}
 
 
+# ---------------------------------------------------------------------------
+# Tests that set their glyphs, and the table gate
+
+
+FIGURES = (("comma", 0x2C), ("seven", 0x37), ("comma.numr", None),
+           ("seven.numr", None), ("comma.numr.ss07", None),
+           ("seven.numr.ss07", None))
+NUMR_SS07 = """
+    feature numr { sub comma by comma.numr; sub seven by seven.numr; } numr;
+    feature ss07 {
+        sub comma.numr by comma.numr.ss07;
+        sub seven.numr by seven.numr.ss07;
+    } ss07;
+    feature kern { pos comma.numr.ss07 seven.numr %d; } kern;"""
+
+
+def _figures(make_font, name: str, kern: int):
+    return make_font(name, extra=FIGURES, fea=NUMR_SS07 % kern)
+
+
+def test_a_pair_its_merged_recipes_miss_is_set_isolated(make_font):
+    """The reviewers' planted fault: `comma.numr.ss07` kerned against
+    `seven.numr`. Their recipes merged, `numr` and `ss07`, turn the
+    seven into `seven.numr.ss07`: the merged text tests another pair.
+    The test is laid out again, each recipe's features on its own span,
+    and finds the change; the table gate finds it by glyph."""
+
+    report = run_diff(_figures(make_font, "font", -300),
+                      _figures(make_font, "ref", -10))
+    kerning = [d for d in report.differences if d.check == "kerning"]
+    assert [(d.detail["text"], d.detail["spans"], d.detail["max_delta"])
+            for d in kerning] == [
+        (",7", [{"numr": 1, "ss07": 1}, {"numr": 1}], 290)]
+    assert kerning[0].id == "kerning:,7:spans=numr=1+ss07=1|numr=1"
+
+    gate = _by_id(report)["GPOS:kern:comma.numr.ss07"]
+    assert gate.detail["seconds"] == ["seven.numr"]
+    assert gate.detail["max_delta"] == 290
+
+    reach = report.coverage["kerning"].extra["reach"]
+    for side in ("font", "reference"):
+        assert (reach[side]["isolated"], reach[side]["unreachable"]) == (
+            1, 0)
+        assert reach[side]["merged"] == reach[side]["targets"] - 1
+
+
+def test_a_pair_no_text_sets_is_counted_and_gated(make_font):
+    """`A` kerned with Greek Alpha: no text run of one script sets the
+    pair, so no shaped test exists; the table gate alone sees the
+    change, and the report counts the pair as not reachable by text.
+    Its lookup, which nothing else uses, is reached by no test."""
+
+    def font(name, kern):
+        return make_font(name, extra=(("Alpha", 0x391),),
+                         fea=f"feature kern {{ pos A Alpha {kern}; }} kern;")
+
+    report = run_diff(font("font", -300), font("ref", -10))
+    assert _checks(report) == {
+        "GPOS": ["GPOS:kern:A"],
+        "coverage": ["coverage:font:GPOS:3", "coverage:reference:GPOS:3"]}
+    reach = report.coverage["kerning"].extra["reach"]["reference"]
+    assert reach["unreachable"] == 1
+    (example,) = reach["unreachable_by_reason"]["two scripts"]["examples"]
+    assert example == {"glyphs": ["A", "Alpha"], "text": "A\u0391"}
+
+
+def _composing(path: Path, out: Path, raise_anchor: int = 0) -> Path:
+    """Map U+00E1 to `aacute`, so HarfBuzz composes `a` + U+0301; raise
+    the anchors of `a` by ``raise_anchor``."""
+
+    tt = TTFont(path)
+    for table in tt["cmap"].tables:
+        if table.isUnicode():
+            table.cmap[0xE1] = "aacute"
+    for lookup in tt["GPOS"].table.LookupList.Lookup:
+        for st in lookup.SubTable:
+            if lookup.LookupType == 4 and "a" in st.BaseCoverage.glyphs:
+                record = st.BaseArray.BaseRecord[
+                    st.BaseCoverage.glyphs.index("a")]
+                for anchor in record.BaseAnchor:
+                    anchor.YCoordinate += raise_anchor
+    tt.save(out)
+    return out
+
+
+def test_an_attachment_no_text_sets_is_counted_and_gated(make_font,
+                                                         tmp_path: Path):
+    """`a` + U+0301 composes to `aacute`: the mark test of `a` sets no
+    mark on `a`. It counts as not reachable, composed; its moved anchor
+    shows in the table gate only, and the lookup that only test reached
+    counts as reached by none, loudly."""
+
+    base = make_font("base")
+    report = run_diff(_composing(base, tmp_path / "f.ttf", 40),
+                      _composing(base, tmp_path / "r.ttf"))
+    assert _checks(report) == {
+        "GPOS": ["GPOS:mark:a"],
+        "coverage": ["coverage:font:GPOS:2", "coverage:reference:GPOS:2"]}
+    assert _by_id(report)["GPOS:mark:a"].detail["seconds"] == [
+        "acutecomb"]
+    reach = report.coverage["marks"].extra["reach"]["reference"]
+    assert (reach["targets"], reach["unreachable"]) == (1, 1)
+    assert reach["unreachable_by_reason"]["composed"]["examples"][0][
+        "set"] == ["aacute"]
+
+
+def _second_value_format(path: Path, out: Path) -> Path:
+    """Give every pair subtable a second value format of zeros: values
+    stay, but HarfBuzz now skips the second glyph of each pair."""
+
+    from fontTools.ttLib.tables.otBase import ValueRecord
+
+    tt = TTFont(path)
+    for lookup in tt["GPOS"].table.LookupList.Lookup:
+        for st in lookup.SubTable:
+            if lookup.LookupType != 2:
+                continue
+            st.ValueFormat2 = 0x0004
+            for pairs in st.PairSet:
+                for rec in pairs.PairValueRecord:
+                    rec.Value2 = ValueRecord()
+                    rec.Value2.XAdvance = 0
+    tt.save(out)
+    return out
+
+
+def test_a_pair_that_skips_its_second_glyph_is_gated(make_font,
+                                                     tmp_path: Path):
+    """Every value equal, yet `V` of `AV` starts no pair of its own: the
+    gate says the pair skips its second glyph now."""
+
+    base = make_font("base")
+    report = run_diff(_second_value_format(base, tmp_path / "f.ttf"), base)
+    gate = _by_id(report)["GPOS:kern:A"]
+    assert gate.detail["seconds"] == ["V"]
+    (cell,) = gate.locations[0]["cells"]
+    assert cell == ["V", {"skips second glyph": [1, 0]}]
+
+
+def test_what_the_gate_does_not_model_fails(make_font):
+    """Contextual kerning, and the pair lookup only it calls, are
+    compared by no gate: each font gets a record, so the diff fails,
+    though the fonts are the same. (Shaping reaches neither yet: the
+    coverage check says so too.)"""
+
+    fea = """
+        lookup near { pos A V -20; } near;
+        feature kern { pos A' lookup near V; } kern;"""
+    font = make_font("ctx", fea=fea)
+    report = run_diff(font, font)
+    gate = {d.id: d.message for d in report.differences
+            if d.check == "GPOS"}
+    assert gate == {
+        "GPOS:not-compared:font:lookup:3": "font: lookup 3, called from a "
+        "contextual one: not compared by the table gate",
+        "GPOS:not-compared:font:lookup:4": "font: lookup 4 of type 8: not "
+        "compared by the table gate",
+        "GPOS:not-compared:reference:lookup:3": "reference: lookup 3, "
+        "called from a contextual one: not compared by the table gate",
+        "GPOS:not-compared:reference:lookup:4": "reference: lookup 4 of "
+        "type 8: not compared by the table gate",
+    }
+    assert not report.passed
+
+
+def test_every_number_of_an_alternate_list_is_shaped(make_font):
+    """`aalt` lists four alternates of `A`; the font swaps the last two
+    (as swapping `sups` and `tnum` in Swinter's `aalt` does to digits).
+    `aalt` on alone, the number 1, sees nothing."""
+
+    glyphs = tuple((f"A.a{i}", None) for i in range(1, 5))
+
+    def font(name, order):
+        alts = " ".join(f"A.a{i}" for i in order)
+        return make_font(name, extra=glyphs,
+                         fea=f"feature aalt {{ sub A from [{alts}]; }} aalt;")
+
+    report = run_diff(font("font", (1, 2, 4, 3)), font("ref", (1, 2, 3, 4)))
+    assert sorted(d.id for d in report.differences) == [
+        "shaping:aalt=3:A", "shaping:aalt=4:A"]
+    # Each number up to one past the end of the list.
+    states = {d.id: d.detail["state"] for d in report.differences}
+    assert states == {"shaping:aalt=3:A": 3, "shaping:aalt=4:A": 4}
+    assert report.coverage["shaping"].extra["feature_tests"] >= 5
+
+
 def _report_with(*diffs):
     from swinter.diff.report import Report
 
@@ -423,18 +614,18 @@ def test_cli_writes_json_and_sets_exit_code(make_font, tmp_path: Path):
 
     data = json.loads(out.read_text())
     assert data["schema"] == "swinter-diff/1"
-    assert data["summary"]["open"] == 1
-    kern = data["differences"][0]
+    assert data["summary"]["open"] == 2  # the text test and the table
+    kern = _by_id_json(data)["kerning:AV"]
     assert kern["detail"]["codepoints"] == ["U+0041", "U+0056"]
 
     accept = tmp_path / "accept.toml"
     args = ["diff", str(tight), str(base), "--json", str(out),
             "--accept", str(accept)]
-    rule = ('[[accept]]\nids = ["kerning:AV"]\nhits = {}\n'
+    rule = ('[[accept]]\nids = ["kerning:AV", "GPOS:kern:A"]\nhits = {}\n'
             'kind = "compiler"\ncause = "test"\n')
-    accept.write_text(rule.format(1))
-    assert main(args) == 0
     accept.write_text(rule.format(2))
+    assert main(args) == 0
+    accept.write_text(rule.format(3))
     assert main(args) == 1
 
 

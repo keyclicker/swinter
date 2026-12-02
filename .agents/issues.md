@@ -566,6 +566,68 @@ After #18 lands: it edits the README and adds `swinter build
 design change are still ahead", but the 36 static fonts build since
 #6. `swinter lint` is not mentioned.
 
+### SW-230 What the better diff sees against Inter's build (task)
+
+Found in SW-192, `master` (`5ad74581`) against Inter's build at
+`4f5f496`, `--other-compiler --rename Inter=Swinter --accept
+accepted-differences.toml`. Every record of the old tool keeps its
+verdict, none went away, the rule problems are the same. New open
+records:
+
+- Variable fonts: the `GPOS` gate finds none: every kerning, mark and
+  `cpsp` value of every glyph both fonts have equals Inter's at the 18
+  locations, within 1 unit. Shaping: 3 per style, `ʼĢ` `ʼņ` `ʼț` with
+  `aalt=2` on `ʼ` and `aalt=1` on the letter, isolated: SW-190's
+  records "open without a cause" (`ʼ`'s list of one applies past its
+  end, the expected font sets no alternate there).
+- Static fonts: 210 `GPOS` records (1,044 glyph pairs, 3 to 26 records
+  per font), 62 isolated kerning tests (`~Ж Ĺ~ Ľ~ Ж~ Ƚ~ [ȉ`), and 86
+  of the `ʼĢ` class. The kerning is the `old-pipeline` mechanism
+  accepted for 53 shaped ids: Inter's statics interpolated each
+  instance's kerning; 560 of the 1,044 pairs are those ids' own, and
+  Inter's variable font kerns all of them as ours does (the gate finds
+  no difference between the variable fonts).
+- No rule added: the file is frozen at `v0.1` (D-37). If D-37 keeps
+  the comparison live, these need rules first.
+
+### SW-231 `aalt` recipes name alternates HarfBuzz does not give (bug)
+
+Found in SW-192. `Layout` gives an alternate the recipe `aalt=N`, N
+its place in its glyph's own alternate lookup; HarfBuzz walks the
+lists otherwise (SW-190). In #28's base, `,` with `aalt=2` sets
+`comma.dnom`, and that was the cheapest recipe of `comma.numr.ss07`.
+Kerning and mark tests now notice it and try the glyph's other
+recipes (`Layout.respell`: 41 mark targets per style on `master`);
+feature examples still trust the recipe. Fix: derive `aalt` recipes
+with `alternates.simulate`, as HarfBuzz applies them, with SW-113.
+
+### SW-232 Kerning across scripts that no text sets (task)
+
+Found in SW-192. Class kerning puts glyphs of several scripts in one
+class, so the tables kern pairs such as Latin `A` with Greek `Ψ π τ`:
+13,355 Roman / 12,932 Italic pairs on `master`, 19 % of each style's
+kerning targets. A browser splits text into runs by script and
+kerns within a run only, so no reader sees them; the diff counts them
+"not reachable by text" and its `GPOS` gate compares their values.
+Decide whether they stay: they cost class table size and hide real
+pairs in the counts. Not urgent.
+
+### SW-233 What "set or counted" leaves out of the reach counts (task)
+
+Found in the review of SW-192 (#30). The report says every kerning
+and mark target is set by a test or counted not reachable by text;
+two kinds are neither, though the `GPOS` gate compares both by value:
+
+- Glyphs with no recipe get no test and no count (`Layout`, pairs and
+  marks skip them): the review counted 37, on `master` 11 per style
+  occur in the pairs and marks tests are made from (`a.1`, `u.1`,
+  `three.1`, the `.cn` marks, `_part.*`).
+- "Composed" attachments (1,586 Roman, 1,511 Italic) are reachable:
+  U+034F between base and mark keeps HarfBuzz from composing them.
+
+Fix: count the first as "no recipe", try U+034F before calling an
+attachment composed, and word the report as it then holds.
+
 ## Stage 1: make it Swinter
 
 D-15 is decided. Four PRs, one at a time, each merged before the
@@ -877,27 +939,6 @@ the 39 `.1` names it deleted from the Roman. `tests/test_sources.py`
 allows these 41 (`DANGLING`) and no other. Fix: drop them, then
 `DANGLING`. `scripts/delete_glyphs.py` cleans its own style's order
 only.
-
-### SW-192 `swinter diff` misses kerning its recipes do not set (bug)
-
-Found in the review of #28, on `master` too. A kerning pair's two
-recipes are merged into one setting (`aalt` by its highest number),
-and the merged text need not set the pair the test was made for; a
-fault there gets no record. Mutant: `comma.numr.ss07` kerned -300
-against `seven.numr`, text `7,7` with `numr` and `ss07`: advances
-710 / 472 become 410 / 172, and the diff reports nothing.
-
-- Measured on #28's head: 3,305 of 70,392 pair tests and 2,013 of
-  43,958 mark tests do not set the glyphs they were made for. `aalt`
-  above 1 is shaped only where a recipe happens to use it.
-- Must be fixed before SW-18's proof is trusted: SW-18 changes what
-  `l G a 1` set by default, exactly the glyphs these tests pair.
-- Fix: check that each test sets its glyphs, and split recipes that
-  cannot be merged into tests of their own.
-- What both reviews of #28 used as the stronger proof, a candidate
-  second gate: every table compared by glyph name, the base less its
-  removed glyphs against the head (kerning, marks, `GDEF`, outlines,
-  metrics), besides the shaped corpus.
 
 ### SW-151 Remove the kerning that fuses `ff` and `ft` (task)
 

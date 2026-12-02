@@ -52,3 +52,5 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   `v0.1`, its last build of Inter's design; whether to go on: D-37.
 - SW-150, 2026-12-01, #28: 16 features, 145 / 104 glyphs and 122 / 85
   PUA code points dropped, 18 compact `f t` held; default text unchanged.
+- SW-192, 2026-12-02, #30: every kerning and mark test sets its glyphs
+  or counts as not reachable by text; a `GPOS` gate compares every value.

@@ -260,7 +260,8 @@ class Removals:
         """
 
         found: dict[str, list[str]] = {}
-        features = sorted(t for t, v in run.features.items()
+        setting = run.setting(lo, hi)
+        features = sorted(t for t, v in setting.items()
                           if v and t in self.features)
         if features:
             found["features"] = features
@@ -280,7 +281,7 @@ class Removals:
         if glyphs:
             found["glyphs"] = glyphs
         if self.shortened is not None:
-            active = {t for t, v in run.features.items() if v} & AGGREGATE
+            active = {t for t, v in setting.items() if v} & AGGREGATE
             alternates = sorted(
                 f"{tag} {g}: {x} ({self.shortened.why[(g, x)]}) left its "
                 "list"

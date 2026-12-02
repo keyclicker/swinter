@@ -165,7 +165,8 @@ def test_every_difference_lands_in_one_group(make_font, tmp_path: Path):
     assert all(g["count"] == len(g["items"]) for g in diff["groups"])
 
     kinds = {g["id"]: g for g in diff["groups"]}
-    assert set(kinds) == {"outline", "spacing", "glyph-names"}
+    assert set(kinds) == {"outline", "spacing", "glyph-names",
+                          "positioning"}
     assert all(g["title"] and g["blurb"] for g in kinds.values())
 
     # The verdict table counts each of them once, too.
@@ -351,10 +352,10 @@ def test_static_reports_are_required_and_counted(make_font, tmp_path: Path,
     _diff(after / "static/T-Thin.ttf", before / "static/T-Thin.ttf",
           statics / "T-Thin.json")
     assert main(args) == 0
-    # Each: the kerning and the build stamp.
+    # Each: the kerning, as text and as table value, and the build stamp.
     rows = {r["font"]: r for r in _data(site)["static"]}
     assert (rows["T-Bold.ttf"]["open"], rows["T-Thin.ttf"]["open"]) == (
-        2, 2)
+        3, 3)
 
     # A report of other fonts, such as a stale one left in the folder.
     _diff(before / "static/T-Thin.ttf", after / "static/T-Thin.ttf",

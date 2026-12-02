@@ -155,12 +155,51 @@ def test_feature_param_change_is_found(report: Report):
     assert "features:GSUB cv01 params" in _ids(report, "features")
 
 
+def test_the_table_gate_finds_each_value(report: Report):
+    """`cpsp` of every glyph it moves, the class kerning of `T` (and its
+    class) with `o`, the anchors of `o`: by glyph, whatever text tests."""
+
+    gate = _ids(report, "GPOS")
+    assert gate["GPOS:cpsp:H"]["max_delta"] == 600
+    kern = gate["GPOS:kern:T:flags=16"]
+    assert "o" in kern["seconds"] and kern["max_delta"] == 50
+    assert gate["GPOS:mark:o"]["max_delta"] == 50
+
+
+def test_every_target_is_set_or_counted(report: Report):
+    """Each glyph pair and mark attachment the reference's tables give
+    is set by a shaped test, or counted not reachable by text, with a
+    reason. Pinned loosely; measured on `5ad74581`, Roman: 70,392 pairs,
+    53,932 set merged, 3,104 isolated, 13,355 of two scripts, 1 other;
+    43,958 attachments, 41,945 merged, 386 isolated, 41 respelled,
+    1,586 composed."""
+
+    for kind, reasons in (("kerning", {"two scripts", "other glyphs"}),
+                          ("marks", {"composed"})):
+        reach = report.coverage[kind].extra["reach"]["reference"]
+        by_reason = {k: v["count"] for k, v in
+                     reach["unreachable_by_reason"].items()}
+        assert reach["targets"] > 30_000
+        assert reach["merged"] + reach["isolated"] + reach["respelled"] \
+            + reach["unreachable"] == reach["targets"]
+        assert reach["unreachable"] == sum(by_reason.values())
+        assert set(by_reason) <= reasons, by_reason
+        assert reach["merged"] > 0.7 * reach["targets"]
+        assert reach["unreachable"] < 0.25 * reach["targets"]
+        assert by_reason.get("other glyphs", 0) <= 10
+
+
 def test_nothing_else_differs(report: Report):
     """The mutations stay where they were made, and every lookup is hit:
     no `coverage` record (the dead `sub_tt2` went in SW-150)."""
 
     checks = {d.check for d in report.differences}
-    assert checks == {"shaping", "marks", "kerning", "features"}
+    assert checks == {"shaping", "marks", "kerning", "features", "GPOS"}
+    gate = {d.id.split(":")[1] for d in report.differences
+            if d.check == "GPOS"}
+    assert gate == {"cpsp", "kern", "mark"}
+    assert {d.id for d in report.differences if d.id.startswith(
+        "GPOS:mark")} == {"GPOS:mark:o"}
 
 
 # ---------------------------------------------------------------------------
