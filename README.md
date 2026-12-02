@@ -10,10 +10,10 @@ Linux first, mostly by agents.
 
 Work in progress, nothing to install yet. The sources are ported from
 Inter's Glyphs files to UFO + designspace and build with `fontc`; the
-fonts are named Swinter, version 0.1, and still match Inter's design
-at `353b61b9f`. Static fonts and every design change are still ahead:
-see the [plan](.agents/general-plan.md) and the
-[issues](.agents/issues.md).
+fonts are named Swinter, version 0.2: Inter's design at `353b61b9f`
+with the first changes of Stage 1. Hinted static fonts and most design
+changes are still ahead: see the [plan](.agents/general-plan.md) and
+the [issues](.agents/issues.md).
 
 ## Build and check
 

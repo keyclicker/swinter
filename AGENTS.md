@@ -12,7 +12,7 @@ Not a fork to send back: nothing here is meant to be PR'd to
 
 Ported to the stack in `.agents/general-plan.md`, merged into `master`
 and accepted by the maintainer (2026-12-01). Named Swinter, version
-0.1 (`version.txt`, D-31, D-32); the design is Inter `353b61b9f`
+0.2 (`version.txt`, D-31, D-32); the design is Inter `353b61b9f`
 less 16 switches (SW-150), with the tailed `l`, spurred `G`, tailed
 `a` and alternate `1` by default (SW-18), and square dots, commas and
 quotes, the round ones under `ss04` (SW-19). The switches carry D-15's
