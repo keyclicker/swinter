@@ -3,6 +3,6 @@
   <advance width="2846"/>
   <outline>
     <component base="largeCircle"/>
-    <component base="exclam.round" xOffset="1223"/>
+    <component base="exclam.round" xOffset="1237"/>
   </outline>
 </glyph>

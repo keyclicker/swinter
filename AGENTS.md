@@ -17,10 +17,13 @@ less 16 switches (SW-150), with the tailed `l`, spurred `G`, tailed
 `a` and alternate `1` by default (SW-18), and square dots, commas and
 quotes, the round ones under `ss04` (SW-19). The switches carry D-15's
 tags, `calt` raises only the colon of `12:30` (SW-113). The dot job
-(SW-296) is under way: its first PR gave `ї Ї ϊ Ϊ` a narrow dieresis
-and `ї Ї` their own width, squared the last round dots and drew a
-capital `¿`; its kerning PR is next. What comes next: "Next" in
-`.agents/issues.md`.
+(SW-296) is done: `ї Ї ϊ Ϊ` carry a narrow dieresis and `ї Ї` their
+own width, the last round dots are square, `¿` has a capital form;
+the round family has the advances and the kerning of the square one,
+the square quotes tuck as Inter's default ones did, and a floor
+keeps a capital off the dots after it and a quote off the mark
+beside it, at every weight (D-53 to D-67). What comes next: "Next"
+in `.agents/issues.md`.
 
 - `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -57,8 +60,8 @@ capital `¿`; its kerning PR is next. What comes next: "Next" in
   glyphs (SW-18, SW-19); `complete_twins.py`: draw by rule the twins
   a switch misses, glyphs built on what it swaps (SW-19);
   `square_punctuation.py`: SW-19's edit of the sources, for the
-  record; `dot_geometry.py`: the same for the dot job's first PR
-  (SW-296)
+  record; `dot_geometry.py`: the same for the dot job's first PR,
+  `dot_kerning.py` for its second (SW-296)
 
 ## Commands
 
@@ -134,6 +137,16 @@ it.
   hold it. Latin `ï Ï` keep the wide dieresis (D-54). A change to the
   dieresis needs a look at the narrow one (its glyph note;
   `tests/test_dots.py` holds what must stay true).
+- A round twin `X.round` has the advance, the kerning groups and the
+  glyph pairs of `X` (D-61, D-62; `tests/test_families.py`): change
+  both or neither. A pair that tucks a quote keeps the distance
+  Inter's own pairs of the square quotes keep in that master (D-63;
+  `tests/test_dots.py`).
+- The floors: 100 units, Display 80, between a capital and the dots
+  after it and between a quote and the mark beside it, at each 100 of
+  `wght` (D-64, D-67; `tests/test_floors.py`). After a change to a
+  dot, a mark or a quote: `uv run scripts/dot_kerning.py --floors`
+  finds the pairs anew from the sources.
 - Anchors in composites are written out, not propagated (SW-31): an
   anchor moved in a base glyph needs the same move in its composites.
 - The features Glyphs generated are frozen code (SW-32): a new

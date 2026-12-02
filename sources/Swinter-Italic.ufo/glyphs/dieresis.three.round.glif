@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dieresis.three.round" format="2">
-  <advance width="1630"/>
+  <advance width="1631"/>
   <guideline x="559" y="1984" angle="0"/>
   <anchor x="908" y="1118" name="_top"/>
   <anchor x="978" y="1538" name="top"/>

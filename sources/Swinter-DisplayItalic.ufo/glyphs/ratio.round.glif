@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ratio.round" format="2">
-  <advance width="451"/>
+  <advance width="450"/>
   <note>
 mathematical ratio operator.
 EE01 is a codepoint Android OS uses for the same glyph. See https://github.com/rsms/inter/pull/212

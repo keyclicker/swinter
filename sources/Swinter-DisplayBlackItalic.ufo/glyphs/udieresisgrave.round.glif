@@ -7,7 +7,7 @@
   <anchor x="720" y="1056" name="top"/>
   <outline>
     <component base="u"/>
-    <component base="dieresisgravecomb.lc.round" xOffset="-16"/>
+    <component base="dieresisgravecomb.lc.round" xOffset="-18"/>
   </outline>
   <lib>
     <dict>

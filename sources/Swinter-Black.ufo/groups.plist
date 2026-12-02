@@ -1369,6 +1369,12 @@
       <string>adotbelow</string>
       <string>adieresiscyrillic.round</string>
       <string>adieresiscyrillic</string>
+      <string>abrevedotbelow.round</string>
+      <string>acircumflexdotbelow.round</string>
+      <string>adieresis.round</string>
+      <string>adieresismacron.round</string>
+      <string>adotaccent.round</string>
+      <string>adotbelow.round</string>
     </array>
     <key>public.kern1.nine</key>
     <array>
@@ -1693,28 +1699,23 @@
       <string>quotesinglbase.round</string>
       <string>quotedblbase.round</string>
     </array>
-    <key>public.kern1.quotedblleft</key>
-    <array>
-      <string>quotedblleft.round</string>
-      <string>quoteleft.round</string>
-    </array>
-    <key>public.kern1.quotedblright</key>
-    <array>
-      <string>tripleprime</string>
-      <string>quotedblright.round</string>
-      <string>quoteright.round</string>
-    </array>
     <key>public.kern1.quoteleft.ss08</key>
     <array>
       <string>quotedblleft</string>
       <string>quoteleft</string>
       <string>quotereversed</string>
       <string>quotedblreversed</string>
+      <string>quotedblleft.round</string>
+      <string>quotedblreversed.round</string>
+      <string>quoteleft.round</string>
+      <string>quotereversed.round</string>
     </array>
     <key>public.kern1.quoteright.ss08</key>
     <array>
       <string>quotedblright</string>
       <string>quoteright</string>
+      <string>quotedblright.round</string>
+      <string>quoteright.round</string>
     </array>
     <key>public.kern1.r</key>
     <array>
@@ -1908,6 +1909,10 @@
     <array>
       <string>t.sups</string>
     </array>
+    <key>public.kern1.tripleprime</key>
+    <array>
+      <string>tripleprime</string>
+    </array>
     <key>public.kern1.two</key>
     <array>
       <string>two</string>
@@ -1927,20 +1932,14 @@
       <string>aacute</string>
       <string>abreve</string>
       <string>abreveacute</string>
-      <string>abrevedotbelow.round</string>
       <string>abrevegrave</string>
       <string>abrevehookabove</string>
       <string>abrevetilde</string>
       <string>acaron</string>
       <string>acircumflex</string>
-      <string>acircumflexdotbelow.round</string>
       <string>acircumflexgrave</string>
       <string>acircumflextilde</string>
       <string>adblgrave</string>
-      <string>adieresis.round</string>
-      <string>adieresismacron.round</string>
-      <string>adotaccent.round</string>
-      <string>adotbelow.round</string>
       <string>adotmacron.round</string>
       <string>adotmacron</string>
       <string>agrave</string>
@@ -3973,31 +3972,26 @@
       <string>quotesinglbase.round</string>
       <string>quotedblbase.round</string>
     </array>
-    <key>public.kern2.quotedblleft</key>
-    <array>
-      <string>quotedblleft.round</string>
-      <string>quoteleft.round</string>
-    </array>
-    <key>public.kern2.quotedblright</key>
-    <array>
-      <string>tripleprime</string>
-      <string>quotedblright.round</string>
-      <string>quoteright.round</string>
-    </array>
     <key>public.kern2.quoteleft.ss08</key>
     <array>
       <string>quotedblleft</string>
       <string>quoteleft</string>
+      <string>quotedblleft.round</string>
+      <string>quoteleft.round</string>
     </array>
     <key>public.kern2.quotereversed.ss08</key>
     <array>
       <string>quotereversed</string>
       <string>quotedblreversed</string>
+      <string>quotedblreversed.round</string>
+      <string>quotereversed.round</string>
     </array>
     <key>public.kern2.quoteright.ss08</key>
     <array>
       <string>quotedblright</string>
       <string>quoteright</string>
+      <string>quotedblright.round</string>
+      <string>quoteright.round</string>
     </array>
     <key>public.kern2.registered</key>
     <array>
@@ -4161,6 +4155,10 @@
     <key>public.kern2.three.sups</key>
     <array>
       <string>three.sups</string>
+    </array>
+    <key>public.kern2.tripleprime</key>
+    <array>
+      <string>tripleprime</string>
     </array>
     <key>public.kern2.two</key>
     <array>

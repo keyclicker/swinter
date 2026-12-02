@@ -2,7 +2,7 @@
 <glyph name="comma.round" format="2">
   <advance width="400"/>
   <outline>
-    <component base="quoteright.round" xOffset="-250" yOffset="-1408"/>
+    <component base="quoteright.round" xOffset="-184" yOffset="-1408"/>
   </outline>
   <lib>
     <dict>

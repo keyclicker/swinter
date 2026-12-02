@@ -83,6 +83,329 @@ any colon on request.
 2026-12-02: waits for D-50. Inter's rules, restored or rewritten,
 would decide which colon rises with the other signs.
 
+### D-37 Comparing with Inter once Swinter departs from it
+
+Needed before: nothing waits on it; SW-130 took option 1.
+
+`accepted-differences.toml` proves "the design is Inter's" for the
+build of `v0.1` (sources as `94749118`): `swinter diff
+--other-compiler --rename Inter=Swinter`, 38 of 38 fonts pass, 0 open.
+SW-150 is the first change of the design. Its build against Inter's,
+the same way: every new record follows from a removed glyph, code
+point or switch (the diff says so, `follows_from`), but `aalt`'s
+changed alternates (69 per font), `xAvgCharWidth`, the dropped names
+and feature lists, and the `sub_tt2` rule (1 hit of 2).
+
+1. Freeze it at `v0.1` (done): what still equals Inter is what no
+   exact base diff since `v0.1` lists. `swinter diff` of a build
+   against `v0.1`'s lists every change since, and names what follows
+   from a removal.
+2. Keep it live with exact rules: each PR adds its departures. Some
+   20,000 ids per variable font for SW-150 alone.
+3. A list of what Swinter removed on purpose (glyph names, tags),
+   which the Inter diff reads: a record that follows only from it
+   passes. Exact by glyph, new code, and it turns the attribution
+   into acceptance.
+
+Recommendation: 1. The base diffs, each approved, already are the
+record; 2 does not scale, 3 is a mechanism to accept by kind.
+
+### D-35 Names over the recommended lengths
+
+Needed before: the first release (SW-26).
+
+D-31's pattern makes some names longer than `fontspector` 1.9.2 likes
+(both accepted in `accepted-lint.toml`, kind `naming`):
+
+- PostScript name (id 6) over 27 characters, WARN:
+  `SwinterDisplay-ExtraLightItalic` 31, `-ExtraBoldItalic` 30,
+  `-SemiBoldItalic` 29 (Inter's: 29 and 28). The check's reason: old
+  PostScript printers. The format's limit is 63.
+- Variable instance name over 32, FAIL: `Swinter Variable ExtraLight
+  Italic` 34, `Swinter Variable ExtraBold Italic` 33 (Inter's longest:
+  32). The check's reason: Word on Windows 10 and 11 then misplaces
+  some accents. Not tried here.
+
+1. Keep D-31's names; try those two instances in Word before the
+   release.
+2. Shorten the styles everywhere (`XLight`, `XBold`): breaks the
+   pattern, and the names show in font menus.
+3. Shorten the variable fonts' family: against D-31.
+
+Recommendation: 1, and revisit only if Word breaks.
+
+## Decided
+
+All by the maintainer, unless the entry says otherwise.
+
+### D-67 A quote keeps the floor from the mark beside it
+
+2026-12-02, by the chief agent under D-52 (SW-322). Inter's square
+quotes have no pair that keeps a quote off a letter. The apostrophe of
+`l’île` stood 66 / 12 / 0 units from the circumflex at Regular / Bold
+/ Black and touched in Display from Regular; a closing quote after `í`
+(`aquí’`) touched from Display Bold. French, Italian and Catalan elide
+before an accented vowel in every paragraph, and D-61 had brought the
+round apostrophe closer still (`’î` 89 to 38 at Regular).
+
+- The rule, D-55's floor: a quote may not come closer than 100 units
+  in text, 80 in Display, in any direction, to the mark or dot of the
+  letter beside it. Each family by itself, one value for both. A pair
+  that tucks is eased; where the two stand under the floor without
+  kerning, the pair goes past 0, as for `ї ϊ` (D-66). At every weight
+  (D-64, last point).
+- "Unless they would touch" was read as "unless they stand under the
+  floor": to the letter, `‘î` would keep its 4 units at Black and `’î`
+  its 38 at Regular with `ss04`, and the floor could not hold at
+  every weight.
+- For every letter with a mark above it in Latin to Extended-A, Greek
+  with tonos and the Cyrillic of the Slavic languages, `i j` with
+  their dot, and the forms `cv01` to `cv05` give them: 195 in the
+  Roman, 187 in the Italic. On both sides: after an apostrophe or an
+  opening quote, before a closing quote of either kind (`café”`,
+  `„má“`). The typewriter quotes `' "` too, most typed of all
+  apostrophes: `l'île` 146 / 87 / 37.
+- 27 letters need it, 89 pairs in the Roman and 91 in the Italic, 110
+  with the round twins. Narrow letters under a wide mark: `î ï ì í ĩ ī
+  ĭ ĵ`, `ΐ ϊ ї`. A Greek capital with its tonos before it: `Ά`, which
+  took `A`'s pair, `’Ά` -260 → -149 at Regular, -270 → +6 at Black
+  (55 units apart and touching, SW-320). The caron of `ľ ď ř ŕ Ľ`
+  before a closing quote, in Display. `ë ё ŝ`, a tuck eased in
+  Display. The other vowels stand clear without a pair: `l’été` 293,
+  `qu’à` 276, `café”` 262 at Regular, 125 to 190 at Display Black.
+- Values, the Roman, Regular / Black, then Display Regular / Black:
+  `’î` +63 / +148, +129 / +165; `“î` +51 / +145, +107 / +149; `î”`
+  +53 / +144, +98 / +163; `’ï` +61 / +64, +149 / +193; `'î` 0 / +64,
+  0 / +67; `’ì` and `í’` +53 / +158 in Display only; `ř”` +27 / +47
+  in Display, +86 at Display Thin.
+- The round quotes are wider and bind: at Regular the square
+  apostrophe stands 129 units from the circumflex, the round one 101.
+- Against `l’il`: the apostrophe stands further from the stem of `î`
+  than from that of `i` by the value of the pair, 63 units at Regular
+  and 148 at Black. The circumflex is that much wider than the stem;
+  the floor wins.
+- Left out: a reversed quote after a letter and the low quotes, which
+  no mark above reaches; the letters outside those ranges (SW-320); a
+  quote beside an arm or a stroke, where no mark is (SW-323).
+- Evidence, `’î` at Regular / Bold / heaviest: most fonts touch.
+  Roboto 58 / 20 / 2, Geist 68 / 31 / 9, Source Sans 3 22 / 0 / 0,
+  Noto Sans 0, Inter 61 / 19 / 0. The ones that solve it: IBM Plex
+  Sans kerns the pair by +64 (154 / 90), Fixel by +11 and +45 from
+  Bold, Nimbus Sans stands 121 / 119 without. Ours 129 / 121 / 114.
+
+### D-66 The apostrophe before `ї` stays; a quote keeps the floor
+
+2026-12-02, by the chief agent under D-52. After D-53 the apostrophe
+of `зʼїзд` stands 200 / 194 / 189 units from the dots of `ї` at
+Regular / Bold / Black; a reviewer of #38 saw a small hole there.
+
+- Not closed. `ї` is the apostrophe's nearest neighbour among the
+  vowels already: `ʼї` 200, `ʼю` 265, `ʼі` 289, `ʼє` 293 at Regular,
+  and on its other side `зʼ` 278, `бʼ` 329. A pair for `ʼї` would set
+  the apostrophe against the dots and leave the larger white on its
+  left. At 14 px and large, Regular to Black, it stands as evenly as
+  in `пʼять` and `бʼю`.
+- Against the fonts made for Ukrainian (D-51), white on both sides of
+  the apostrophe in `зʼї`, Regular: ours 278 + 200, PT Sans 326 + 146,
+  Geist 237 + 118, Fixel 237 + 97, Noto Sans 178 + 77. In `бʼю`: ours
+  329 + 265, PT Sans 262 + 315, Fixel 279 + 317. The sum is PT Sans';
+  ours puts more of it before `ї`, whose dots those fonts let the
+  apostrophe come close to.
+- What is kept instead: D-55's floor, 100 units in text and 80 in
+  Display, between a quote and the narrow dots after it, each family
+  by itself. The round quotes lost side bearing (D-61) and came to 76
+  before `ї` at Display Black: `ʼї` +4 there, an opening quote +7. A
+  quote before `ϊ` stood 40 apart at Display Black, 25 in the round
+  family (SW-302): +17 at Display Regular, +56 at Display Black, an
+  opening quote +20 and +59. No value in the text masters.
+- The same floor for every letter with a mark, on both sides: D-67.
+
+### D-65 `Yä` stays
+
+2026-12-02, by the chief agent under D-52. The maintainer found `Yä`
+too tight by eye and asked for the measurement to decide. Least
+distance between the two inks, any direction, at a capital height of
+1490, Regular / Bold / heaviest:
+
+| Font            | `Yä`            | `Yö`            |
+| --------------- | --------------- | --------------- |
+| Swinter         | 202 / 180 / 160 | 200 / 149 / 105 |
+| Swinter Display | 181 / 127 / 80  | 99 / 88 / 80    |
+| Noto Sans       | 196 / 157 / 131 | 242 / 183 / 145 |
+| Roboto          | 221 / 123 / 79  | 222 / 149 / 115 |
+| Golos Text      | 152 / 99 / 62   | 162 / 119 / 82  |
+| Geist           | 170 / 80 / 21   | 168 / 111 / 73  |
+| IBM Plex Sans   | 160 / 48        | 219 / 86        |
+| PT Sans         | 126 / 87        | 138 / 91        |
+| Source Sans 3   | 126 / 30 / 0    | 192 / 80 / 37   |
+| Fixel           | 165 / 46 / 0    | 132 / 27 / 0    |
+
+- `Yä` is among the loosest of the fonts that kern it at Regular,
+  and looser than all of them from Bold. Nimbus Sans, which kerns `Yä`
+  less than half as much as `Ya`, has 221 / 223. No pair of its own.
+- The pair that touched was `Yö`: 12 at Black and 0 at Display Black
+  before D-64, the tightest but for Fixel.
+- D-64's floor moves `Yä` by 1 unit, in Display Black only.
+
+### D-64 A floor between a capital and a dotted small letter
+
+2026-12-02, by the chief agent under D-52. A pair made for the plain
+vowel pulled the dotted one into the capital: `Yö` 12 units apart at
+Black and touching at Display Black, `Yë` and `Уё` touching in both,
+`Тё Гё` touching at Display Black, `Tü` 71 and 30, `Vö` 29 at Display
+Black. Inter has the same: `Yö` 13 at its heaviest.
+
+- The rule, D-55's: a pair that tucks may not bring a capital closer
+  to a dotted small letter than 100 units in the text masters, 80 in
+  Display, the round twin counted; it is eased to that, never past 0.
+  One value for both families, a pair of the capital's group with the
+  letter and with its round twin.
+- For the pairs a language sets, 19 per style: `F T` before `ü`; `Y`
+  before `ä ö ë i`; `G` before `ä ö ë ė`; `V` before `ö ë`; `W` before
+  `ä ö ë`; `У` before `ё і`; `Г Т` before `ё`. `Yë` is set by no
+  language known here: it goes with `Yö`.
+- Eased, kerning before to after, the Roman: `Yö` -282 to -189 at
+  Black, -280 to -129 at Display Black; `Yë Уё` -282 to -171, -280 to
+  -106; `Тё Гё` -280 to -265 at Display Thin, -240 to -185 at Display
+  Regular, -260 to -124 at Display Black; `Уё` -200 to -195 at Display
+  Regular; `Tü` -104 to -69, -230 to -158; `Vö` -180 to -129
+  and `Vë` to -106, `Wä Wö Wë` -130 to -99, -129, -106, `Gö Gë Gė`
+  -60 to -36, `Yi Уі` -29 to -6, all at Display Black; `Fü` -69 to
+  -65 at Black; `Yä` -100 to -99 at Display Black. The Italic within
+  35 units of these; there `Gä` too, -30 to -19 at Display Black.
+- The round dieresis is larger and binds first in Display: `Тё` at
+  Display Regular needs -237 for the square `ё` and -195 for the
+  round one at the master, and both get -185, the weights beside it
+  counted.
+- Left out, under the floor in some master and set by no language:
+  `Fÿ Tÿ`, `Xä`, `Kġ Xġ Gċ Gġ`, `Tż`, Greek `Υϋ Γϋ Τϋ`. A pair that
+  does not tuck is not pushed apart.
+- Not eased: `Ţü`, Inter's own pair (-151 at Black, -230 at Display
+  Black), which outranks the group's floor: 46 apart at Black, 30 at
+  Display Black, 8 with `ss04` (SW-324).
+- Evidence, `Yö` at the heaviest weight: Noto Sans 145, Roboto 115,
+  Golos Text 82, Geist 73, Source Sans 3 37, Fixel 0; ours 12 and 0,
+  now 105 and 80. The floor is our own number (D-55).
+- At every weight. Kerning runs straight from master to master, a
+  distance does not: kept at the masters alone, the floor sagged to
+  71 for the round `Тё` near `wght` 200 in Display and to 77 for `Уї`
+  (D-55). Every floor of the dot job holds at each 100 of `wght` from
+  100 to 900, at the optical sizes of the masters, both styles and
+  families: what a weight between two masters lacks goes to both
+  (`Тё` 10 units more at Display Thin and Regular, `Уї` 1 to 4).
+  `uv run scripts/dot_kerning.py --floors` finds the values anew
+  after a dot or a mark has changed.
+
+### D-63 The square quotes get the pairs that tuck
+
+2026-12-02, by the chief agent under D-52. Inter kerned its default
+quotes, the wedges, with 112 pairs (111 in the Italic), and the
+square ones of its old `ss08` with 27 of their own (26). Since SW-19
+made the square quotes the default, default text had lost `.”` and
+`,’` (-116 at Regular), `A“` (-267), `L“` (-174), `‘J` (-302), `’.`
+(-203).
+
+- The square quotes get each pair that tucks the default ones and
+  that they lack: 75 pairs of groups and glyphs in the Roman, 78 in
+  the Italic. A pair they have keeps Inter's value for them, 15 (14):
+  `A’` -220, `’s` -170. So does a glyph whose group they kern, 4:
+  `’я`.
+- By the side bearings: the value less what the square quote's side
+  bearing is smaller by than the round one's, so the white is the one
+  Inter drew, and never past 0. At Regular +22: `.”` -94, `A“` -245,
+  `‘J` -280; Black -18, Thin +52 and +82 by the side.
+- Eased to Inter's own level. Its pairs for the wedges are one value
+  at every weight (`o“` -128, `r“` -81 from Thin to Black) and run a
+  letter into the heavy end of a square or round quote from Bold:
+  `r“` touches at Display Black in Inter's round set. Its pairs for
+  the square quotes are drawn master by master and leave 223 units at
+  Regular, 162 at Black, 164 at Display Regular, 104 at Display Black
+  (`A’ ’A ‘A o’ ’o ‘o ’s`, the least). No new pair leaves less than
+  its family's own pairs do, for the letters of Latin to Extended-A,
+  Greek with tonos and the Cyrillic of the Slavic languages. So a
+  small letter before a closing `“` stays unkerned as it was (`o“ e“
+  r“ t“`: 9 pairs eased to nothing, 6 in the Italic; `u“` keeps -28
+  at Regular, `a“ n“` -39), and what has
+  room tucks: after `. , …`, `A L` before `“`, a quote before `J`,
+  `/`, `4`, `.`, `,`. From 56 of the 75 pairs at Display Black to all
+  of them at Regular.
+- Not taken: the 8 pairs that push apart in some master (`r’ u’ ’t
+  ’v` +29 to +32, `ď“` +69, `α’ γ’ ΐ’` +69 from Black): the square
+  quotes stand clear without them, `r’` 184 at Regular. And `’ΐ`
+  -128, which ran the quote into the dieresis (SW-41).
+- Evidence, kerning of `.’` at Regular: Source Sans 3 -236, Roboto
+  -174, PT Sans -170, IBM Plex Sans -149, Inter -116, Nimbus Sans
+  -114; ours -94. `A“`: PT Sans -189, Golos Text -170, Source Sans 3
+  -152, IBM Plex Sans -139, Roboto -123; ours -245, from Inter's
+  -267. A small `r` before `“`: 0 in PT Sans, +16 in Roboto, +75 in
+  Source Sans 3.
+- The level is the masters'. Between two of them a pair comes up to
+  46 units under what Inter's own pairs leave there (`θ“` at `wght`
+  800 in Display, 107 for 153); none under 100.
+- Rare letters the level is not kept for: SW-320.
+
+### D-62 One kerning for the square and the round family
+
+2026-12-02, by the chief agent under D-52; the maintainer: "It should
+be unified". At Regular 8,426 glyph pairs kerned otherwise with
+`ss04` (5,585 in the Italic; `ufoLib2`, every glyph with a round twin
+beside every glyph, both orders): 5,091 through the quotes, which had
+groups of their own, 2,430 through the right side of `ä ạ ȧ ǟ ậ ặ`
+(`ltail` against `u`, Roman only), the rest through pairs of single
+glyphs. Now none, in any master.
+
+- A round glyph is in the kerning groups of its square twin: 12
+  glyphs moved, the 6 quotes and the 6 `a`. The groups of the round
+  left quotes are gone; those of the right ones keep the triple prime,
+  as Inter set it, under its own name.
+- A pair that names a glyph names its twin too, with the square
+  family's value. A pair the round glyph had alone goes, 37 per
+  master: `F… T… P… Y… v…`, `F. P.`, the middle dot beside `T V X Y
+  K L W Z`, `ḯ`, `ŀ` before `Đ`. Default text does not change.
+- Why the square family's: every well-made font measured kerns `T…`
+  exactly as `T.` (Roboto -223, Source Sans 3 -241, PT Sans -217,
+  Geist -210, IBM Plex Sans -171, Fixel -149, Noto Sans -125). Only
+  Inter's default set them apart, -174 for -69, a value kept from
+  Thin to Black; its square forms kern the ellipsis as the full stop.
+- The round quotes lose with it the pairs that kept Inter's wedges
+  off a letter (`r’` +32, `ΐ’` +69): they stand as the square ones do,
+  which never had them. What that needs: D-67 for a mark, SW-323 for
+  an arm.
+- Seen on the way: Inter's `T.` -69 is the weakest of them all
+  (SW-321).
+- A test holds it (`tests/test_families.py`).
+
+### D-61 A round glyph takes its square twin's advance
+
+2026-12-02, by the chief agent under D-52. 44 of the 362 round glyphs
+had another advance than their twin in some master: the quotes 612
+for 510 at Regular, `!` 589 for 554. A line reflowed when `ss04` was
+switched, and one kerning cannot serve two widths.
+
+- Every round glyph has the advance of its square twin, in every
+  master, and a test demands it. No open font has two families; Inter
+  itself kept the advance of `. , : ; ?` in its old `ss07`.
+- The ink stays as far from the middle of the advance as it was: both
+  side bearings change by the same. The round quotes: 160 to 109 at
+  Regular, 224 to 157 at Thin, 120 to 123 at Black; Display 100 to 46
+  and 64 to 33 at Black. `!` 160 to 142 at Regular.
+- A double quote is two single ones the square pair's step apart, not
+  its old ink centred: centred, the round `”` would be 4 units wider
+  than its advance at Display Black. So it keeps the side bearings of
+  the single quote, as in both families before; the step 435 to 460
+  at Regular, 545 to 474 at Display Black. `‼ ⁈ ⁉` are two marks side
+  by side the same way.
+- A letter keeps its left side: the straight `ŀ` of `cv01` gains its
+  30 units on the right, Display Black only. An advance within 2
+  units of the square one is Inter's rounding, mostly the Italic's:
+  the ink stays where it is.
+- The cost: the round quotes are 58 units wider than the square ones
+  at Regular and stand in the same advance, closer to their
+  neighbours by 51 units a side, 30 at Display Black. Read at 14 px
+  and large, both styles: the round family sets a little tighter
+  around quotes and reads as the square one does. What it brought
+  too close to a mark: D-67; to an arm: SW-323.
+
 ### D-44 Kerning of the square and round families (SW-19)
 
 Needed before: SW-270. SW-19 took the first option of each; each is
@@ -120,14 +443,12 @@ Recommendation: as taken: 1 to 3 keep the kerning of `master`'s
 default text; 4 is old `ss03` as Inter set it; SW-270 measures them
 with the rest.
 
-2026-12-02, not accepted as taken: the maintainer judges this kerning
-only once it is measured against the same pairs in well-made fonts
-(D-51); by eye he finds `Yä` too tight. The measurement and the call:
-the dot job's kerning PR (SW-296, D-52).
-
-His direction on the families: one kerning for the square and the round
-family, unless a pair has a reason to differ; dig first (what
-differs, by how much, why Inter had it), then decide.
+2026-12-02, decided by the chief agent under D-52, on the measurement
+of the dot job: calls 1, 2, 3 and 5 as taken; call 4 is replaced. The
+maintainer's direction was one kerning for both families: the round
+family has the advances, the groups and the pairs of the square one
+(D-61, D-62), and the square quotes got the pairs that tuck (D-63).
+Call 1's `Tä` -81 for `Ta` -150 is what well-made fonts do (D-38).
 
 ### D-39 Calls of taste in SW-251
 
@@ -171,10 +492,9 @@ Recommendation: as taken. 1 and 3 give one `a` one spacing in both
 scripts; 2 is Inter's data for a glyph whose sides fit its groups
 (a stem on the left as `m`, a bowl on the right).
 
-2026-12-02, not accepted as taken: the maintainer judges this kerning
-only once it is measured against the same pairs in well-made fonts
-(D-51); by eye he finds `Yä` too tight. The measurement and the call:
-the dot job's kerning PR (SW-296, D-52).
+2026-12-02, decided by the chief agent under D-52: as taken. Nothing
+in it carries a dot, and the dot job's measurement found no reference
+font that sets these pairs otherwise.
 
 ### D-38 Calls of taste in SW-18
 
@@ -235,65 +555,20 @@ Recommendation: as taken. 2, 3, 6 and 8 come back in SW-210, with
 measured kerning, together with SW-22's tail; 5 there with a look at
 each refit.
 
-2026-12-02, not accepted as taken: the maintainer judges this kerning
-only once it is measured against the same pairs in well-made fonts
-(D-51); by eye he finds `Yä` too tight. The measurement and the call:
-the dot job's kerning PR (SW-296, D-52).
+2026-12-02, decided by the chief agent under D-52, on the measurement
+of the dot job (HarfBuzz, kerning at a capital height of 1490,
+Regular): as taken.
 
-### D-37 Comparing with Inter once Swinter departs from it
-
-Needed before: nothing waits on it; SW-130 took option 1.
-
-`accepted-differences.toml` proves "the design is Inter's" for the
-build of `v0.1` (sources as `94749118`): `swinter diff
---other-compiler --rename Inter=Swinter`, 38 of 38 fonts pass, 0 open.
-SW-150 is the first change of the design. Its build against Inter's,
-the same way: every new record follows from a removed glyph, code
-point or switch (the diff says so, `follows_from`), but `aalt`'s
-changed alternates (69 per font), `xAvgCharWidth`, the dropped names
-and feature lists, and the `sub_tt2` rule (1 hit of 2).
-
-1. Freeze it at `v0.1` (done): what still equals Inter is what no
-   exact base diff since `v0.1` lists. `swinter diff` of a build
-   against `v0.1`'s lists every change since, and names what follows
-   from a removal.
-2. Keep it live with exact rules: each PR adds its departures. Some
-   20,000 ids per variable font for SW-150 alone.
-3. A list of what Swinter removed on purpose (glyph names, tags),
-   which the Inter diff reads: a record that follows only from it
-   passes. Exact by glyph, new code, and it turns the attribution
-   into acceptance.
-
-Recommendation: 1. The base diffs, each approved, already are the
-record; 2 does not scale, 3 is a mechanism to accept by kind.
-
-### D-35 Names over the recommended lengths
-
-Needed before: the first release (SW-26).
-
-D-31's pattern makes some names longer than `fontspector` 1.9.2 likes
-(both accepted in `accepted-lint.toml`, kind `naming`):
-
-- PostScript name (id 6) over 27 characters, WARN:
-  `SwinterDisplay-ExtraLightItalic` 31, `-ExtraBoldItalic` 30,
-  `-SemiBoldItalic` 29 (Inter's: 29 and 28). The check's reason: old
-  PostScript printers. The format's limit is 63.
-- Variable instance name over 32, FAIL: `Swinter Variable ExtraLight
-  Italic` 34, `Swinter Variable ExtraBold Italic` 33 (Inter's longest:
-  32). The check's reason: Word on Windows 10 and 11 then misplaces
-  some accents. Not tried here.
-
-1. Keep D-31's names; try those two instances in Word before the
-   release.
-2. Shorten the styles everywhere (`XLight`, `XBold`): breaks the
-   pattern, and the names show in font menus.
-3. Shorten the variable fonts' family: against D-31.
-
-Recommendation: 1, and revisit only if Word breaks.
-
-## Decided
-
-All by the maintainer, unless the entry says otherwise.
+- Call 2, `Tä` looser than `Ta`: Golos Text -128 for -192, PT Sans
+  -164 for -224 (Bold -92 for -224), Nimbus Sans -82 for -202; ours
+  -81 for -150. Roboto, Noto Sans and IBM Plex Sans kern both alike,
+  and `Tä` then touches in Roboto at its heaviest (58 apart at Bold)
+  and stands 75 apart in IBM Plex Sans at Bold; ours 199 at Black.
+- Call 3, the accented `G` as `G`: `Ğa` is set as `Ga` in Roboto, IBM
+  Plex Sans, Noto Sans, Source Sans 3, PT Sans, Fixel, Golos Text and
+  Geist. Nimbus Sans kerns no accented letter. `ŀ`: as taken.
+- `Yä`: D-65. The kerning of the tailed `a` (`aT` 0 for `nT` -140)
+  waits for SW-22's redraw of the tail (SW-210).
 
 ### D-60 What left the dot job: SW-275 and SW-250
 
@@ -412,9 +687,13 @@ into the dots: `Уї` -58, 4 units apart in Display.
   capital's group with the letter and with its round twin, one value
   for both.
 - Applied where an arm reaches over the dots, for the whole group:
-  `Y Υ У` with `ї ϊ`, `E Ε` with `ϊ`. `Уї`: -58 / -14 / +3 at Thin /
-  Regular / Black, -35 / +14 / +40 in Display; `Υϊ` 0 / +21 / +72,
-  Display 0 / +46 / +92; `Εϊ` +35 at Black, +32 at Display Black.
+  `Y Υ У` with `ї ϊ`, `E Ε` with `ϊ`. The Roman, since #39: `Уї` -57
+  / -13 / +3 at Thin / Regular / Black, -34 / +15 / +40 in Display;
+  `Υϊ` 0 / +22 / +73, Display 0 / +46 / +92; `Εϊ` +35 at Black, +32
+  at Display Black. The Italic within 6 units of these, but `Εϊ`: +18
+  at Black, +2 at Display Regular, +38 at Display Black.
+- #38 kept it at the masters, and `Уї` sagged to 77 between them;
+  #39 keeps it at every weight, 1 to 4 units more (D-64).
 - A stem beside the dots needs none: `Її` 109 at Black.
 - The floor is our own number: no reference states one. It sits
   above what Roboto (79) and IBM Plex Sans (48) leave between `Y` and

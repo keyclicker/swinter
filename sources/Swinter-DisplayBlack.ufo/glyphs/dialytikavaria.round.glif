@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dialytikavaria.round" format="2">
-  <advance width="1441"/>
+  <advance width="1472"/>
   <outline>
-    <component base="dieresistonos.round" xScale="-1" xOffset="1441"/>
+    <component base="dieresistonos.round" xScale="-1" xOffset="1471"/>
   </outline>
   <lib>
     <dict>

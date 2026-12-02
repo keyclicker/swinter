@@ -30,7 +30,7 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
 - SW-19, 2026-12-02, #34: square dots, commas and quotes by default,
   the round family as `ss03` (`scripts/square_punctuation.py`).
 - SW-20, 2026-12-02, #38: `ї` carries a narrow dieresis in an advance
-  of its own (D-53): the apostrophe of `зʼїзд` is 92 units off at least.
+  of its own (D-53): the apostrophe of `зʼїзд` 92 units off, Italic 91.
 - SW-23, 2026-12-02, #38: no drawing (D-59): SW-19's square dot has its
   top on the capital height at Regular; text Black, 96 above, is left.
 - SW-30, 2026-11-30, #6: the 18 static instances per style, Display too,
@@ -39,7 +39,7 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   (SW-44).
 - SW-40, 2026-11-30, #6: stale ruff exclude removed.
 - SW-41, 2026-12-02, #38: `ϊ` takes the narrow dieresis and kerns as `ι`
-  (D-54): the quote is 40 units off at the least, the rest is SW-302.
+  (D-54): the quote 40 units off, Italic 39; 80 since #39 (D-66).
 - SW-44, 2026-11-30, #10: static overlap removal clean on the grid
   (`swinter.overlaps`); 125 lint findings gone.
 - SW-52, 2026-12-01, #16: `swinter diff` is exact by default; the old
@@ -78,6 +78,8 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   each with a round twin under `ss03`; `ӓ.1 ǡ.1` square by rule.
 - SW-262, 2026-12-02, #33: Inter's lab, dropped with `docs/` by SW-9,
   is back as `swinter lab`: the built fonts, their own feature list.
+- SW-270, 2026-12-02, #39: D-41 to D-44 decided; the kerning SW-19 set
+  by rule was measured, and is one for both families now (D-62).
 - SW-271, 2026-12-02, #38: square forms for the 31 glyphs D-40 left
   round, today's drawings as their `ss04` twins (D-56).
 - SW-272, 2026-12-02, #35: `aalt` stays first, `¡` offers `¡.case` and
@@ -92,3 +94,9 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   capital height (D-57); `¡` in capitals is the square `¡` raised.
 - SW-293, 2026-12-02, #38: `colon.case.tf.round` rises as
   `colon.case.round`, 4 to 39 units more.
+- SW-296, 2026-12-02, #38 and #39: the dot job: geometry (D-53 to D-60),
+  then one spacing and kerning for both families (D-61 to D-67).
+- SW-301, 2026-12-02, #39: no pairs: under `case` the capital `¿` stands
+  135 units or more from `Q T A Y H O`, unkerned as `¡` is.
+- SW-322, 2026-12-02, #39: a quote keeps 100 units, 80 in Display, from
+  the mark beside it (D-67): `l’île` +63 at Regular, +148 at Black.

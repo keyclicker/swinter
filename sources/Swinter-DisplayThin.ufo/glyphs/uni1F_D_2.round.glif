@@ -4,7 +4,7 @@
   <anchor x="157" y="1056" name="top"/>
   <outline>
     <component base="iota"/>
-    <component base="dialytikavaria.round" xOffset="-377"/>
+    <component base="dialytikavaria.round" xOffset="-393"/>
   </outline>
   <lib>
     <dict>

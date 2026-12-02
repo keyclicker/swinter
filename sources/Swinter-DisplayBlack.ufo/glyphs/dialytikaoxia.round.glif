@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dialytikaoxia.round" format="2">
-  <advance width="1441"/>
+  <advance width="1472"/>
   <outline>
     <component base="dieresistonos.round"/>
   </outline>

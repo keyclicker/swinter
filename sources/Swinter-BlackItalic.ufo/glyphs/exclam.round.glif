@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="exclam.round" format="2">
-  <advance width="778"/>
+  <advance width="776"/>
   <outline>
     <contour>
       <point x="192" y="466" type="line"/>

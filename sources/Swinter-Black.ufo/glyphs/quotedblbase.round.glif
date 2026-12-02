@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="quotedblbase.round" format="2">
-  <advance width="1270"/>
+  <advance width="1288"/>
   <outline>
     <component base="quotedblright.round" yOffset="-1134"/>
   </outline>

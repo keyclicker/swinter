@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="quotedblleft.round" format="2">
-  <advance width="843"/>
+  <advance width="700"/>
   <outline>
     <component base="quoteleft.round"/>
-    <component base="quoteleft.round" xOffset="366"/>
+    <component base="quoteleft.round" xOffset="330"/>
   </outline>
   <lib>
     <dict>

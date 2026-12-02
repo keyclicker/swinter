@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dieresisgravecomb.lc.round" format="2">
-  <advance width="1298"/>
+  <advance width="1303"/>
   <guideline y="1552"/>
-  <anchor x="736" y="1056" name="_top"/>
+  <anchor x="738" y="1056" name="_top"/>
   <outline>
-    <component base="dieresiscomb.round" yOffset="1"/>
-    <component base="grave_compact" xScale="0.9" yScale="0.9" xOffset="275" yOffset="489"/>
+    <component base="dieresiscomb.round" xOffset="2" yOffset="1"/>
+    <component base="grave_compact" xScale="0.9" yScale="0.9" xOffset="277" yOffset="489"/>
   </outline>
   <lib>
     <dict>

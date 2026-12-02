@@ -6,7 +6,7 @@
   <anchor x="757" y="1118" name="top"/>
   <outline>
     <component base="upsilon"/>
-    <component base="dialytikaoxia.round" xOffset="-117"/>
+    <component base="dialytikaoxia.round" xOffset="-127"/>
   </outline>
   <lib>
     <dict>

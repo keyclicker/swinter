@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="quotedblreversed.round" format="2">
-  <advance width="1270"/>
+  <advance width="1288"/>
   <outline>
-    <component base="quotedblright.round" xScale="-1" xOffset="1270"/>
+    <component base="quotedblright.round" xScale="-1" xOffset="1288"/>
   </outline>
   <lib>
     <dict>

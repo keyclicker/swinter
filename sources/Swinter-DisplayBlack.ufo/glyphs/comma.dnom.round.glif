@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="comma.dnom.round" format="2">
-  <advance width="371"/>
+  <advance width="316"/>
   <outline>
-    <component base="comma.round" xScale="0.7" yScale="0.7" xOffset="-10"/>
+    <component base="comma.round" xScale="0.7" yScale="0.7" xOffset="-37"/>
   </outline>
 </glyph>

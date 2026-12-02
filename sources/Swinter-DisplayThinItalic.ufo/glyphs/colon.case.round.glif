@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="colon.case.round" format="2">
-  <advance width="401"/>
+  <advance width="400"/>
   <guideline x="-931" y="992" angle="0"/>
   <outline>
     <component base="colon.round" xOffset="41" yOffset="249"/>

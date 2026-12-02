@@ -7,7 +7,12 @@
   the two letters than inside one, in every master: each pair of dots
   stays with its stem.
 - A capital whose arm reaches over the narrow dots keeps the floor of
-  D-55 from them.
+  D-55 from them. That floor at every weight, and the other pairs it
+  holds for (D-64, D-66, D-67): `tests/test_floors.py`.
+- A pair that tucks a letter under a quote leaves the distance Inter's
+  own pairs of the square quotes leave in that master (D-63).
+- Latin `ï Ï` keep the wide dieresis (D-54); in the Black masters the
+  dots of `ͼ ͽ` are one size (D-56).
 - `case` raises `¿` as it raises `¡` (SW-278): the dot on the capital
   height.
 - In the Black masters the dots of `ỵ Ͼ Ͽ ʘ` stand 80 units from the
@@ -48,11 +53,13 @@ FAMILIES = ({}, {"ss04": 1})
 """Square, the default, and round."""
 
 CLEAR = {"ʼї": 80, "\u2019ї": 80, "\u201cї": 80, "ЇЇ": 50, "її": 50,
-         "(ї": 50, "ї)": 50, "\u2019ϊ": 25}
-"""Text to the least gap after its first glyph, in font units; U+2019
-and U+201C are the quotes. Before SW-296 all but `її`, which a kerning
-pair held apart, touched at some weight: `ʼї` by 82 units, `ЇЇ` by
-294, the quote before `ϊ` by 210."""
+         "(ї": 50, "ї)": 50, "\u2019ϊ": 80, "\u2019î": 80, "'î": 80,
+         "\u201cî": 80, "î\u201d": 80, "í\u201d": 80}
+"""Text to the least gap after its first glyph, in font units; U+2019,
+U+201C and U+201D are the quotes. Before SW-296 all but `її`, which a
+kerning pair held apart, touched at some weight: `ʼї` by 82 units,
+`ЇЇ` by 294, the quote before `ϊ` by 210, the apostrophe of French
+`île` from Bold."""
 
 GROUPED = 1.15
 """In `її` and `ЇЇ` the dots across the two letters stand at least this
@@ -65,6 +72,25 @@ FLOORED = (("U-cy", "yi-cy"), ("Upsilon", "iotadieresis"),
            ("Epsilon", "iotadieresis"))
 """A capital whose arm reaches over the dots, and the letter: `Уї`,
 then the Greek upsilon and epsilon before `ϊ`."""
+
+NARROW = ("yi-cy", "iotadieresis")
+"""The small letters with the narrow dieresis."""
+
+OWN = (("A", "quoteright"), ("quoteright", "A"), ("quoteleft", "A"),
+       ("o", "quoteright"), ("quoteright", "o"), ("quoteleft", "o"),
+       ("quoteright", "s"))
+"""Pairs Inter kerned for its square quotes, master by master: the
+least distance they leave is the level of D-63."""
+
+TUCKED = (("A", "quoteleft"), ("L", "quoteleft"), ("s", "quoteleft"),
+          ("o", "quoteleft"), ("r", "quoteleft"), ("quoteleft", "J"),
+          ("quoteright", "J"), ("quoteright", "a"), ("quoteright", "u"),
+          ("quoteright", "seven"))
+"""Pairs Inter kerned for its default quotes only, one value at every
+weight: the square quotes took them, eased to the level."""
+
+WIDE = ("idieresis", "Idieresis", "Idieresis.1")
+"""D-54: the Latin letters keep the dieresis of `ä`."""
 
 INNER_DOTS = {"ydotbelow": "dotbelow", "uni03FE": "period",
               "uni03FF": "period", "bullseye": "period"}
@@ -203,6 +229,54 @@ def test_capitals_keep_the_floor_from_the_narrow_dots(ufo: Path):
             at = font[left].width + _kerning(font, left, right)
             room = _distance(_lines(font, left), _lines(font, right, at))
             assert room >= least - 1, (left, right, room)
+
+
+@pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)
+def test_a_tucked_quote_keeps_the_level_of_inters_own_pairs(ufo: Path):
+    """Each family by its own level: the round quotes are wider in the
+    same advance."""
+
+    font = ufoLib2.Font.open(ufo)
+
+    def room(left: str, right: str) -> float:
+        at = font[left].width + _kerning(font, left, right)
+        return _distance(_lines(font, left), _lines(font, right, at))
+
+    def twin(name: str) -> str:
+        return name + ".round" if name + ".round" in font else name
+
+    for family in (str, twin):
+        level = min(room(family(left), family(right)) for left, right in OWN)
+        for left, right in ((family(a), family(b)) for a, b in TUCKED):
+            kerning = _kerning(font, left, right)
+            assert kerning <= 0, (left, right)
+            assert kerning == 0 or room(left, right) >= level - 1, \
+                (left, right, level)
+
+
+@pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)
+def test_latin_idieresis_keeps_the_wide_dieresis(ufo: Path):
+    font = ufoLib2.Font.open(ufo)
+    for name in WIDE:
+        assert font[name].components[-1].baseGlyph == "dieresiscomb"
+        assert font[name + ".round"].components[-1].baseGlyph == \
+            "dieresiscomb.round"
+    for name in NARROW:
+        assert font[name].components[-1].baseGlyph == "dieresiscomb.narrow"
+
+
+@pytest.mark.parametrize("ufo", BLACK, ids=lambda p: p.stem)
+def test_the_dots_of_the_dotted_lunate_sigmas_are_one_size(ufo: Path):
+    """`ͼ ͽ`: each is the other mirrored, its dot a rectangle of its
+    own; a leaning one is measured with the lean taken out."""
+
+    font = ufoLib2.Font.open(ufo)
+    (one,), (other,) = (
+        [(b[2] - b[0], b[3] - b[1]) for b in _upright_boxes(font, name)
+         if b[3] - b[1] < 400]
+        for name in ("uni037C", "uni037D"))
+
+    assert one == pytest.approx(other, abs=2)
 
 
 @pytest.mark.parametrize("ufo", BLACK, ids=lambda p: p.stem)
