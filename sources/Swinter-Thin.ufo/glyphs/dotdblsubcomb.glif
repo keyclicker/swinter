@@ -4,7 +4,7 @@
   <unicode hex="EEB5"/>
   <anchor x="598" y="0" name="_bottom"/>
   <outline>
-    <component base="dieresiscomb" yOffset="-1686"/>
+    <component base="dieresiscomb" yOffset="-1722"/>
   </outline>
   <lib>
     <dict>

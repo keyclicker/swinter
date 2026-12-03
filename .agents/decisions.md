@@ -138,6 +138,224 @@ Recommendation: 1, and revisit only if Word breaks.
 
 All by the maintainer, unless the entry says otherwise.
 
+### D-73 What the dot rules moved in the floors
+
+2026-12-02, by the chief agent under D-52. `scripts/dot_kerning.py
+--floors` after D-68 to D-72; `tests/test_floors.py` holds as it was.
+12 pairs move in the Roman and 11 in the Italic, each with its round
+twin. All but one ease; `Уї` is found anew and is 1 to 4 units
+tighter in three masters, where the narrower dots leave the room.
+
+- The round dots of `ї ϊ` are larger (D-71) and bind: a quote before
+  `ї` +4 to +15 and +7 to +17 at Display Black, before `ϊ` +17 to +28
+  at Display Regular and +56 to +67 at Display Black; before a
+  closing quote `ї` +6 to +16 and `ϊ` 0 to +6, Display Black only.
+- A capital over the dots, taller in the Thin masters: `Уї` -34 to
+  -4 at Display Thin, -13 to -9 at Regular, +3 to +6 at Black; the
+  Greek upsilon before `ϊ` +22 to +26 at Regular, the epsilon +35 to
+  +45 at Black and 0 to +8 at Display Regular.
+- `ï` before an opening quote +39 to +43 at Black; `ΐ` after one +20
+  to +24 at Display Thin.
+- The narrower dot of `i` (D-68) frees 6 to 8 units at Regular in
+  every pair of D-64; no pair is tucked further for it: a floor only
+  eases.
+- One comparison changed in `tests/test_dots.py`: a distance on the
+  built font may be a unit under its floor, as the floors on the
+  sources may. The build turns the curves of a round dot into
+  quadratic ones: the round apostrophe stands 79.8 units from the
+  oval dots of `ϊ` in the Italic at Display Regular, 80 in the
+  sources.
+
+### D-72 What follows the dot of `i`
+
+2026-12-02, by the chief agent under D-52. 246 glyphs carry
+`dotaccentcomb` by component and follow D-68 by themselves; these do
+not:
+
+- Drawn again, on the same line: the dieresis of the Italic, the
+  dialytika with tonos (`ΰ`), the narrow dieresis. Each dot takes the
+  new height and its share of the new width on its own centre, so the
+  gap of `ä ö ü` grows by what the dots lose: 340 to 358 in Thin, 224
+  to 240 at Regular, 202 to 214 in Display Regular.
+- By D-56's rule, from their round twins: ten rare marks. The dots of
+  one glyph take one size, the largest that fits them all; the rule
+  had sized each by itself.
+- The dots of `ΐ` go onto the line of the dieresis, as those of `ΰ`:
+  they sat 44 units above it in Thin and 29 under it at Black, where
+  the centre of Inter's round ones is. Its tonos keeps 70 units from
+  them: in Display Regular, where Inter had lowered the dots as in a
+  stack, it rises the 66 units they rose and stands 77 off (it had
+  74; on the line without that, 40). Display Black has 60, for 55.
+- The superscript `i j` (and `ᵢ ⱼ`) follow the rules of D-68 on their
+  own stem, not a ratio: the dot as wide as that stem and flush on it
+  (148 to 171 at Regular, 56 to 47 in Thin), its height by D-56's
+  rule, the gap changed as that of `i` is. By ratio alone the dot
+  came out 136 wide on a 171 stem.
+- Under an accent (`ǖ ǘ ǚ ǜ ǟ ǡ ȫ ȱ ḯ ῗ ῧ` and their capitals, 34
+  letters) the dieresis and the dot stand on their line and the
+  accent keeps the distance it had from their top. At Black Inter
+  flattened them to 0.8: the plain dot is as tall now as the
+  flattened one was, 260 for 264, and the stack is 34 units lower.
+  Display Regular keeps the foot Inter gave it, 42 under the line,
+  to keep the stack short: 24 units taller than it was, on the line
+  it would be 66. The Thin masters stack as the Regular ones, their
+  dots being the same: Inter had raised them 16 units in Thin. So
+  Display Thin is lowered by the same 42, which fades to 0 at
+  Display Black. Where a stack ends, against before: in Thin 1 unit
+  lower under an acute or grave, 5 higher under a caron (`Ǚ` 2262 to
+  2267), 5 lower under a macron, 62 lower under the perispomeni; in
+  Display Thin 24 higher, 1 lower under a caron, 29 higher under the
+  perispomeni.
+- A letter's dot Inter set within 16 units of its line stands on it:
+  `Ḃ` in Display Thin, 11 units under the capitals' line.
+- A dot over a mark or beside an ascender keeps its foot (`ṏ ṻ ṧ ṥ ḃ
+  ḋ ḟ ṫ ẗ`): it grows upward.
+- A dot below is the dot of `i` moved down, as in Hanken Grotesk and
+  Noto Sans. Its top hangs where it hung: 128 units under the
+  baseline at Black, 210 in Display; in Thin 232, where Regular's
+  hangs, for 252.
+- `Ŀ` takes the raised full stop for the dot of `i` it drew, as `ŀ`
+  has it and `L·L` is typed, on the old dot's centre: 234 x 232 for
+  196 x 196 at Regular.
+- `top` is on the dot it sat on, in every glyph (SW-31): 116 anchors
+  in Thin, 122 at Black and in Display Thin.
+
+### D-71 The round dots of `ї`: as heavy as the square ones
+
+2026-12-02, by the chief agent under D-52. The maintainer: the round
+dots of `ї` "doesn't match the boldness of the square ones". #38 had
+fitted circles into the square mark's width: 180 x 180 at Regular
+where the round dieresis has 237 x 237 and the square `ї` 168 x 196,
+77% of the square dot's ink, 67% at Black, 59% at Display Black, and
+shorter than every other round dot.
+
+- The round narrow dieresis has the height and the line of the round
+  dieresis, and is an oval as wide as the advance of `ї` holds with
+  the dots of two letters 1.15 gaps apart (D-53), never wider than
+  the round dieresis' own dot. Width x height, gap:
+
+  | Master       | Before        | Now           | Ink  |
+  | ------------ | ------------- | ------------- | ---- |
+  | Thin         | 94 x 94, 80   | 94 x 94, 80   | 0.77 |
+  | Regular      | 180 x 180, 90 | 196 x 237, 80 | 1.11 |
+  | Black        | 284 x 272, 78 | 299 x 338, 68 | 1.11 |
+  | DisplayThin  | 80 x 80, 48   | 94 x 94, 48   | 0.70 |
+  | Display      | 162 x 162, 68 | 177 x 232, 60 | 0.96 |
+  | DisplayBlack | 268 x 252, 60 | 282 x 378, 52 | 0.94 |
+
+  Ink: of a round dot against a square one of `ї`.
+  The Italic the same, leaning.
+- The gap at the widest point is three quarters of the square pair's:
+  round dots part above and below it. #38 had 0.85.
+- In Display the oval stays 4 and 6% under the square dot's ink: the
+  advance is the square letter's (D-61) and holds no more. In the
+  Thin masters it is the round dieresis' own dot, a 94 circle, which
+  Inter drew lighter than the tall square one of D-68.
+- The round dot of `i` and the round dieresis are not touched: the
+  round family keeps Inter's dots, larger and higher than the square
+  ones (D-59, last point). A round dot a stem wide would have 21%
+  less ink than the square one.
+- No open font has both families: the measure is our own round
+  dieresis.
+
+### D-70 The square dots of `ї` keep their width; no ligature
+
+2026-12-02, by the chief agent under D-52. The maintainer wants the
+dots of `ї` to look like the dot of `i`; in Display Regular he tried
+them 1.23 times as wide, 192 for 156, which leaves 13 units between
+the dots of `її` for 99 inside one.
+
+- They keep 168 and 156 at Regular, 276 and 264 at Black (D-53). The
+  dot of `i` came to them (D-68): the dots of `ї` were 0.86 of it and
+  are 0.93 in text and 0.92 in Display. Thin: the stem's 46, as the
+  dot of `i`; the gap 158 and 108 on the same centres.
+- Evidence, the dots of `ї` against the dot of `i` at Regular: Fixel
+  0.91, Noto Sans 0.88, PT Sans 0.85. Geist has 1.00 with a gap of
+  84, under what D-53 settled.
+- As wide as the dot of `i`, with D-53's gap and the dots of two
+  letters 1.15 gaps apart, `ї` would be 24 units wider at Regular and
+  28 in Display Regular: 92 and 90 over `і`, where PT Sans has 22.
+- The advance of `ї Ї`, the gap and the kerning of #38 and #39 are
+  not changed. The dots are as tall as the dot of `i`, as before.
+- No ligature for `її` or `ЇЇ`. It pays only if `ї` goes back to the
+  width of `і`, and then the dots of `її` stand 54 units apart at
+  Regular and overlap by 36 at Black wherever the feature is off:
+  under letter-spacing in every browser. Fixel has both in `liga`;
+  without them its dots stand 17 apart at Regular, and its `Її`
+  overlaps at Black with them.
+
+### D-69 The head of the quote and the dot of `i`
+
+2026-12-02, by the chief agent under D-52. The maintainer: the head
+of the apostrophe "should match the height of i dot", comma and full
+stop perhaps too.
+
+- Position: the two tops are on one line in every master (D-68).
+  They were 56 apart in Thin, 96 at Black, 128 in Display Thin.
+- Size: right at Regular. In Display Regular the dot of `i` is as
+  tall as the head, 216: the dot goes to the head, not the head to
+  the dot. Nimbus Sans: head 212, dot 215, full stop 213. The head is
+  the full stop, point for point, in every master; cut to the old
+  dot's 192 it would stand beside a full stop of 216 in `;` and `.,`,
+  and head and dot would both be shorter than the dot and the full
+  stop of Nimbus Sans (215, 213), Geist (206, 237) and Hanken Grotesk
+  (246, 248).
+- With the taller dot the gap over the stem in Display Regular is
+  218, as tall as the dot: Nimbus Sans 204 for 215. It was 242 for
+  192.
+- Text Regular stays: dot 196, head 232. The text masters have 372
+  units between x-height and capitals, Display 434; a dot of 232
+  would leave 140 over the stem for 176. Whether the full stop of
+  the text masters comes down instead: SW-326.
+- Not a rule for the other weights. In Thin the dot is a stem wide
+  and 196 tall and the full stop a square of two stems, 90 x 90: a
+  full stop one stem wide is a third of a pixel at 14 px. At Black
+  the dot is flattened to keep its gap. Geist: full stop over dot,
+  by height, 0.93 / 1.15 / 1.32 from its lightest to its heaviest.
+
+### D-68 The dot of `i`: as wide as its stem, on the capital height
+
+2026-12-02, by the chief agent under D-52, on the maintainer's rules:
+the square dots tall in the light weights, the dot of `i` as wide as
+its stem, the dots on top on one line. It reverses D-59's first two
+points.
+
+| Master       | Stem | Dot before, from | Dot now, from   | Gap |
+| ------------ | ---- | ---------------- | --------------- | --- |
+| Thin         | 46   | 64 x 115, 1319   | 46 x 196, 1294  | 176 |
+| Regular      | 180  | 196 x 196, 1294  | 180 x 196, 1294 | 176 |
+| Black        | 402  | 402 x 330, 1256  | 402 x 260, 1230 | 112 |
+| DisplayThin  | 46   | 54 x 73, 1289    | 46 x 216, 1274  | 218 |
+| Display      | 170  | 182 x 192, 1298  | 170 x 216, 1274 | 218 |
+| DisplayBlack | 400  | 400 x 338, 1152  | 400 x 338, 1152 | 96  |
+
+The Italic the same, the dot leaning with its stem.
+
+- As wide as the stem of `i`, and flush on it: it was 1.39 stems in
+  Thin, 1.09 at Regular, 1.17 and 1.07 in Display, and a unit off the
+  stem's middle in Thin, Regular and Black. Nimbus Sans: 172 on 172
+  at Regular, 286 on 286 at Bold.
+- Its top on the capital height in every master, where the quotes
+  end: it was 56 under it in Thin, 128 in Display Thin, 96 over it at
+  Black. Nimbus Sans and Hanken Grotesk have it there at every
+  weight. Text Black comes down, 330 to 260 tall, the gap 138 to 112:
+  0.28 stems, as Geist at its heaviest (113). A static text Black set
+  large showed its dot over the capitals and the apostrophe.
+- One height from Thin to Regular, 196 in text and 216 in Display:
+  only the width follows the stem. The Thin dot is tall, 4.3 and 4.7
+  times its width; Hanken Grotesk 3.5 (58 x 201), Geist 2.1. It has
+  more ink than the wide one had, 9,016 square units for 7,360, and
+  reads the same at 14 px.
+- Display Regular 216: D-69.
+- The gap over the stem is never under 112 units in text and 96 in
+  Display: 0.77 px at 14 px.
+- Every dot on top stays on the one line, as before, the capitals'
+  372 higher, 434 in Display; a test holds it now, and that `j`, the
+  dieresis and the dots below are built on the dot of `i`, `: ; ! ? …
+  ·` and the heads of comma and quotes on the full stop.
+- The round family is not touched (D-71).
+- `j` in the Regular masters has a stem a unit wider than `i`: SW-327.
+
 ### D-67 A quote keeps the floor from the mark beside it
 
 2026-12-02, by the chief agent under D-52 (SW-322). Inter's square
@@ -584,7 +802,9 @@ Regular): as taken.
 ### D-59 What the dot job leaves as Inter has it
 
 2026-12-02, by the chief agent under D-52. Measured, found within
-what well-made fonts do, not changed. Dot of `i`, width x height in
+what well-made fonts do, not changed. Its first two points, the dot's
+size and height, are reversed by D-68 (2026-12-02), on the
+maintainer's rules for the dots. Dot of `i`, width x height in
 stems, Thin / Regular / Black:
 
 | Font           | Thin        | Regular     | Black       |

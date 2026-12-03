@@ -5,7 +5,7 @@
   <anchor x="226" y="916" name="bottom"/>
   <anchor x="276" y="1218" name="cross"/>
   <anchor x="250" y="916" name="ogonek"/>
-  <anchor x="355" y="1698" name="top"/>
+  <anchor x="363" y="1748" name="top"/>
   <outline>
     <contour>
       <point x="203" y="916" type="line"/>
@@ -14,10 +14,10 @@
       <point x="299" y="1499" type="line"/>
     </contour>
     <contour>
-      <point x="313" y="1607" type="line"/>
-      <point x="369" y="1607" type="line"/>
-      <point x="384" y="1698" type="line"/>
-      <point x="328" y="1698" type="line"/>
+      <point x="315" y="1594" type="line"/>
+      <point x="363" y="1594" type="line"/>
+      <point x="388" y="1748" type="line"/>
+      <point x="340" y="1748" type="line"/>
     </contour>
   </outline>
 </glyph>

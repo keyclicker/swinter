@@ -4,7 +4,7 @@
   <anchor x="251" y="0" name="bottom"/>
   <anchor x="349" y="594" name="cross"/>
   <anchor x="451" y="0" name="ogonek"/>
-  <anchor x="491" y="1447" name="top"/>
+  <anchor x="501" y="1510" name="top"/>
   <outline>
     <component base="idotless" xOffset="52"/>
     <component base="dieresiscomb.narrow.round" xOffset="-294"/>

@@ -673,7 +673,7 @@
     <key>idieresis</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>39</integer>
+      <integer>43</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>70</integer>
       <key>quotedbl</key>
@@ -684,7 +684,7 @@
     <key>idieresis.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>39</integer>
+      <integer>43</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>70</integer>
       <key>quotedbl</key>
@@ -729,6 +729,16 @@
     <dict>
       <key>public.kern2.Y</key>
       <integer>-69</integer>
+    </dict>
+    <key>iotadieresis</key>
+    <dict>
+      <key>public.kern2.quoteright.ss08</key>
+      <integer>0</integer>
+    </dict>
+    <key>iotadieresis.round</key>
+    <dict>
+      <key>public.kern2.quoteright.ss08</key>
+      <integer>0</integer>
     </dict>
     <key>iotadieresistonos</key>
     <dict>
@@ -1065,9 +1075,9 @@
     <key>public.kern1.E</key>
     <dict>
       <key>iotadieresis</key>
-      <integer>35</integer>
+      <integer>45</integer>
       <key>iotadieresis.round</key>
-      <integer>35</integer>
+      <integer>45</integer>
       <key>public.kern2.idblgrave</key>
       <integer>69</integer>
       <key>public.kern2.idieresis</key>
@@ -1808,9 +1818,9 @@
       <key>iocyrillic.round</key>
       <integer>-171</integer>
       <key>iotadieresis</key>
-      <integer>73</integer>
+      <integer>75</integer>
       <key>iotadieresis.round</key>
-      <integer>73</integer>
+      <integer>75</integer>
       <key>less</key>
       <integer>-209</integer>
       <key>logicalnot</key>
@@ -1884,9 +1894,9 @@
       <key>uni0248</key>
       <integer>-244</integer>
       <key>yi-cy</key>
-      <integer>3</integer>
+      <integer>6</integer>
       <key>yi-cy.round</key>
-      <integer>3</integer>
+      <integer>6</integer>
     </dict>
     <key>public.kern1.Z</key>
     <dict>

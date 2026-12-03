@@ -735,6 +735,16 @@
       <key>public.kern2.Y</key>
       <integer>-69</integer>
     </dict>
+    <key>iotadieresis</key>
+    <dict>
+      <key>public.kern2.quoteright.ss08</key>
+      <integer>0</integer>
+    </dict>
+    <key>iotadieresis.round</key>
+    <dict>
+      <key>public.kern2.quoteright.ss08</key>
+      <integer>0</integer>
+    </dict>
     <key>iotadieresistonos</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
@@ -1880,9 +1890,9 @@
       <key>uni0248</key>
       <integer>-244</integer>
       <key>yi-cy</key>
-      <integer>-56</integer>
+      <integer>-58</integer>
       <key>yi-cy.round</key>
-      <integer>-56</integer>
+      <integer>-58</integer>
     </dict>
     <key>public.kern1.Z</key>
     <dict>

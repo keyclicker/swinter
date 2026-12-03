@@ -3,16 +3,16 @@
   <unicode hex="1DF2"/>
   <outline>
     <contour>
-      <point x="-664" y="1845" type="line"/>
-      <point x="-610" y="1845" type="line"/>
-      <point x="-610" y="1918" type="line"/>
-      <point x="-664" y="1918" type="line"/>
+      <point x="-657" y="1787" type="line"/>
+      <point x="-617" y="1787" type="line"/>
+      <point x="-617" y="1975" type="line"/>
+      <point x="-657" y="1975" type="line"/>
     </contour>
     <contour>
-      <point x="-462" y="1845" type="line"/>
-      <point x="-409" y="1845" type="line"/>
-      <point x="-409" y="1918" type="line"/>
-      <point x="-462" y="1918" type="line"/>
+      <point x="-455" y="1787" type="line"/>
+      <point x="-416" y="1787" type="line"/>
+      <point x="-416" y="1975" type="line"/>
+      <point x="-455" y="1975" type="line"/>
     </contour>
     <contour>
       <point x="-402" y="1294" type="line" name="hr00"/>

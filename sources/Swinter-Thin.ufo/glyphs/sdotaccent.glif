@@ -5,7 +5,7 @@
   <anchor x="518" y="0" name="bottom"/>
   <anchor x="516" y="0" name="cedilla"/>
   <anchor x="136" y="256" name="rthook"/>
-  <anchor x="518" y="1434" name="top"/>
+  <anchor x="518" y="1490" name="top"/>
   <outline>
     <component base="s"/>
     <component base="dotaccentcomb" xOffset="332"/>

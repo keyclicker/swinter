@@ -3,19 +3,19 @@
   <advance width="1592"/>
   <unicode hex="0385"/>
   <anchor x="888" y="1118" name="_top"/>
-  <anchor x="613" y="1586" name="top"/>
+  <anchor x="597" y="1490" name="top"/>
   <outline>
     <contour>
-      <point x="388" y="1256" type="line"/>
-      <point x="728" y="1256" type="line"/>
-      <point x="783" y="1586" type="line"/>
-      <point x="443" y="1586" type="line"/>
+      <point x="384" y="1230" type="line"/>
+      <point x="724" y="1230" type="line"/>
+      <point x="767" y="1490" type="line"/>
+      <point x="427" y="1490" type="line"/>
     </contour>
     <contour>
-      <point x="1094" y="1256" type="line"/>
-      <point x="1434" y="1256" type="line"/>
-      <point x="1489" y="1586" type="line"/>
-      <point x="1149" y="1586" type="line"/>
+      <point x="1090" y="1230" type="line"/>
+      <point x="1430" y="1230" type="line"/>
+      <point x="1473" y="1490" type="line"/>
+      <point x="1133" y="1490" type="line"/>
     </contour>
     <component base="tonos.top" xOffset="446" yOffset="235"/>
   </outline>

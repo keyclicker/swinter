@@ -4,7 +4,7 @@
   <unicode hex="04F5"/>
   <anchor x="619" y="451" name="cross"/>
   <anchor x="1078" y="0" name="cyrtic"/>
-  <anchor x="805" y="1585" name="top"/>
+  <anchor x="789" y="1490" name="top"/>
   <outline>
     <component base="checyrillic"/>
     <component base="dieresiscomb" xOffset="-29"/>

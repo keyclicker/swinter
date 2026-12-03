@@ -5,7 +5,7 @@
   <anchor x="64" y="-460" name="bottom"/>
   <anchor x="245" y="582" name="cross"/>
   <anchor x="268" y="0" name="ogonek"/>
-  <anchor x="245" y="1362" name="top"/>
+  <anchor x="245" y="1490" name="top"/>
   <outline>
     <component base="jcrosstail.ccmp"/>
     <component base="dotaccentcomb" xOffset="122"/>

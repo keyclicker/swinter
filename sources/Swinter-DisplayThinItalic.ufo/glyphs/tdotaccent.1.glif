@@ -6,10 +6,10 @@
   <anchor x="184" y="0" name="cedilla"/>
   <anchor x="325" y="0" name="lfthook"/>
   <anchor x="481" y="1490" name="raccent"/>
-  <anchor x="344" y="1650" name="top"/>
+  <anchor x="368" y="1793" name="top"/>
   <outline>
     <component base="t.1"/>
-    <component base="dotaccentcomb" xOffset="82" yOffset="288"/>
+    <component base="dotaccentcomb" xOffset="84" yOffset="303"/>
   </outline>
   <lib>
     <dict>

@@ -4,7 +4,7 @@
   <unicode hex="1E40"/>
   <anchor x="979" y="0" name="bottom"/>
   <anchor x="1862" y="0" name="cyrtic"/>
-  <anchor x="979" y="1958" name="top"/>
+  <anchor x="979" y="1862" name="top"/>
   <outline>
     <component base="M"/>
     <component base="dotaccentcomb" xOffset="644" yOffset="372"/>

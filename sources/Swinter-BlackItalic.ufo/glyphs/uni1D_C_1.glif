@@ -3,10 +3,10 @@
   <unicode hex="1DC1"/>
   <outline>
     <contour>
-      <point x="-292" y="1181" type="line"/>
-      <point x="42" y="1181" type="line"/>
-      <point x="81" y="1416" type="line"/>
-      <point x="-253" y="1416" type="line"/>
+      <point x="-297" y="1201" type="line"/>
+      <point x="54" y="1201" type="line"/>
+      <point x="86" y="1396" type="line"/>
+      <point x="-265" y="1396" type="line"/>
     </contour>
     <contour>
       <point x="-834" y="1216" type="line"/>
@@ -15,10 +15,10 @@
       <point x="-574" y="1536" type="line"/>
     </contour>
     <contour>
-      <point x="-1159" y="1284" type="line"/>
-      <point x="-830" y="1284" type="line"/>
-      <point x="-792" y="1513" type="line"/>
-      <point x="-1121" y="1513" type="line"/>
+      <point x="-1167" y="1302" type="line"/>
+      <point x="-816" y="1302" type="line"/>
+      <point x="-784" y="1494" type="line"/>
+      <point x="-1135" y="1494" type="line"/>
     </contour>
   </outline>
 </glyph>

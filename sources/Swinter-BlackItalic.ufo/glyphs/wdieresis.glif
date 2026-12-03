@@ -3,7 +3,7 @@
   <advance width="1796"/>
   <unicode hex="1E85"/>
   <anchor x="796" y="0" name="bottom"/>
-  <anchor x="1066" y="1585" name="top"/>
+  <anchor x="1050" y="1490" name="top"/>
   <outline>
     <component base="w"/>
     <component base="dieresiscomb" xOffset="232"/>

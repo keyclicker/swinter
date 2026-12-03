@@ -6,7 +6,7 @@
   <anchor x="351" y="0" name="ogonek"/>
   <anchor x="361" y="0" name="right"/>
   <anchor x="278" y="1490" name="tonos"/>
-  <anchor x="474" y="1852" name="top"/>
+  <anchor x="475" y="1859" name="top"/>
   <outline>
     <component base="I.1"/>
     <component base="dieresiscomb.narrow.round" xOffset="-208" yOffset="434"/>

@@ -5,10 +5,10 @@
   <anchor x="1032" y="0" name="bottomr"/>
   <anchor x="862" y="1262" name="cross"/>
   <anchor x="1176" y="1490" name="raccent"/>
-  <anchor x="514" y="1696" name="top"/>
+  <anchor x="514" y="1720" name="top"/>
   <anchor x="1032" y="1490" name="topbar"/>
   <outline>
     <component base="d"/>
-    <component base="dotaccentcomb" xOffset="302" yOffset="206"/>
+    <component base="dotaccentcomb" xOffset="302" yOffset="230"/>
   </outline>
 </glyph>

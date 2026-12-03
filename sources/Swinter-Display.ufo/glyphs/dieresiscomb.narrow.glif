@@ -7,14 +7,14 @@ The dieresis of the letters one stem wide (/yi-cy /Yi-cy /iotadieresis /Iotadier
   <anchor x="560" y="1490" name="top"/>
   <outline>
     <contour>
-      <point x="364" y="1298" type="line"/>
-      <point x="520" y="1298" type="line"/>
+      <point x="364" y="1274" type="line"/>
+      <point x="520" y="1274" type="line"/>
       <point x="520" y="1490" type="line"/>
       <point x="364" y="1490" type="line"/>
     </contour>
     <contour>
-      <point x="600" y="1298" type="line"/>
-      <point x="756" y="1298" type="line"/>
+      <point x="600" y="1274" type="line"/>
+      <point x="756" y="1274" type="line"/>
       <point x="756" y="1490" type="line"/>
       <point x="600" y="1490" type="line"/>
     </contour>

@@ -8,7 +8,7 @@
   <anchor x="1135" y="0" name="lfthook"/>
   <anchor x="1181" y="0" name="right"/>
   <anchor x="386" y="1490" name="tonos"/>
-  <anchor x="960" y="1806" name="top"/>
+  <anchor x="969" y="1862" name="top"/>
   <outline>
     <component base="H"/>
     <component base="dotaccentcomb" xOffset="629" yOffset="372"/>

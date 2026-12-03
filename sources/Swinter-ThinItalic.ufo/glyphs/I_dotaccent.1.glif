@@ -7,7 +7,7 @@
   <anchor x="556" y="0" name="ogonek"/>
   <anchor x="581" y="0" name="right"/>
   <anchor x="315" y="1490" name="tonos"/>
-  <anchor x="591" y="1806" name="top"/>
+  <anchor x="600" y="1862" name="top"/>
   <outline>
     <component base="I.1"/>
     <component base="dotaccentcomb" xOffset="260" yOffset="372"/>

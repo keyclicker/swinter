@@ -6,8 +6,8 @@
   <guideline y="1584"/>
   <anchor x="534" y="1056" name="_top"/>
   <outline>
-    <component base="macroncomb" xOffset="150" yOffset="206"/>
-    <component base="dieresiscomb" yOffset="2"/>
+    <component base="macroncomb" xOffset="150" yOffset="230"/>
+    <component base="dieresiscomb" yOffset="-42"/>
   </outline>
   <lib>
     <dict>

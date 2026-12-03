@@ -3,7 +3,7 @@
   <advance width="1242"/>
   <unicode hex="1E56"/>
   <anchor x="190" y="1490" name="tonos"/>
-  <anchor x="638" y="1806" name="top"/>
+  <anchor x="638" y="1862" name="top"/>
   <anchor x="232" y="1490" name="topl"/>
   <outline>
     <component base="P"/>

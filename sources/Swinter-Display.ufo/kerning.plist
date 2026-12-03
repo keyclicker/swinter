@@ -730,6 +730,16 @@
       <key>public.kern2.Y</key>
       <integer>-69</integer>
     </dict>
+    <key>iotadieresis</key>
+    <dict>
+      <key>public.kern2.quoteright.ss08</key>
+      <integer>0</integer>
+    </dict>
+    <key>iotadieresis.round</key>
+    <dict>
+      <key>public.kern2.quoteright.ss08</key>
+      <integer>0</integer>
+    </dict>
     <key>iotadieresistonos</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
@@ -1065,9 +1075,9 @@
     <key>public.kern1.E</key>
     <dict>
       <key>iotadieresis</key>
-      <integer>0</integer>
+      <integer>8</integer>
       <key>iotadieresis.round</key>
-      <integer>0</integer>
+      <integer>8</integer>
       <key>public.kern2.idblgrave</key>
       <integer>270</integer>
       <key>public.kern2.idieresis</key>
@@ -3126,9 +3136,9 @@
       <key>imacron</key>
       <integer>99</integer>
       <key>iotadieresis</key>
-      <integer>20</integer>
+      <integer>31</integer>
       <key>iotadieresis.round</key>
-      <integer>20</integer>
+      <integer>31</integer>
       <key>iotadieresistonos</key>
       <integer>128</integer>
       <key>iotadieresistonos.round</key>
@@ -3225,9 +3235,9 @@
       <key>iocyrillic.round</key>
       <integer>-130</integer>
       <key>iotadieresis</key>
-      <integer>17</integer>
+      <integer>28</integer>
       <key>iotadieresis.round</key>
-      <integer>17</integer>
+      <integer>28</integer>
       <key>iotadieresistonos</key>
       <integer>131</integer>
       <key>iotadieresistonos.round</key>

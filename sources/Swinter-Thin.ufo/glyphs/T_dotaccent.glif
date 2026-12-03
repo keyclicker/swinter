@@ -8,7 +8,7 @@
   <anchor x="630" y="768" name="cross"/>
   <anchor x="654" y="0" name="cyrtic"/>
   <anchor x="642" y="0" name="right"/>
-  <anchor x="630" y="1806" name="top"/>
+  <anchor x="630" y="1862" name="top"/>
   <outline>
     <component base="T"/>
     <component base="dotaccentcomb" xOffset="444" yOffset="372"/>

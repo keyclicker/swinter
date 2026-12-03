@@ -2,7 +2,7 @@
 <glyph name="Udieresiscyrillic" format="2">
   <advance width="1537"/>
   <unicode hex="04F0"/>
-  <anchor x="771" y="1957" name="top"/>
+  <anchor x="771" y="1862" name="top"/>
   <outline>
     <component base="U-cy"/>
     <component base="dieresiscomb" xOffset="106" yOffset="372"/>

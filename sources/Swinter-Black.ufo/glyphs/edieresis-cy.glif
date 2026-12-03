@@ -2,7 +2,7 @@
 <glyph name="edieresis-cy" format="2">
   <advance width="1235"/>
   <unicode hex="04ED"/>
-  <anchor x="592" y="1585" name="top"/>
+  <anchor x="592" y="1490" name="top"/>
   <outline>
     <component base="ereversedcyrillic"/>
     <component base="dieresiscomb" xOffset="-73"/>

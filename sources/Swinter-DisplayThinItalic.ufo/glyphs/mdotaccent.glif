@@ -4,7 +4,7 @@
   <unicode hex="1E41"/>
   <anchor x="736" y="0" name="bottom"/>
   <anchor x="1379" y="0" name="lfthook"/>
-  <anchor x="961" y="1362" name="top"/>
+  <anchor x="982" y="1490" name="top"/>
   <outline>
     <component base="m"/>
     <component base="dotaccentcomb" xOffset="699"/>

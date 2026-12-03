@@ -3,7 +3,7 @@
   <advance width="413"/>
   <unicode hex="1E9B"/>
   <anchor x="193" y="745" name="cross"/>
-  <anchor x="477" y="1796" name="top"/>
+  <anchor x="498" y="1924" name="top"/>
   <outline>
     <component base="longs"/>
     <component base="dotaccentcomb" xOffset="215" yOffset="434"/>

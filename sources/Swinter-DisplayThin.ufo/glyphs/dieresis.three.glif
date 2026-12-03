@@ -4,7 +4,7 @@
   <unicode hex="EE72"/>
   <guideline x="115" y="1333" angle="0"/>
   <anchor x="720" y="1056" name="_top"/>
-  <anchor x="720" y="1362" name="top"/>
+  <anchor x="720" y="1490" name="top"/>
   <outline>
     <component base="dotaccentcomb" xOffset="225"/>
     <component base="dotaccentcomb" xOffset="597"/>

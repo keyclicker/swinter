@@ -6,16 +6,16 @@
   <anchor x="368" y="1490" name="top"/>
   <outline>
     <contour>
-      <point x="277" y="1298" type="line"/>
-      <point x="459" y="1298" type="line"/>
-      <point x="459" y="1490" type="line"/>
-      <point x="277" y="1490" type="line"/>
+      <point x="283" y="1274" type="line"/>
+      <point x="453" y="1274" type="line"/>
+      <point x="453" y="1490" type="line"/>
+      <point x="283" y="1490" type="line"/>
     </contour>
     <contour>
-      <point x="853" y="1298" type="line"/>
-      <point x="1035" y="1298" type="line"/>
-      <point x="1035" y="1490" type="line"/>
-      <point x="853" y="1490" type="line"/>
+      <point x="859" y="1274" type="line"/>
+      <point x="1029" y="1274" type="line"/>
+      <point x="1029" y="1490" type="line"/>
+      <point x="859" y="1490" type="line"/>
     </contour>
     <component base="tonos.top" xOffset="441" yOffset="136"/>
   </outline>

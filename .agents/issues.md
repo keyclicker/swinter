@@ -10,12 +10,17 @@ Kinds: `task`, `bug`.
 
 Stage 1 is done and tagged `v0.2` (2026-12-02). From here:
 
-The dot job (SW-296) is done (#38, #39; D-53 to D-67); the
-maintainer judges it from its brief (D-52). From here:
+The dot job (SW-296) is done (#38, #39; D-53 to D-67), and the dot
+rules after it (SW-325, #40; D-68 to D-73); the maintainer judges
+them from the brief (D-52). From here:
 
-1. SW-261: the maintainer said fix; the four symbols get
+1. The quotes (SW-326), the last PR of the dot job: the straight `'`
+   and `"` after the curly ones, the head of the comma against the
+   dot of `i` in the text masters, and the kerning the dot job left
+   (SW-323, SW-324).
+2. SW-261: the maintainer said fix; the four symbols get
    single-storey forms.
-2. His pick: the letter work (SW-151, SW-22, SW-153), or Stage 2
+3. His pick: the letter work (SW-151, SW-22, SW-153), or Stage 2
    (SW-33 first: it brings `cpsp` to Cyrillic and Greek).
 
 Found in the dot job, small, each a kerning change for his approval:
@@ -933,6 +938,19 @@ a cause:
   name a round glyph. #39 proved them on the sources instead: no
   glyph pair kerns otherwise in the two families.
 
+#40 has 2,635 open records in the variable Roman and 2,511 in the
+Italic, none with a cause; each kind could be named and checked:
+
+- An outline that follows a part: 275 glyphs in the Roman, 267 in the
+  Italic, every one built on `dotaccentcomb`, `dieresiscomb` or the
+  narrow dieresis, or one of the 19 that draw the dot again.
+- A mark set on a `top` that followed its dot: 1,963 mark records in
+  the Roman (1,863 in the Italic), 120 `GPOS` records of `mark` and
+  `mkmk`, and the 5 shaping records, a soft-dotted letter and an
+  accent with `ccmp` off.
+- Kerning a floor found anew: 165 kerning (149) and 105 `GPOS`
+  records, each a pair of `ї ϊ ΐ ï` or a round twin of them.
+
 ### SW-304 The serif `Ï Ї` are in no kerning group (bug)
 
 Found in #38, from Inter. `I.1` (`cv02`) is in `public.kern1.H` and
@@ -1044,6 +1062,36 @@ The fix, a kerning change for his approval: D-55's floor of 80 units
 in Display between a quote and the letter beside it, whole glyphs.
 It would move many pairs a little at Display Black (`r’` +12): the
 list first. With SW-302's `ï)`.
+
+### SW-326 The quotes: straight ones, the head, what #39 left (task)
+
+The last PR of the dot job. The maintainer, 2026-12-02: the straight
+`'` and `"` follow the curly apostrophe in height, alignment and
+spacing; the head of the quote is as tall as the dot of `i`.
+
+- The straight quote against the square `’`, both tops on 1490, on
+  `v0.2`'s sources: its bottom at 1040 / 923 / 824 in Thin / Regular /
+  Black for 1127 / 985 / 752, Display 1056 / 984 / 880 for 1137 / 1001
+  / 768: longer in the light masters, shorter in the Black ones, by no
+  rule. Its advance 563 / 614 / 762 for 434 / 510 / 684: `it's` is 104
+  units looser than `it’s` at Regular.
+- The head. Since #40 the dot of `i` in Display Regular is as tall as
+  the head of the quote and the full stop, 216 (D-69): nothing to cut
+  there. Text Regular: the dot 196, head and full stop 232. A full
+  stop wider than tall would close it; weigh 234 x 212 against the
+  open Swiss fonts, where the full stop is square (Nimbus Sans 213 x
+  213), with `. , : ; ! ? …` all following.
+- SW-323 (a quote beside an arm, `ss04` in Display) and SW-324 (the
+  floors between the optical sizes, `Ţü`).
+
+### SW-327 The stem of `j` is a unit wider than that of `i` (bug)
+
+Found in #40, from Inter. `jdotless` in the Regular masters: its stem
+runs from 157 to 338, 181 units; `idotless` has 180. The dot of `i` is
+180 (D-68) and stands flush on the right edge of `j`'s stem, a unit
+inside its left. Thin, Black and the Display masters agree to the
+unit. Move the left edge to 158 when `j` is next touched; the test
+allows `j` its unit (`tests/test_dot_rules.py`, `FLUSH`).
 
 ### SW-297 Automatic casing (task)
 

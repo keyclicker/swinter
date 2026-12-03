@@ -11,7 +11,7 @@
       <point x="316" y="1536" type="line"/>
       <point x="258" y="1536" type="line"/>
     </contour>
-    <component base="dotaccentcomb" xOffset="-18" yOffset="356"/>
+    <component base="dotaccentcomb" xOffset="-18" yOffset="371"/>
   </outline>
   <lib>
     <dict>

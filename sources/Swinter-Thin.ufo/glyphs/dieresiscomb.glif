@@ -3,7 +3,7 @@
   <unicode hex="0308"/>
   <guideline y="1378"/>
   <anchor x="598" y="1118" name="_top"/>
-  <anchor x="598" y="1434" name="top"/>
+  <anchor x="598" y="1490" name="top"/>
   <outline>
     <component base="dotaccentcomb" xOffset="210"/>
     <component base="dotaccentcomb" xOffset="614"/>

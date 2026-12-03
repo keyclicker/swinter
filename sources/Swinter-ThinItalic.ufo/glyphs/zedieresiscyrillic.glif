@@ -3,7 +3,7 @@
   <advance width="971"/>
   <unicode hex="04DF"/>
   <anchor x="404" y="0" name="cedilla"/>
-  <anchor x="641" y="1434" name="top"/>
+  <anchor x="650" y="1490" name="top"/>
   <outline>
     <component base="zecyrillic"/>
     <component base="dieresiscomb" xOffset="-101"/>

@@ -4,35 +4,35 @@
 The dieresis of the letters one stem wide (/yi-cy /Yi-cy /iotadieresis /Iotadieresis): its dots are closer than those of /dieresiscomb.round. Redraw together with /dieresiscomb.round.
 </note>
   <anchor x="648" y="1056" name="_top"/>
-  <anchor x="715" y="1459" name="top"/>
+  <anchor x="721" y="1494" name="top"/>
   <outline>
     <contour>
-      <point x="573" y="1297" type="curve" smooth="yes"/>
-      <point x="617" y="1297"/>
-      <point x="660" y="1333"/>
-      <point x="667" y="1378" type="curve" smooth="yes"/>
-      <point x="675" y="1423"/>
-      <point x="644" y="1459"/>
-      <point x="599" y="1459" type="curve" smooth="yes"/>
-      <point x="555" y="1459"/>
-      <point x="513" y="1423"/>
-      <point x="505" y="1378" type="curve" smooth="yes"/>
-      <point x="498" y="1333"/>
-      <point x="528" y="1297"/>
+      <point x="563" y="1262" type="curve" smooth="yes"/>
+      <point x="612" y="1262"/>
+      <point x="661" y="1314"/>
+      <point x="671" y="1378" type="curve" smooth="yes"/>
+      <point x="682" y="1442"/>
+      <point x="650" y="1494"/>
+      <point x="601" y="1494" type="curve" smooth="yes"/>
+      <point x="552" y="1494"/>
+      <point x="504" y="1442"/>
+      <point x="493" y="1378" type="curve" smooth="yes"/>
+      <point x="483" y="1314"/>
+      <point x="514" y="1262"/>
     </contour>
     <contour>
-      <point x="803" y="1297" type="curve" smooth="yes"/>
-      <point x="847" y="1297"/>
-      <point x="890" y="1333"/>
-      <point x="897" y="1378" type="curve" smooth="yes"/>
-      <point x="905" y="1423"/>
-      <point x="874" y="1459"/>
-      <point x="829" y="1459" type="curve" smooth="yes"/>
-      <point x="785" y="1459"/>
-      <point x="743" y="1423"/>
-      <point x="735" y="1378" type="curve" smooth="yes"/>
-      <point x="728" y="1333"/>
-      <point x="758" y="1297"/>
+      <point x="801" y="1262" type="curve" smooth="yes"/>
+      <point x="850" y="1262"/>
+      <point x="899" y="1314"/>
+      <point x="909" y="1378" type="curve" smooth="yes"/>
+      <point x="920" y="1442"/>
+      <point x="888" y="1494"/>
+      <point x="839" y="1494" type="curve" smooth="yes"/>
+      <point x="790" y="1494"/>
+      <point x="742" y="1442"/>
+      <point x="731" y="1378" type="curve" smooth="yes"/>
+      <point x="721" y="1314"/>
+      <point x="752" y="1262"/>
     </contour>
   </outline>
 </glyph>

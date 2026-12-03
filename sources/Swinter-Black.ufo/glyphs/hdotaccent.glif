@@ -6,7 +6,7 @@
   <anchor x="302" y="0" name="cedilla"/>
   <anchor x="368" y="1304" name="cross"/>
   <anchor x="826" y="0" name="lfthook"/>
-  <anchor x="295" y="1958" name="top"/>
+  <anchor x="295" y="1862" name="top"/>
   <outline>
     <component base="h"/>
     <component base="dotaccentcomb" xOffset="-40" yOffset="372"/>

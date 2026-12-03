@@ -8,6 +8,6 @@
   <anchor x="404" y="1490" name="top"/>
   <outline>
     <component base="uni012F.ccmp"/>
-    <component base="dotaccentcomb" xOffset="1"/>
+    <component base="dotaccentcomb"/>
   </outline>
 </glyph>

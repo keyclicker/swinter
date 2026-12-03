@@ -5,7 +5,7 @@
   <anchor x="681" y="0" name="bottom"/>
   <anchor x="1228" y="0" name="ogonek"/>
   <anchor x="826" y="1118" name="rtophorn"/>
-  <anchor x="666" y="1585" name="top"/>
+  <anchor x="666" y="1490" name="top"/>
   <outline>
     <component base="u"/>
     <component base="dieresiscomb" xOffset="1"/>

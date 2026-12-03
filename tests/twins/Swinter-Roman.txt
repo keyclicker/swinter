@@ -20,13 +20,13 @@ Swinter-Thin acircumflexhookabove.1 width=1190 contours=0 a.1@0,0 circumflexhook
 Swinter-Thin acircumflextilde.1 width=1190 contours=0 a.1@0,0 circumflextildecomb.cn@150,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1118 topr@992,1118
 Swinter-Thin acyrillic.1 width=1190 contours=0 a.1@0,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1118 topr@992,1118
 Swinter-Thin adblgrave.1 width=1190 contours=0 a.1@0,0 dblgravecmb@63,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1557 topr@992,1118
-Swinter-Thin adieresis.1 width=1190 contours=0 a.1@0,0 dieresiscomb@-16,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1434 topr@992,1118
+Swinter-Thin adieresis.1 width=1190 contours=0 a.1@0,0 dieresiscomb@-16,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1490 topr@992,1118
 Swinter-Thin adieresis.1.round width=1190 contours=0 a.1@0,0 dieresiscomb.round@-16,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1467 topr@992,1118
-Swinter-Thin adieresiscyrillic.1 width=1190 contours=0 adieresis.1@0,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1434 topr@992,1118
+Swinter-Thin adieresiscyrillic.1 width=1190 contours=0 adieresis.1@0,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1490 topr@992,1118
 Swinter-Thin adieresiscyrillic.1.round width=1190 contours=0 adieresis.1.round@0,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1467 topr@992,1118
 Swinter-Thin adieresismacron.1 width=1190 contours=0 a.1@0,0 dieresismacroncomb.lc@-16,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1118 topr@992,1118
 Swinter-Thin adieresismacron.1.round width=1190 contours=0 a.1@0,0 dieresismacroncomb.lc.round@0,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1118 topr@992,1118
-Swinter-Thin adotaccent.1 width=1190 contours=0 a.1@0,0 dotaccentcomb@396,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1434 topr@992,1118
+Swinter-Thin adotaccent.1 width=1190 contours=0 a.1@0,0 dotaccentcomb@396,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1490 topr@992,1118
 Swinter-Thin adotaccent.1.round width=1190 contours=0 a.1@0,0 dotaccentcomb.round@396,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1467 topr@992,1118
 Swinter-Thin adotbelow.1 width=1190 contours=0 a.1@0,0 dotbelow@414,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1118 topr@992,1118
 Swinter-Thin adotbelow.1.round width=1190 contours=0 a.1@0,0 dotbelow.round@414,0 | bottom@600,0 bottomr@992,0 ogonek@992,0 top@582,1118 topr@992,1118
@@ -66,13 +66,13 @@ Swinter-DisplayThin acircumflexhookabove.1 width=1118 contours=0 a.1@0,0 circumf
 Swinter-DisplayThin acircumflextilde.1 width=1118 contours=0 a.1@0,0 circumflextildecomb.cn@175,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1056 topr@984,1056
 Swinter-DisplayThin acyrillic.1 width=1118 contours=0 a.1@0,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1056 topr@984,1056
 Swinter-DisplayThin adblgrave.1 width=1118 contours=0 a.1@0,0 dblgravecmb@92,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1490 topr@984,1056
-Swinter-DisplayThin adieresis.1 width=1118 contours=0 a.1@0,0 dieresiscomb@-4,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1362 topr@984,1056
+Swinter-DisplayThin adieresis.1 width=1118 contours=0 a.1@0,0 dieresiscomb@-4,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1490 topr@984,1056
 Swinter-DisplayThin adieresis.1.round width=1118 contours=0 a.1@0,0 dieresiscomb.round@-4,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1425 topr@984,1056
-Swinter-DisplayThin adieresiscyrillic.1 width=1118 contours=0 adieresis.1@0,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1362 topr@984,1056
+Swinter-DisplayThin adieresiscyrillic.1 width=1118 contours=0 adieresis.1@0,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1490 topr@984,1056
 Swinter-DisplayThin adieresiscyrillic.1.round width=1118 contours=0 adieresis.1.round@0,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1425 topr@984,1056
 Swinter-DisplayThin adieresismacron.1 width=1118 contours=0 a.1@0,0 dieresismacroncomb.lc@-4,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1056 topr@984,1056
 Swinter-DisplayThin adieresismacron.1.round width=1118 contours=0 a.1@0,0 dieresismacroncomb.lc.round@-4,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1056 topr@984,1056
-Swinter-DisplayThin adotaccent.1 width=1118 contours=0 a.1@0,0 dotaccentcomb@407,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1362 topr@984,1056
+Swinter-DisplayThin adotaccent.1 width=1118 contours=0 a.1@0,0 dotaccentcomb@407,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1490 topr@984,1056
 Swinter-DisplayThin adotaccent.1.round width=1118 contours=0 a.1@0,0 dotaccentcomb.round@408,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1425 topr@984,1056
 Swinter-DisplayThin adotbelow.1 width=1118 contours=0 a.1@0,0 dotbelow@407,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1056 topr@984,1056
 Swinter-DisplayThin adotbelow.1.round width=1118 contours=0 a.1@0,0 dotbelow.round@408,0 | bottom@530,0 bottomr@984,0 ogonek@984,0 top@530,1056 topr@984,1056
@@ -204,13 +204,13 @@ Swinter-Black acircumflexhookabove.1 width=1322 contours=0 a.1@0,0 circumflexhoo
 Swinter-Black acircumflextilde.1 width=1322 contours=0 a.1@0,0 circumflextildecomb.cn@158,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1118 topr@1220,1118
 Swinter-Black acyrillic.1 width=1322 contours=0 a.1@0,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1118 topr@1220,1118
 Swinter-Black adblgrave.1 width=1322 contours=0 a.1@0,0 dblgravecmb@-76,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1582 topr@1220,1118
-Swinter-Black adieresis.1 width=1322 contours=0 a.1@0,0 dieresiscomb@5,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1585 topr@1220,1118
+Swinter-Black adieresis.1 width=1322 contours=0 a.1@0,0 dieresiscomb@5,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1490 topr@1220,1118
 Swinter-Black adieresis.1.round width=1322 contours=0 a.1@0,0 dieresiscomb.round@5,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1585 topr@1220,1118
-Swinter-Black adieresiscyrillic.1 width=1322 contours=0 adieresis.1@0,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1585 topr@1220,1118
+Swinter-Black adieresiscyrillic.1 width=1322 contours=0 adieresis.1@0,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1490 topr@1220,1118
 Swinter-Black adieresiscyrillic.1.round width=1322 contours=0 adieresis.1.round@0,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1585 topr@1220,1118
 Swinter-Black adieresismacron.1 width=1322 contours=0 a.1@0,0 dieresismacroncomb.lc@5,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1118 topr@1220,1118
 Swinter-Black adieresismacron.1.round width=1322 contours=0 a.1@0,0 dieresismacroncomb.lc.round@5,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1118 topr@1220,1118
-Swinter-Black adotaccent.1 width=1322 contours=0 a.1@0,0 dotaccentcomb@335,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1586 topr@1220,1118
+Swinter-Black adotaccent.1 width=1322 contours=0 a.1@0,0 dotaccentcomb@335,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1490 topr@1220,1118
 Swinter-Black adotaccent.1.round width=1322 contours=0 a.1@0,0 dotaccentcomb.round@336,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1600 topr@1220,1118
 Swinter-Black adotbelow.1 width=1322 contours=0 a.1@0,0 dotbelow@321,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1118 topr@1220,1118
 Swinter-Black adotbelow.1.round width=1322 contours=0 a.1@0,0 dotbelow.round@322,0 | bottom@656,0 bottomr@1220,0 ogonek@1220,0 top@670,1118 topr@1220,1118

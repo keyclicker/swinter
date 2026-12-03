@@ -6,7 +6,7 @@
   <anchor x="616" y="0" name="cedilla"/>
   <anchor x="1070" y="0" name="ogonek"/>
   <anchor x="168" y="1490" name="tonos"/>
-  <anchor x="619" y="1796" name="top"/>
+  <anchor x="619" y="1924" name="top"/>
   <outline>
     <component base="E"/>
     <component base="dotaccentcomb" xOffset="496" yOffset="434"/>

@@ -6,7 +6,7 @@
   <anchor x="826" y="745" name="center"/>
   <anchor x="1560" y="892" name="ogonek"/>
   <anchor x="347" y="1490" name="tonos"/>
-  <anchor x="1027" y="1958" name="top"/>
+  <anchor x="1011" y="1862" name="top"/>
   <anchor x="952" y="1510" name="tophorn"/>
   <outline>
     <component base="O"/>

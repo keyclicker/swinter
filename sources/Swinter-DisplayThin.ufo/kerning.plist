@@ -730,6 +730,16 @@
       <key>public.kern2.Y</key>
       <integer>-69</integer>
     </dict>
+    <key>iotadieresis</key>
+    <dict>
+      <key>public.kern2.quoteright.ss08</key>
+      <integer>0</integer>
+    </dict>
+    <key>iotadieresis.round</key>
+    <dict>
+      <key>public.kern2.quoteright.ss08</key>
+      <integer>0</integer>
+    </dict>
     <key>iotadieresistonos</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
@@ -1808,9 +1818,9 @@
       <key>iocyrillic.round</key>
       <integer>-160</integer>
       <key>iotadieresis</key>
-      <integer>0</integer>
+      <integer>3</integer>
       <key>iotadieresis.round</key>
-      <integer>0</integer>
+      <integer>3</integer>
       <key>less</key>
       <integer>-209</integer>
       <key>logicalnot</key>
@@ -1884,9 +1894,9 @@
       <key>uni0248</key>
       <integer>-244</integer>
       <key>yi-cy</key>
-      <integer>-34</integer>
+      <integer>-4</integer>
       <key>yi-cy.round</key>
-      <integer>-34</integer>
+      <integer>-4</integer>
     </dict>
     <key>public.kern1.Z</key>
     <dict>
@@ -3130,9 +3140,9 @@
       <key>iotadieresis.round</key>
       <integer>0</integer>
       <key>iotadieresistonos</key>
-      <integer>20</integer>
+      <integer>24</integer>
       <key>iotadieresistonos.round</key>
-      <integer>20</integer>
+      <integer>24</integer>
       <key>itilde</key>
       <integer>89</integer>
       <key>jcircumflex</key>

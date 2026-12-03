@@ -22,8 +22,11 @@ own width, the last round dots are square, `¿` has a capital form;
 the round family has the advances and the kerning of the square one,
 the square quotes tuck as Inter's default ones did, and a floor
 keeps a capital off the dots after it and a quote off the mark
-beside it, at every weight (D-53 to D-67). What comes next: "Next"
-in `.agents/issues.md`.
+beside it, at every weight (D-53 to D-67). The dot rules followed
+(SW-325): the dot of `i` is as wide as its stem, ends on the capital
+height in every master and keeps one height from Thin to Regular; the
+round dots of `ї` are as heavy as the square ones (D-68 to D-73). What
+comes next: "Next" in `.agents/issues.md`.
 
 - `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -61,7 +64,8 @@ in `.agents/issues.md`.
   a switch misses, glyphs built on what it swaps (SW-19);
   `square_punctuation.py`: SW-19's edit of the sources, for the
   record; `dot_geometry.py`: the same for the dot job's first PR,
-  `dot_kerning.py` for its second (SW-296)
+  `dot_kerning.py` for its second (SW-296), `dot_rules.py` for the
+  dot rules (SW-325)
 
 ## Commands
 
@@ -137,6 +141,15 @@ it.
   hold it. Latin `ï Ï` keep the wide dieresis (D-54). A change to the
   dieresis needs a look at the narrow one (its glyph note;
   `tests/test_dots.py` holds what must stay true).
+- The dot of `i` is `dotaccentcomb`: as wide as the stem of
+  `idotless`, from `BOTTOM` of `scripts/dot_rules.py` to the capital
+  height, one height from Thin to Regular (D-68). About 240 glyphs
+  follow it by component; the dieresis of the Italic,
+  `dieresistonos`, the narrow dieresis, the superscript `i j` and ten
+  rare marks draw it again and must be moved with it (`DRAWN`,
+  `BY_RATIO`). A dot under
+  an accent stays on its line; `tests/test_dot_rules.py` holds the
+  rules. The round family keeps Inter's dots (D-71).
 - A round twin `X.round` has the advance, the kerning groups and the
   glyph pairs of `X` (D-61, D-62; `tests/test_families.py`): change
   both or neither. A pair that tucks a quote keeps the distance

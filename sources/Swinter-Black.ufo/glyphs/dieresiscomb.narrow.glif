@@ -4,19 +4,19 @@
 The dieresis of the letters one stem wide (/yi-cy /Yi-cy /iotadieresis /Iotadieresis): its dots are closer than those of /dieresiscomb. Redraw together with /dieresiscomb.
 </note>
   <anchor x="665" y="1118" name="_top"/>
-  <anchor x="665" y="1585" name="top"/>
+  <anchor x="665" y="1490" name="top"/>
   <outline>
     <contour>
-      <point x="344" y="1256" type="line"/>
-      <point x="620" y="1256" type="line"/>
-      <point x="620" y="1586" type="line"/>
-      <point x="344" y="1586" type="line"/>
+      <point x="344" y="1230" type="line"/>
+      <point x="620" y="1230" type="line"/>
+      <point x="620" y="1490" type="line"/>
+      <point x="344" y="1490" type="line"/>
     </contour>
     <contour>
-      <point x="710" y="1256" type="line"/>
-      <point x="986" y="1256" type="line"/>
-      <point x="986" y="1586" type="line"/>
-      <point x="710" y="1586" type="line"/>
+      <point x="710" y="1230" type="line"/>
+      <point x="986" y="1230" type="line"/>
+      <point x="986" y="1490" type="line"/>
+      <point x="710" y="1490" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -6,17 +6,17 @@
   <anchor x="528" y="1056" name="_top"/>
   <outline>
     <contour>
-      <point x="626" y="1232" type="line"/>
-      <point x="808" y="1232" type="line"/>
-      <point x="808" y="1424" type="line"/>
-      <point x="626" y="1424" type="line"/>
+      <point x="632" y="1274" type="line"/>
+      <point x="802" y="1274" type="line"/>
+      <point x="802" y="1490" type="line"/>
+      <point x="632" y="1490" type="line"/>
     </contour>
     <contour>
-      <point x="248" y="1232" type="line"/>
-      <point x="430" y="1232" type="line"/>
-      <point x="430" y="1424" type="line"/>
-      <point x="248" y="1424" type="line"/>
+      <point x="254" y="1274" type="line"/>
+      <point x="424" y="1274" type="line"/>
+      <point x="424" y="1490" type="line"/>
+      <point x="254" y="1490" type="line"/>
     </contour>
-    <component base="tonos.top" xOffset="334" yOffset="298"/>
+    <component base="tonos.top" xOffset="334" yOffset="364"/>
   </outline>
 </glyph>

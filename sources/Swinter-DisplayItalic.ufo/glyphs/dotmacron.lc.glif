@@ -4,7 +4,7 @@
   <unicode hex="E10C"/>
   <anchor x="279" y="1056" name="_top"/>
   <outline>
-    <component base="dotaccentcomb" xOffset="-23" yOffset="-66"/>
-    <component base="macroncomb" yScale="0.9" xOffset="-156" yOffset="413"/>
+    <component base="dotaccentcomb" xOffset="-19" yOffset="-42"/>
+    <component base="macroncomb" yScale="0.9" xOffset="-152" yOffset="437"/>
   </outline>
 </glyph>

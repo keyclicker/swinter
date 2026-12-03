@@ -4,19 +4,19 @@
   <guideline y="1330"/>
   <guideline x="660" y="1289" angle="80.5927"/>
   <anchor x="621" y="1056" name="_top"/>
-  <anchor x="672" y="1362" name="top"/>
+  <anchor x="693" y="1490" name="top"/>
   <outline>
     <contour>
-      <point x="447" y="1289" type="line"/>
-      <point x="501" y="1289" type="line"/>
-      <point x="513" y="1362" type="line"/>
-      <point x="459" y="1362" type="line"/>
+      <point x="449" y="1274" type="line"/>
+      <point x="495" y="1274" type="line"/>
+      <point x="530" y="1490" type="line"/>
+      <point x="484" y="1490" type="line"/>
     </contour>
     <contour>
-      <point x="819" y="1289" type="line"/>
-      <point x="873" y="1289" type="line"/>
-      <point x="885" y="1362" type="line"/>
-      <point x="831" y="1362" type="line"/>
+      <point x="821" y="1274" type="line"/>
+      <point x="867" y="1274" type="line"/>
+      <point x="902" y="1490" type="line"/>
+      <point x="856" y="1490" type="line"/>
     </contour>
   </outline>
 </glyph>

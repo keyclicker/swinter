@@ -6,9 +6,9 @@
   <anchor x="215" y="0" name="cedilla"/>
   <anchor x="356" y="0" name="lfthook"/>
   <anchor x="512" y="1490" name="raccent"/>
-  <anchor x="375" y="1650" name="top"/>
+  <anchor x="399" y="1793" name="top"/>
   <outline>
     <component base="t"/>
-    <component base="dieresiscomb" xOffset="-297" yOffset="288"/>
+    <component base="dieresiscomb" xOffset="-295" yOffset="303"/>
   </outline>
 </glyph>

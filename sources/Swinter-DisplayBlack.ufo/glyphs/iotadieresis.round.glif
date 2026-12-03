@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="iotadieresis.round" format="2">
   <advance width="634"/>
-  <anchor x="286" y="1447" name="top"/>
+  <anchor x="286" y="1510" name="top"/>
   <outline>
     <component base="iota"/>
     <component base="dieresiscomb.narrow.round" xOffset="-347"/>

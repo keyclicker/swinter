@@ -5,7 +5,7 @@
   <anchor x="697" y="0" name="bottom"/>
   <anchor x="139" y="0" name="lfthook"/>
   <anchor x="1255" y="0" name="lfthook2"/>
-  <anchor x="996" y="1806" name="top"/>
+  <anchor x="1005" y="1862" name="top"/>
   <outline>
     <component base="N"/>
     <component base="dotaccentcomb" xOffset="665" yOffset="372"/>

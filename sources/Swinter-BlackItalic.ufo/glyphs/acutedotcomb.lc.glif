@@ -11,6 +11,6 @@
       <point x="815" y="1536" type="line"/>
       <point x="425" y="1536" type="line"/>
     </contour>
-    <component base="dotaccentcomb" xOffset="-50" yOffset="381"/>
+    <component base="dotaccentcomb" xOffset="-46" yOffset="407"/>
   </outline>
 </glyph>

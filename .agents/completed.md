@@ -100,3 +100,5 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   135 units or more from `Q T A Y H O`, unkerned as `¡` is.
 - SW-322, 2026-12-02, #39: a quote keeps 100 units, 80 in Display, from
   the mark beside it (D-67): `l’île` +63 at Regular, +148 at Black.
+- SW-325, 2026-12-02, #40: the dot of `i` as wide as its stem, on the
+  capital height; round dots of `ї` as heavy as square (D-68 to D-73).

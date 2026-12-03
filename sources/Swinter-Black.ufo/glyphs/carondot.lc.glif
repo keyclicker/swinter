@@ -8,7 +8,7 @@
   <anchor x="574" y="1118" name="_top"/>
   <outline>
     <component base="caroncomb" yScale="0.92" xOffset="62" yOffset="94"/>
-    <component base="dotaccentcomb" xScale="0.8578" yScale="0.7628" xOffset="287" yOffset="681"/>
+    <component base="dotaccentcomb" xScale="0.8578" yScale="0.968" xOffset="287" yOffset="448"/>
   </outline>
   <lib>
     <dict>

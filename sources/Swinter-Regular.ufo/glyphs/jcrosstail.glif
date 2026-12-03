@@ -8,6 +8,6 @@
   <anchor x="473" y="1490" name="top"/>
   <outline>
     <component base="jcrosstail.ccmp"/>
-    <component base="dotaccentcomb" xOffset="225"/>
+    <component base="dotaccentcomb" xOffset="224"/>
   </outline>
 </glyph>

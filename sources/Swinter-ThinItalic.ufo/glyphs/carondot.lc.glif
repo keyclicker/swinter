@@ -7,6 +7,6 @@
   <anchor x="456" y="1118" name="_top"/>
   <outline>
     <component base="caroncomb" xOffset="-69" yOffset="-1"/>
-    <component base="dotaccentcomb" xOffset="228" yOffset="304"/>
+    <component base="dotaccentcomb" xOffset="232" yOffset="329"/>
   </outline>
 </glyph>

@@ -2,13 +2,13 @@
 <glyph name="dotaccentcomb" format="2">
   <unicode hex="0307"/>
   <anchor x="186" y="1118" name="_top"/>
-  <anchor x="186" y="1434" name="top"/>
+  <anchor x="186" y="1490" name="top"/>
   <outline>
     <contour>
-      <point x="154" y="1319" type="line"/>
-      <point x="218" y="1319" type="line"/>
-      <point x="218" y="1434" type="line"/>
-      <point x="154" y="1434" type="line"/>
+      <point x="163" y="1294" type="line"/>
+      <point x="209" y="1294" type="line"/>
+      <point x="209" y="1490" type="line"/>
+      <point x="163" y="1490" type="line"/>
     </contour>
   </outline>
 </glyph>
