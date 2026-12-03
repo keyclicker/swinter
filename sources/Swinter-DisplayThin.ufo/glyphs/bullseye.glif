@@ -9,7 +9,12 @@
   <anchor x="702" y="1490" name="top"/>
   <anchor x="702" y="1506" name="tophorn"/>
   <outline>
+    <contour>
+      <point x="661" y="702" type="line"/>
+      <point x="741" y="702" type="line"/>
+      <point x="741" y="782" type="line"/>
+      <point x="661" y="782" type="line"/>
+    </contour>
     <component base="O"/>
-    <component base="period" xOffset="501" yOffset="702"/>
   </outline>
 </glyph>

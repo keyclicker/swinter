@@ -25,8 +25,13 @@ keeps a capital off the dots after it and a quote off the mark
 beside it, at every weight (D-53 to D-67). The dot rules followed
 (SW-325): the dot of `i` is as wide as its stem, ends on the capital
 height in every master and keeps one height from Thin to Regular; the
-round dots of `ї` are as heavy as the square ones (D-68 to D-73). What
-comes next: "Next" in `.agents/issues.md`.
+round dots of `ї` are as heavy as the square ones (D-68 to D-73). The
+quote rules closed it (SW-326): from Thin to Regular the full stop
+and the head of comma and quotes are as tall as the dot of `i`, the
+straight quotes end with the curly ones and stand as their head does,
+and a quote keeps the floor from the letter beside it at `opsz` 14,
+23 and 32 (D-74 to D-82). What comes next: "Next" in
+`.agents/issues.md`.
 
 - `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -45,6 +50,9 @@ comes next: "Next" in `.agents/issues.md`.
   records stay open
 - `promoted-spacing.toml`: the spacing SW-19 changes beyond its
   switches, glyph by glyph (`swinter diff --spacing`)
+- `tucked-pairs.toml`: the pairs the square quotes took from Inter's
+  default ones (D-63), with Inter's values; `dot_kerning.py --floors`
+  takes them again from it
 - `tests/switches/`: what every switch does to each character, per
   style (`tests/test_switches.py`)
 - `.github/workflows/ci.yml`: on demand only until the first release
@@ -65,7 +73,7 @@ comes next: "Next" in `.agents/issues.md`.
   `square_punctuation.py`: SW-19's edit of the sources, for the
   record; `dot_geometry.py`: the same for the dot job's first PR,
   `dot_kerning.py` for its second (SW-296), `dot_rules.py` for the
-  dot rules (SW-325)
+  dot rules (SW-325), `quote_rules.py` for the quote rules (SW-326)
 
 ## Commands
 
@@ -109,7 +117,7 @@ it.
   fonts over ours on, marks what he prefers and copies the marks
 - `swinter lab` (<1 s): Inter's lab page on the built fonts, to try
   any text, size, weight, `opsz` and feature by hand
-- `pytest` (30 s) and `ruff check`: before every push. CI runs on
+- `pytest` (2.5 min) and `ruff check`: before every push. CI runs on
   demand only until the first release (D-20), so these two are the
   only gate
 
@@ -150,16 +158,36 @@ it.
   `BY_RATIO`). A dot under
   an accent stays on its line; `tests/test_dot_rules.py` holds the
   rules. The round family keeps Inter's dots (D-71).
+- The full stop is `period`, and the head of `comma`; a quote is the
+  comma with its head's top on the capital height, a low quote that
+  quote on the baseline, `commaaccent` the comma at nine tenths. From
+  Thin to Regular the full stop is as tall as the dot of `i` (D-74).
+  A change to one of them goes through all: `scripts/quote_rules.py`
+  has the rule of each glyph built on them (the colon keeps its top,
+  the middle dot its middle), and of the three the Italic draws
+  (`MIRRORED`); `ʘ Ͼ Ͽ` draw a dot of their own.
+  `tests/test_quote_rules.py` holds the rules.
+- `'` ends where `’` ends and has the side bearings of its head; `"`
+  is two of it (D-75). The Greek raised dot has its own kerning
+  group, `anoteleia`, not the straight quotes' (D-79).
 - A round twin `X.round` has the advance, the kerning groups and the
   glyph pairs of `X` (D-61, D-62; `tests/test_families.py`): change
   both or neither. A pair that tucks a quote keeps the distance
-  Inter's own pairs of the square quotes keep in that master (D-63;
-  `tests/test_dots.py`).
+  Inter's own pairs of the square quotes keep in that master (D-63,
+  D-80; `tests/test_dots.py` works each of the 84 out from
+  `tucked-pairs.toml`).
 - The floors: 100 units, Display 80, between a capital and the dots
-  after it and between a quote and the mark beside it, at each 100 of
-  `wght` (D-64, D-67; `tests/test_floors.py`). After a change to a
-  dot, a mark or a quote: `uv run scripts/dot_kerning.py --floors`
-  finds the pairs anew from the sources.
+  after it and between a quote and every letter or figure the fonts
+  encode, whole glyphs, at each 100 of `wght` and at `opsz` 14, 23
+  and 32 (D-64, D-67, D-76; `tests/test_floors.py`). A pair Inter
+  kerned by name stands (`KEPT`, `NAMED`, the record's).
+- After a change to a dot, a mark, a quote or a letter beside one:
+  `uv run scripts/dot_kerning.py --floors` (1 min) takes the tucks
+  again and finds the floors anew from the sources; run twice it
+  changes no byte. It overwrites every pair of a quote and a letter
+  that is not in `KEPT`, `NAMED` or the record: a pair kerned by
+  hand (Fontra) must be added to `KEPT` first, or the next run
+  loses it.
 - Anchors in composites are written out, not propagated (SW-31): an
   anchor moved in a base glyph needs the same move in its composites.
 - The features Glyphs generated are frozen code (SW-32): a new

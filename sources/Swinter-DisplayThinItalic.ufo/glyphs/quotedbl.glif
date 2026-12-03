@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="quotedbl" format="2">
-  <advance width="648"/>
+  <advance width="454"/>
   <unicode hex="0022"/>
   <note>
 space in between:
@@ -11,6 +11,6 @@ space in between:
 </note>
   <outline>
     <component base="quotesingle"/>
-    <component base="quotesingle" xOffset="168"/>
+    <component base="quotesingle" xOffset="184"/>
   </outline>
 </glyph>

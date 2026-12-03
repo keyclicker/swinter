@@ -98,7 +98,17 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   then one spacing and kerning for both families (D-61 to D-67).
 - SW-301, 2026-12-02, #39: no pairs: under `case` the capital `¿` stands
   135 units or more from `Q T A Y H O`, unkerned as `¡` is.
+- SW-305, 2026-12-02, #41: the round tabular comma's head stands over
+  the round tabular full stop (D-78): `4,` 80 apart at Black for 38.
 - SW-322, 2026-12-02, #39: a quote keeps 100 units, 80 in Display, from
   the mark beside it (D-67): `l’île` +63 at Regular, +148 at Black.
+- SW-323, 2026-12-02, #41: a quote keeps the floor from the letter or
+  figure beside it, whole glyphs (D-76): `‚j` +107 at Display Black.
+- SW-324, 2026-12-02, #41: the floors hold at `opsz` 23 too, `Tü` +35
+  at Black; `Ţü` has a floor from its own pair (D-76).
 - SW-325, 2026-12-02, #40: the dot of `i` as wide as its stem, on the
   capital height; round dots of `ї` as heavy as square (D-68 to D-73).
+- SW-326, 2026-12-02, #41: the quote rules: full stop and head as tall
+  as the dot of `i` to Regular, `'` after `’` (D-74 to D-82).
+- SW-332, 2026-12-02, #41: `tucked-pairs.toml` records D-63's 84 pairs
+  per style; `--floors` takes them again, a test works each out.

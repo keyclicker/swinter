@@ -10,22 +10,18 @@ Kinds: `task`, `bug`.
 
 Stage 1 is done and tagged `v0.2` (2026-12-02). From here:
 
-The dot job (SW-296) is done (#38, #39; D-53 to D-67), and the dot
-rules after it (SW-325, #40; D-68 to D-73); the maintainer judges
-them from the brief (D-52). From here:
+The dot job (SW-296) is finished: #38 and #39 (D-53 to D-67), the dot
+rules (SW-325, #40; D-68 to D-73) and the quote rules (SW-326, #41;
+D-74 to D-82). The maintainer judges them from the brief (D-52). From
+here:
 
-1. The quotes (SW-326), the last PR of the dot job: the straight `'`
-   and `"` after the curly ones, the head of the comma against the
-   dot of `i` in the text masters, and the kerning the dot job left
-   (SW-323, SW-324).
-2. SW-261: the maintainer said fix; the four symbols get
+1. SW-261: the maintainer said fix; the four symbols get
    single-storey forms.
-3. His pick: the letter work (SW-151, SW-22, SW-153), or Stage 2
+2. His pick: the letter work (SW-151, SW-22, SW-153), or Stage 2
    (SW-33 first: it brings `cpsp` to Cyrillic and Greek).
 
-Found in the dot job, small, each a kerning change for his approval:
-SW-323 (a quote beside an arm, in Display), SW-305 (the round tabular
-comma), SW-321 (`T.`).
+Found in the dot job, small, each for his approval: SW-321 (`T.`),
+SW-328 (the turned comma of `ģ`), SW-330 (the raised dots of Thin).
 
 Automatic casing waits for his call on D-50 (SW-297).
 
@@ -951,6 +947,27 @@ Italic, none with a cause; each kind could be named and checked:
 - Kerning a floor found anew: 165 kerning (149) and 105 `GPOS`
   records, each a pair of `ї ϊ ΐ ï` or a round twin of them.
 
+#41 has 12,558 open records in the variable Roman and 12,335 in the
+Italic, 206,428 in the 36 static fonts, none with a cause; 2 more per
+font, the `name` ids with the commit, are accepted. It named each
+open one by program, from the sources of base and branch; the tool
+could do the same:
+
+- An outline or an advance whose glyph draws otherwise in the
+  sources, parts followed: 78 glyphs and the 2 advances per style.
+- Kerning whose very glyph pair kerns otherwise in a master of the
+  sources, pair names opened to their glyphs: 11,304 kerning and
+  1,153 `GPOS` records in the Roman (11,146 and 1,088), 14,756 glyph
+  pairs (14,468). A kerning test with a straight quote may differ by
+  the advance alone.
+- What follows from those: 21 mark records of the round `Ŀ` per
+  style, `OS/2 xAvgCharWidth` in 2 static fonts and `hhea
+  minRightSideBearing` in 5, set by the four dots above.
+- The build names the glyphs anew: `Tcommaaccent` is `uni021A` in the
+  fonts and the sources' `uni021A` is `uni021A.1` (SW-331), so a
+  record's name is found by the glyph's place in the order, not by
+  `public.postscriptNames`.
+
 ### SW-304 The serif `Ï Ї` are in no kerning group (bug)
 
 Found in #38, from Inter. `I.1` (`cv02`) is in `public.kern1.H` and
@@ -966,29 +983,6 @@ maintainer's approval.
 Since #39 the two pairs the round glyph had alone are gone (D-62).
 Left: the Italic's `public.kern1.idieresis` before `Yi-cy.1`, now
 on both twins.
-
-### SW-305 The round tabular comma is close to the figure (task)
-
-From SW-277, the one spot #38 did not take: `4,` with `tnum` and
-`ss04`, the round tabular comma 38 units from the figure at Black
-(the wedge 117).
-
-Measured on #39, which did not change it: a tabular sign has its
-cell's advance, 550, in both families. Round / square, least distance
-at `wght` 400 / 700 / 900: `4,` 301 / 157 / 38 for 289 / 177 / 89;
-Display 325 / 196 / 92 for 286 / 164 / 93.
-
-- The cause: at Black Inter's round comma stands left in its own
-  advance (side bearings 114 and 213), and the tabular one follows:
-  15 and 98 in its cell, the round semicolon 15 and 51; the square
-  ones 71 and 71. The round full stop is centred, 69 and 69.
-- The head of the round tabular comma is not over the full stop's
-  place in any master: 16 units right of it at Regular, 40 in Display
-  Regular, 29 left at Black. The square pair agrees to the unit, so a
-  column of `1,5` and `1.5` lines up.
-- The fix, for his approval: the round tabular comma and semicolon
-  with their head where the round tabular full stop stands, as the
-  square ones have it. At Black `4,` then stands 67 apart.
 
 ### SW-320 Quote pairs and the rare letters with a mark (bug)
 
@@ -1012,18 +1006,6 @@ between the inks (`scripts/dot_kerning.py`, `Inks`), the sources:
 D-67's floor for these letters too: `WRITTEN` in the script names the
 ranges; Vietnamese and polytonic Greek first.
 
-### SW-324 The floors between the optical sizes, and `Ţü` (bug)
-
-Found in the review of #39. D-64's and D-67's floors are held at
-`opsz` 14 and 32, each 100 of `wght`; between the two sizes nothing
-holds them: `Tü` stands 70 apart at `wght` 900, `opsz` 23 (100 and 80
-at the ends); every other pair tried there has 88 or more. And `Ţü`
-(U+0162) keeps Inter's own pair, which outranks the group's floor:
-46 apart at Black, 30 at Display Black, 8 with `ss04`.
-
-- Fix: let `tests/test_floors.py` and `scripts/dot_kerning.py
-  --floors` look at `opsz` 23 too, and ease `Ţü` as `Tü`.
-
 ### SW-321 `T.` kerns less than in any reference (task)
 
 Found in #39's measurement, from Inter; not dot work. Kerning at a
@@ -1035,55 +1017,6 @@ capital height of 1490, Regular, `T.` / `Y.` / `P.` / `F.`: ours -69
 -125 / -271 / -125. A look with the maintainer, then measured pairs;
 with the letter work or Stage 7.
 
-### SW-323 A quote beside an arm or a stroke, in Display (bug)
-
-Found in #39's sweeps, from Inter: its square quotes have no pair that
-keeps a quote off a letter. D-67 keeps it off a mark; where no mark
-is, least distance between the inks at `wght` 400 / 700 / 900 in
-Display, default text, as on `v0.2`:
-
-- A low quote before `Ø`: 34 / 0 / 0. `J` before a low quote: 87 / 23
-  / 0.
-- `r’`: 119 / 92 / 68; `κ“`: 73 / 51 / 32; `τ` before a low quote: 83
-  / 56 / 33.
-- With `ss04` since #39, the round quotes having less side bearing
-  (D-61) and the square ones' kerning (D-62): the low quote before
-  `Ø` 4 / 0 / 0 (it had 57 / 6 / 0), `J` before it 91 / 39 / 0, `r’`
-  97 / 87 / 78 (184 / 162 / 142, by Inter's +34 for its wedges), `κ“`
-  59 / 29 / 14, `τ` before a low quote 53 / 32 / 15.
-  Counted over the common letters, Display Bold and Black, `ss04`:
-  24 pairs touch that did not before #39 and 140 come newly under 40
-  units (`đ”` 3 and `’ħ` 1 at Display Bold, a low quote before `j` 35
-  → 7 and `к“` 17 at Display Black). This part is #39's, not
-  Inter's: the next PR that touches the quotes mends it.
-- The text masters: 77 units or more in both families.
-
-The fix, a kerning change for his approval: D-55's floor of 80 units
-in Display between a quote and the letter beside it, whole glyphs.
-It would move many pairs a little at Display Black (`r’` +12): the
-list first. With SW-302's `ï)`.
-
-### SW-326 The quotes: straight ones, the head, what #39 left (task)
-
-The last PR of the dot job. The maintainer, 2026-12-02: the straight
-`'` and `"` follow the curly apostrophe in height, alignment and
-spacing; the head of the quote is as tall as the dot of `i`.
-
-- The straight quote against the square `’`, both tops on 1490, on
-  `v0.2`'s sources: its bottom at 1040 / 923 / 824 in Thin / Regular /
-  Black for 1127 / 985 / 752, Display 1056 / 984 / 880 for 1137 / 1001
-  / 768: longer in the light masters, shorter in the Black ones, by no
-  rule. Its advance 563 / 614 / 762 for 434 / 510 / 684: `it's` is 104
-  units looser than `it’s` at Regular.
-- The head. Since #40 the dot of `i` in Display Regular is as tall as
-  the head of the quote and the full stop, 216 (D-69): nothing to cut
-  there. Text Regular: the dot 196, head and full stop 232. A full
-  stop wider than tall would close it; weigh 234 x 212 against the
-  open Swiss fonts, where the full stop is square (Nimbus Sans 213 x
-  213), with `. , : ; ! ? …` all following.
-- SW-323 (a quote beside an arm, `ss04` in Display) and SW-324 (the
-  floors between the optical sizes, `Ţü`).
-
 ### SW-327 The stem of `j` is a unit wider than that of `i` (bug)
 
 Found in #40, from Inter. `jdotless` in the Regular masters: its stem
@@ -1093,6 +1026,86 @@ inside its left. Thin, Black and the Display masters agree to the
 unit. Move the left edge to 158 when `j` is next touched; the test
 allows `j` its unit (`tests/test_dot_rules.py`, `FLUSH`).
 
+### SW-328 The turned comma of `ģ` is Inter's wedge (bug)
+
+Found in #41, from SW-19. `gcommaaccent` carries
+`commaaccentrotate.cn`, a drawing of its own, 10 points, that SW-19
+did not square: 328 units long in Thin and 423 at Regular, a wedge.
+The comma below `ķ ļ ņ` is the square comma at nine tenths, 422 long
+from Thin to Regular since D-77, so one Latvian line sets two kinds.
+
+`ģ` has no round twin: both families set the wedge.
+
+- Fix, a visual change for his approval: the turned comma is the
+  comma below, turned round, its foot where the wedge's is; the
+  wedge stays as the round twin. 1 part, `ģ` and a new twin.
+
+### SW-329 What the floor of a quote and a letter leaves out (task)
+
+D-76 keeps a quote 100 units, 80 in Display, from every letter and
+figure the fonts encode, 1,551 glyphs with the forms of `cv01` to
+`cv05` (`scripts/dot_kerning.py`, `letters_of`, `BEFORE`, `AFTER`).
+Not eased:
+
+- A letter before a low quote or a reversed one, which no language
+  sets. Since #41, against `a70f0f32`, at each 100 of `wght` and
+  `opsz` 14, 23, 32, default text (none with `ss04`): 10 glyph pairs
+  in the Roman and 20 in the Italic touch at one place each, that
+  stood 0.1 to 9.4 units apart: `ɋ ʐ ɀ ʠ ḻ` before `‚ „`, in the
+  Italic `ɖ ɭ ɳ ʯ қ` too. 18 glyph pairs (24) come newly under 40
+  units, `ṯ‚` 27.5 at `opsz` 23 Thin the closest; `ǂ‛` 10.3 at
+  Display ExtraLight. From Inter, older: `J‚` touches at Display
+  Black.
+- A quote beside a sign that is no letter or figure: brackets, `¿ ¡`,
+  the dashes, currency, another quote, the modifier letters. Not
+  measured.
+- `⅟`, whose bar is drawn 400 units past its advance.
+- The forms other switches give: tabular and old-style figures,
+  superscripts, `zero.slash`, capitals' punctuation under `case`.
+  Not measured.
+- The primes `′ ″`, their own drawings and groups. Not measured.
+
+Sweep each with `Inks`, as `floors` does for the letters; ease what
+a language sets.
+
+### SW-330 The raised dots of Thin are short bars (task)
+
+From D-74 and D-82, for the maintainer's eye. The middle dot, the
+Greek raised dot and the dot of `ŀ Ŀ` are the full stop, 56 by 196 in
+Thin and 58 by 216 in Display Thin: `paral·lel`, `coŀlegi`, `A · B`.
+Read at 14 px and large they are the dots of the line; alone between
+two words the bar is nearer to a short dash stood up than to a dot.
+
+- If he wants a dot there: `periodcentered` keeps Inter's square, 90
+  by 90, as a part of its own, as `ʘ Ͼ Ͽ` do; the colon and the
+  semicolon stay with the full stop.
+
+### SW-331 `Ţ` kerns apart from `T`, and takes `Ț`'s name (bug)
+
+Found in #41, from Inter. Two things about `Tcommaaccent`, U+0162:
+
+- It has pairs of its own beside its group's, `T`'s: before the group
+  of `u` -69 from Thin to Regular in both sizes, where `T` has -151
+  and -190 to -220, and `T`'s value in the Black masters; before `z`
+  and the hyphen -69 for -93 and -151; before `x` -69 at Black for
+  -11. `Ț`, U+021A, kerns as `T`. D-76 gave `Ţü` a floor from its own
+  pair. Likely a slip of Inter's: drop the own pairs so `Ţ` kerns as
+  `T`; a kerning change for his approval.
+- `public.postscriptNames` names it `uni021A`, the code of `Ț`; the
+  build then calls the sources' `uni021A` `uni021A.1`. Both render
+  right; a tool that maps names through the lib does not (SW-303).
+  Name it `uni0162`.
+
+### SW-333 The floor sweep is near a third of the tests' time (task)
+
+Since #41 the floor is kept for 1,551 letters and figures beside the
+quotes, at 27 places per style: `scripts/dot_kerning.py --floors` 54
+s (15 s before), `tests/test_floors.py` 43 s of `pytest`'s 146. Both
+cut each glyph to the segments near the other's box before they
+measure; without that the run was 64 s for 468 letters.
+
+- Next, if it grows: one pass that finds the pairs whose boxes come
+  within 1.5 floors, and only those are settled and tested.
 ### SW-297 Automatic casing (task)
 
 Waits for D-50. Since D-15 (SW-113) `calt` raises only the colon of

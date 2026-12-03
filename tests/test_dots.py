@@ -28,6 +28,7 @@ outlines, any direction.
 from __future__ import annotations
 
 import math
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -40,6 +41,7 @@ from fontTools.pens.transformPen import TransformPen
 from swinter.geometry import OpsPen, Polyline, flatten
 from swinter.paths import repo_root
 from swinter.shape.shaper import open_font, shape_line
+from test_floors import Master, Weight
 
 ROOT = repo_root(Path(__file__).parent)
 UFOS = sorted((ROOT / "sources").glob("*.ufo"))
@@ -95,6 +97,33 @@ TUCKED = (("A", "quoteleft"), ("L", "quoteleft"), ("s", "quoteleft"),
           ("quoteright", "seven"))
 """Pairs Inter kerned for its default quotes only, one value at every
 weight: the square quotes took them, eased to the level."""
+
+RECORD = tomllib.loads(
+    (ROOT / "tucked-pairs.toml").read_text(encoding="utf-8"))
+"""The pairs D-63 took from Inter's default quotes: Inter's values
+and the side bearings its quotes had, per master."""
+
+KERN = ("public.kern1.", "public.kern2.")
+SQUARE = {side + "quotedbl" + hand: (side + "quote" + hand + ".ss08",
+                                     "quote" + hand)
+          for side in KERN for hand in ("left", "right")}
+"""A group of Inter's default quotes to the group of the square ones
+and the quote both are measured by."""
+
+FACES = {KERN[0] + "quoteleft.ss08": ("quoteleft", "quotereversed"),
+         KERN[0] + "quoteright.ss08": ("quoteright",),
+         KERN[1] + "quoteleft.ss08": ("quoteleft",),
+         KERN[1] + "quoteright.ss08": ("quoteright",)}
+"""A group of quotes to one glyph for each shape its kerned side has."""
+
+WRITTEN = (range(0x20, 0x180), range(0x218, 0x21C), range(0x384, 0x3CF),
+           range(0x400, 0x460), range(0x490, 0x492), range(0x2010, 0x2070),
+           range(0x20A0, 0x20C0))
+"""The characters the level is kept for: of a group, its members
+most text is set in (SW-320)."""
+
+SLIGHT = 20
+"""A tuck under this many units in every master is none."""
 
 WIDE = ("idieresis", "Idieresis", "Idieresis.1")
 """D-54: the Latin letters keep the dieresis of `ä`."""
@@ -242,9 +271,13 @@ def test_capitals_keep_the_floor_from_the_narrow_dots(ufo: Path):
 @pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)
 def test_a_tucked_quote_keeps_the_level_of_inters_own_pairs(ufo: Path):
     """Each family by its own level: the round quotes are wider in the
-    same advance."""
+    same advance. Where a letter and the quote stand under the floor
+    of D-76 without kerning (`r“` at Display Black), the pair pushes
+    them apart, in both families alike, and no further than the
+    floor."""
 
     font = ufoLib2.Font.open(ufo)
+    least = FLOOR["Display" if "Display" in ufo.stem else "text"]
 
     def room(left: str, right: str) -> float:
         at = font[left].width + _kerning(font, left, right)
@@ -253,13 +286,109 @@ def test_a_tucked_quote_keeps_the_level_of_inters_own_pairs(ufo: Path):
     def twin(name: str) -> str:
         return name + ".round" if name + ".round" in font else name
 
-    for family in (str, twin):
-        level = min(room(family(left), family(right)) for left, right in OWN)
-        for left, right in ((family(a), family(b)) for a, b in TUCKED):
-            kerning = _kerning(font, left, right)
-            assert kerning <= 0, (left, right)
-            assert kerning == 0 or room(left, right) >= level - 1, \
-                (left, right, level)
+    levels = [min(room(family(left), family(right)) for left, right in OWN)
+              for family in (str, twin)]
+    for a, b in TUCKED:
+        pairs = [(family(a), family(b)) for family in (str, twin)]
+        kerning = _kerning(font, *pairs[0])
+        assert kerning == _kerning(font, *pairs[1]), (a, b)
+        if kerning > 0:
+            assert min(room(*pair) for pair in pairs) <= least + 1, (a, b)
+        for pair, level in zip(pairs, levels, strict=True):
+            assert kerning >= 0 or room(*pair) >= level - 1, (pair, level)
+
+
+def _bearings(font: ufoLib2.Font, name: str) -> tuple[float, float]:
+    """The side bearings of ``name`` with the lean taken out."""
+
+    lean = math.tan(math.radians(-(font.info.italicAngle or 0)))
+    pen = BoundsPen(font)
+    font[name].draw(TransformPen(pen, Transform(1, 0, -lean, 1)))
+    return pen.bounds[0], font[name].width - pen.bounds[2]
+
+
+def _members(font: ufoLib2.Font, name: str) -> tuple[str, ...]:
+    if name in FACES:
+        return FACES[name]
+    if name not in font.groups:
+        return (name,)
+    return tuple(glyph for glyph in font.groups[name]
+                 if any(code in block for code in font[glyph].unicodes
+                        for block in WRITTEN))
+
+
+@pytest.mark.parametrize("style", ["Roman", "Italic"])
+def test_every_tuck_follows_the_rule_of_d63(style: str):
+    """Each pair of the record, in each master, worked out anew: Inter's
+    value less what the square quote's side bearing is smaller by than
+    Inter's quote's, never past 0; from there eased until every letter
+    the pair stands for keeps the level of Inter's own pairs, each
+    family by its own, and no further. One that comes to less than
+    `SLIGHT` in every master is no pair. A pair that names a letter
+    may be eased further, by a floor."""
+
+    table = RECORD[style]
+    weights = [Weight((Master(ROOT / "sources" / f"Swinter-{name}.ufo"),),
+                      (1,)) for name in table["masters"]]
+    font = weights[0].masters[0].font
+
+    def twin(name: str) -> str:
+        return name + ".round" if name + ".round" in font else name
+
+    slight = {}
+    for i, weight in enumerate(weights):
+        master = weight.masters[0].font
+        levels = [min(weight.room(family(left), family(right), math.inf)
+                      for left, right in OWN) for family in (str, twin)]
+        wider = {group: table["bearings"][group][i]
+                 - _bearings(master, quote)[group.startswith(KERN[0])]
+                 for group, (_, quote) in SQUARE.items()}
+
+        for pair in table["pairs"]:
+            inter = (pair["first"], pair["second"])
+            names = tuple(SQUARE.get(name, (name,))[0] for name in inter)
+            start = min(0, pair["inter"][i] + round(sum(
+                wider.get(name, 0) for name in inter))) \
+                if pair["inter"][i] else 0
+            glyphs = [(pair_, level)
+                      for left in _members(font, names[0])
+                      for right in _members(font, names[1])
+                      for pair_, level in zip(((left, right),
+                                               (twin(left), twin(right))),
+                                              levels, strict=True)]
+
+            def clear(kerning: int, glyphs=glyphs, weight=weight) -> bool:
+                return all(weight.room(*glyph, level + 1, kerning=kerning)
+                           >= level - 0.01 for glyph, level in glyphs)
+
+            if names not in master.kerning:
+                slight.setdefault(names, []).append(
+                    start > -SLIGHT or not clear(-SLIGHT))
+                continue
+            value = master.kerning[names]
+            slight.setdefault(names, []).append(value > -SLIGHT)
+            assert start <= value <= 0, (master.path, names)
+            if all(name.startswith("public.") for name in names):
+                assert value == 0 or clear(value), (master.path, names)
+                assert value == start or not clear(value - 1), \
+                    (master.path, names)
+
+    # No pair left that is slight everywhere; none gone that is not
+    for names, small in slight.items():
+        group_pair = all(name.startswith("public.") for name in names)
+        assert all(small) == (names not in font.kerning) or not group_pair, \
+            names
+
+
+@pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)
+def test_inters_named_pairs_of_the_low_quote_stand(ufo: Path):
+    """`„Ч „Ψ „Ъ „т`, kerned by name: no floor sets them tighter than
+    Inter did, as their groups' pair would."""
+
+    font = ufoLib2.Font.open(ufo)
+    for letter, inter in (("Che-cy", -128), ("Psi", -209),
+                          ("afii10044", -104), ("tecyrillic", -104)):
+        assert font.kerning[KERN[0] + "quotedblbase", letter] >= inter
 
 
 @pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)

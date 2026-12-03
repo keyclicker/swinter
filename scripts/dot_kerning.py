@@ -8,6 +8,12 @@ quotes have the square ones' advance already. Both styles, every
 master. The numbers, and the open fonts each rule was measured on, are
 D-61 to D-66.
 
+    uv run scripts/dot_kerning.py --floors
+
+Any time after, when a dot, a mark, a quote or a letter beside one
+has changed: step 4 again, the tucks from their record
+(`tucked-pairs.toml`) and the floors from the sources.
+
 1. A round glyph takes its square twin's advance (`same_advances`):
    `ss04` never reflows a line.
 2. One set of kerning groups and glyph pairs (`same_groups`,
@@ -25,6 +31,7 @@ from __future__ import annotations
 
 import math
 import sys
+import tomllib
 import unicodedata
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
@@ -43,6 +50,8 @@ from ufoLib2.objects import Contour, Glyph
 from swinter.geometry import OpsPen, flatten
 
 STYLES = ("Roman", "Italic")
+TUCKED = SOURCES.parent / "tucked-pairs.toml"
+"""The record of the pairs D-63 took from Inter's default quotes."""
 ROUND = ".round"
 
 
@@ -224,17 +233,34 @@ def bearings(font: ufoLib2.Font, name: str) -> tuple[float, float]:
     return pen.bounds[0], font[name].width - pen.bounds[2]
 
 
+def square(pair: tuple[str, str]) -> tuple[str, str]:
+    """A pair of Inter's default quotes by the square quotes' groups."""
+
+    return tuple(QUOTES.get(name, (name,))[0] for name in pair)
+
+
+def take(font: ufoLib2.Font, pairs: dict[tuple[str, str], int],
+         sides: dict[str, float]) -> None:
+    """Give the square quotes of one master the ``pairs`` of Inter's
+    default quotes: each value less what the square quote's side
+    bearing is smaller by than Inter's (``sides``, by kerning group),
+    so the white is the one Inter drew, and never past 0."""
+
+    wider = {group: sides[group]
+             - bearings(font, quote)[group.startswith(KERN1)]
+             for group, (_, quote) in QUOTES.items()}
+    for pair, value in pairs.items():
+        eased = value + round(sum(wider.get(name, 0) for name in pair))
+        font.kerning[square(pair)] = min(eased, 0) if value else 0
+
+
 def lost_pairs(fonts: list[ufoLib2.Font]) -> list[tuple[str, str]]:
     """The square quotes get each pair that tucks Inter's default
-    quotes and not its square ones: the value less what the square
-    quote's side bearing is smaller by, so the white is the one Inter
-    drew, and never past 0. Not taken: a pair that pushes apart in
-    some master, and one of a glyph whose group the square quotes
-    kern already, where their own value stands. Run on the masters of
-    a style, before the advances change. Returns the new pairs."""
-
-    def square(pair: tuple[str, str]) -> tuple[str, str]:
-        return tuple(QUOTES.get(name, (name,))[0] for name in pair)
+    quotes and not its square ones (`take`). Not taken: a pair that
+    pushes apart in some master, and one of a glyph whose group the
+    square quotes kern already, where their own value stands. Run on
+    the masters of a style, before the advances change. Returns the
+    new pairs. `tucked-pairs.toml` is the record of what it found."""
 
     def kerned(font: ufoLib2.Font, first: str, second: str) -> bool:
         return any(known in font.kerning for known in (
@@ -249,16 +275,34 @@ def lost_pairs(fonts: list[ufoLib2.Font]) -> list[tuple[str, str]]:
              and any(font.kerning[pair] for font in fonts)]
 
     for font in fonts:
-        wider = {}
-        for group, (_, quote) in QUOTES.items():
-            side = group.startswith(KERN1)
-            wider[group] = (bearings(font, quote + ROUND)[side]
-                            - bearings(font, quote)[side])
-        for pair in taken:
-            value = font.kerning[pair]
-            eased = value + round(sum(wider.get(name, 0) for name in pair))
-            font.kerning[square(pair)] = min(eased, 0) if value else 0
+        take(font, {pair: font.kerning[pair] for pair in taken},
+             {group: bearings(font, quote + ROUND)[group.startswith(KERN1)]
+              for group, (_, quote) in QUOTES.items()})
     return [square(pair) for pair in taken]
+
+
+def record(font: ufoLib2.Font) -> tuple[dict, int]:
+    """What `tucked-pairs.toml` holds for the style of ``font``, and
+    the place of ``font`` in its lists."""
+
+    style = STYLES[bool(font.info.italicAngle)]
+    table = tomllib.loads(TUCKED.read_text(encoding="utf-8"))[style]
+    name = Path(font.path).stem.removeprefix("Swinter-")
+    return table, table["masters"].index(name)
+
+
+def retaken(fonts: list[ufoLib2.Font]) -> list[tuple[str, str]]:
+    """D-63 again, from the record: the square quotes take the pairs
+    of `lost_pairs` by the side bearings they have now. For sources
+    whose quotes got another head (D-80). Returns the pairs."""
+
+    for font in fonts:
+        table, i = record(font)
+        take(font, {(pair["first"], pair["second"]): pair["inter"][i]
+                    for pair in table["pairs"]},
+             {group: sides[i] for group, sides in table["bearings"].items()})
+    return [square((pair["first"], pair["second"]))
+            for pair in table["pairs"]]
 
 
 def same_groups(font: ufoLib2.Font) -> None:
@@ -321,7 +365,10 @@ them."""
 
 FLOOR = {14: 100, 32: 80}
 """D-55's, by optical size: the least distance, in any direction,
-from a capital or a quote to the mark or dot of the letter beside it."""
+from a capital to the dots after it and from a quote to the letter
+beside it. Half way between the sizes, `opsz` 23, it is half way too,
+90: kept there as well, since a distance does not run straight
+between the sizes any more than between the weights (SW-324)."""
 
 CAPITALS = {"F": ("udieresis",), "T": ("udieresis",),
             "Y": ("adieresis", "odieresis", "edieresis", "i"),
@@ -338,6 +385,12 @@ KEPT = {(KERN1 + "T", "udieresis"), (KERN1 + "Y", "adieresis")}
 """The pairs of `CAPITALS` Inter kerned by themselves, `Tü Yä` looser
 than `Tu Ya` (D-38): eased from where they stand. Any other floor
 starts from what the groups give, so a rerun finds its value anew."""
+
+NAMED = {(KERN1 + "quotedblbase", letter)
+         for letter in ("Che-cy", "Psi", "afii10044", "tecyrillic")}
+"""Inter's own pairs of a low quote and a letter by name, `„Ч „Ψ „Ъ
+„т`: they stand as `KEPT` does, tighter or looser than their groups.
+So do the pairs of `tucked-pairs.toml` that name a letter (`”д`)."""
 
 OWN = (("A", "quoteright"), ("quoteright", "A"), ("quoteleft", "A"),
        ("o", "quoteright"), ("quoteright", "o"), ("quoteleft", "o"),
@@ -364,25 +417,38 @@ both end as the single one."""
 
 BEFORE = (((KERN1 + "quoteleft.ss08",), FACES[KERN1 + "quoteleft.ss08"]),
           ((KERN1 + "quoteright.ss08",), FACES[KERN1 + "quoteright.ss08"]),
+          ((KERN1 + "quotedblbase",), ("quotesinglbase",)),
           (STRAIGHT, STRAIGHT[:1]))
 AFTER = (((KERN2 + "quoteleft.ss08",), FACES[KERN2 + "quoteleft.ss08"]),
          ((KERN2 + "quoteright.ss08",), FACES[KERN2 + "quoteright.ss08"]),
          (STRAIGHT, STRAIGHT[:1]))
-"""What stands before, or after, a letter with a mark (D-67): the
-names its pairs with the letter go by, and one glyph for each shape
-of that side. An apostrophe before a vowel (French `île`, Italian
-`è`, the `ї` of `зʼїзд`), an opening quote, a closing one of either
-kind (`café`, `„má“`)."""
+"""What stands before, or after, a letter (D-67, D-76): the names its
+pairs with the letter go by, and one glyph for each shape of that
+side. An apostrophe before a vowel (French `île`, Italian `è`, the
+`ї` of `зʼїзд`), an opening quote, high or low, a closing one of
+either kind (`café`, `„má“`). Not a letter before a low quote, which
+no language sets."""
 
 WRITTEN = (range(0x20, 0x180), range(0x218, 0x21C), range(0x384, 0x3CF),
            range(0x400, 0x460), range(0x490, 0x492), range(0x2010, 0x2070),
            range(0x20A0, 0x20C0))
-"""The characters a floor or a level is kept for where the rule names
-no glyph: Latin to Extended-A and the Romanian commas below, Greek
-with tonos, the Cyrillic of the Slavic languages, punctuation and
-currency. A group's rare members (`ơ` of Vietnamese, `ɨ`, `ҏ`,
-polytonic Greek) would take the tuck from `o“` and `t“`, and no
-language sets them before a low-high closing quote."""
+"""The characters a level is kept for, and a capital's floor: of a
+kerning group, the members most text is set in. Latin to Extended-A
+and the Romanian commas below, Greek with tonos, the Cyrillic of the
+Slavic languages, punctuation and currency. A group's rare members
+(`ơ` of Vietnamese, `ɨ`, `ҏ`, polytonic Greek) would take the tuck
+from `o“` and `t“`, and no language sets them before a low-high
+closing quote. A quote's floor is kept for every letter
+(`letters_of`)."""
+
+REACH = 600
+"""How far past what the groups give a quote's floor may push: the
+grave of the Greek capital `Ὺ` stands 434 units before its letter's
+origin at Black."""
+
+OVERHUNG = ("onefraction",)
+"""`⅟`: its bar is drawn 400 units past its advance, over the
+denominator set after it. No quote is; it keeps no floor."""
 
 Edges = np.ndarray
 """The segments of an outline, a row `x0, y0, x1, y1` each."""
@@ -422,26 +488,27 @@ def draw_marks(font: ufoLib2.Font, glyph: Glyph, pen) -> None:
 
 
 class Inks:
-    """The glyphs of a style at one weight: a master's, or what stands
-    between two masters, ``share`` of the way to the heavier one.
-    Outlines are flattened once."""
+    """The glyphs of a style at one place: a master's, or what stands
+    between masters, ``shares`` of each: two along the weight, four
+    where the optical size lies between the masters' too. Outlines are
+    flattened once."""
 
     def __init__(self, ends: tuple[int, ...], fonts: tuple[ufoLib2.Font, ...],
-                 share: float, floor: int) -> None:
-        self.ends, self.fonts, self.share, self.floor = ends, fonts, share, \
-            floor
+                 shares: tuple[float, ...], floor: float) -> None:
+        self.ends, self.fonts, self.shares, self.floor = ends, fonts, \
+            shares, floor
         self._edges: dict[tuple[str, bool], Edges] = {}
+        self._boxes: dict[tuple[str, bool], tuple | None] = {}
         self._level: list[float] = []
 
     def blend(self, values: Sequence[float]) -> float:
-        """``values``, one for each master of the line, at this weight."""
+        """``values``, one for each master of the style, at this place."""
 
-        first, *rest = (values[end] for end in self.ends)
-        return first + self.share * (rest[0] - first) if rest else first
+        return self._between([values[end] for end in self.ends])
 
     def _between(self, values: Sequence[float]) -> float:
-        first, *rest = values
-        return first + self.share * (rest[0] - first) if rest else first
+        return sum(share * value for share, value
+                   in zip(self.shares, values, strict=True))
 
     def kerning(self, left: str, right: str) -> float:
         return self._between([kerning(font, left, right)
@@ -459,16 +526,21 @@ class Inks:
                 drawn.append(pen.ops)
 
             ops = drawn[0]
-            if len(drawn) == 2:
-                ops = [(op, tuple((self._between((ax, bx)),
-                                   self._between((ay, by)))
-                                  for (ax, ay), (bx, by)
-                                  in zip(light, heavy, strict=True)))
-                       for (op, light), (_, heavy) in zip(*drawn, strict=True)]
+            if len(drawn) > 1:
+                ops = [(steps[0][0], tuple(
+                    (self._between([p[0] for p in points]),
+                     self._between([p[1] for p in points]))
+                    for points in zip(*(args for _, args in steps),
+                                      strict=True)))
+                    for steps in zip(*drawn, strict=True)]
             rows = [np.hstack([points, np.roll(points, -1, axis=0)])
                     for points in map(np.array, flatten(ops, 0.5))]
-            self._edges[name, marks] = np.vstack(rows) if rows \
-                else np.empty((0, 4))
+            edges = np.vstack(rows) if rows else np.empty((0, 4))
+            self._edges[name, marks] = edges
+            self._boxes[name, marks] = (
+                edges[:, [0, 2]].min(), edges[:, [1, 3]].min(),
+                edges[:, [0, 2]].max(), edges[:, [1, 3]].max()) \
+                if rows else None
         return self._edges[name, marks]
 
     def distance(self, pair: Spaced, kerning: float) -> float:
@@ -481,13 +553,19 @@ class Inks:
         if not len(one) or not len(other):
             return math.inf
         width = self._between([font[pair.left].width for font in self.fonts])
-        other = other + [width + kerning, 0] * 2
-        apart = max(axis.min() - past.max()
-                    for a, b in ((one, other), (other, one))
-                    for axis, past in ((b[:, [0, 2]], a[:, [0, 2]]),
-                                       (b[:, [1, 3]], a[:, [1, 3]])))
-        if apart >= pair.least:
+        a = self._boxes[pair.left, pair.marked == 0]
+        b = self._boxes[pair.right, pair.marked == 1]
+        dx = width + kerning
+        if max(b[0] + dx - a[2], a[0] - b[2] - dx, b[1] - a[3],
+               a[1] - b[3]) >= pair.least:
             return pair.least
+        other = other + [dx, 0] * 2
+        if math.isfinite(pair.least):
+            # Nothing further from the other's box can be that near
+            one = _near(one, (b[0] + dx, b[1], b[2] + dx, b[3]), pair.least)
+            other = _near(other, a, pair.least)
+            if not len(one) or not len(other):
+                return pair.least
         if _cross(one, other):
             return 0.0
         return min(_to_segments(one[:, :2], other),
@@ -505,6 +583,17 @@ class Inks:
                     self.distance(Spaced(*pair, math.inf),
                                   self.kerning(*pair)) for pair in each))
         return self._level[family]
+
+
+def _near(edges: Edges, box: tuple, reach: float) -> Edges:
+    """The segments of ``edges`` that come within ``reach`` of ``box``
+    on both axes."""
+
+    xs, ys = edges[:, [0, 2]], edges[:, [1, 3]]
+    return edges[(xs.max(axis=1) >= box[0] - reach)
+                 & (xs.min(axis=1) <= box[2] + reach)
+                 & (ys.max(axis=1) >= box[1] - reach)
+                 & (ys.min(axis=1) <= box[3] + reach)]
 
 
 def _to_segments(points: np.ndarray, edges: Edges) -> float:
@@ -569,7 +658,7 @@ def settle(line: list[Inks], pairs: Callable[[Inks], list[Spaced]],
     while lifted:
         lifted = False
         for inks in line:
-            if len(inks.ends) == 2:
+            if len(inks.ends) > 1:
                 here = inks.blend(values)
                 more = lift(inks, pairs(inks), here,
                             inks.blend(limits) - here)
@@ -604,27 +693,37 @@ def members(font: ufoLib2.Font, name: str) -> tuple[str, ...]:
                         for block in WRITTEN))
 
 
-def marked_letters(font: ufoLib2.Font) -> list[str]:
-    """The letters of `WRITTEN` with a mark above them, `i j` with
-    their dot, and the form `cv01` to `cv05` give each: what a quote
-    can run into."""
+def _letter(codes: list[int]) -> bool:
+    """True for a glyph that is a letter or a figure by one of its
+    code points and a modifier letter or a mark of punctuation by
+    none."""
 
-    def marked(code: int) -> bool:
-        char = chr(code)
-        return unicodedata.category(char)[0] == "L" and (
-            char in "ij" or any(unicodedata.combining(mark) == 230 for mark
-                                in unicodedata.normalize("NFD", char)[1:]))
+    kinds = [unicodedata.category(chr(code)) for code in codes]
+    return any(kind[0] in "LN" for kind in kinds) \
+        and not any(kind == "Lm" or kind[0] == "P" for kind in kinds)
 
+
+def letters_of(font: ufoLib2.Font) -> list[str]:
+    """Every letter and figure the fonts encode, and the form `cv01`
+    to `cv05` give each: what a quote stands beside. All of them, not
+    those of `WRITTEN` alone: the straight quote, 99 units narrower a
+    side at Display Regular (D-75), reached `Ư ǐ ɗ ῒ` too. Not the
+    modifier letters (the caron U+02C7, and the apostrophe U+02BC, a
+    quote itself): signs, and their pairs would bring `kern` to
+    scripts that have none."""
+
+    held = {*font.lib["public.skipExportGlyphs"], *OVERHUNG}
     letters = [glyph.name for glyph in font
-               if any(marked(code) and any(code in block for block in WRITTEN)
-                      for code in glyph.unicodes)]
+               if glyph.name not in held and _letter(glyph.unicodes)]
     return sorted(name for letter in letters
                   for name in (letter, letter + ".1") if name in font)
 
 
 def lines_of(style: str) -> tuple[list[ufoLib2.Font], list[list[Inks]]]:
     """The masters of ``style`` and, for each optical size, its masters
-    by weight and the `Inks` at every weight of `WEIGHTS`."""
+    by weight and the `Inks` at every weight of `WEIGHTS`; then a
+    line half way between the sizes (`MIDDLE`), where the variable
+    font has half of each."""
 
     doc = DesignSpaceDocument.fromfile(
         SOURCES / f"Swinter-{style}.designspace")
@@ -642,43 +741,87 @@ def lines_of(style: str) -> tuple[list[ufoLib2.Font], list[list[Inks]]]:
             share = (at - low) / (high - low)
             if share in (0, 1):
                 line.append(Inks((j if share else i,),
-                                 (fonts[j if share else i],), 0, floor))
+                                 (fonts[j if share else i],), (1,), floor))
             else:
-                line.append(Inks((i, j), (fonts[i], fonts[j]), share, floor))
+                line.append(Inks((i, j), (fonts[i], fonts[j]),
+                                 (1 - share, share), floor))
         lines.append(line)
+
+    small, large = lines
+    lines.append([
+        Inks(a.ends + b.ends, a.fonts + b.fonts,
+             tuple(share / 2 for share in a.shares + b.shares),
+             (a.floor + b.floor) / 2)
+        for a, b in zip(small, large, strict=True)])
     return fonts, lines
 
 
 def under(font: ufoLib2.Font, left: str, right: str,
-          own: list[tuple[str, str]]) -> int:
+          own: list[tuple[str, str]], kept: set[tuple[str, str]]) -> int:
     """What ``left`` and ``right`` kern by without the pairs ``own``,
-    a floor's from an earlier run."""
+    a floor's from an earlier run. One of ``kept`` is no floor's: it
+    stands, and the floor starts from it."""
 
     held = {pair: font.kerning.pop(pair) for pair in own
-            if pair in font.kerning and pair not in KEPT}
+            if pair in font.kerning and tuple(
+                name.removesuffix(ROUND) for name in pair) not in kept}
     value = kerning(font, left, right)
     font.kerning.update(held)
     return value
 
 
+def tucks(fonts: list[ufoLib2.Font], lines: list[list[Inks]],
+          tucked: list[tuple[str, str]]) -> None:
+    """Ease each pair of ``tucked``, the square quotes' new ones, to
+    the level of `OWN` in each family at the masters, for every glyph
+    of `WRITTEN` it stands for, never past 0, one value for both
+    families. One left with less than `SLIGHT` in every master goes."""
+
+    font = fonts[0]  # every master has the same glyphs, groups and pairs
+
+    def level(first: str, second: str) -> Callable[[Inks], list[Spaced]]:
+        return lambda inks: [
+            Spaced(*pair, inks.level(family))
+            for left in members(font, first)
+            for right in members(font, second)
+            for family, pair in enumerate(families(font, left, right))]
+
+    for first, second in tucked:
+        if ROUND in first + second:
+            continue  # set with the pair of its square twin
+        values = [master.kerning[(first, second)] for master in fonts]
+        for line in lines:
+            values = settle([inks for inks in line if len(inks.ends) == 1],
+                            level(first, second), values, [0] * len(fonts))
+        for master, value in zip(fonts, values, strict=True):
+            for pair in families(font, first, second):
+                master.kerning[pair] = value
+
+    # A pair eased to next to nothing in every master is no pair
+    for pair in tucked:
+        if all(master.kerning[pair] > -SLIGHT for master in fonts):
+            for master in fonts:
+                del master.kerning[pair]
+
+
 def floors(fonts: list[ufoLib2.Font], lines: list[list[Inks]],
-           tucked: list[tuple[str, str]]) -> None:
+           first: bool = False) -> None:
     """Ease what comes too close, at every weight, one value for both
     families:
 
-    - each pair of ``tucked``, the square quotes' new ones, to the
-      level of `OWN` in each family at the masters, for every glyph
-      of `WRITTEN` it stands for, never past 0; one left with less
-      than `SLIGHT` in every master goes;
     - a capital before a dotted small letter (`CAPITALS`) to `FLOOR`,
       never past 0, and before the narrow dots its arm reaches over
       (`FLOORED`, D-55), past 0 where it must;
-    - a quote beside a letter with a mark (`BEFORE`, `AFTER`) to
-      `FLOOR` from the mark, past 0 where it must.
+    - a quote beside a letter or a figure (`BEFORE`, `AFTER`) to
+      `FLOOR` from the whole glyph, its mark included, past 0 where
+      it must.
 
-    A floor's pair is written where a master needs it or it exists."""
+    A floor's pair is written where a master needs it or it exists.
+    On the ``first`` run, what Inter kerned by itself is `KEPT`."""
 
     font = fonts[0]  # every master has the same glyphs, groups and pairs
+    kept = KEPT | NAMED | {square((pair["first"], pair["second"]))
+                           for pair in record(font)[0]["pairs"]}
 
     def both(left: str, right: str, marked: int | None = None
              ) -> list[Spaced]:
@@ -693,10 +836,10 @@ def floors(fonts: list[ufoLib2.Font], lines: list[list[Inks]],
     def ease(names: list[tuple[str, str]], spaced: list[Spaced],
              past: int) -> None:
         """Set the pairs ``names`` so that ``spaced`` keep the floor:
-        from what the glyphs kern by without them, at most to 0, or
-        ``past`` units further."""
+        from what the glyphs kern by without them, or from one of
+        them that is kept, at most to 0, or ``past`` units further."""
 
-        start = [under(master, spaced[0].left, spaced[0].right, names)
+        start = [under(master, spaced[0].left, spaced[0].right, names, kept)
                  for master in fonts]
         values = start
         for line in lines:
@@ -708,56 +851,39 @@ def floors(fonts: list[ufoLib2.Font], lines: list[list[Inks]],
         if values != start or any(pair in font.kerning for pair in names):
             write(names, values)
 
-    def level(first: str, second: str) -> Callable[[Inks], list[Spaced]]:
-        return lambda inks: [
-            Spaced(*pair, inks.level(family))
-            for left in members(font, first)
-            for right in members(font, second)
-            for family, pair in enumerate(families(font, left, right))]
-
-    # The quotes' new pairs: the level is the masters'
-    for first, second in tucked:
-        if ROUND in first + second:
-            continue  # set with the pair of its square twin
-        values = [master.kerning[(first, second)] for master in fonts]
-        for line in lines:
-            values = settle([inks for inks in line if len(inks.ends) == 1],
-                            level(first, second), values, [0] * len(fonts))
-        write(families(font, first, second), values)
-
-    # A pair eased to next to nothing in every master is no pair
-    for pair in tucked:
-        if all(master.kerning[pair] > -SLIGHT for master in fonts):
-            for master in fonts:
-                del master.kerning[pair]
-
     # A capital and the dots after it
     capitals: dict[tuple[str, str], tuple[list[Spaced], int]] = {}
     for past, pairs in ((0, [(left, right) for left, letters
                              in CAPITALS.items() for right in letters]),
                         (400, FLOORED)):
         for left, right in pairs:
-            key = (group_of(font, KERN1, left), right)
-            capitals.setdefault(key, ([], past))[0].extend(both(left, right))
-    if tucked:
-        # The first run: what Inter kerned by itself is what `KEPT` says
+            group = group_of(font, KERN1, left)
+            capitals.setdefault((group, right), ([], past))[0].extend(
+                both(left, right))
+            # A capital with a pair of its own for the letter's group
+            # (`Ţ` before `u`) passes the group's floor by: its own
+            for member in members(font, group):
+                if (member, group_of(font, KERN2, right)) in font.kerning:
+                    capitals.setdefault((member, right), ([], past))[0] \
+                        .extend(both(member, right))
+    if first:
         assert {key for key, (_, past) in capitals.items()
                 if key in font.kerning and not past} == KEPT
     for key, (spaced, past) in capitals.items():
         ease(families(font, *key), spaced, past)
 
-    # A quote and the mark beside it
-    for letter in marked_letters(font):
+    # A quote and the letter beside it, whole glyphs
+    for letter in letters_of(font):
         for names, faces in BEFORE:
             ease([pair for name in names
                   for pair in families(font, name, letter)],
-                 [pair for face in faces for pair in both(face, letter, 1)],
-                 400)
+                 [pair for face in faces for pair in both(face, letter)],
+                 REACH)
         for names, faces in AFTER:
             ease([pair for name in names
                   for pair in families(font, letter, name)],
-                 [pair for face in faces for pair in both(letter, face, 0)],
-                 400)
+                 [pair for face in faces for pair in both(letter, face)],
+                 REACH)
 
 
 # ---------------------------------------------------------------------------
@@ -772,12 +898,13 @@ def main() -> None:
 
     for style in STYLES:
         fonts, lines = lines_of(style)
-        tucked = [] if again else lost_pairs(fonts)
+        tucked = retaken(fonts) if again else lost_pairs(fonts)
         for font in () if again else fonts:
             same_pairs(font)
             same_groups(font)
             same_advances(font)
-        floors(fonts, lines, tucked)
+        tucks(fonts, lines, tucked)
+        floors(fonts, lines, first=not again)
         for font in fonts:
             font.save(overwrite=True)
             print(Path(font.path).name)

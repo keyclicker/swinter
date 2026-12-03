@@ -2,7 +2,7 @@
 <glyph name="comma.tf.round" format="2">
   <advance width="550"/>
   <outline>
-    <component base="comma.round" xOffset="-20"/>
+    <component base="comma.round" xOffset="-25"/>
   </outline>
   <lib>
     <dict>

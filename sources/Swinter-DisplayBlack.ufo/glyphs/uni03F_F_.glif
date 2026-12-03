@@ -7,7 +7,12 @@
   <anchor x="736" y="1490" name="top"/>
   <anchor x="38" y="928" name="topr"/>
   <outline>
+    <contour>
+      <point x="539" y="566" type="line"/>
+      <point x="919" y="566" type="line"/>
+      <point x="919" y="931" type="line"/>
+      <point x="539" y="931" type="line"/>
+    </contour>
     <component base="uni03FD"/>
-    <component base="period" xScale="0.95" yScale="0.95" xOffset="471" yOffset="566"/>
   </outline>
 </glyph>

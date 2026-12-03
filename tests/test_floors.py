@@ -1,4 +1,5 @@
-"""The floors of SW-296, at every weight (D-55, D-64, D-66, D-67).
+"""The floors of SW-296, at every weight (D-55, D-64, D-66, D-67,
+D-76).
 
 A pair may not bring two inks closer than 100 units in text, 80 in
 Display, in any direction:
@@ -6,14 +7,16 @@ Display, in any direction:
 - a capital and the dots of the small letter after it: `Yö Tü Тё`
   eased to that, never past 0; the narrow dots of `ї ϊ` under an arm,
   past 0 where it must;
-- a quote, or the typewriter apostrophe, and the mark of the letter
-  beside it, before or after: the apostrophe of French `île`, a
-  closing quote after `í`.
+- a quote, high, low or straight, and the letter or figure beside
+  it, whole glyphs, every one the fonts encode: the apostrophe of
+  French `île`, a closing quote after `í`, a low quote before `j`,
+  an opening one after `к`, a straight one before `Ư`.
 
 Kerning runs straight from master to master and a distance does not,
 so a floor kept at the masters sags between them. Checked on the
-sources, at each 100 of `wght` and the optical sizes of the masters,
-as the variable font interpolates them: both styles, both families.
+sources, at each 100 of `wght`, at the optical sizes of the masters
+and half way between them (`opsz` 23, floor 90), as the variable font
+interpolates them: both styles, both families.
 """
 
 from __future__ import annotations
@@ -40,7 +43,12 @@ WEIGHTS = range(100, 1000, 100)
 FLOOR = {14: 100, 32: 80}
 """Optical size to the floor, in units."""
 
+MIDDLE = 23
+"""Half way between the optical sizes: half of each master's, and a
+floor half way."""
+
 CAPITALS = {"F": ("udieresis",), "T": ("udieresis",),
+            "Tcommaaccent": ("udieresis",),
             "Y": ("adieresis", "odieresis", "edieresis", "i"),
             "G": ("adieresis", "odieresis", "edieresis", "edotaccent"),
             "V": ("odieresis", "edieresis"),
@@ -49,22 +57,29 @@ CAPITALS = {"F": ("udieresis",), "T": ("udieresis",),
             "Te-cy": ("iocyrillic",)}
 """D-64: a capital to the dotted small letters a language sets after
 it. Eased to the floor, never past 0: a pair that does not tuck may
-leave less."""
+leave less. `Ţ` had a pair of its own that passed the floor by
+(SW-324)."""
+
+OVERHUNG = ("onefraction",)
+"""`⅟`, whose bar is made to pass its advance, over a denominator."""
 
 ARMS = (("U-cy", "yi-cy"), ("Upsilon", "iotadieresis"),
         ("Epsilon", "iotadieresis"))
 """D-55: a capital whose arm reaches over the narrow dots after it."""
 
-BEFORE = ("quoteleft", "quotereversed", "quoteright", "quotesingle",
-          "quotedbl")
+BEFORE = ("quoteleft", "quotereversed", "quoteright", "quotesinglbase",
+          "quotedblbase", "quotesingle", "quotedbl")
 AFTER = ("quoteleft", "quoteright", "quotesingle", "quotedbl")
-"""D-67: what stands before, and after, a letter with a mark; a double
-quote ends as its single one."""
+"""D-67, D-76: what stands before, and after, a letter; a double quote
+ends as its single one. No language sets a letter before a low quote."""
 
-LETTERS = (range(0x41, 0x180), range(0x218, 0x21C), range(0x384, 0x3CF),
-           range(0x400, 0x460), range(0x490, 0x492))
-"""Latin to Extended-A and the Romanian commas below, Greek with
-tonos, the Cyrillic of the Slavic languages."""
+def _letter(codes: list[int]) -> bool:
+    """A letter or a figure by one of its code points, a modifier
+    letter (the apostrophe U+02BC) or a mark of punctuation by none."""
+
+    kinds = [unicodedata.category(chr(code)) for code in codes]
+    return any(kind[0] in "LN" for kind in kinds) \
+        and not any(kind == "Lm" or kind[0] == "P" for kind in kinds)
 
 
 def _marked(code: int) -> bool:
@@ -123,16 +138,18 @@ class Master:
 
 
 class Weight:
-    """A style at one weight: a master, or ``share`` of the way from
-    one master to the next."""
+    """A style at one place: a master, or ``shares`` of two masters
+    along the weight, or of four where the optical size lies between
+    theirs too."""
 
-    def __init__(self, masters: tuple[Master, ...], share: float) -> None:
-        self.masters, self.share = masters, share
+    def __init__(self, masters: tuple[Master, ...],
+                 shares: tuple[float, ...]) -> None:
+        self.masters, self.shares = masters, shares
         self._inks: dict[tuple[str, bool], tuple[np.ndarray, tuple]] = {}
 
     def between(self, values) -> float:
-        first, *rest = values
-        return first + self.share * (rest[0] - first) if rest else first
+        return sum(share * value for share, value
+                   in zip(self.shares, values, strict=True))
 
     def kerning(self, left: str, right: str) -> float:
         return self.between([m.kerning(left, right) for m in self.masters])
@@ -143,13 +160,13 @@ class Weight:
 
         if (name, marks) not in self._inks:
             ops = [m.ops(name, marks) for m in self.masters]
-            if len(ops) == 2:
-                ops = [[(op, tuple((self.between((ax, bx)),
-                                    self.between((ay, by)))
-                                   for (ax, ay), (bx, by)
-                                   in zip(light, heavy, strict=True)))
-                        for (op, light), (_, heavy)
-                        in zip(*ops, strict=True)]]
+            if len(ops) > 1:
+                ops = [[(steps[0][0], tuple(
+                    (self.between([p[0] for p in points]),
+                     self.between([p[1] for p in points]))
+                    for points in zip(*(args for _, args in steps),
+                                      strict=True)))
+                    for steps in zip(*ops, strict=True)]]
             rows = [np.hstack([points, np.roll(points, -1, axis=0)])
                     for points in map(np.array, flatten(ops[0], 0.5))]
             edges = np.vstack(rows) if rows else np.empty((0, 4))
@@ -160,25 +177,43 @@ class Weight:
         return self._inks[name, marks]
 
     def room(self, left: str, right: str, least: float,
-             marked: int | None = None) -> float:
+             marked: int | None = None, kerning: float | None = None
+             ) -> float:
         """The least distance from ``left`` to ``right`` set after it,
-        with the kerning of this weight; only the marks of the glyph
-        ``marked`` count. ``least`` where the boxes are that far apart."""
+        with the kerning of this weight, or with ``kerning``; only the
+        marks of the glyph ``marked`` count. ``least`` where the boxes
+        are that far apart."""
 
         (one, a), (other, b) = (self.ink(left, marked == 0),
                                 self.ink(right, marked == 1))
         if a is None or b is None:
             return math.inf
         dx = self.between([m.font[left].width for m in self.masters]) \
-            + self.kerning(left, right)
+            + (self.kerning(left, right) if kerning is None else kerning)
         if max(b[0] + dx - a[2], a[0] - b[2] - dx, b[1] - a[3],
                a[1] - b[3]) >= least:
             return least
         other = other + np.array([dx, 0, dx, 0])
+        if math.isfinite(least):
+            # Nothing further from the other's box can be that near
+            one = _near(one, (b[0] + dx, b[1], b[2] + dx, b[3]), least)
+            other = _near(other, a, least)
+            if not len(one) or not len(other):
+                return least
         if _cross(one, other):
             return 0.0
         return min(_to_segments(one[:, :2], other),
                    _to_segments(other[:, :2], one))
+
+
+def _near(edges: np.ndarray, box: tuple, reach: float) -> np.ndarray:
+    """The segments that come within ``reach`` of ``box`` on both axes."""
+
+    xs, ys = edges[:, [0, 2]], edges[:, [1, 3]]
+    return edges[(xs.max(axis=1) >= box[0] - reach)
+                 & (xs.min(axis=1) <= box[2] + reach)
+                 & (ys.max(axis=1) >= box[1] - reach)
+                 & (ys.min(axis=1) <= box[3] + reach)]
 
 
 def _to_segments(points: np.ndarray, edges: np.ndarray) -> float:
@@ -202,8 +237,14 @@ def _cross(one: np.ndarray, other: np.ndarray) -> bool:
 
 @cache
 def _line(style: str, size: int) -> list[tuple[int, Weight]]:
-    """Each weight of `WEIGHTS` at one optical size of ``style``."""
+    """Each weight of `WEIGHTS` at one optical size of ``style``: a
+    size of the masters, or `MIDDLE`."""
 
+    if size == MIDDLE:
+        return [(weight, Weight(a.masters + b.masters, tuple(
+            share / 2 for share in a.shares + b.shares)))
+            for (weight, a), (_, b) in zip(*(_line(style, end)
+                                             for end in FLOOR), strict=True)]
     doc = DesignSpaceDocument.fromfile(SOURCES / f"Swinter-{style}.designspace")
     axis = next(a for a in doc.axes if a.tag == "wght")
     ends = sorted((s.location[axis.name], Master(s.path)) for s in doc.sources
@@ -215,12 +256,17 @@ def _line(style: str, size: int) -> list[tuple[int, Weight]]:
             pair for pair in pairwise(ends) if pair[1][0] >= at)
         share = (at - low) / (high - low)
         line.append((weight, Weight(
-            (heavy if share else light,) if share in (0, 1)
-            else (light, heavy), share % 1)))
+            (heavy if share else light,), (1,)) if share in (0, 1)
+            else Weight((light, heavy), (1 - share, share))))
     return line
 
 
-LINES = [(style, size) for style in ("Roman", "Italic") for size in FLOOR]
+def _floor(size: int) -> float:
+    return FLOOR.get(size, sum(FLOOR.values()) / 2)
+
+
+LINES = [(style, size) for style in ("Roman", "Italic")
+         for size in (*FLOOR, MIDDLE)]
 
 
 def _families(font: ufoLib2.Font, left: str, right: str) -> set[tuple]:
@@ -232,7 +278,7 @@ def _families(font: ufoLib2.Font, left: str, right: str) -> set[tuple]:
 
 @pytest.mark.parametrize(("style", "size"), LINES)
 def test_a_capital_keeps_the_floor_from_the_dots_at_every_weight(style, size):
-    least = FLOOR[size]
+    least = _floor(size)
     for weight, at in _line(style, size):
         font = at.masters[0].font
         for left, right in ((cap, letter) for cap, letters
@@ -249,26 +295,32 @@ def test_a_capital_keeps_the_floor_from_the_dots_at_every_weight(style, size):
 
 
 @pytest.mark.parametrize(("style", "size"), LINES)
-def test_a_quote_keeps_the_floor_from_a_mark_at_every_weight(style, size):
-    """Every letter of `LETTERS` with a mark, and the form `cv01` to
-    `cv05` give it, beside every quote, each family by itself."""
+def test_a_quote_keeps_the_floor_from_the_letter_beside_it(style, size):
+    """Every letter and figure the fonts encode, modifier letters
+    aside, and the form `cv01` to `cv05` give it, beside every quote,
+    each family by itself: whole glyphs, the mark of a letter with
+    it."""
 
-    least = FLOOR[size]
+    least = _floor(size)
     font = _line(style, size)[0][1].masters[0].font
+    held = {*font.lib["public.skipExportGlyphs"], *OVERHUNG}
     letters = sorted(
         name for glyph in font for name in (glyph.name, glyph.name + ".1")
-        if name in font and any(_marked(code) and any(
-            code in block for block in LETTERS) for code in glyph.unicodes))
-    assert len(letters) > 170
+        if name in font and glyph.name not in held
+        and _letter(glyph.unicodes))
+    assert len(letters) > 1500
+    assert sum(1 for name in letters if any(
+        _marked(code) for code in font[name.removesuffix(".1")].unicodes)) \
+        > 170
 
     close = []
     for weight, at in _line(style, size):
         for letter in letters:
             close += [(weight, *pair) for quote in BEFORE
                       for pair in _families(font, quote, letter)
-                      if at.room(*pair, least, 1) < least - 1]
+                      if at.room(*pair, least) < least - 1]
             close += [(weight, *pair) for quote in AFTER
                       for pair in _families(font, letter, quote)
-                      if at.room(*pair, least, 0) < least - 1]
+                      if at.room(*pair, least) < least - 1]
 
     assert close == []

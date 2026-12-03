@@ -2,7 +2,7 @@
 <glyph name="semicolon.tf.round" format="2">
   <advance width="550"/>
   <outline>
-    <component base="semicolon.round" xOffset="121"/>
+    <component base="semicolon.round" xOffset="81"/>
   </outline>
   <lib>
     <dict>

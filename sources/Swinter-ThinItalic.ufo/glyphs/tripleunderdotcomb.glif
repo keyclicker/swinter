@@ -2,6 +2,6 @@
 <glyph name="tripleunderdotcomb" format="2">
   <unicode hex="20E8"/>
   <outline>
-    <component base="ellipsis" xOffset="-57" yOffset="-346"/>
+    <component base="ellipsis" xOffset="-75" yOffset="-452"/>
   </outline>
 </glyph>

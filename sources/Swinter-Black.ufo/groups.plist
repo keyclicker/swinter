@@ -903,6 +903,11 @@
       <string>uni1FB6</string>
       <string>uni1FB7</string>
     </array>
+    <key>public.kern1.anoteleia</key>
+    <array>
+      <string>anoteleia.round</string>
+      <string>anoteleia</string>
+    </array>
     <key>public.kern1.approxequal</key>
     <array>
       <string>lessequal.case.tf</string>
@@ -1689,8 +1694,6 @@
     <array>
       <string>quotesingle</string>
       <string>quotedbl</string>
-      <string>anoteleia.round</string>
-      <string>anoteleia</string>
     </array>
     <key>public.kern1.quotedblbase</key>
     <array>
@@ -3084,6 +3087,11 @@
       <string>adieresiscyrillic</string>
       <string>aringogonek</string>
     </array>
+    <key>public.kern2.anoteleia</key>
+    <array>
+      <string>anoteleia.round</string>
+      <string>anoteleia</string>
+    </array>
     <key>public.kern2.approxequal</key>
     <array>
       <string>lessequal.case.tf</string>
@@ -3962,8 +3970,6 @@
     <array>
       <string>quotesingle</string>
       <string>quotedbl</string>
-      <string>anoteleia.round</string>
-      <string>anoteleia</string>
     </array>
     <key>public.kern2.quotedblbase</key>
     <array>

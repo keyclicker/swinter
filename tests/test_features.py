@@ -177,12 +177,13 @@ SQUARED_DOTS = (
     "warningSign", "uni037C", "uni037D", "uni0352", "uni1DC0", "uni1DC1",
     "uni034B", "uni0365", "uni1DF2", "uni1DF3", "uni1DF4", "i.sups",
     "i.numr", "j.sups", "candrabinducomb", "acutedotcomb.cn",
-    "dieresistonos_narrow",
+    "dieresistonos_narrow", "bullseye", "uni03FE", "uni03FF",
 )
 """Square dots SW-296 drew: the narrow dieresis of `ї ϊ` and the
 dots D-40 had left round (SW-271): `÷ ⁒ ※ ⚠ ͼ ͽ`, the combining
 `͒ ᷀ ᷁ ͋ ͥ ᷲ ᷳ ᷴ`, the tittles of `ⁱ ʲ` and of the numerator `i`,
-the candrabindu above, the dots of `Ṥ` and of `ΐ`."""
+the candrabindu above, the dots of `Ṥ` and of `ΐ`. And the dot in
+`ʘ Ͼ Ͽ`, which was the full stop until that grew tall (SW-326)."""
 
 SQUARE_PARTS = {
     "Roman": ("period", "comma", "exclam", "question", "interrobang",

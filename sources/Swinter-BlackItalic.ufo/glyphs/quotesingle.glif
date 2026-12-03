@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="quotesingle" format="2">
-  <advance width="762"/>
+  <advance width="647"/>
   <unicode hex="0027"/>
   <guideline x="164" y="1240" angle="0"/>
   <guideline x="8" y="764" angle="0"/>
   <outline>
     <contour>
-      <point x="277" y="824" type="line"/>
-      <point x="573" y="824" type="line"/>
-      <point x="720" y="1490" type="line"/>
-      <point x="350" y="1490" type="line"/>
+      <point x="208" y="752" type="line"/>
+      <point x="504" y="752" type="line"/>
+      <point x="663" y="1490" type="line"/>
+      <point x="293" y="1490" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -7,7 +7,12 @@
   <anchor x="702" y="1490" name="top"/>
   <anchor x="1272" y="1024" name="topr"/>
   <outline>
+    <contour>
+      <point x="659" y="703" type="line"/>
+      <point x="739" y="703" type="line"/>
+      <point x="739" y="783" type="line"/>
+      <point x="659" y="783" type="line"/>
+    </contour>
     <component base="C"/>
-    <component base="period" xOffset="499" yOffset="703"/>
   </outline>
 </glyph>

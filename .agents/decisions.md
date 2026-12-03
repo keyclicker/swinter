@@ -138,6 +138,259 @@ Recommendation: 1, and revisit only if Word breaks.
 
 All by the maintainer, unless the entry says otherwise.
 
+### D-82 The dot in `ʘ Ͼ Ͽ` stays a dot; the raised dots follow
+
+2026-12-02, by the chief agent under D-52 (the rule), by the design
+agent in the build (the three glyphs). `ʘ Ͼ Ͽ` were built on the full
+stop; as tall as the dot of `i` (D-74) their dot would be a bar 56 by
+196 in Thin, and `ʘ` a ring with a stroke, another sign.
+
+- They keep Inter's dot, drawn into each as a contour of its own, in
+  every master: the fonts set them point for point as before (no
+  record in the diff). The small `ͼ ͽ` drew theirs already.
+- The raised dots follow the full stop: `·`, `ŀ Ŀ` and the Greek
+  raised dot are 56 by 196 in Thin, their middle or their top where
+  it was. `paral·lel` and `coŀlegi` were looked at from Thin to Light
+  at 14 px and large: the dot reads as the dots of `i` beside it do.
+  For the maintainer's eye: SW-330.
+- Evidence: Hanken Grotesk's lightest weight has a middle dot as tall
+  as its full stop, 58 by 194 beside 57 by 195. Noto Sans and Source
+  Sans 3 set their full stop in `ʘ`, and theirs is a dot at every
+  weight (108 by 130 and 163 by 176 at the lightest).
+
+### D-81 The Italic: drawn and looked at
+
+2026-12-02, by the chief agent under D-52. Phase 1 had measured the
+Roman only. Every rule of D-74 to D-80 runs on the six Italic masters
+with the lean taken out and put back; the pictures were looked at from
+Thin to Black, text and Display.
+
+- The comma, the comma below a letter and the quotes lean as their
+  stems do: a head 56 by 196 leaning 9.4 degrees is the dot of `i`
+  beside it. Nothing was drawn apart for the Italic.
+- The straight quote leans; its bottom and its side bearings are the
+  Roman's to the unit. Display Thin Italic had an advance of 480 for
+  the Roman's 248, a slip of Inter's: 270 now, as the Roman.
+- Three glyphs the Italic draws where the Roman turns a part over:
+  the reversed quotes and the reversed semicolon (U+201B, U+201F,
+  U+204F). They follow their model point by point
+  (`scripts/quote_rules.py`, `mirror`); found by comparing the two
+  styles' lists of changed glyphs, 78 in each.
+- `"` has the Roman's step between its strokes in every master: in
+  Display Thin Italic Inter had 168 for 184, so `"` there is 454 as
+  in the Roman.
+- The floors of D-76 and the tucks of D-80 are set for the Italic by
+  the same code; `tests/test_floors.py` and `tests/test_dots.py` hold
+  both styles.
+
+### D-80 The tucks of D-63, taken again for the new head
+
+2026-12-02, by the chief agent under D-52. D-63 gave the square quotes
+84 pairs of Inter's default quotes, each by the difference of the side
+bearings and eased to the level Inter's own pairs keep. A quote with
+another head has other side bearings and another level, so the pairs
+are taken again, by the same code (`take`, `tucks`).
+
+- The record: `tucked-pairs.toml` holds the 84 pairs per style with
+  Inter's value in every master and the side bearings Inter's quotes
+  had, read once from the sources before D-63. `scripts/dot_kerning.py
+  --floors` takes them again from it; `tests/test_dots.py` works each
+  pair out by the rule, in every master, and compares.
+- The level, the least distance Inter's own seven pairs leave, square
+  family, before and after: Thin 292 and 252, Regular 223 and 248,
+  Display Thin 246 and 161; Italic 268 and 233, 200 and 223, 225 and
+  146. The taller head of the Thin masters comes down to the letter;
+  the shorter one of Regular leaves more. Display Regular (164) and
+  the Black masters keep theirs, and their tucks.
+- Pairs of kerning groups that moved, tighter and eased: Thin 38 and
+  10, Regular 30 and 15, Display Thin 38 and 10; Italic 41 and 10, 33
+  and 13, 40 and 10. Tighter by what the side bearing gained, 17 units
+  in Thin and 7 at Regular: the white is the one Inter drew. Four
+  pairs #39 dropped as slight are pairs again (3 in the Italic).
+- Inter's own pairs are not touched: the closest of them stands 161
+  units apart at Display Thin for 246, by the head alone.
+
+### D-79 The stroke keeps Inter's pairs, by its side bearings; no tucks
+
+2026-12-02, by the chief agent under D-52. The straight quotes shared
+`public.kern1/2.quotedbl` with the Greek raised dot: 18 pairs of
+groups, one value at every weight.
+
+- The raised dot and its round twin get a group of their own,
+  `anoteleia`, with a copy of each pair: nothing of theirs moves.
+- Each pair of the stroke moves by what its side bearing lost (D-75),
+  never past 0, so the white is the one Inter drew: `A'` -162 to -95 /
+  -97 / -104 in Thin / Regular / Black, Display -173 / -63 / -98;
+  `'J` -337 to -270 / -272 / -279. `'s`, -70 at Display Regular and
+  -30 at Black, is 0.
+- The stroke gets none of the curly quote's tucks: it has no hook to
+  tuck under. `it's` is 195 / 144 / 72 units wider than `it’s` in Thin
+  / Regular / Black; it was 329 / 274 / 158.
+- Evidence: Roboto, Noto Sans, PT Sans and IBM Plex Sans kern `A'` as
+  `A’`; Geist kerns the straight one alone, as Inter did.
+
+### D-78 The round family: `ŀ Ŀ`, the tabular comma, the Thin dot
+
+2026-12-02, by the chief agent under D-52. The round family keeps
+Inter's dots, commas and quotes (D-71); three things of its own:
+
+- `Ŀ` with `ss04` carried the round dot of `i` moved down, beside a
+  round raised full stop in `ŀ`. It takes `periodcentered.round` on the
+  middle of the old dot, as the square `Ŀ` did in D-72; a mark on it
+  moves by up to 19 units with its `top`.
+- SW-305: the head of the round tabular comma stood beside the middle
+  of the round tabular full stop: 3 units right in Thin, 5 at
+  Regular, 43 left at Black, 40 and 26 right in Display Thin and
+  Regular (the middle of the widest ink, curves followed). It stands
+  over it now, in both styles; the round tabular semicolon moves as
+  its comma, its dot where Inter set it over the head. `4,` with
+  `tnum` and `ss04` at Black: 80 units apart for 38; `1,5` 162 and
+  168 on the two sides for 119 and 208. Display Black does not move.
+- The round Thin dot stays, 0.70 to 0.77 of the square one's ink: a
+  round light dot is two stems wide in Roboto (2.07), Noto Sans
+  (2.02), IBM Plex Sans (2.18) and Fixel (2.23), as ours (2.04). The
+  square dot grew tall because a square a stem wide needs the height.
+
+### D-77 The comma below a letter follows the comma
+
+2026-12-02, by the chief agent under D-52. `commaaccent` is the comma
+at nine tenths (seven in the Black masters), hung under `Ģ Ķ Ļ Ņ Ŗ Ș Ț`
+and their small letters. It keeps its top, Inter's distance from the
+letter, and its head is the head of D-74.
+
+- Thin: 327 units long becomes 422, to -596; Regular 455 becomes 422,
+  to -582; Display Thin 318 becomes 440, to -612. Regular reached
+  -614 before: no line grows.
+- Looked at in the build, Thin and Display Thin, Roman and Italic, 14
+  px and large: a stroke with a hook under the letter, the comma of
+  the same line. It reads as the comma below; no drawing of its own.
+- Not touched: the turned comma above `ģ`, Inter's own drawing since
+  before SW-19 (SW-328).
+- Evidence, the comma below `ķ` beside the comma, lightest weight:
+  Onest hangs the comma itself (190 by 381 for 190 by 382), Nimbus
+  Sans the comma at nine tenths (204 by 457 for 214 by 513).
+
+### D-76 A quote keeps the floor from the letter beside it
+
+2026-12-02, by the chief agent under D-52. Mends SW-323 and SW-324.
+D-67 kept a quote off a mark; a quote also ran into arms, bars and
+tails: on `v0.2` a low quote touched `j` and `Ø` at Display Black, 189
+glyph pairs stood under 80 units there in default text and 163 with
+`ss04`.
+
+- The rule: 100 units in text, 80 in Display, any direction, between
+  the whole glyphs, each family by itself and one value for both;
+  past 0 where two stand under it unkerned, by up to 600 units (the
+  grave of `Ὺ` stands 434 before its letter's origin). At each 100 of
+  `wght`, at `opsz` 14 and 32 and half way, 23, where the floor is
+  90: a distance does not run straight between the sizes.
+- Which pairs: every letter and figure the fonts encode, 1,551 glyphs
+  with the forms of `cv01` to `cv05`, after an opening or a closing
+  quote, a low one or a straight one, and before a high or a straight
+  one. Kept for Latin to Extended-A, Greek with tonos and Slavic
+  Cyrillic alone, `'`, 99 units narrower a side at Display Regular
+  (D-75), newly touched 86 glyph pairs per style at a named instance:
+  `Ư"` 0 units at Display Black for 41, `"nǐ"` 0 at Display Regular
+  for 73 (the review of #41). Not a modifier letter, a sign (and `ʼ`
+  is a quote itself); not `⅟`, whose bar is drawn past its advance;
+  not a letter before a low or a reversed quote, which no language
+  sets (SW-329).
+- The sweep, base against branch: each of 10 quotes beside each of
+  those glyphs, both orders, both families, 27 places per style. No
+  quote before a letter, and no letter before a high or a straight
+  quote, newly touches or comes newly under 40 units; none with
+  `ss04`. Left, a letter before a low quote: 10 glyph pairs in the
+  Roman and 20 in the Italic touch at one place each that stood 0.1
+  to 9.4 units apart (`ɋ ʐ ɀ ʠ ḻ` before `‚ „`, in the Italic `ɖ ɭ
+  ɳ ʯ қ` too), and 18 and 24 come under 40 (the closest `ṯ‚` 27.5);
+  `ǂ` before a reversed quote 10.3. On the way 6,848 places that
+  touched in the Roman, and 6,244 in the Italic, no longer do.
+- Encoded glyph pairs a floor eases, D-64's and D-67's found anew
+  among them, default text, Thin / Regular / Black: 182 / 486 / 598,
+  Display 1,113 / 1,185 / 3,611; naming a round twin 148 / 488 / 628
+  and 1,279 / 1,323 / 4,075. The Italic 152 / 430 / 604 and 1,160 /
+  1,092 / 3,636. Of the Roman's, every letter in place of the first
+  ranges adds 168 / 424 / 514 and 898 / 942 / 2,746. At Display Black
+  a low quote before `j` +107 and before `Ø` -110 to +40, `đ”` +98,
+  `κ“` +72, `r’` +12; text Black `‚j` +21. `Ư"` stands 82 / 81 / 80
+  units apart at Display Regular / Bold / Black, `"nǐ"` 91 / 89 / 87.
+- A floor found anew may come down where the narrower head leaves
+  room: up to 158 glyph pairs per master in default text.
+- The cost: the pairs are written by the letter's name, so the
+  variable Roman is 890,520 bytes for 870,100 (`GPOS` 169,772 for
+  150,746) and the Italic 918,216 for 896,300.
+- `opsz` 23: `Tü` had 70 units at `wght` 900; +35 at both Black
+  masters. `Ţü` kept Inter's own pair, which passes the group's floor
+  by: it has a floor of its own, eased from where it stood, -151 to
+  -34 at Black and -230 to -123 at Display Black.
+- A pair that names its letter stands, tighter or looser than the
+  groups' pair, and the floor starts from it: Inter's four of the low
+  quote (`„Ч „Ψ „Ъ „т`, `NAMED`), the pairs of `tucked-pairs.toml`
+  that name a letter (`”д ‘Д ß“`), and `Tü Yä` (`KEPT`, D-38). `„Ъ`
+  is -104 in every master, as Inter has it.
+- Evidence, least distance at the heaviest weight, `r’` / `‚j` / `к“`
+  / `đ”` at a capital height of 1490: Nimbus Sans 194 / 211 / 251 /
+  161, Source Sans 3 173 / 188 / 201 / 151, Noto Sans 169 / 136 / 177
+  / 113, IBM Plex Sans 177 / 221 / 222 / 164, Geist 151 / 105 / 183 /
+  61. The least of 11 open fonts: Roboto, a low double quote before
+  `j`, 42. None touches.
+
+### D-75 The straight quotes: as long as `’`, with the white of its head
+
+2026-12-02, by the maintainer (the rule: height, alignment and spacing
+of the curly apostrophe) and the chief agent under D-52 (the numbers).
+
+- The bottom of `'` is the bottom of `’`, in each master: Thin 1040 to
+  1021, Regular 923 to 1021, Black 824 to 752; Display 1056, 984 and
+  880 to 1001, 1001 and 768. It was 1.24 / 1.12 / 0.90 of the curly
+  quote's length, by no rule; Inter had 1.00 before the square comma.
+- Its side bearings are those of the head of `’`: 256 / 210 / 196 to
+  189 / 145 / 138, Display 100 / 176 / 116 to 111 / 77 / 52. Advance
+  563 / 614 / 762 to 429 / 484 / 646, Display 248 / 520 / 586 to 270 /
+  322 / 458.
+- `"` is two of them, the Roman's step apart in both styles (340 at
+  Regular): 794 / 954 / 1279 to 660 / 824 / 1163, Display 432 / 826 /
+  1088 to 454 / 628 / 960. No other advance changes.
+- The stroke keeps its width, 194 at the top at Regular, and its
+  taper.
+- Text typed with straight quotes reflows: `'` is 134 / 130 / 116
+  units narrower, 198 at Display Regular.
+- Evidence, length over the curly quote's, lightest / Regular /
+  heaviest: Source Sans 3 0.97 / 0.97 / 0.96, Fixel 1.07 / 1.01 /
+  1.00, Nimbus Sans 1.06 / 1.00. The side bearings of stroke and head
+  agree in Geist (94 and 94, every weight) and Onest (141 and 141).
+
+### D-74 The full stop and the head, as tall as the dot of `i`
+
+2026-12-02, by the maintainer (the head of the quote as tall as the
+dot of `i`) and the chief agent under D-52 (which masters, the
+widths). The full stop is the head of comma and quotes (D-69), so it
+is one decision.
+
+- Thin 90 by 90 becomes 56 by 196, text Regular 234 by 232 becomes
+  220 by 196, Display Thin 80 by 80 becomes 58 by 216. Display Regular
+  (216 by 216) and the Black masters (408 by 384, 400 by 384) stay.
+  From `wght` 100 to 400 the full stop is as tall as the dot at every
+  weight, in both sizes.
+- Width: 1.22 stems in text and 1.27 in Display, as at Regular.
+- Text Regular loses a fifth of the full stop's ink, 54,288 square
+  units to 43,120: 1.29 by 1.15 px at 12 px for 1.37 by 1.36. Looked
+  at at 12, 14 and 16 px in running text: lighter by a little, found
+  as before.
+- Black stays: every font measured has a heavy full stop taller than
+  its dot, and 408 by 260 would be a slab.
+- What follows, 73 glyphs of the fonts in the Roman and 73 in the
+  Italic: the comma keeps its tail and its depth, 273; a quote is the
+  comma with its head's top on 1490, 469 long in text for 363 / 505 in
+  Thin / Regular; `: ;` keep the top of the upper dot, `! ?` their
+  stems. At Regular the tail of the comma ends 14 units left of the
+  narrower head. No advance changes.
+- Evidence, the full stop's height over the dot's, and its width in
+  stems: Hanken Grotesk, lightest, 0.97 and 1.35 (58 by 195); Nimbus
+  Sans Regular 0.99 and 1.24; Hanken Grotesk Regular 1.01 and 1.19.
+  Heaviest: Nimbus Sans 1.17, Geist 1.32. Ours was 0.46 / 1.18 / 1.48
+  in text and is 1.00 / 1.00 / 1.48.
+
 ### D-73 What the dot rules moved in the floors
 
 2026-12-02, by the chief agent under D-52. `scripts/dot_kerning.py

@@ -1,0 +1,870 @@
+# The pairs that tuck Inter's default quotes and not its square ones,
+# as the sources had them before the square quotes took them (D-63):
+# the record `scripts/dot_kerning.py` takes them again from (`retaken`)
+# whenever the head of the quote changes (D-80), and
+# `tests/test_dots.py` holds them to.
+#
+# Per style: the masters, in the order of every list below; the side
+# bearings Inter's default quotes had, by the kerning group of that
+# side, the lean taken out; and each pair by Inter's group names with
+# its value in every master. A pair goes to the square quotes' group
+# with the value less what the square quote's side bearing is smaller
+# by, never past 0, then eased to the level of Inter's own pairs.
+
+[Roman]
+masters = ["Thin", "DisplayThin", "Regular", "Display", "Black", "DisplayBlack"]
+
+[Roman.bearings]
+"public.kern1.quotedblleft" = [224.0, 146.0, 160.0, 100.0, 120.0, 64.0]
+"public.kern1.quotedblright" = [224.27077804030574, 146.27077804030574, 160.0, 100.0, 120.0, 64.0]
+"public.kern2.quotedblleft" = [224.27077804030574, 146.27077804030574, 160.0, 100.0, 120.0, 64.0]
+"public.kern2.quotedblright" = [224.0, 146.0, 160.0, 100.0, 120.0, 64.0]
+
+[[Roman.pairs]]
+first = "Thorn"
+second = "public.kern2.quotedblleft"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Roman.pairs]]
+first = "ampersand"
+second = "public.kern2.quotedblleft"
+inter = [-186, -186, -186, -186, -186, -186]
+
+[[Roman.pairs]]
+first = "backslash"
+second = "public.kern2.quotedblleft"
+inter = [-87, -87, -87, -87, -87, -87]
+
+[[Roman.pairs]]
+first = "exclamdown"
+second = "public.kern2.quotedblleft"
+inter = [-69, -69, -69, -69, -69, -69]
+
+[[Roman.pairs]]
+first = "exclamdown.round"
+second = "public.kern2.quotedblleft"
+inter = [-69, -69, -69, -69, -69, -69]
+
+[[Roman.pairs]]
+first = "germandbls"
+second = "public.kern2.quotedblleft"
+inter = [-139, -139, -139, -139, -139, -139]
+
+[[Roman.pairs]]
+first = "greater"
+second = "public.kern2.quotedblleft"
+inter = [-197, -197, -197, -197, -197, -197]
+
+[[Roman.pairs]]
+first = "micro"
+second = "public.kern2.quotedblleft"
+inter = [-104, -104, -104, -104, -104, -104]
+
+[[Roman.pairs]]
+first = "percent"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "percent"
+second = "public.kern2.quotedblright"
+inter = [-139, -139, -139, -139, -139, -139]
+
+[[Roman.pairs]]
+first = "public.kern1.A"
+second = "public.kern2.quotedblleft"
+inter = [-267, -267, -267, -267, -267, -267]
+
+[[Roman.pairs]]
+first = "public.kern1.B"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, 0, -128, -139]
+
+[[Roman.pairs]]
+first = "public.kern1.D"
+second = "public.kern2.quotedblleft"
+inter = [-69, -69, -69, -69, -69, -69]
+
+[[Roman.pairs]]
+first = "public.kern1.L"
+second = "public.kern2.quotedblleft"
+inter = [-174, -174, -174, -174, -174, -174]
+
+[[Roman.pairs]]
+first = "public.kern1.a"
+second = "public.kern2.quotedblleft"
+inter = [-93, -93, -93, -93, -93, -93]
+
+[[Roman.pairs]]
+first = "public.kern1.alphagreek"
+second = "public.kern2.quotedblleft"
+inter = [-104, -104, -104, -104, -104, -104]
+
+[[Roman.pairs]]
+first = "public.kern1.approxequal"
+second = "public.kern2.quotedblleft"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Roman.pairs]]
+first = "public.kern1.bsmcyrillic"
+second = "public.kern2.quotedblleft"
+inter = [-145, -145, -145, -145, -145, -145]
+
+[[Roman.pairs]]
+first = "public.kern1.colon"
+second = "public.kern2.quotedblleft"
+inter = [-93, -93, -93, -93, -93, -93]
+
+[[Roman.pairs]]
+first = "public.kern1.comma"
+second = "public.kern2.quotedblright"
+inter = [-116, -116, -116, -116, -261, -261]
+
+[[Roman.pairs]]
+first = "public.kern1.deltagreek"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.gammagreek"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.guillemetright"
+second = "public.kern2.quotedblleft"
+inter = [-174, -174, -174, -174, -174, -174]
+
+[[Roman.pairs]]
+first = "public.kern1.hyphen"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, 0, 0]
+
+[[Roman.pairs]]
+first = "public.kern1.iotadieresisgreek"
+second = "public.kern2.quotedblleft"
+inter = [-104, -104, -104, -104, -104, -104]
+
+[[Roman.pairs]]
+first = "public.kern1.ltail"
+second = "public.kern2.quotedblright"
+inter = [0, -45, -60, -48, -80, -60]
+
+[[Roman.pairs]]
+first = "public.kern1.nine"
+second = "public.kern2.quotedblleft"
+inter = [-93, -93, -93, -93, -93, -93]
+
+[[Roman.pairs]]
+first = "public.kern1.o"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.omegagreek"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.parenright"
+second = "public.kern2.quotedblleft"
+inter = [-69, -69, -69, -69, -69, -69]
+
+[[Roman.pairs]]
+first = "public.kern1.psigreek"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.questiondown"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.questiondown"
+second = "public.kern2.quotedblright"
+inter = [-69, -69, -69, -69, -69, -69]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblbase"
+second = "public.kern2.quotedblleft"
+inter = [-256, -256, -256, -256, -256, -256]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblbase"
+second = "public.kern2.quotedblright"
+inter = [-197, -197, -197, -197, -197, -197]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblleft"
+second = "afii10021"
+inter = [-104, -104, -104, -104, -104, -104]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblleft"
+second = "ampersand"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblleft"
+second = "decyrillic"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.Elcyrillic"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.J"
+inter = [-302, -302, -302, -302, -302, -302]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.comma"
+inter = [-174, -203, -174, -174, -256, -256]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.elcyrillic"
+inter = [-174, -174, -174, -174, -174, -174]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.four"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.questiondown"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.quotedblbase"
+inter = [-128, -256, -128, -128, -256, -256]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.slash"
+inter = [-197, -197, -197, -197, -197, -197]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "afii10021"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "ampersand"
+inter = [-139, -139, -139, -139, -139, -139]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "asciitilde"
+inter = [-93, -93, -93, -93, -93, -93]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "decyrillic"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "less"
+inter = [-197, -197, -197, -197, -197, -197]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "micro"
+inter = [-93, -93, -93, -93, -93, -93]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "numbersign"
+inter = [-256, -256, -256, -256, -256, -256]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.C"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.Elcyrillic"
+inter = [-104, -104, -104, -104, -104, -104]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.J"
+inter = [-256, -256, -256, -256, -256, -256]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.a"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.approxequal"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.colon"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.comma"
+inter = [-203, -218, -203, -203, -318, -318]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.deltagreek"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.eight"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.elcyrillic"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.epsilongreek"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.four"
+inter = [-197, -197, -197, -197, -197, -197]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.guillemetleft"
+inter = [-174, -174, -174, -174, -174, -174]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.hyphen"
+inter = [-128, -128, -128, -128, -93, -93]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.nine.1"
+inter = [-23, -23, -23, -23, -23, -23]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.omegagreek"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.psigreek"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.questiondown"
+inter = [-139, -139, -139, -139, -139, -139]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.seven"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.six"
+inter = [-93, -93, -93, -93, -93, -93]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.slash"
+inter = [-290, -290, -290, -290, -290, -290]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.u"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "theta"
+inter = [-139, -139, -139, -139, -139, -139]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "underscore"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Roman.pairs]]
+first = "public.kern1.quotedblright"
+second = "xi"
+inter = [-139, -139, -139, -139, -139, -139]
+
+[[Roman.pairs]]
+first = "public.kern1.r"
+second = "public.kern2.quotedblleft"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Roman.pairs]]
+first = "public.kern1.s"
+second = "public.kern2.quotedblleft"
+inter = [-104, -104, -104, -104, -104, -104]
+
+[[Roman.pairs]]
+first = "public.kern1.t"
+second = "public.kern2.quotedblleft"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Roman.pairs]]
+first = "public.kern1.u"
+second = "public.kern2.quotedblleft"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Roman.pairs]]
+first = "theta"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Roman.pairs]]
+first = "underscore"
+second = "public.kern2.quotedblleft"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[Italic]
+masters = ["ThinItalic", "DisplayThinItalic", "Italic", "DisplayItalic", "BlackItalic", "DisplayBlackItalic"]
+
+[Italic.bearings]
+"public.kern1.quotedblleft" = [316.1011223347446, 233.10112233474462, 253.410392077991, 187.77272126673233, 268.8984165037808, 151.56002232785863]
+"public.kern1.quotedblright" = [316.86342236640417, 233.18901347086594, 253.8612835856174, 187.35640380336122, 268.07482013900415, 151.09493944794713]
+"public.kern2.quotedblleft" = [131.71365986169798, 59.039250966159756, 68.63775022809182, 12.132870445835634, 83.6366806641858, -23.34320002687116]
+"public.kern2.quotedblright" = [131.95135983003843, 58.951359830038434, 66.18685872046544, 12.54918790920675, 83.46027702896252, -23.87811714695968]
+
+[[Italic.pairs]]
+first = "Thorn"
+second = "public.kern2.quotedblleft"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Italic.pairs]]
+first = "ampersand"
+second = "public.kern2.quotedblleft"
+inter = [-186, -186, -186, -186, -186, -186]
+
+[[Italic.pairs]]
+first = "backslash"
+second = "public.kern2.quotedblleft"
+inter = [-87, -87, -87, -87, -87, -87]
+
+[[Italic.pairs]]
+first = "exclamdown"
+second = "public.kern2.quotedblleft"
+inter = [-69, -69, -69, -69, -69, -69]
+
+[[Italic.pairs]]
+first = "exclamdown.round"
+second = "public.kern2.quotedblleft"
+inter = [-69, -69, -69, -69, -69, -69]
+
+[[Italic.pairs]]
+first = "germandbls"
+second = "public.kern2.quotedblleft"
+inter = [-139, -139, -139, -139, -139, -139]
+
+[[Italic.pairs]]
+first = "greater"
+second = "public.kern2.quotedblleft"
+inter = [-197, -197, -197, -197, -197, -197]
+
+[[Italic.pairs]]
+first = "micro"
+second = "public.kern2.quotedblleft"
+inter = [-104, -104, -104, -104, -104, -104]
+
+[[Italic.pairs]]
+first = "percent"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "percent"
+second = "public.kern2.quotedblright"
+inter = [-139, -139, -139, -139, -139, -139]
+
+[[Italic.pairs]]
+first = "public.kern1.A"
+second = "public.kern2.quotedblleft"
+inter = [-267, -267, -267, -267, -267, -267]
+
+[[Italic.pairs]]
+first = "public.kern1.B"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, 0, -128, -139]
+
+[[Italic.pairs]]
+first = "public.kern1.D"
+second = "public.kern2.quotedblleft"
+inter = [-69, -69, -69, -69, -69, -69]
+
+[[Italic.pairs]]
+first = "public.kern1.L"
+second = "public.kern2.quotedblleft"
+inter = [-174, -174, -174, -174, -174, -174]
+
+[[Italic.pairs]]
+first = "public.kern1.a"
+second = "public.kern2.quotedblleft"
+inter = [-93, -93, -93, -93, -93, -93]
+
+[[Italic.pairs]]
+first = "public.kern1.alphagreek"
+second = "public.kern2.quotedblleft"
+inter = [-104, -104, -104, -104, -104, -104]
+
+[[Italic.pairs]]
+first = "public.kern1.approxequal"
+second = "public.kern2.quotedblleft"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Italic.pairs]]
+first = "public.kern1.bsmcyrillic"
+second = "public.kern2.quotedblleft"
+inter = [-145, -145, -145, -145, -145, -145]
+
+[[Italic.pairs]]
+first = "public.kern1.colon"
+second = "public.kern2.quotedblleft"
+inter = [-93, -93, -93, -93, -93, -93]
+
+[[Italic.pairs]]
+first = "public.kern1.comma"
+second = "public.kern2.quotedblright"
+inter = [-116, -116, -116, -116, -261, -261]
+
+[[Italic.pairs]]
+first = "public.kern1.deltagreek"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.gammagreek"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.guillemetright"
+second = "public.kern2.quotedblleft"
+inter = [-174, -174, -174, -174, -174, -174]
+
+[[Italic.pairs]]
+first = "public.kern1.hyphen"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, 0, 0]
+
+[[Italic.pairs]]
+first = "public.kern1.iotadieresisgreek"
+second = "public.kern2.quotedblleft"
+inter = [-104, -104, -104, -104, -104, -104]
+
+[[Italic.pairs]]
+first = "public.kern1.ltail"
+second = "public.kern2.quotedblright"
+inter = [0, -45, -60, -48, -80, -60]
+
+[[Italic.pairs]]
+first = "public.kern1.nine"
+second = "public.kern2.quotedblleft"
+inter = [-93, -93, -93, -93, -93, -93]
+
+[[Italic.pairs]]
+first = "public.kern1.o"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.omegagreek"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.parenright"
+second = "public.kern2.quotedblleft"
+inter = [-69, -69, -69, -69, -69, -69]
+
+[[Italic.pairs]]
+first = "public.kern1.psigreek"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.questiondown"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.questiondown"
+second = "public.kern2.quotedblright"
+inter = [-69, -69, -69, -69, -69, -69]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblbase"
+second = "public.kern2.quotedblleft"
+inter = [-256, -256, -256, -256, -256, -256]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblbase"
+second = "public.kern2.quotedblright"
+inter = [-197, -197, -197, -197, -197, -197]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblleft"
+second = "afii10021"
+inter = [-104, -104, -104, -104, -104, -104]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblleft"
+second = "ampersand"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblleft"
+second = "decyrillic"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.Elcyrillic"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.J"
+inter = [-302, -302, -302, -302, -302, -302]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.comma"
+inter = [-174, -203, -174, -174, -256, -256]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.elcyrillic"
+inter = [-174, -174, -174, -174, -174, -174]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.four"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.questiondown"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.quotedblbase"
+inter = [-128, -256, -128, -128, -256, -256]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblleft"
+second = "public.kern2.slash"
+inter = [-197, -197, -197, -197, -197, -197]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "afii10021"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "ampersand"
+inter = [-139, -139, -139, -139, -139, -139]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "asciitilde"
+inter = [-93, -93, -93, -93, -93, -93]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "decyrillic"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "less"
+inter = [-197, -197, -197, -197, -197, -197]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "micro"
+inter = [-93, -93, -93, -93, -93, -93]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "numbersign"
+inter = [-256, -256, -256, -256, -256, -256]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.C"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.Elcyrillic"
+inter = [-104, -104, -104, -104, -104, -104]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.J"
+inter = [-256, -256, -256, -256, -256, -256]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.a"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.approxequal"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.colon"
+inter = [-116, -116, -116, -116, -116, -116]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.comma"
+inter = [-203, -218, -203, -203, -318, -318]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.deltagreek"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.eight"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.elcyrillic"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.epsilongreek"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.four"
+inter = [-197, -197, -197, -197, -197, -197]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.guillemetleft"
+inter = [-174, -174, -174, -174, -174, -174]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.hyphen"
+inter = [-128, -128, -128, -128, -93, -93]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.nine.1"
+inter = [-23, -23, -23, -23, -23, -23]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.omegagreek"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.psigreek"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.questiondown"
+inter = [-139, -139, -139, -139, -139, -139]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.seven"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.six"
+inter = [-93, -93, -93, -93, -93, -93]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.slash"
+inter = [-290, -290, -290, -290, -290, -290]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "public.kern2.u"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "theta"
+inter = [-139, -139, -139, -139, -139, -139]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "underscore"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Italic.pairs]]
+first = "public.kern1.quotedblright"
+second = "xi"
+inter = [-139, -139, -139, -139, -139, -139]
+
+[[Italic.pairs]]
+first = "public.kern1.r"
+second = "public.kern2.quotedblleft"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Italic.pairs]]
+first = "public.kern1.s"
+second = "public.kern2.quotedblleft"
+inter = [-104, -104, -104, -104, -104, -104]
+
+[[Italic.pairs]]
+first = "public.kern1.t"
+second = "public.kern2.quotedblleft"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Italic.pairs]]
+first = "public.kern1.u"
+second = "public.kern2.quotedblleft"
+inter = [-81, -81, -81, -81, -81, -81]
+
+[[Italic.pairs]]
+first = "theta"
+second = "public.kern2.quotedblleft"
+inter = [-128, -128, -128, -128, -128, -128]
+
+[[Italic.pairs]]
+first = "underscore"
+second = "public.kern2.quotedblleft"
+inter = [-81, -81, -81, -81, -81, -81]

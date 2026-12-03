@@ -3,6 +3,6 @@
   <unicode hex="F6C3"/>
   <anchor x="183" y="0" name="_bottom"/>
   <outline>
-    <component base="comma" xScale="0.9" yScale="0.9" xOffset="-70" yOffset="-368"/>
+    <component base="comma" xScale="0.9" yScale="0.9" xOffset="-65" yOffset="-336"/>
   </outline>
 </glyph>

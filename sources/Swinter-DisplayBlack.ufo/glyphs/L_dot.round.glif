@@ -8,6 +8,6 @@
   <anchor x="769" y="1051" name="top"/>
   <outline>
     <component base="L" xOffset="8"/>
-    <component base="dotaccentcomb.round" xOffset="450" yOffset="-480"/>
+    <component base="periodcentered.round" xOffset="497" yOffset="133"/>
   </outline>
 </glyph>
