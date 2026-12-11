@@ -10,6 +10,8 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
+from swinter.trim import Declared
+
 from . import tables
 from .back import BackReference
 from .corpus import KINDS, SIDES, Corpus, build_corpus
@@ -35,7 +37,7 @@ from .promotions import (
     switched_back,
 )
 from .rebuilt import Rebuilt
-from .removals import Removals, layout_features
+from .removals import Removals, is_italic, layout_features
 from .report import CheckStats, Difference, Report
 from .retag import Retag, retagged
 from .shaping import ShapingComparison, shape_run
@@ -129,7 +131,8 @@ def run_diff(font_path: Path, ref_path: Path,
              back_ref: Path | None = None,
              retag: Retag | None = None,
              cut: Sequence[str] = (),
-             aalt: Sequence[str] = ()) -> Report:
+             aalt: Sequence[str] = (),
+             trimmed: Declared | None = None) -> Report:
     """Compare ``font_path`` against ``ref_path`` by behaviour.
 
     Args:
@@ -156,6 +159,9 @@ def run_diff(font_path: Path, ref_path: Path,
         aalt: The features the font's `aalt` joins, in order
             (`rebuilt`): a unit under `aalt` set as the reference's own
             features list it gets the cause ``aalt_relisted``.
+        trimmed: What a coverage trim cut on purpose, code points and
+            glyphs (`swinter.trim`): removals, as private-use code points
+            are (`removals`). One the font still has is a difference.
 
     Returns:
         The report; nothing is printed or written.
@@ -163,7 +169,8 @@ def run_diff(font_path: Path, ref_path: Path,
 
     with _collector_paused():
         return _run_diff(font_path, ref_path, tolerances, promoted,
-                         spacing, back, back_ref, retag or {}, cut, aalt)
+                         spacing, back, back_ref, retag or {}, cut, aalt,
+                         trimmed or Declared())
 
 
 def _run_diff(font_path: Path, ref_path: Path,
@@ -174,7 +181,9 @@ def _run_diff(font_path: Path, ref_path: Path,
               back_ref: Path | None = None,
               retag: Retag | None = None,
               cut: Sequence[str] = (),
-              aalt: Sequence[str] = ()) -> Report:
+              aalt: Sequence[str] = (),
+              trimmed: Declared | None = None) -> Report:
+    trimmed = trimmed or Declared()
     report = Report(font={}, reference={},
                     tolerances=_tolerance_record(tolerances))
     start = time.perf_counter()
@@ -246,11 +255,14 @@ def _run_diff(font_path: Path, ref_path: Path,
         if promotion is not None:
             pair_back(font, gmap, promotion, through or {})
             gmap.stand = stand_ins(font, gmap, promotion, through or {})
-        removals = Removals.find(font, ref, gmap, promotion, through)
+        removals = Removals.find(font, ref, gmap, promotion, through,
+                                 trimmed)
         rebuilt = Rebuilt.of(removals.expected, ref, cut, aalt)
         report.removed = removals.to_json(ref)
         _check_glyph_set(font, ref, gmap, removals, report, through or {})
-        _check_cmap(font, ref, gmap, report, through or {}, promotion)
+        _check_cmap(font, ref, gmap, report, through or {}, promotion,
+                    trimmed.codepoints)
+        _check_trimmed(font, ref, trimmed, report)
         tables.check_gdef(font, ref, gmap, report)
         tables.check_glyf(font, ref, gmap, report)
         tables.check_hinting(font, ref, gmap, report)
@@ -663,9 +675,65 @@ def _check_glyph_set(font: Font, ref: Font, gmap: GlyphMap,
                  other_glyph_id=moved)
 
 
+def _check_trimmed(font: Font, ref: Font, trimmed: Declared,
+                   report: Report) -> None:
+    """Hold the fonts to a trim's record (`swinter.trim`).
+
+    A glyph it names that the font lacks, and nothing kept reached,
+    names its group, as a trimmed character does (``trimmed``). A
+    character, glyph or switch it names that the font still has is a
+    difference: the record says it went. So is one the reference never
+    had, in a group the reference holds a part of: the record declares
+    what was not there, unless it says no font of the style mapped it
+    (`swinter.trim.Group.unmapped`). A group the reference holds
+    nothing of was cut before it: ``removed.trimmed_before``.
+    """
+
+    if not trimmed:
+        return
+    italic = is_italic(ref)
+    glyphs = trimmed.glyphs(italic)
+    for diff in report.differences:
+        detail = diff.detail
+        if diff.check == "glyphset" and detail.get("side") == "reference" \
+                and detail["glyph"] in glyphs and not detail.get("lost"):
+            detail["trimmed"] = glyphs[detail["glyph"]]
+
+    # Each item: its record id, words, group; whether each font has it
+    features = layout_features(font), layout_features(ref)
+    unmapped = trimmed.unmapped_in(italic)
+    items = [(f"U+{cp:04X}", f"U+{cp:04X} {chr(cp)!r}", gid,
+              cp in font.cmap, cp in ref.cmap)
+             for cp, gid in trimmed.codepoints.items()
+             if cp not in unmapped or cp in font.cmap]
+    items += [(f"glyph:{name}", f"glyph {name}", gid,
+               name in font.gid_of, name in ref.gid_of)
+              for name, gid in glyphs.items()]
+    items += [(f"feature:{tag}", f"feature {tag}", gid,
+               tag in features[0], tag in features[1])
+              for tag, gid in trimmed.features.items()]
+
+    held = {gid for _, _, gid, _, there in items if there}
+    report.removed["trimmed_before"] = sorted(
+        {gid for _, _, gid, _, _ in items} - held)
+    for key, what, gid, kept, there in sorted(items):
+        if kept:
+            report.add(Difference(
+                check="trimmed", id=f"trimmed:{key}",
+                message=f"{what} is trimmed ({gid}), but the font has it",
+                detail={"item": key, "group": gid}))
+        elif not there and gid in held:
+            report.add(Difference(
+                check="trimmed", id=f"trimmed:never:{key}",
+                message=f"{what} is trimmed ({gid}), but the reference "
+                        "never had it",
+                detail={"item": key, "group": gid}))
+
+
 def _check_cmap(font: Font, ref: Font, gmap: GlyphMap, report: Report,
                 through: dict[int, int],
-                promotion: Promotion | None = None) -> None:
+                promotion: Promotion | None = None,
+                trimmed: dict[int, str] | None = None) -> None:
     """Report code points mapped in one font only, or to unpaired glyphs.
 
     A promotion maps the reference's code point ``through`` to the glyph
@@ -673,10 +741,14 @@ def _check_cmap(font: Font, ref: Font, gmap: GlyphMap, report: Report,
     that drawing, a record of its own (private-use characters have no
     shaping test). It follows from the promotion, or, where the glyph is
     a twin (a new default combined with another switch, as the
-    reference never set it), has the cause ``promoted_twin``."""
+    reference never set it), has the cause ``promoted_twin``.
+
+    A ``trimmed`` code point the reference only maps says its group
+    (`_check_trimmed` holds the record)."""
 
     twins = {x for pairs in (promotion.twins if promotion else {}).values()
              for x in pairs}
+    trimmed = trimmed or {}
 
     cps = sorted(set(font.cmap) | set(ref.cmap))
     for cp in cps:
@@ -684,10 +756,13 @@ def _check_cmap(font: Font, ref: Font, gmap: GlyphMap, report: Report,
         label = f"U+{cp:04X}"
         if f is None or r is None:
             side = "font" if r is None else "reference"
+            group = trimmed.get(cp) if side == "reference" else None
             report.add(Difference(
                 check="cmap", id=f"cmap:{label}",
-                message=f"{label} {chr(cp)!r} mapped only in {side}",
-                detail={"codepoint": label, "char": chr(cp), "side": side},
+                message=f"{label} {chr(cp)!r} mapped only in {side}"
+                        + (f" (trimmed: {group})" if group else ""),
+                detail={"codepoint": label, "char": chr(cp), "side": side,
+                        **({"trimmed": group} if group else {})},
             ))
         elif gmap.f2r.get(f) != through.get(r, r):
             report.add(Difference(

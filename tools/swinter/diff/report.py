@@ -8,6 +8,7 @@ glyph names in both fonts, feature tags, locations and magnitudes.
 from __future__ import annotations
 
 import json
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -165,6 +166,16 @@ class Report:
         return [d for d in self.differences if not d.accepted]
 
     @property
+    def unexplained(self) -> list[Difference]:
+        """Open differences nothing explains: no removal follows to them,
+        no cause names them, and they are not a removal themselves (a
+        glyph nothing kept reached, a private-use or trimmed character).
+        """
+
+        return [d for d in self.open_differences
+                if not is_explained(d.check, d.detail)]
+
+    @property
     def rule_problems(self) -> list[str]:
         """One line per accept rule that accepted more or fewer."""
 
@@ -232,6 +243,7 @@ class Report:
             "summary": {
                 "differences": len(self.differences),
                 "open": len(self.open_differences),
+                "unexplained": len(self.unexplained),
                 "by_check": by_check,
                 "removed": self.removed,
             },
@@ -303,7 +315,9 @@ class Report:
                 f"  glyphs      {removed['glyphs']:>6}, "
                 f"{removed['glyphs_lost']} of them reached by what stays",
                 f"  code points {removed['codepoints']:>6}, "
-                f"{removed['private_use_codepoints']} of them private use",
+                f"{removed['private_use_codepoints']} of them private use"
+                + (f", {removed['trimmed_codepoints']} trimmed"
+                   if removed.get("trimmed_codepoints") else ""),
                 f"  features    {len(removed['features']):>6}"
                 + (f": {' '.join(removed['features'])}"
                    if removed["features"] else ""),
@@ -336,3 +350,36 @@ class Report:
                 + ", ".join(f"{k} {v:.2f}s" for k, v in self.timings.items())
             )
         return "\n".join(lines)
+
+
+def is_private_use(cp: int) -> bool:
+    """True for a code point of a private-use area."""
+
+    return unicodedata.category(chr(cp)) == "Co"
+
+
+def is_removal(check: str, detail: dict[str, Any]) -> bool:
+    """True for a removal, or what follows from one: explained.
+
+    A glyph that something kept reached (``lost``), or a character
+    outside the private-use areas that no trim declares, is a loss a
+    reader sees: never explained so.
+    """
+
+    if detail.get("follows_from"):
+        return True
+    if detail.get("side") != "reference":
+        return False
+    if detail.get("trimmed") and not detail.get("lost"):
+        return True  # cut on purpose: `swinter diff --trimmed`
+    if check == "glyphset":
+        return detail.get("lost") is False
+    return check == "cmap" and is_private_use(
+        ord(detail.get("char") or "\0"))
+
+
+def is_explained(check: str, detail: dict[str, Any]) -> bool:
+    """True for a removal, what follows from one, or a record a cause
+    names (`Report.unexplained`)."""
+
+    return bool(detail.get("cause")) or is_removal(check, detail)

@@ -39,6 +39,7 @@ from typing import Any
 
 from fontTools.ttLib import TTFont
 
+from swinter import trim
 from swinter.diff.report import not_a_list
 from swinter.known import FILE as KNOWN_FILE
 from swinter.known import KnownCause, load_known_causes
@@ -123,6 +124,7 @@ def run(args: argparse.Namespace) -> int:
             )
         proof.reports = load_reports(args.diff, proof)
         proof.known = load_known(args.known)
+        proof.trimmed = load_trimmed()
         if not args.variable_only:
             proof.static = load_static(args.static_diff, proof)
     except (FontSetError, FileNotFoundError, ValueError) as error:
@@ -197,6 +199,17 @@ def load_reports(paths: list[Path] | None,
             continue
         reports[style] = report
     return reports
+
+
+def load_trimmed() -> dict[str, str]:
+    """The groups of the coverage trim record (`swinter.trim`) at the
+    root of the checkout, id to plain name; none outside one."""
+
+    try:
+        path = repo_root() / trim.RECORD
+    except FileNotFoundError:
+        return {}
+    return {g.id: g.name for g in trim.load(path)}
 
 
 def load_known(path: Path | None) -> dict[str, KnownCause]:

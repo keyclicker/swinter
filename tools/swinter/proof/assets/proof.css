@@ -203,6 +203,12 @@ h1 .signal {
   opacity: 0.7;
 }
 
+.trimmed .sample {
+  max-width: 28em;
+  font-size: 1.15em;
+  overflow-wrap: anywhere;
+}
+
 .link {
   padding: 0;
   border: 0;

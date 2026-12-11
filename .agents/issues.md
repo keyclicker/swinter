@@ -1163,6 +1163,77 @@ space are later: SW-153.
 - Meets SW-150 only in `groups.plist` and `kerning.plist`.
 
 
+### SW-360 `G` is not kerned against `A T V X Y` since #31 (bug)
+
+Found 2026-12-10, while the trim's tools were built (SW-362). Every
+master holds 7 pairs on `public.kern1.G`, a group no master has since
+#31 (`0496fbc3`) made the spurred `G` the default: they kern nothing.
+Regular: `A` -46, `T` -61, `V` -46, `X` -11, `Y` -46, `idblgrave` 0,
+`idieresis` 69. Kerning `G` again is a visual change, for the
+maintainer's approval; `scripts/restore_glyphs.py` leaves the dead
+pairs out of a restore ("dead pairs left out").
+
+### SW-361 `_part.bottom_rthook_uc` is unused in the Italic (bug)
+
+Found 2026-12-10 (SW-362). The 6 Italic masters keep the part, every
+designspace skips it, and no Italic glyph holds it; the Roman builds
+on it. Delete it from the Italic, or find the glyph that lost it.
+
+### SW-366 The cut takes a whole line of two statements (bug)
+
+Found 2026-12-10 in #42's review. `swinter.trim.cut_features` reads a
+line as one rule: `sub a by b; sub alpha by beta;` goes whole when
+`alpha` is cut, and `sub a by b;` with it, unseen. No feature file
+holds such a line today. Fix: a line of more than one statement that
+names a cut glyph is a problem, for a hand.
+
+### SW-367 `--trimmed` with `--promoted`, `--retag` or `--cut` (risk)
+
+Found 2026-12-10 in #42's review. `swinter diff --trimmed` is tested
+alone. With a promotion, a retag or cut rules, the expected font and
+the excuses of `shaping.EXCUSES` meet in ways no test sets: a promoted
+switch may excuse kept text a trim changed. Test each pair, or refuse
+them together until then.
+
+### SW-369 A partial restore leaves the record wrong (bug)
+
+Found 2026-12-11 in #42's second review (`record_check.py`). `latrare`
+restored before `greek`: the Roman `lambda` comes back with U+03BB
+while `greek`'s entry still lists it, the Italic lacks it, and nothing
+is printed. `pua` restored first: 7 private-use code points move to
+other entries without their `unmapped` mark. Before the first restore.
+
+### SW-370 A restore across revisions loses real pairs (bug)
+
+Found 2026-12-11 in #42's second review (`x3`). With entries completed
+by hand across revisions, 9 real kerning pairs per master are lost
+(`‴` before `δ`, `θ`); only "9 pairs waiting" in a count line shows
+it. Name each pair that waits, and for what. Before the first restore.
+
+### SW-371 A restored glyph on a skipped part is built flat (bug)
+
+Found 2026-12-11 in #42's second review. A glyph that comes back on a
+part a still-cut group skips is decomposed by the build: `latrare`
+without `marks` gives 16 such glyphs, `uni0214` off by under half a
+unit at Black Display. `swinter diff` reports it; the hand list does
+not name it. Before the first restore.
+
+### SW-372 A part comes back with its character, unprinted (question)
+
+Found 2026-12-11 in #42's second review. A part returns with its code
+point whichever group brings it: `polytonic` alone brings 8 of
+`greek`'s letters, `ɩ` of `ipa` and 22 private-use code points; a cut
+does the opposite. Print it; the rule is the maintainer's call when
+the first group comes back. Before the first restore.
+
+### SW-373 88 cut glyphs that kept text reaches (task)
+
+Found 2026-12-11 in #42's second review (`reach.py`). Of the cut
+glyphs the subsetter's closure says kept text reaches, 58 show only in
+records filed as following (under `aalt` where looked), 30 in no
+kept-text record at all. Check each once. Before the first restore.
+
+
 ## Stage 2: shaping
 
 ### SW-33 Marks do not attach on Cyrillic and Greek (bug)

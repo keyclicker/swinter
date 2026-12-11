@@ -45,11 +45,16 @@ KEPT_ON = frozenset({"rvrn"})
 """Substitution features an isolated span keeps: `rvrn` follows the
 location, no reader switches it."""
 
-MAX_RANGES = 4000
+MAX_RANGES = 2000
 """Feature ranges of an isolated run, all tags together. HarfBuzz fails a
-buffer of more than 4,095 (uharfbuzz 0.57: `MemoryError`); each tag a
-span names may take a range per segment, so a run takes at most this
-many segments per tag, and the next ones start a run of their own."""
+buffer of more than 4,095 (uharfbuzz 0.57: `MemoryError`), and fewer
+where the font decomposes the text: a font without `ǟ ȧ ậ`, set as
+`a` and marks, failed a run of 3,460 `aalt` ranges (SW-362). Measured
+on such a font against its base (the trim of #43, Roman): 4,000
+fails, 3,000, 2,500 and 2,000 pass in the same time (53-55 s), so
+2,000 leaves room for a font that decomposes more. Each tag a span
+names may take a range per segment, so a run takes at most this many
+segments per tag, and the next ones start a run of their own."""
 
 REACH_EXAMPLES = 5
 """Examples per reason of the tests not reachable by text."""

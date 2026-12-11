@@ -335,9 +335,19 @@ class ShapingComparison:
 
         diff.detail.pop("follows_from", None)
         diff.detail.pop("cause", None)
-        if verdict.explained:
-            diff.detail["follows_from"] = {
-                k: sorted(v) for k, v in sorted(verdict.touched.items())}
+        touched = {k: sorted(v) for k, v in sorted(verdict.touched.items())}
+        excused = touched.keys() & EXCUSES
+        if "glyphs" in touched:
+            # A removed character beside the unit does not excuse what
+            # the unit set through a removed glyph of its own
+            excused -= {"neighbours"}
+        if verdict.explained and not excused:
+            # Kept characters only, no removed switch: what the reference
+            # set went with removed glyphs, and the reader sees it
+            diff.detail["cause"] = {"cut_glyphs": touched.get("glyphs") or [
+                "set through a removed glyph"]}
+        elif verdict.explained:
+            diff.detail["follows_from"] = touched
         elif verdict.rebuilt and (verdict.relisted or verdict.cut):
             diff.detail["cause"] = {
                 **({"aalt_relisted": list(self.rebuilt.aalt)}
@@ -548,6 +558,16 @@ class ShapingComparison:
                 variant = self.removals.expected_run(variant)
             self._shaped[key] = shape_run(font, variant, _Advances(font))
         return self._shaped[key]
+
+
+EXCUSES = frozenset({"promoted", "features", "codepoints", "trimmed",
+                     "neighbours", "alternates"})
+"""What lets a unit set as the expected font sets it follow from the
+removals (`removals.Removals.touched`): a removed character in it or
+beside it, a removed switch set in it, an `aalt` entry that left. A
+unit of kept characters only that the removals change is a change a
+reader sees: open, with the cause ``cut_glyphs``; so is one that set a
+removed glyph of its own, whatever stands beside it."""
 
 
 @dataclass

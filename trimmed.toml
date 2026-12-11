@@ -1,0 +1,12 @@
+# Groups of glyphs cut from the fonts (coverage trims), one [[group]]
+# each, with all that brings each back:
+#
+#     uv run scripts/restore_glyphs.py --group ID
+#
+# A new entry gives the group's glyphs, code points, switches, the
+# parts it leaves to kept glyphs only (`skipped`) and the notes the cut
+# writes; `scripts/trim_glyphs.py ID` cuts it and writes the rest. The
+# format is in `swinter.trim`.
+# `swinter diff --trimmed trimmed.toml` counts their characters as
+# removals.
+

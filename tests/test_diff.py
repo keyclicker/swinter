@@ -16,6 +16,7 @@ from swinter.diff.outlines import compare_outlines
 from swinter.diff.promotions import _twins
 from swinter.diff.report import Difference
 from swinter.diff.spacing import Rule, SpacingError, load_rules
+from swinter.trim import Declared
 
 
 def _checks(report) -> dict[str, list[str]]:
@@ -77,7 +78,8 @@ def test_dropped_glyph_is_reported_dropped_not_changed(make_font):
     # `ss01` and `cv01` stay and gave it: a loss, not a removal.
     assert report.removed == {
         "glyphs": 1, "glyphs_lost": 1, "codepoints": 0,
-        "private_use_codepoints": 0, "features": [], "alternates": {},
+        "private_use_codepoints": 0, "trimmed_codepoints": 0,
+        "features": [], "alternates": {},
     }
     (gone,) = [d for d in report.differences if d.check == "glyphset"]
     assert gone.detail["lost"] is True
@@ -263,13 +265,376 @@ def test_kerning_change_beside_a_removed_code_point_stays_open(make_font):
     av = _by_id(report)["kerning:AV"]
     assert "follows_from" not in av.detail
     beside = [d for d in report.differences
-              if d.detail.get("follows_from")]
+              if d.detail.get("follows_from") and d.check != "OS/2"]
     assert beside and all(d.detail["follows_from"]["codepoints"] == [
         "U+E000"] for d in beside)
+    # The character's Unicode range bit and the last character index
+    # follow from `cmap` (`removals._cmap_field_cause`).
+    assert {d.id for d in report.differences if d.check == "OS/2"
+            and "cmap_fields" in d.detail.get("follows_from", {})} == {
+        "OS/2:ulUnicodeRange2", "OS/2:usLastCharIndex"}
 
     # Kerning kept: only the tests with the removed character differ.
     report = run_diff(make_font("same"), ref)
     assert "kerning:AV" not in _by_id(report)
+
+
+# -- A coverage trim: declared characters, nothing else ---------------------
+
+TRIM_KERN = ("feature kern { pos A B -30; pos A beta -30; pos beta V -12; }"
+             " kern;")
+"""The reference's extra kerning: `beta`, which a trim cuts, with `A`
+and `V`, and `B`, which stays."""
+
+
+def _trimmed(make_font, name: str = "font", fea: str = "", **options):
+    """The font less `beta` and U+03B2: what the trim declares."""
+
+    return make_font(name, extra=(("B", 0x42),),
+                     fea="feature kern { pos A B -30; } kern;\n" + fea,
+                     **options)
+
+
+def _reference(make_font, fea: str = ""):
+    return make_font("ref", extra=(("B", 0x42), ("beta", 0x3B2)),
+                     fea=TRIM_KERN + "\n" + fea)
+
+
+def _unexplained(report) -> list[Difference]:
+    """Open records that are neither a removal itself (the glyph, the
+    code point) nor follow from one, and name no cause."""
+
+    return report.unexplained
+
+
+def _cut_glyphs(report) -> list[str]:
+    """The ids of records of kept text the cut changed: named, open."""
+
+    return [d.id for d in report.differences
+            if "cut_glyphs" in d.detail.get("cause", {})]
+
+
+def test_trimmed_characters_are_removals(make_font):
+    """Declared, U+03B2 and the glyph only it reached are removals: the
+    tests that set them follow; without the declaration they are
+    lost."""
+
+    font, ref = _trimmed(make_font), _reference(make_font)
+    report = run_diff(font, ref, trimmed=Declared({0x3B2: "greek"}))
+
+    assert report.removed["trimmed_codepoints"] == 1
+    assert report.removed["glyphs_lost"] == 0
+    assert _by_id(report)["cmap:U+03B2"].detail["trimmed"] == "greek"
+    assert _unexplained(report) == []
+    follows = [d.detail["follows_from"] for d in report.differences
+               if d.detail.get("follows_from")]
+    assert follows and all(f.keys() & {"trimmed", "neighbours",
+                                       "cmap_fields"} for f in follows)
+
+    report = run_diff(font, ref)
+    assert report.removed["glyphs_lost"] == 1
+    assert report.explained == []
+
+
+@pytest.mark.parametrize(("options", "ref_fea", "fea", "check"), [
+    ({"kern": -150}, "", "", "kerning"),
+    ({"wide_a": 6}, "", "", "outline"),
+    ({}, "feature salt { sub A by B; } salt;",
+     "feature salt { sub A by V; } salt;", "shaping"),
+    ({}, "feature mark { pos base B <anchor 300 600> mark @TOP; } mark;",
+     "feature mark { pos base B <anchor 320 600> mark @TOP; } mark;",
+     "marks"),
+])
+def test_a_change_among_what_stays_stays_open_under_a_trim(
+        make_font, options, ref_fea, fea, check):
+    """A trim excuses its own characters only: kerning, an outline, a
+    substitution and a mark position of glyphs that stay stay open."""
+
+    report = run_diff(_trimmed(make_font, fea=fea, **options),
+                      _reference(make_font, ref_fea),
+                      trimmed=Declared({0x3B2: "greek"}))
+
+    assert {d.check for d in _unexplained(report)} >= {check}
+    assert any("trimmed" in d.detail.get("follows_from", {})
+               for d in report.differences)
+
+
+def test_a_trimmed_character_the_font_keeps_is_a_difference(make_font):
+    """Declaring `B` cut does not excuse a font that still has it."""
+
+    report = run_diff(_trimmed(make_font), _reference(make_font),
+                      trimmed=Declared({0x3B2: "greek", 0x42: "latin"}))
+
+    assert _by_id(report)["trimmed:U+0042"].detail["group"] == "latin"
+    assert _by_id(report)["trimmed:U+0042"] in _unexplained(report)
+
+
+def test_a_declared_character_the_font_keeps_still_reaches(make_font):
+    """`B` is declared but kept: `B.alt`, which `salt` gives it, is a
+    loss when it goes, not a removal."""
+
+    salt = "feature salt { sub B by B.alt; } salt;"
+    ref = make_font("ref", extra=(("B", 0x42), ("beta", 0x3B2),
+                                  ("B.alt", None)),
+                    fea=TRIM_KERN + "\n" + salt)
+    font = _trimmed(make_font,
+                    fea="feature salt { sub A by A; } salt;")
+    report = run_diff(font, ref,
+                      trimmed=Declared({0x3B2: "greek", 0x42: "latin"}))
+
+    assert _by_id(report)["glyphset:reference-only:B.alt"].detail["lost"]
+    assert "follows_from" not in _by_id(report)["shaping:salt=on:B"].detail
+
+
+def test_a_trimmed_glyph_a_kept_feature_reaches_is_lost(make_font):
+    """`salt` stays and gave `beta` for `A`: the glyph is a loss, though
+    its character is declared."""
+
+    report = run_diff(
+        _trimmed(make_font, fea="feature salt { sub V by B; } salt;"),
+        _reference(make_font,
+                   "feature salt { sub A by beta; sub V by B; } salt;"),
+        trimmed=Declared({0x3B2: "greek"}))
+
+    assert _by_id(report)["glyphset:reference-only:beta"].detail["lost"]
+    assert "follows_from" not in _by_id(report)["shaping:salt=on:A"].detail
+
+
+def test_a_trimmed_glyph_kept_text_reached_goes_with_its_rules(make_font):
+    """`ccmp` made `Ḃ` of `B` and an acute; the record names the glyph:
+    it is a removal with its rule, and the reader sees `B` + acute set
+    otherwise: the cause ``cut_glyphs``, open. Not named, it is a
+    loss."""
+
+    kept = "sub V acutecomb by aacute;"
+    ref = make_font("ref", extra=(("B", 0x42), ("beta", 0x3B2),
+                                  ("Bdot", 0x1E02)),
+                    fea=TRIM_KERN + f"\nfeature ccmp {{ {kept} "
+                    "sub B acutecomb by Bdot; } ccmp;")
+    font = _trimmed(make_font, fea=f"feature ccmp {{ {kept} }} ccmp;")
+    cut = {0x3B2: "greek", 0x1E02: "latin"}
+    report = run_diff(font, ref, trimmed=Declared(
+        cut, {"Roman": {"beta": "greek", "Bdot": "latin"}}))
+
+    assert report.removed["glyphs_lost"] == 0
+    assert _unexplained(report) == []
+    assert "shaping:ccmp=on:B\u0301" in _cut_glyphs(report)
+    assert all(not d.accepted for d in report.differences
+               if d.id in _cut_glyphs(report))
+
+    report = run_diff(font, ref, trimmed=Declared(cut))
+    assert _by_id(report)["glyphset:reference-only:Bdot"].detail["lost"]
+
+
+@pytest.mark.parametrize(("ref_fea", "fea", "unit"), [
+    # A chain through the named glyph, both ends kept: A to beta to B
+    ("feature calt { lookup one { sub A by beta; } one; "
+     "lookup two { sub beta by B; } two; sub V' V by a; } calt;",
+     "feature calt { sub V' V by a; } calt;", "shaping:calt=on:A"),
+    # A ligature of kept glyphs, the ligature named
+    ("feature liga { sub A V by beta; sub V A by B; } liga;",
+     "feature liga { sub V A by B; } liga;", "kerning:AV"),
+])
+def test_kept_text_a_named_glyph_took_is_named_not_followed(
+        make_font, ref_fea, fea, unit):
+    """Kept text that set a named glyph sets otherwise: the record
+    names the cut and stays open; nothing of it follows."""
+
+    report = run_diff(_trimmed(make_font, fea=fea),
+                      _reference(make_font, ref_fea),
+                      trimmed=Declared({0x3B2: "greek"},
+                                       {"Roman": {"beta": "greek"}}))
+
+    assert unit in _cut_glyphs(report)
+    assert "follows_from" not in _by_id(report)[unit].detail
+    assert _unexplained(report) == []
+
+
+def test_a_cut_neighbour_excuses_no_glyph_a_unit_set(make_font):
+    """#42's second review: `ccmp` made `á` of `a` and U+0301, and the
+    test run set a cut mark (U+0300) beside it. The neighbour excuses
+    nothing the unit set through a removed glyph of its own."""
+
+    def mark(tt):
+        tt["GDEF"].table.GlyphClassDef.classDefs["dg"] = 3
+
+    ref = make_font(
+        "ref", extra=(("aac", 0xE1), ("dg", 0x300)),
+        fea="feature ccmp { sub a acutecomb by aac; } ccmp;\n"
+        "markClass dg <anchor -100 500> @TOP2;\n"
+        "feature mark { pos base a <anchor 200 500> mark @TOP2; } mark;")
+    _edited(ref, ref, mark)
+    report = run_diff(make_font("font"), ref, trimmed=Declared(
+        {0xE1: "pinyin", 0x300: "marks"},
+        {"Roman": {"aac": "pinyin", "dg": "marks"}}))
+
+    unit = _by_id(report)["marks:a\u0301"]
+    assert "follows_from" not in unit.detail
+    assert unit.detail["cause"] == {"cut_glyphs": ["aac"]}
+
+
+def _wider_v(tt):
+    a, lsb = tt["hmtx"].metrics["V"]
+    tt["hmtx"].metrics["V"] = (a + 7, lsb)
+
+
+def _taller(tt):
+    tt["hhea"].ascent += 10
+
+
+def _range_bit(tt):
+    tt["OS/2"].ulUnicodeRange1 ^= 1
+
+
+def _wider_bounds(tt):
+    tt["head"].xMax += 5
+
+
+def _ligature_class(tt):
+    tt["GDEF"].table.GlyphClassDef.classDefs["V"] = 2
+
+
+def _beta_capital(tt):
+    for table in tt["cmap"].tables:
+        if table.isUnicode():
+            table.cmap[0x392] = "B"
+
+
+MARK_SET = ("@MS = [{}]; feature liga {{ lookup s {{ lookupflag "
+            "UseMarkFilteringSet @MS; sub A V by B; }} s; }} liga;")
+
+
+@pytest.mark.parametrize(("font_fea", "ref_fea", "ref_edit", "font_edit",
+                          "unit"), [
+    ("", "", None, _wider_v, "advance:V"),
+    ("feature kern { pos B V -55; } kern;",
+     "feature kern { pos [B beta] V -40; } kern;", None, None, "kerning:BV"),
+    ("", "feature kern { pos [B beta] V -40; } kern;", None, None,
+     "kerning:BV"),
+    ("feature mark { pos base B <anchor 312 600> mark @TOP; } mark;",
+     "feature mark { pos base [B beta] <anchor 300 600> mark @TOP; } mark;",
+     None, None, "marks:B\u0301"),
+    ("", "", _beta_capital, None, "cmap:U+0392"),
+    ("", "", None, _taller, "hhea:ascent"),
+    ("", "", None, _range_bit, "OS/2:ulUnicodeRange1"),
+    ("", "", None, _ligature_class, "GDEF:class:V"),
+    (MARK_SET.format("acutecomb"), MARK_SET.format("acutecomb a beta"),
+     None, None, "GDEF:markset:reference:a"),
+])
+def test_a_trim_hides_no_change_among_what_stays(
+        make_font, font_fea, ref_fea, ref_edit, font_edit, unit):
+    """The attacks of #42's review that a trim must not hide: a kept
+    advance, a class kerning or anchor that lost the cut member and
+    changed, a second code point of a kept glyph, a line metric, a range
+    bit, a glyph class, a mark set that lost a kept glyph."""
+
+    font = _trimmed(make_font, fea=font_fea)
+    ref = _reference(make_font, ref_fea)
+    for path, edit in ((font, font_edit), (ref, ref_edit)):
+        if edit is not None:
+            _edited(path, path, edit)
+    report = run_diff(font, ref, trimmed=Declared(
+        {0x3B2: "greek"}, {"Roman": {"beta": "greek"}}))
+
+    assert unit in {d.id for d in _unexplained(report)}
+
+
+def test_a_bound_moves_with_the_trim_only(make_font):
+    """`beta` is the widest: `head` follows when it moves as the removal
+    moves it, and stays open when it moves besides."""
+
+    fill = tuple((f"x{i}", None) for i in range(8))
+    declared = Declared({0x3B2: "greek"}, {"Roman": {"beta": "greek"}})
+    ref = make_font("ref", extra=(("B", 0x42), *fill, ("beta", 0x3B2)),
+                    fea=TRIM_KERN)
+    font = make_font("font", extra=(("B", 0x42), *fill),
+                     fea="feature kern { pos A B -30; } kern;")
+
+    assert _unexplained(run_diff(font, ref, trimmed=declared)) == []
+    _edited(font, font, _wider_bounds)
+    assert "head:xMax" in {d.id for d in _unexplained(
+        run_diff(font, ref, trimmed=declared))}
+
+
+def test_a_trim_removes_the_switches_it_declares_only(make_font):
+    """`calt` held one rule, and it named `beta`: the feature went with
+    it. Undeclared, that is a loss; declared, a removal."""
+
+    font = _trimmed(make_font)
+    ref = _reference(make_font, "feature calt { sub a' [V beta] by "
+                     "a.ss01; } calt;")
+    cut = {0x3B2: "greek"}
+
+    report = run_diff(font, ref, trimmed=Declared(cut))
+    assert report.removed["features"] == []
+    assert any("calt" in d.id for d in _unexplained(report))
+
+    report = run_diff(font, ref, trimmed=Declared(
+        cut, features={"calt": "greek"}))
+    assert report.removed["features"] == ["calt"]
+    assert _unexplained(report) == []
+
+
+def test_a_declaration_the_reference_never_had_is_a_difference(make_font):
+    """`gamma` and U+03B3 were never there, in a group the reference
+    holds `beta` of; a group the reference holds nothing of was cut
+    before it."""
+
+    report = run_diff(_trimmed(make_font), _reference(make_font),
+                      trimmed=Declared(
+                          {0x3B2: "greek", 0x3B3: "greek", 0x3C9: "old"},
+                          {"Roman": {"beta": "greek", "gamma": "greek"}},
+                          {"ss09": "greek"}))
+
+    assert {d.id for d in _unexplained(report)} == {
+        "trimmed:never:U+03B3", "trimmed:never:glyph:gamma",
+        "trimmed:never:feature:ss09"}
+    assert report.removed["trimmed_before"] == ["old"]
+
+    # Unless the record says the style never mapped it
+    report = run_diff(_trimmed(make_font), _reference(make_font),
+                      trimmed=Declared({0x3B2: "greek", 0x3B3: "greek"},
+                                       unmapped={"Roman": {0x3B3}}))
+    assert _unexplained(report) == []
+
+
+def test_a_trimmed_glyph_the_font_keeps_is_a_difference(make_font):
+    report = run_diff(_trimmed(make_font), _reference(make_font),
+                      trimmed=Declared({0x3B2: "greek"},
+                                       {"Roman": {"B": "latin"}}))
+
+    assert _by_id(report)["trimmed:glyph:B"] in _unexplained(report)
+
+
+def test_cli_reads_the_trim_record(make_font, tmp_path: Path):
+    from swinter import trim
+
+    # The record names the built fonts' glyphs by production name where
+    # the source name differs; no history is read.
+    record = tmp_path / "trimmed.toml"
+    trim.dump([trim.Group("greek", "Greek", "0" * 40, [0x3B2],
+                          {"Roman": ["beta.src"]},
+                          skipped={"Roman": ["lam"]},
+                          production={"Roman": {"beta.src": "beta"}})],
+              record)
+    assert trim.declared(record).styles == {
+        "Roman": {"beta": "greek", "lam": "greek"}}
+
+    trim.dump([trim.Group("greek", "Greek", "0" * 40, [0x3B2],
+                          {"Roman": ["beta.src"]},
+                          production={"Roman": {"beta.src": "beta"}})],
+              record)
+    font, ref = _trimmed(make_font), _reference(make_font)
+    out = tmp_path / "out.json"
+    assert main(["diff", str(font), str(ref), "--trimmed", str(record),
+                 "--json", str(out)]) == 1
+    data = json.loads(out.read_text())
+    assert data["summary"]["removed"]["trimmed_codepoints"] == 1
+    assert data["summary"]["removed"]["glyphs_lost"] == 0
+
+    record.write_text("[[group]]\nid = 1\n")
+    assert main(["diff", str(font), str(ref), "--trimmed",
+                 str(record)]) == 2
 
 
 def test_kerning_change_is_found_at_every_location(make_font):

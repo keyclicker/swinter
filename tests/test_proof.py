@@ -514,6 +514,32 @@ def test_a_removed_switch_gets_its_own_group(make_font, tmp_path: Path):
     assert grouped.changed == {}
 
 
+def test_a_trim_shows_what_each_group_took(make_font, tmp_path: Path):
+    """What `swinter diff --trimmed` names lands in its group's own
+    group and row; nothing of it counts as unexplained."""
+
+    from swinter import trim
+    from swinter.proof.site import trimmed_rows
+
+    before = make_font("before", extra=(("B", 0x42), ("beta", 0x3B2)))
+    after = make_font("after", extra=(("B", 0x42),))
+    record = tmp_path / trim.RECORD
+    trim.dump([trim.Group("greek", "Greek", "0" * 40, [0x3B2],
+                          {"Roman": ["beta"]})], record)
+    out = tmp_path / "d.json"
+    main(["diff", str(after), str(before), "--trimmed", str(record),
+          "--json", str(out)])
+    report = json.loads(out.read_text(encoding="utf-8"))
+
+    assert report["summary"]["unexplained"] == 0
+    grouped = group_differences(report, trimmed={"greek": "Greek"})
+    group = next(g for g in grouped.groups if g.kind.id == "trimmed-greek")
+    assert group.title == "Cut with greek: Greek" and group.open == 0
+    assert trimmed_rows(report, {"greek": "Greek"}) == [{
+        "id": "greek", "name": "Greek", "chars": 1, "glyphs": 1,
+        "sample": "β", "private": 0}]
+
+
 def test_a_promotion_gets_its_group_and_its_causes(make_font,
                                                    tmp_path: Path):
     """SW-18: the tests the promotion explains are one group, first;

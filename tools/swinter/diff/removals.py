@@ -11,12 +11,20 @@ The rule: a difference follows from the removals only by an exact
 derivation; where there is none, it stays open.
 
 - A removed glyph is *intended* only if nothing that stays reached it in
-  the reference: text outside the private-use areas, through every
-  feature both fonts have but `aalt`, and components (`kept_reach`).
-  One that something kept reached is *lost*: it stays open.
+  the reference: text outside the private-use areas and the trimmed
+  characters, through every feature both fonts have but `aalt`, and
+  components (`kept_reach`). One that something kept reached is
+  *lost*: it stays open.
+- A removed code point is a removal if it is private use, or trimmed:
+  a coverage trim's record names it (`swinter.trim`, ``--trimmed``).
+  Any other is lost. A glyph the record names is intended too, though
+  kept text reached it (`ccmp` made `Ǎ` of `A` and a caron), and so is
+  a switch it names; a switch it does not name is no removal. What
+  kept text alone loses with them does not follow (below).
 - The *expected font* is the reference with exactly the removals
   applied (`expected_font`): without the intended glyphs, the removed
-  features and the removed private-use code points, and with the
+  features and the removed private-use and trimmed code points, and
+  with the
   `aalt` entries they took out (`alternates.Shortened`). A shaping,
   kerning or mark test follows from the removals when the font sets
   it, glyphs and positions, as the expected font does, at every
@@ -25,9 +33,12 @@ derivation; where there is none, it stays open.
   dead lookup, the average advance) are derived in
   `Removals.explain_tables`.
 
-What is open, but whose mechanism the tool can derive without a
-removal, gets a *cause* (`shaping.ShapingComparison`): the record stays
-open and says why.
+A unit of kept text that the expected font sets as the font does, but
+with no removed character in it or beside it and no removed switch set
+in it, does not follow: the reader sees the change. It gets the cause
+``cut_glyphs`` and stays open (`shaping.EXCUSES`). So does what is
+open, but whose mechanism the tool can derive without a removal
+(`shaping.ShapingComparison`): the record stays open and says why.
 
 With a promotion (`promotions`), the expected font keeps the promoted
 features and is shaped with them on; a reference glyph the promotion
@@ -40,10 +51,11 @@ glyphs (``promoted``).
 from __future__ import annotations
 
 import bisect
+import copy
 import io
-import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass, field
+from functools import cached_property
 from typing import TYPE_CHECKING, Any
 
 from fontTools import subset
@@ -51,11 +63,13 @@ from fontTools.misc.xmlWriter import XMLWriter
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables
 
+from swinter.trim import Declared
+
 from .alternates import AGGREGATE, EXTENSION, SINGLE, Shortened
 from .corpus import Run
 from .font import Font
 from .glyphmap import GlyphMap
-from .report import Difference, Report
+from .report import Difference, Report, is_private_use
 
 if TYPE_CHECKING:
     from .promotions import Promotion
@@ -67,10 +81,10 @@ PARAM_NAME_FIELDS = ("UINameID", "FeatUILabelNameID",
 """FeatureParams fields that hold a name id."""
 
 
-def is_private_use(cp: int) -> bool:
-    """True for a code point of a private-use area."""
+def is_italic(font: Font) -> bool:
+    """The font is an Italic: `OS/2` says so (`fsSelection` bit 0)."""
 
-    return unicodedata.category(chr(cp)) == "Co"
+    return bool(font.tt["OS/2"].fsSelection & 1)
 
 
 def layout_features(font: Font) -> set[str]:
@@ -85,15 +99,17 @@ def layout_features(font: Font) -> set[str]:
 
 
 def kept_reach(ref: Font, kept: set[str],
-               through: dict[int, int] | None = None) -> set[int]:
+               through: dict[int, int] | None = None,
+               trimmed: frozenset[int] = frozenset()) -> set[int]:
     """Reference glyphs that what stays reaches.
 
     The closure of fontTools' subsetter: every code point outside the
-    private-use areas, through the ``kept`` features (all lookup types,
-    contexts included) and components. It may reach more than text can,
-    never less: a glyph it misses is one nothing kept can show. Under a
-    promotion, a code point starts from the glyph the promotion shows
-    for it (``through``): the components of the old `ą` reach nothing.
+    private-use areas and ``trimmed``, through the ``kept`` features
+    (all lookup types, contexts included) and components. It may reach
+    more than text can, never less: a glyph it misses is one nothing
+    kept can show. Under a promotion, a code point starts from the
+    glyph the promotion shows for it (``through``): the components of
+    the old `ą` reach nothing.
     """
 
     tt = TTFont(io.BytesIO(ref.data))
@@ -103,7 +119,8 @@ def kept_reach(ref: Font, kept: set[str],
     options.glyph_names = True
     options.notdef_outline = True
     subsetter = subset.Subsetter(options)
-    plain = [cp for cp in ref.cmap if not is_private_use(cp)]
+    plain = [cp for cp in ref.cmap
+             if not is_private_use(cp) and cp not in trimmed]
     if through:
         subsetter.populate(glyphs=sorted({
             ref.glyph_order[through.get(ref.cmap[cp], ref.cmap[cp])]
@@ -225,8 +242,8 @@ class Removals:
         glyphs: Reference glyph ids that pair with no glyph of the font.
         intended: Of them, those nothing that stays reached; the others
             are lost.
-        codepoints: Code points only the reference maps; only the
-            private-use ones count as removals, the others are lost.
+        codepoints: Code points only the reference maps; the private-use
+            and trimmed ones count as removals, the others are lost.
         features: Feature tags only the reference has.
         feature_names: The reference's names of those features
             (`ssNN` names, `cvNN` labels).
@@ -249,6 +266,8 @@ class Removals:
             the font switches back with, or of a back tag
             (`promotions.Promotion.back`), give in either font, to the
             tag: the switch now says what it brings back.
+        trimmed: Of ``codepoints``, those a coverage trim cut on purpose
+            (`swinter.trim`): removals, as private-use ones are.
     """
 
     glyphs: frozenset[int]
@@ -264,30 +283,45 @@ class Removals:
     promotion: Promotion | None = None
     replaced: frozenset[int] = frozenset()
     switched_names: dict[str, str] = field(default_factory=dict)
+    trimmed: frozenset[int] = frozenset()
 
     @classmethod
     def find(cls, font: Font, ref: Font, gmap: GlyphMap,
              promotion: Promotion | None = None,
-             through: dict[int, int] | None = None) -> Removals:
+             through: dict[int, int] | None = None,
+             trimmed: Declared | None = None) -> Removals:
         """Read the removals off two fonts and their glyph map.
 
         Args:
             promotion: Reference features the font made its default.
             through: Reference glyph to the one the promotion shows in
                 its place (`promotions.Promotion.through`).
+            trimmed: What a coverage trim cut on purpose: text with its
+                code points is no longer what stays, its glyphs and
+                switches went. A switch it does not declare is no
+                removal.
         """
 
         glyphs = frozenset(r for r in range(len(ref.glyph_order))
                            if r not in gmap.r2f)
         features = frozenset(layout_features(ref) - layout_features(font))
+        if trimmed:
+            # A trim removes the switches it declares, and no other
+            features &= trimmed.features.keys()
         promoted = promotion.tags if promotion else frozenset()
         replaced = frozenset(glyphs & (through or {}).keys())
         # `aalt` holds the removed features' outputs too: what it alone
         # reached went with them.
         kept = layout_features(ref) & layout_features(font) - AGGREGATE
-        dropped = glyphs - kept_reach(ref, kept, through) - replaced
+        # A declared character the font still maps still reaches.
+        declared = trimmed or Declared()
         codepoints = frozenset(ref.cmap.keys() - font.cmap.keys())
-        private = {cp for cp in codepoints if is_private_use(cp)}
+        cut = codepoints & frozenset(declared.codepoints)
+        named = {ref.gid_of[n] for n in declared.glyphs(is_italic(ref))
+                 if n in ref.gid_of}
+        dropped = (glyphs - kept_reach(ref, kept, through, cut)
+                   | glyphs & named) - replaced
+        unmapped = {cp for cp in codepoints if is_private_use(cp)} | cut
         shortened = Shortened.build(font.tt, ref.tt, set(dropped),
                                     set(features - promoted))
         shortened.classify(gmap.f2r, gmap.r2f)
@@ -300,9 +334,9 @@ class Removals:
             feature_names=frozenset(_param_names(ref, features)),
             gmap=gmap,
             shortened=shortened,
-            expected=expected_font(ref, dropped, private, kept_features,
+            expected=expected_font(ref, dropped, unmapped, kept_features,
                                    shortened.left),
-            twinned=expected_font(ref, dropped, private, kept_features,
+            twinned=expected_font(ref, dropped, unmapped, kept_features,
                                   shortened.left, promotion.twins)
             if promotion and promotion.twins else None,
             disagree=shortened.disagree(gmap.f2r),
@@ -313,6 +347,7 @@ class Removals:
                                             | promotion.back)
                 for f in (font, ref) for name in _param_names(f, {tag})}
             if promotion else {},
+            trimmed=cut,
         )
 
     def expected_run(self, run: Run) -> Run:
@@ -327,11 +362,35 @@ class Removals:
 
         return self.glyphs - self.intended
 
-    @property
+    @cached_property
     def private_codepoints(self) -> frozenset[int]:
         """Removed code points of the private-use areas: removals."""
 
         return frozenset(cp for cp in self.codepoints if is_private_use(cp))
+
+    @cached_property
+    def _shown_removals(self) -> frozenset[int]:
+        """Intended glyphs a unit names as removals: not the replaced."""
+
+        return self.intended - self.replaced
+
+    @cached_property
+    def _left_by_output(self) -> dict[str, dict[str, list[str]]]:
+        """`Shortened.left` by tag, then by the alternate that left: the
+        glyphs whose lists it left."""
+
+        out: dict[str, dict[str, list[str]]] = {}
+        for tag, pairs in (self.shortened.left if self.shortened else
+                           {}).items():
+            for g, x in pairs:
+                out.setdefault(tag, {}).setdefault(x, []).append(g)
+        return out
+
+    @cached_property
+    def removed_codepoints(self) -> frozenset[int]:
+        """Removed code points that are removals: private use, trimmed."""
+
+        return self.private_codepoints | self.trimmed
 
     def touched(self, ref: Font, run: Run, lo: int, hi: int,
                 ref_out: RunResult, expected_out: RunResult | None = None
@@ -342,7 +401,8 @@ class Removals:
         ``promoted``: promoted features whose glyphs the reference or the
         expected font put out (``expected_out``); ``features``: removed
         and set in the test; ``codepoints``: removed private-use ones in
-        the unit's text; ``neighbours``: those right before or after it;
+        the unit's text; ``trimmed``: trimmed ones in it;
+        ``neighbours``: either right before or after it;
         ``glyphs``: removed glyphs the reference put out, but replaced
         ones; ``alternates``: `aalt` entries that left and that the
         reference put out; else ``removals``.
@@ -363,26 +423,30 @@ class Removals:
         codepoints = _labels(run.codepoints[lo:hi], self.private_codepoints)
         if codepoints:
             found["codepoints"] = codepoints
+        trimmed = _labels(run.codepoints[lo:hi], self.trimmed)
+        if trimmed:
+            found["trimmed"] = trimmed
         first, last = run.segment_of(lo), run.segment_of(hi - 1)
         around = [cp for i in (first - 1, last + 1)
                   if 0 <= i < len(run.segments) for cp in run.segments[i]]
-        neighbours = _labels(around, self.private_codepoints)
+        neighbours = _labels(around, self.removed_codepoints)
         if neighbours:
             found["neighbours"] = neighbours
 
-        names = [ref.glyph_order[g] for g in _slice(ref_out, lo, hi)]
-        glyphs = sorted({ref.glyph_order[g] for g in _slice(ref_out, lo, hi)
-                         if g in self.intended - self.replaced})
+        shown = _slice(ref_out, lo, hi)
+        glyphs = sorted({ref.glyph_order[g] for g in shown
+                         if g in self._shown_removals})
         if glyphs:
             found["glyphs"] = glyphs
         if self.shortened is not None:
             active = {t for t, v in setting.items() if v} & AGGREGATE
+            names = {ref.glyph_order[g] for g in shown}
             alternates = sorted(
                 f"{tag} {g}: {x} ({self.shortened.why[(g, x)]}) left its "
                 "list"
                 for tag in active
-                for g, x in self.shortened.left.get(tag, set())
-                if x in names)
+                for x in names & self._left_by_output.get(tag, {}).keys()
+                for g in self._left_by_output[tag][x])
             if alternates:
                 found["alternates"] = alternates
         return found or {"removals": ["the reference less its removals "
@@ -394,7 +458,10 @@ class Removals:
 
         Feature lists and FeatureParams of removed features, their names
         in `name`, a reference lookup that only removed features used,
-        or that nothing used and the font does not have, and
+        or that nothing used and the font does not have, the `OS/2`
+        fields read off `cmap` (`_cmap_field_cause`), the bounds of
+        `head` and `hhea` (`_bounds_cause`), a `GDEF` mark glyph set
+        less intended glyphs (`_mark_set_causes`), and
         `xAvgCharWidth`, which is the average advance of the glyphs
         that stay, stand-ins included; a glyph a promotion refitted or
         switched back (``own``, font glyph ids,
@@ -411,6 +478,26 @@ class Removals:
             found = self._table_cause(diff, font, ref, dead, own)
             if found:
                 diff.detail["follows_from"] = found
+        self._mark_set_causes(ref, report)
+
+    def _mark_set_causes(self, ref: Font, report: Report) -> None:
+        """A mark glyph set only in the font follows, with its partner
+        only in the reference, when it is that set less intended
+        glyphs."""
+
+        gone = {ref.glyph_order[g] for g in self.intended}
+        sets = [d for d in report.differences if d.check == "GDEF"
+                and d.id.startswith("GDEF:markset:")]
+        mine = {frozenset(d.detail["glyphs"]): d for d in sets
+                if d.detail.get("side") == "font"}
+        for theirs in [d for d in sets
+                       if d.detail.get("side") == "reference"]:
+            names = set(theirs.detail["glyphs"])
+            partner = mine.get(frozenset(names - gone))
+            if partner is not None and names & gone:
+                why = {"glyphs": sorted(names & gone)}
+                theirs.detail["follows_from"] = why
+                partner.detail["follows_from"] = why
 
     def _table_cause(self, diff: Difference, font: Font, ref: Font,
                      dead: set[tuple[str, str]],
@@ -444,6 +531,12 @@ class Removals:
                     ref.tt, table, li)) not in dead:
                 return {"lookups": [f"{table} {li} (dead, not in the "
                                     "font)"]}
+        if diff.check == "OS/2" and self.expected is not None and \
+                detail.get("key") in RANGE_FIELDS + CHAR_INDEX_FIELDS:
+            return _cmap_field_cause(detail, ref, self.expected)
+        if (diff.check, detail.get("key")) in BOUND_FIELDS \
+                and self.expected is not None and self.intended:
+            return _bounds_cause(diff.check, detail, ref, self.expected)
         if diff.id == "OS/2:xAvgCharWidth" and self.gmap is not None:
             pairs = self.gmap.compared()
             if _average_advance(font, ref, pairs, own) == detail.get("font"):
@@ -483,6 +576,7 @@ class Removals:
             "glyphs_lost": len(self.lost),
             "codepoints": len(self.codepoints),
             "private_use_codepoints": len(self.private_codepoints),
+            "trimmed_codepoints": len(self.trimmed),
             "features": sorted(self.features),
             "alternates": {
                 tag: {"chained": _names(ref, s.chained.get(tag, ())),
@@ -497,6 +591,90 @@ class Removals:
                 "features": sorted(self.promotion.tags),
                 "switched_back": sorted(self.promotion.inverted)}
         return out
+
+
+RANGE_FIELDS = ("ulUnicodeRange1", "ulUnicodeRange2", "ulUnicodeRange3",
+                "ulUnicodeRange4", "ulCodePageRange1", "ulCodePageRange2")
+"""`OS/2` bit fields read off `cmap`: removed code points clear bits."""
+
+CHAR_INDEX_FIELDS = ("usFirstCharIndex", "usLastCharIndex")
+"""`OS/2` fields read off `cmap`: the lowest and highest code point."""
+
+
+def _cmap_fields(tt: TTFont) -> dict[str, int]:
+    """`RANGE_FIELDS` and `CHAR_INDEX_FIELDS` as fontTools computes them
+    from the font's `cmap`."""
+
+    os2 = copy.deepcopy(tt["OS/2"])
+    os2.recalcUnicodeRanges(tt)
+    os2.recalcCodePageRanges(tt)
+    os2.updateFirstAndLastCharIndex(tt)
+    return {key: getattr(os2, key)
+            for key in RANGE_FIELDS + CHAR_INDEX_FIELDS}
+
+
+def _cmap_field_cause(detail: dict[str, Any], ref: Font,
+                      expected: Font) -> dict[str, list[str]]:
+    """An `OS/2` field read off `cmap` follows when the removals explain
+    the font's value exactly: a bit field is the reference's with just
+    the bits flipped that the removals flip in the computed value; a
+    char index is the expected font's computed one, where the
+    reference's is its own computed one too."""
+
+    key = detail["key"]
+    before, after = _cmap_fields(ref.tt)[key], _cmap_fields(expected.tt)[key]
+    if key in CHAR_INDEX_FIELDS:
+        if before != detail.get("reference") or after != detail.get("font"):
+            return {}
+        return {"cmap_fields": [f"{key} {before} to {after}"]}
+    flipped = before ^ after
+    if not flipped or detail.get("font") != detail.get("reference", 0) \
+            ^ flipped:
+        return {}
+    return {"cmap_fields": [f"{key} bit {b}" for b in range(32)
+                            if flipped >> b & 1]}
+
+
+BOUND_FIELDS = {("head", k) for k in ("xMin", "yMin", "xMax", "yMax")} | {
+    ("hhea", k) for k in ("advanceWidthMax", "minLeftSideBearing",
+                          "minRightSideBearing", "xMaxExtent")}
+"""Fields of the glyphs' extents: removed glyphs take theirs along."""
+
+
+def _bounds(tt: TTFont) -> dict[tuple[str, str], int]:
+    """`BOUND_FIELDS` as fontTools computes them from `glyf` and `hmtx`
+    at the default location."""
+
+    glyf = tt["glyf"]
+    boxes = []
+    for name in tt.getGlyphOrder():
+        glyph = glyf[name]
+        if glyph.numberOfContours:
+            glyph.recalcBounds(glyf)
+            boxes.append((name, glyph.xMin, glyph.yMin, glyph.xMax,
+                          glyph.yMax))
+    out = {("head", "xMin"): min(b[1] for b in boxes),
+           ("head", "yMin"): min(b[2] for b in boxes),
+           ("head", "xMax"): max(b[3] for b in boxes),
+           ("head", "yMax"): max(b[4] for b in boxes)}
+    hhea = copy.deepcopy(tt["hhea"])
+    hhea.recalc(tt)
+    out.update({("hhea", k): getattr(hhea, k) for k in (
+        "advanceWidthMax", "minLeftSideBearing", "minRightSideBearing",
+        "xMaxExtent")})
+    return out
+
+
+def _bounds_cause(tag: str, detail: dict[str, Any], ref: Font,
+                  expected: Font) -> dict[str, list[str]]:
+    """A bound follows when fontTools, which gives the reference's own
+    value, gives the font's for the reference less its removals."""
+
+    key = (tag, detail["key"])
+    if _bounds(ref.tt)[key] != detail.get("reference") or \
+            _bounds(expected.tt)[key] != detail.get("font"):
+        return {}
+    return {"bounds": [f"{tag} {detail['key']} of the glyphs that stay"]}
 
 
 def _lookup_xml(tt: TTFont, table: str, li: int) -> str:

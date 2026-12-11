@@ -60,6 +60,19 @@ the font sets as the reference does with the cut features off and its
 aalt lists rebuilt so gets the cause ``cut`` or ``aalt_relisted``. The
 records stay open; see `rebuilt`.
 
+--trimmed is for a change that cuts groups of characters (a coverage
+trim): the record of the cut, `trimmed.toml` (`swinter.trim`), names
+them. Its code points, glyphs and switches count as removals, as
+private-use ones do; its glyphs go though kept text reached them
+(`ccmp` made `Ǎ` of `A` and a caron). A test follows from them only
+where a trimmed character is in it or beside it, or a removed switch
+is set in it, and the font sets it as the reference less the removals
+does (`removals`). A test of kept text alone that the cut changes is
+a change a reader sees: it gets the cause ``cut_glyphs`` and stays
+open, counted. A trimmed item the font still has, or the reference
+never had, is a difference. A restore needs no --trimmed: what comes
+back is new in the font, open.
+
 Exit code: 0 when every difference is accepted (or there is none) and
 every accept rule accepted exactly its expected number, 1 otherwise, 2
 on bad input.
@@ -70,6 +83,7 @@ from __future__ import annotations
 import argparse
 import multiprocessing
 import os
+import subprocess
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -77,6 +91,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from swinter.accept import load_accept_rules
+from swinter.trim import Declared, declared
 
 from .engine import (
     EXACT,
@@ -179,6 +194,12 @@ def add_parser(subparsers) -> None:
         "the reference's own features list it gets the cause "
         "aalt_relisted",
     )
+    p.add_argument(
+        "--trimmed", type=Path, metavar="TOML",
+        help="the record of a coverage trim (swinter.trim): its code "
+        "points, glyphs and switches count as removals; kept text it "
+        "changes gets the cause cut_glyphs",
+    )
     p.add_argument("--examples", type=int, default=5, metavar="N",
                    help="examples per check in the summary (default 5)")
     p.set_defaults(func=run)
@@ -206,6 +227,14 @@ def run(args: argparse.Namespace) -> int:
         except SpacingError as e:
             print(e, file=sys.stderr)
             return 2
+    args.declared = Declared()
+    if args.trimmed is not None:
+        try:
+            args.declared = declared(args.trimmed)
+        except (OSError, ValueError, KeyError, TypeError,
+                subprocess.CalledProcessError) as e:
+            print(f"{args.trimmed}: {e}", file=sys.stderr)
+            return 2
     if args.font.is_dir() and args.reference.is_dir():
         return run_folders(args)
     for path in (args.font, args.reference, args.back_reference):
@@ -218,7 +247,8 @@ def run(args: argparse.Namespace) -> int:
         outcome = diff_one(args.font, args.reference, args.accept, out,
                            _tolerances(args), args.examples, args.promoted,
                            args.rules, args.switch_back, args.back_reference,
-                           args.retag, args.cut, args.aalt)
+                           args.retag, args.cut, args.aalt,
+                           args.declared)
     except ValueError as e:
         print(e, file=sys.stderr)
         return 2
@@ -297,7 +327,8 @@ def diff_one(font: Path, reference: Path, accept: Path | None, out: Path,
              back_ref: Path | None = None,
              retag: Retag | None = None,
              cut: tuple[str, ...] = (),
-             aalt: tuple[str, ...] = ()) -> Outcome:
+             aalt: tuple[str, ...] = (),
+             trimmed: Declared | None = None) -> Outcome:
     """Compare one pair and write its JSON.
 
     Raises:
@@ -306,11 +337,12 @@ def diff_one(font: Path, reference: Path, accept: Path | None, out: Path,
 
     rules = load_accept_rules(accept, font.stem) if accept else []
     report = run_diff(font, reference, tolerances, promoted, spacing, back,
-                      back_ref, retag or {}, cut, aalt)
+                      back_ref, retag or {}, cut, aalt, trimmed)
     report.apply_accept_rules(rules)
     report.write_json(out)
     total, open_ = len(report.differences), len(report.open_differences)
     line = (f"{total:>4} differences, {open_} open, "
+            f"{len(report.unexplained)} unexplained, "
             f"{len(report.rule_problems)} rule problems, "
             f"{report.timings['total']:.1f}s")
     return Outcome(report.passed, report.summary_text(examples), line)
@@ -370,7 +402,7 @@ def run_folders(args: argparse.Namespace) -> int:
                               _tolerances(args), args.examples,
                               args.promoted, args.rules, args.switch_back,
                               _back_of(args, fonts[name]), args.retag,
-                              args.cut, args.aalt)
+                              args.cut, args.aalt, args.declared)
             for name in pairs
         }
         results = {name: job.result() for name, job in jobs.items()}

@@ -53,6 +53,8 @@ and a quote keeps the floor from the letter beside it at `opsz` 14,
 - `tucked-pairs.toml`: the pairs the square quotes took from Inter's
   default ones (D-63), with Inter's values; `dot_kerning.py --floors`
   takes them again from it
+- `trimmed.toml`: the groups of glyphs cut from the fonts, each with
+  all it took and the revision it was cut at (`swinter.trim`)
 - `tests/switches/`: what every switch does to each character, per
   style (`tests/test_switches.py`)
 - `.github/workflows/ci.yml`: on demand only until the first release
@@ -66,7 +68,9 @@ and a quote keeps the floor from the letter beside it at `opsz` 14,
   `clear_background_unicodes.py`: after Fontra (SW-64);
   `delete_glyphs.py`: delete glyphs from every master of a style, with
   their kerning, groups and lib entries; `restore_glyphs.py`: bring
-  them back from a git revision, the same way (SW-251);
+  them back from a git revision, the same way (SW-251), or a trimmed
+  group with `--group`; `trim_glyphs.py`: cut groups of
+  `trimmed.toml` (SW-362);
   `promote_alternates.py`: make a switch's alternates the default
   glyphs (SW-18, SW-19); `complete_twins.py`: draw by rule the twins
   a switch misses, glyphs built on what it swaps (SW-19);
@@ -107,6 +111,10 @@ it.
   for rules cut from a feature that stays, `--aalt TAG,...` for `aalt`
   rewritten from the features it names: records set as the reference
   so get the causes `cut` and `aalt_relisted` (SW-113).
+  `--trimmed trimmed.toml` for a change that cuts groups: their
+  characters, glyphs and switches are removals, each named by its
+  group; a kept glyph that changes stays open, and kept text the cut
+  changes gets the cause `cut_glyphs` (SW-362). A restore needs none.
   Against the base, diff both folders of a `--static` build, `var`
   and `static` (23 s)
 - `swinter lint` (2 s): `fontspector` on the built fonts (`build
@@ -131,6 +139,15 @@ it.
   every layer, kerning, groups and lib they had at REV, less their
   private-use code points (D-15); `--since` reads REV through later
   renames. Rules are written by hand.
+- Cut a group of glyphs with `scripts/trim_glyphs.py ID`, from its
+  entry in `trimmed.toml`: every master, the skip lists, notes, code
+  points, the feature lines and class members that name it, its
+  switches' files; the record takes all of it. `restore_glyphs.py
+  --group ID` brings it back and prints what is left by hand: groups
+  cut at one revision and restored in any order leave the sources
+  byte for byte as they were, but the dead pair of SW-360 in each
+  master (`tests/test_trim_glyphs.py`). A line naming two groups comes
+  back with the last of them; a class member, with its own.
 - Make alternates the default with `scripts/promote_alternates.py`:
   the drawing moves to the default's name, kerning follows it; it
   prints the feature lines to rewrite by hand. `--orphans` takes the

@@ -393,11 +393,14 @@ function headline(styles, statics) {
   }
 
   const counts = styles.map((s) => `${fmt(s.diff.total)} in ${s.name}`);
+  const trimmed = trimmedLine(styles);
   return [
     [`${plural(total, "difference")} in the variable fonts: `
       + `${counts.join(", ")}.`, ""],
+    trimmed && [trimmed, ""],
     total > 0 && (unexplained ? [`${fmt(unexplained)} unexplained.`, "bad"]
       : known ? ["Nothing unexplained.", "good"]
+      : trimmed ? ["Nothing else changed.", "good"]
       : ["All explained.", "good"]),
     known > 0 && [`${fmt(known)} open, each with its cause on the page: `
       + "look at them.", "signal"],
@@ -407,6 +410,47 @@ function headline(styles, statics) {
     check > known && [`${fmt(check - known)} to check by eye.`, "signal"],
     staticLine,
   ].filter(Boolean);
+}
+
+// "Cut on purpose, in 12 groups: 1,521 characters and 1,573 glyphs in
+// Roman, …": what a coverage trim took (`swinter diff --trimmed`).
+function trimmedLine(styles) {
+  const rows = styles.map((s) => s.diff.trimmed || []);
+  if (!rows.some((r) => r.length)) return null;
+  const sum = (r, key) => r.reduce((n, row) => n + row[key], 0);
+  const ids = new Set(rows.flat().map((row) => row.id));
+  return `Cut on purpose, in ${plural(ids.size, "group")}: `
+    + styles.map((s, i) => `${fmt(sum(rows[i], "chars"))} characters and `
+      + `${fmt(sum(rows[i], "glyphs"))} glyphs in ${s.name}`).join(", ")
+    + "; each comes back with its group.";
+}
+
+// What each group of a trim took, per style: characters, glyphs and a
+// sample, drawn in the font before.
+function trimmedTable(styles) {
+  const ids = [...new Set(styles.flatMap((s) => (s.diff.trimmed || [])
+    .map((row) => row.id)))];
+  if (!ids.length) return null;
+  const rowOf = (s, id) => (s.diff.trimmed || []).find((r) => r.id === id);
+  const per = (id, key) => styles.map((s) => fmt((rowOf(s, id) || {})[key]
+    || 0)).join(" / ");
+  const names = styles.map((s) => s.name).join(" / ");
+  return h("table", { class: "match trimmed" },
+    h("thead", null, h("tr", null, h("th", null, "Cut on purpose"),
+      h("th", null, `Characters, ${names}`),
+      h("th", null, `Glyphs, ${names}`), h("th", null, "Sample"))),
+    h("tbody", null, ids.map((id) => {
+      const s = styles.find((st) => rowOf(st, id));
+      const row = rowOf(s, id);
+      return h("tr", null,
+        h("th", null, row.name ? `${row.name} (${id})` : id),
+        h("td", null, per(id, "chars")),
+        h("td", null, per(id, "glyphs")),
+        h("td", { class: "sample",
+          style: `font-family: "proof-before-${s.id}"` },
+          row.sample, row.private > 0 && h("small", null,
+            `+ ${fmt(row.private)} private use`)));
+    })));
 }
 
 // One sentence on the static fonts: not compared, or how many of
@@ -484,6 +528,7 @@ function renderVerdict() {
       "."),
     alerts,
     staticList(D.static),
+    styles.length > 0 && trimmedTable(styles),
     styles.length > 0 && matchTable(styles),
     styles.length > 0 && unreachableLine(styles[0]),
     styles.length > 0 && h("p", { class: "fine" },

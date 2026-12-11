@@ -4,6 +4,7 @@ master at a revision, and the master since, which lost glyphs."""
 from __future__ import annotations
 
 import importlib.util
+import sys
 from pathlib import Path
 
 import ufoLib2
@@ -14,6 +15,7 @@ from swinter.paths import repo_root
 SCRIPT = repo_root(Path(__file__).parent) / "scripts" / "restore_glyphs.py"
 _spec = importlib.util.spec_from_file_location("restore_glyphs", SCRIPT)
 restore_glyphs = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = restore_glyphs  # for its dataclasses
 _spec.loader.exec_module(restore_glyphs)
 
 
@@ -69,6 +71,7 @@ def test_blockers_name_what_does_not_fit():
     then, now = _then(), _now()
     now["b"].unicodes = [0xE1]
     then["aacute.alt"].unicodes = [0xE1]
+    then.groups["public.kern2.o"] = ["b", "aacute.alt"]
     del now.groups["public.kern2.o"]
 
     assert restore_glyphs.blockers(then, now, {"c": "c"}) == [
@@ -80,7 +83,7 @@ def test_blockers_name_what_does_not_fit():
         "public.default/aacute.alt holds acute.alt, which is not there",
         "aacute.alt's note names /a.alt, which is not there",
         "aacute.alt's note names /acute.alt, which is not there",
-        "no group public.kern2.o",
+        "no group public.kern2.o, which b is in at the revision",
     ]
 
     now.newGlyph("a.alt")
@@ -92,8 +95,10 @@ def test_restore_brings_every_trace_back():
     then, now = _then(), _now()
     counts = restore_glyphs.restore(then, now, NAMES)
 
-    assert counts == {"glyphs": 3, "code points dropped": 1,
-                      "group members": 2, "pairs": 1}
+    assert counts == {"glyphs": 3, "groups": 0, "group members": 2,
+                      "pairs": 1, "pairs waiting": 0,
+                      "dead pairs left out": 0}
+    assert restore_glyphs.private_left(then, now, NAMES) == 1
     assert now["a.alt"].unicodes == []
     assert now["a.alt"].anchors == then["a.alt"].anchors
     assert now["a.alt"].lib == {"public.markColor": "1,0,0,1"}
@@ -168,3 +173,63 @@ def test_since_reads_the_revision_through_later_renames():
         "a.2", "acute.alt"]
     assert now["aacute.alt"].note == "Build from /a.2 and /acute.alt."
     assert now.kerning[("b.1", "aacute.alt")] == -9
+
+
+def test_a_group_the_deletion_emptied_comes_back_with_its_pairs():
+    """`public.kern2.o` held `aacute.alt` only: the deletion took it and
+    its pair; the restore makes it again, pair and all."""
+
+    then, now = _then(), _now()
+    then.kerning[("b", "public.kern2.o")] = -7
+    del now.groups["public.kern2.o"]
+
+    assert restore_glyphs.blockers(then, now, NAMES) == []
+    counts = restore_glyphs.restore(then, now, NAMES)
+    assert counts["groups"] == 1
+    assert now.groups["public.kern2.o"] == ["aacute.alt"]
+    assert now.kerning[("b", "public.kern2.o")] == -7
+
+
+def test_members_and_skipped_glyphs_take_their_old_slots():
+    """Deleted and restored, a group and the skip list read as before:
+    a restored member goes after the member before it at REV."""
+
+    then, now = _then(), _now()
+    then.groups["public.kern1.a"] = ["a.alt", "a", "acute.alt"]
+    then.lib["public.skipExportGlyphs"] = ["acute.alt", "b"]
+    now.lib["public.skipExportGlyphs"] = ["b"]
+    names = {n: n for n in NAMES}
+    restore_glyphs.restore(then, now, names)
+
+    assert now.groups["public.kern1.a"] == ["a.alt", "a", "acute.alt"]
+    assert now.lib["public.skipExportGlyphs"] == ["acute.alt", "b"]
+
+
+def test_a_pair_with_a_glyph_another_cut_holds_waits():
+    """`b` is away with another trimmed group: its pair with `a.alt`
+    is no blocker, and waits."""
+
+    then, now = _then(), _now()
+    del now["b"]
+    now.lib["public.glyphOrder"].remove("b")
+
+    assert restore_glyphs.blockers(then, now, NAMES) == [
+        "no kerning partner b"]
+    assert restore_glyphs.blockers(then, now, NAMES,
+                                   waiting=frozenset({"b"})) == []
+    counts = restore_glyphs.restore(then, now, NAMES)
+    assert (counts["pairs"], counts["pairs waiting"]) == (0, 1)
+    assert dict(now.kerning) == {}
+
+
+def test_a_pair_that_kerned_nothing_at_the_revision_stays_out():
+    """`public.kern1.gone` named no group at REV: its pair with `a.alt`
+    blocks nothing and does not come back."""
+
+    then, now = _then(), _now()
+    then.kerning[("public.kern1.gone", "a.alt")] = 9
+
+    assert restore_glyphs.blockers(then, now, NAMES) == []
+    counts = restore_glyphs.restore(then, now, NAMES)
+    assert (counts["pairs"], counts["dead pairs left out"]) == (1, 1)
+    assert ("public.kern1.gone", "a.alt") not in now.kerning

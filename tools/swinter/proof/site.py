@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from swinter.diff.report import describe_tolerances
+from swinter.diff.report import describe_tolerances, is_private_use
 from swinter.known import KnownCause
 from swinter.page import write_assets, write_script
 
@@ -76,6 +76,8 @@ class Proof:
         known: How the project names the causes the diff knows
             (`swinter.known`).
         lead: Lines the page shows first, before over after (`LEAD`).
+        trimmed: A coverage trim's group ids to their plain names
+            (`swinter.trim`), for what each took.
     """
 
     before: dict[str, FontFile]
@@ -87,6 +89,7 @@ class Proof:
     warnings: list[str] = field(default_factory=list)
     known: dict[str, KnownCause] = field(default_factory=dict)
     lead: list[str] = field(default_factory=list)
+    trimmed: dict[str, str] = field(default_factory=dict)
 
     @property
     def styles(self) -> list[str]:
@@ -188,7 +191,7 @@ def static_row(report: dict[str, Any], path: Path) -> dict[str, Any]:
     return {"font": Path(report["font"]["path"]).name, "report": str(path),
             "differences": total, "open": open_, "accepted": total - open_,
             "removals": removals, "known": known,
-            "unexplained": open_ - removals - known, "only": only}
+            "unexplained": report["summary"]["unexplained"], "only": only}
 
 
 # ---------------------------------------------------------------------------
@@ -213,6 +216,7 @@ def _style_data(proof: Proof, style: str) -> dict[str, Any]:
             to_bcp47=to_bcp47,
             feature_names={f.tag: f.name for f in before.features},
             known=proof.known,
+            trimmed=proof.trimmed,
         )
 
     features = {f.tag: f for f in before.features}
@@ -236,7 +240,8 @@ def _style_data(proof: Proof, style: str) -> dict[str, Any]:
         "chars": charset(set(before.cmap) | set(after.cmap)),
         "changed": {str(cp): level for cp, level in sorted(
             grouped.changed.items())} if grouped else {},
-        "diff": _diff_data(report, grouped) if grouped else None,
+        "diff": _diff_data(report, grouped, proof.trimmed)
+        if grouped else None,
     }
 
 
@@ -253,7 +258,43 @@ def _font_data(font: FontFile, side: str) -> dict[str, Any]:
     }
 
 
-def _diff_data(report: dict[str, Any], grouped: Grouped) -> dict[str, Any]:
+TRIM_SAMPLE = 40
+"""Characters a trim group's row shows."""
+
+
+def trimmed_rows(report: dict[str, Any],
+                 names: dict[str, str]) -> list[dict[str, Any]]:
+    """What a coverage trim took, by group: its characters and glyphs as
+    `swinter diff --trimmed` names them (``trimmed``), the first
+    `TRIM_SAMPLE` characters shown."""
+
+    rows: dict[str, dict[str, Any]] = {}
+    for diff in report.get("differences", []):
+        detail = diff.get("detail", {})
+        gid = detail.get("trimmed")
+        if not gid or detail.get("side") != "reference" \
+                or detail.get("lost"):
+            continue
+        row = rows.setdefault(gid, {"id": gid, "name": names.get(gid, ""),
+                                    "chars": [], "glyphs": 0})
+        if diff["check"] == "cmap":
+            row["chars"].append(detail.get("char") or "")
+        elif diff["check"] == "glyphset":
+            row["glyphs"] += 1
+    out = []
+    for gid in [*names, *sorted(rows.keys() - names.keys())]:
+        if gid in rows:
+            row = rows[gid]
+            chars = sorted(row["chars"])
+            shown = [c for c in chars if not is_private_use(ord(c))]
+            out.append({**row, "chars": len(chars),
+                        "sample": "".join(shown[:TRIM_SAMPLE]),
+                        "private": len(chars) - len(shown)})
+    return out
+
+
+def _diff_data(report: dict[str, Any], grouped: Grouped,
+               trimmed_names: dict[str, str]) -> dict[str, Any]:
     """Return the differences of one style, grouped, with the verdict."""
 
     return {
@@ -265,6 +306,7 @@ def _diff_data(report: dict[str, Any], grouped: Grouped) -> dict[str, Any]:
         "check": sum(len(g.items) for g in grouped.groups
                      if g.kind.tone == "check"),
         "removals": sum(map(is_removal, report.get("differences", []))),
+        "trimmed": trimmed_rows(report, trimmed_names),
         "locations": [
             {"id": loc["id"], "coords": loc["coords"]}
             for loc in report.get("locations", [])

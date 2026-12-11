@@ -112,3 +112,6 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   as the dot of `i` to Regular, `'` after `’` (D-74 to D-82).
 - SW-332, 2026-12-02, #41: `tucked-pairs.toml` records D-63's 84 pairs
   per style; `--floors` takes them again, a test works each out.
+- SW-362, 2026-12-10, #42: tools to trim glyph groups and bring them
+  back byte for byte but SW-360's dead pairs (`trimmed.toml`);
+  `swinter diff --trimmed`.

@@ -20,7 +20,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from swinter.diff.removals import is_private_use
+from swinter.diff.report import is_private_use
+from swinter.diff.report import is_removal as report_is_removal
 from swinter.known import KnownCause
 
 SCHEMA = "swinter-diff/1"
@@ -84,6 +85,10 @@ class Kind:
 
 SWITCH_REMOVED = "switch-removed"
 """Id prefix of the groups of removed switches, one per feature tag."""
+
+TRIMMED = "trimmed"
+"""Id prefix of the groups of a coverage trim's removals, one per
+group of `trimmed.toml` (`swinter.trim`)."""
 
 PROMOTED = "promoted"
 """Id prefix of the groups of switches made the default, one per set of
@@ -384,6 +389,7 @@ def group_differences(
     to_bcp47: Callable[[str], str | None] | None = None,
     feature_names: dict[str, str] | None = None,
     known: dict[str, KnownCause] | None = None,
+    trimmed: dict[str, str] | None = None,
 ) -> Grouped:
     """Sort every difference of ``report`` into a group.
 
@@ -405,6 +411,8 @@ def group_differences(
             removed switches.
         known: How the project names the causes the diff knows, by
             mechanism: titles and texts of their groups.
+        trimmed: A trim's group ids to their plain names, for the titles
+            of what each took (``trimmed`` of the diff's records).
 
     Raises:
         ValueError: The report has another schema.
@@ -433,6 +441,9 @@ def group_differences(
             item.chars = []
         if is_removal(diff):
             item.removal = removal_text(diff)
+            gid = diff.get("detail", {}).get("trimmed")
+            if gid:
+                kind = _trimmed_kind(gid, (trimmed or {}).get(gid, ""))
         elif cause.get("alternates_order"):
             kind = next(k for k in KINDS if k.id == ALTERNATES_ORDER)
             item.known = _order_text(cause)
@@ -457,6 +468,7 @@ def group_differences(
     groups = sorted(by_kind.values(), key=lambda g: (
         not g.kind.samples, not g.kind.id.startswith(PROMOTED),
         not g.kind.id.startswith("cause-"),
+        not g.kind.id.startswith(TRIMMED),
         not g.kind.id.startswith(SWITCH_REMOVED),
         order.get(g.kind.id, len(order)), g.kind.id,
     ))
@@ -533,36 +545,38 @@ def _shown_chars(chars: list[str]) -> str:
 
 
 def is_removal(diff: dict[str, Any]) -> bool:
-    """True for a removal or what follows from one: explained.
+    """True for a removal or what follows from one: explained
+    (`swinter.diff.report.is_removal`)."""
 
-    A glyph that something kept reached (``lost``), or a character
-    outside the private-use areas, is a loss a reader sees: never
-    explained so.
-    """
-
-    detail = diff.get("detail", {})
-    if detail.get("follows_from"):
-        return True
-    if detail.get("side") != "reference":
-        return False
-    if diff["check"] == "glyphset":
-        return detail.get("lost") is False
-    return diff["check"] == "cmap" and is_private_use(
-        ord(detail.get("char") or "\0"))
+    return report_is_removal(diff["check"], diff.get("detail", {}))
 
 
 def removal_text(diff: dict[str, Any]) -> str:
     """One line: what removal a difference is, or follows from."""
 
-    follows = diff.get("detail", {}).get("follows_from")
+    detail = diff.get("detail", {})
+    follows = detail.get("follows_from")
     if not follows:
-        return "removed"
+        return f"trimmed: {detail['trimmed']}" if detail.get("trimmed") \
+            else "removed"
     if set(follows) == {"promoted"}:
         return ("as the reference with " + ", ".join(follows["promoted"])
                 + " on")
     return "; ".join(f"{key.replace('_', ' ')}: {', '.join(values)}"
                      for key, values in sorted(follows.items()))
 
+
+
+def _trimmed_kind(gid: str, name: str) -> Kind:
+    """The group of what a trim's group took: its characters and
+    glyphs, which come back with it."""
+
+    return Kind(f"{TRIMMED}-{gid}", f"Cut with {gid}: {name}" if name
+                else f"Cut with {gid}",
+                "Characters and glyphs trimmed.toml declares cut with this "
+                "group, on purpose; they come back with "
+                f"`restore_glyphs.py --group {gid}`.",
+                tone="record", samples=False)
 
 
 def _removal_kind(detail: dict[str, Any], follows: dict[str, list[str]],
