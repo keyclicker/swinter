@@ -127,6 +127,7 @@ aalt=1 U+02D9: dotaccent.round
 aalt=1 U+0307: uni0307.round
 aalt=1 U+0308: uni0308.round
 aalt=1 U+0323: dotbelow.round
+aalt=1 U+0326: commabelowcmb.round
 aalt=1 U+0401: uni0401.round
 aalt=1 U+0406: uni0406.1
 aalt=1 U+0407: uni0407.round
@@ -591,6 +592,7 @@ ss04 U+02D9: dotaccent.round
 ss04 U+0307: uni0307.round
 ss04 U+0308: uni0308.round
 ss04 U+0323: dotbelow.round
+ss04 U+0326: commabelowcmb.round
 ss04 U+0401: uni0401.round
 ss04 U+0407: uni0407.round
 ss04 U+0451: uni0451.round

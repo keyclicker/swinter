@@ -3,7 +3,7 @@
   <advance width="1545"/>
   <anchor x="689" y="0" name="bottom"/>
   <anchor x="1180" y="434" name="cross"/>
-  <anchor x="1030" y="1972" name="top"/>
+  <anchor x="1033" y="1989" name="top"/>
   <anchor x="1524" y="998" name="topr"/>
   <outline>
     <component base="G"/>

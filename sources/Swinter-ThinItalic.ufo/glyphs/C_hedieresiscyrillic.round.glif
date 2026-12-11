@@ -3,7 +3,7 @@
   <advance width="1404"/>
   <anchor x="699" y="640" name="cross"/>
   <anchor x="1079" y="0" name="cyrtic"/>
-  <anchor x="896" y="1839" name="top"/>
+  <anchor x="897" y="1845" name="top"/>
   <outline>
     <component base="Che-cy"/>
     <component base="dieresiscomb.round" xOffset="147" yOffset="372"/>

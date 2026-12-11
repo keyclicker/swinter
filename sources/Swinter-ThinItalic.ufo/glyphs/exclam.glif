@@ -2,6 +2,9 @@
 <glyph name="exclam" format="2">
   <advance width="538"/>
   <unicode hex="0021"/>
+  <note>
+The dot is /period, whole. At Black the stem keeps Inter's white over it: redraw together with /period.
+</note>
   <outline>
     <contour>
       <point x="225" y="434" type="line"/>

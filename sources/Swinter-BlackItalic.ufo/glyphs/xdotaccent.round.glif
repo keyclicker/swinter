@@ -4,7 +4,7 @@
   <anchor x="530" y="0" name="bottom"/>
   <anchor x="1066" y="0" name="cyrtic"/>
   <anchor x="898" y="0" name="right"/>
-  <anchor x="795" y="1600" name="top"/>
+  <anchor x="798" y="1617" name="top"/>
   <outline>
     <component base="x"/>
     <component base="dotaccentcomb.round" xOffset="288"/>

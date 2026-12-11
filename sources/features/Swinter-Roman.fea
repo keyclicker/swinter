@@ -546,6 +546,7 @@ sub dotaccentcomb by dotaccentcomb.round;
 sub dieresis by dieresis.round;
 sub dotaccent by dotaccent.round;
 sub dotbelow by dotbelow.round;
+sub commabelowcmb by commabelowcmb.round;
 sub Gcommaaccent by Gcommaaccent.round;
 sub Kcommaaccent by Kcommaaccent.round;
 sub Lcommaaccent by Lcommaaccent.round;

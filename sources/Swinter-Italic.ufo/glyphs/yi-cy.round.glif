@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="yi-cy.round" format="2">
-  <advance width="565"/>
-  <anchor x="191" y="0" name="bottom"/>
-  <anchor x="289" y="595" name="cross"/>
-  <anchor x="280" y="0" name="ogonek"/>
-  <anchor x="446" y="1538" name="top"/>
+  <advance width="611"/>
+  <anchor x="214" y="0" name="bottom"/>
+  <anchor x="312" y="595" name="cross"/>
+  <anchor x="303" y="0" name="ogonek"/>
+  <anchor x="467" y="1527" name="top"/>
   <outline>
-    <component base="idotless" xOffset="34"/>
-    <component base="dieresiscomb.narrow.round" xOffset="-322"/>
+    <component base="idotless" xOffset="57"/>
+    <component base="dieresiscomb.narrow.round" xOffset="-299"/>
   </outline>
 </glyph>

@@ -1,6 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="exclam.round" format="2">
   <advance width="416"/>
+  <note>
+The dot is the circle of /period.round, drawn again: redraw together with /period.round.
+</note>
   <guideline x="225" y="1536" angle="90"/>
   <outline>
     <contour>

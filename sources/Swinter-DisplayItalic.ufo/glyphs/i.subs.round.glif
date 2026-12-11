@@ -4,7 +4,7 @@
   <anchor x="36" y="-326" name="bottom"/>
   <anchor x="90" y="-2" name="cross"/>
   <anchor x="119" y="-326" name="ogonek"/>
-  <anchor x="173" y="500" name="top"/>
+  <anchor x="173" y="503" name="top"/>
   <outline>
     <component base="i.sups.round" xOffset="-199" yOffset="-1200"/>
   </outline>

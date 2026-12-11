@@ -1170,6 +1170,8 @@
     <string>commaaccentrotate.cn.glif</string>
     <key>commabelowcmb</key>
     <string>commabelowcmb.glif</string>
+    <key>commabelowcmb.round</key>
+    <string>commabelowcmb.round.glif</string>
     <key>commaturnedmod</key>
     <string>commaturnedmod.glif</string>
     <key>control</key>

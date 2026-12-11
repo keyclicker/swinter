@@ -12,8 +12,10 @@ Stage 1 is done and tagged `v0.2` (2026-12-02). From here:
 
 The dot job (SW-296) is finished: #38 and #39 (D-53 to D-67), the dot
 rules (SW-325, #40; D-68 to D-73) and the quote rules (SW-326, #41;
-D-74 to D-82). The maintainer judges them from the brief (D-52). From
-here:
+D-74 to D-82). The maintainer judges them from the brief (D-52). He
+did, and round two (SW-340, #44; D-83 to D-95) is what he chose: `ї`,
+the full stops, the tails, `! ?`, the round family with circles and
+an upright cut. From here:
 
 1. SW-261: the maintainer said fix; the four symbols get
    single-storey forms.
@@ -21,7 +23,9 @@ here:
    (SW-33 first: it brings `cpsp` to Cyrillic and Greek).
 
 Found in the dot job, small, each for his approval: SW-321 (`T.`),
-SW-328 (the turned comma of `ģ`), SW-330 (the raised dots of Thin).
+SW-328 (the turned comma of `ģ`), SW-330 (the raised dots of Thin),
+SW-343 (the Italic's round `! ?`), SW-344 (Display Black's round dots
+over their zone), SW-345 (built fonts up to 2.3 under a floor).
 
 Automatic casing waits for his call on D-50 (SW-297).
 
@@ -257,6 +261,75 @@ Found while using them (#8). Add each when a task needs it:
 - No command lists the findings of `swinter.render.checks` for a whole
   font; a loop over the 12 masters takes 2.8 s. That report is the
   first step of SW-21.
+
+### SW-342 `swinter render --size` divides by zero on a small sheet (bug)
+
+Found in SW-340. `uv run swinter render quoteright.round comma.round
+-m all --before HEAD --size 420` ends in a traceback:
+`ZeroDivisionError` in `tools/swinter/render/draw.py`, `window`,
+where the scale of a cell came to 0. One glyph in one master at that
+size draws; six masters, each before and after, do not. The default
+size (1560) draws them all.
+
+- A size too small for its cells should say so, or the cells should
+  wrap.
+
+### SW-345 Built fonts stand up to 2.3 units under a floor (bug)
+
+Found in #44's review (SW-340, D-91); not new, the base has it. The
+floors of D-64, D-67 and D-76 hold on the sources as `dot_kerning.py
+--floors` and `tests/test_floors.py` measure them: cubic curves
+flattened to half a unit, a unit allowed. In the built fonts they do
+not hold to the unit.
+
+Measured on the built variable fonts at the 12 masters: every quote
+beside every encoded letter and figure and the form `cv01` to `cv05`
+give it, the capitals of D-64 and the arm of D-55, both families, set
+by HarfBuzz, on the quadratic outlines flattened to 0.001:
+
+- 518 pairs under their floor, in 10 masters (none in Thin); the
+  base 533. Display Black has 258 (Roman) and 170 (Italic), the base
+  202 and 256; each other master 6 to 18.
+- Under by more than 0.1 / 0.3 / 1 / 2 units: 448 / 338 / 32 / 13;
+  the base 480 / 303 / 102 / 0.
+- The worst, 2.32: `Ư Ứ Ừ Ử Ữ Ự` before `‘` at Display Black Italic;
+  2.07 in the Roman, `ĩ‘` 2.09 there. The base's worst: 1.33, `„Ợ`
+  at Display Black.
+- 277 of the 518 are of the square family: not a matter of round
+  shapes.
+- The floor governs all 518: none stands on a pair of `KEPT`, `NAMED`
+  or the record (`tucked-pairs.toml`). 509 are pairs of a quote and
+  a letter that `--floors` wrote itself, 7 a capital's, 2 an arm's:
+  each stands right on its floor. 72 more settings under it are of
+  `⅟`, which the floor holds out (`OVERHUNG`).
+- Between the masters, at each 100 of `wght` and `opsz` 14, 23 and
+  32: 1,022 pairs (the base 1,177), 39 by more than a unit (107).
+
+Two causes:
+
+- The measure is coarse. On the sources' own curves flattened to
+  0.002, 139 pairs of a quote and a letter stand under the floor at
+  the masters (the base 143): 73 by more than 0.1, 36 by more than
+  0.3, the worst 0.92 (`„į` with `ss04` at Display Regular; the
+  base's 0.51).
+- The compiler's quadratic curves stand off the cubic ones: `G` by
+  1.69 units, `Ư` 1.37, the quotes 0.81 to 0.95 at Display Black;
+  `o` 1.37, `G` 1.32, the quotes 0.56 to 0.71 at text Regular (the
+  largest distance between the two outlines, seven glyphs measured).
+  `Ư‘` at Display Black: 80.00 as `--floors` measures it, 79.85 on
+  the fine curves, 77.93 built.
+
+`’ї` with `ss04` at Display Black, where the review met it: 80.2 on
+the sources, 79.9 built (the Italic 80.6 and 80.2). The comment of
+`tests/test_dots.py` on `’ϊ`, 79.8 built, is the same thing.
+
+- What it leaves, his call: a reserve in `--floors` (about 2.5 units
+  would cover the worst measured; it moves most floor pairs by 1 to
+  3 units); measuring finer in the script and the test (closes the
+  first cause only, moves up to 139 pairs by a unit); measuring the
+  quadratic outlines the compiler makes (closes both, needs the
+  compiler's conversion in the script and the test); or D-67 says
+  the floor is one of the sources, to the unit.
 
 ### SW-43 Drop the throwaway font of the canvas (task)
 
@@ -1236,17 +1309,6 @@ glyphs the subsetter's closure says kept text reaches, 58 show only in
 records filed as following (under `aalt` where looked), 30 in no
 kept-text record at all. Check each once. Before the first restore.
 
-### SW-374 `--floors` keeps the tucks of thinned groups frozen (bug)
-
-Found 2026-12-11 in #43's review. Of D-63's 84 tucked pairs per
-style, 52 name a kerning group the trim thinned (`THINNED` of
-`scripts/dot_kerning.py`): `--floors` keeps their values as they were,
-and `test_every_tuck_follows_the_rule_of_d63` lets "eased no further"
-sleep for the same 52. They hold until a dot, a quote or a letter
-beside one changes; then they go stale. Blocks nothing in the trim;
-the next round of the dot rules meets it first (SW-330, SW-321).
-Take each tuck again over the members left, or over the record's.
-
 ### SW-375 `swinter proof` holds every diff report whole (bug)
 
 Found 2026-12-11 in #43's review. `load_reports` reads each `swinter
@@ -1568,20 +1630,37 @@ change for his approval.
 
 Goes with SW-297, automatic casing (D-50).
 
-### SW-250 Straight terminals for the round commas and quotes (task)
+### SW-343 The Italic's round `! ?` stand off the Roman's (task)
 
-D-15 as amended 2026-12-02. The round commas and quotes of old
-`ss03`, restored as the round family's in SW-19, do not end in
-straight terminals; the square ones and the classic Swiss fonts do.
-His words: "the only problem, rounded has not straight terminals,
-they need to be redrawn in next stages". Redraw the drawn ones
-(`quoteright.ss03`, Italic also `reversedsemicolon.ss03
-quotereversed.ss03 quotedblreversed.ss03`, names before SW-19); the
-composites follow. With the punctuation work (SW-155). A
-visual change for his approval.
+Found in SW-340 (D-88, D-94). With `ss04` the white between the dot
+and the stem is Inter's, and in the Italic not the Roman's: `?` has
+346 / 199 / 99 units in Display Thin / Regular / Black for 258 / 167
+/ 75, `!` 84 at text Black for 92. The square ones agree in both
+styles (115 at Black, 88 at Display Black).
 
-Left the dot job (2026-12-02, D-60): a redraw of drawings, not a fix
-of the dot system. It stays for Stage 4, with the punctuation work.
+- A redraw of the Italic's round `?` in the three Display masters,
+  and of the stem of `!` at Black; `¡ ¿` follow. Then
+  `ROUND_BANG_GAP` of `tests/test_quote_rules.py` holds one number
+  per master. A visual change for his approval.
+
+### SW-344 Display Black's round dots stand over their zone (task)
+
+Found in #44's review (SW-340, D-89). The capital's overshoot zone of
+Display Black ends at 1514. Inter's round dots ended at 1510 there;
+made circles about their centre (D-89, D-90) they end at 1522
+(`dieresiscomb.round`, 402 across for 402 by 378) and 1518
+(`dotaccentcomb.round`, 400 for 426 by 384); 17 and 26 glyphs follow
+by component. Not meant: a circle that keeps its centre grows both
+ways, and no rule looked at the zone. In
+the text masters Inter's round dots stand far over it already (1545
+at Regular, 1617 at Black for zones to 1514 and 1522), so the round
+family has no rule here at all. The round superscript `i j` end at
+1734, 19 over the square ones, as Inter's did (1730).
+
+- Decide where a round dot may end: on the square dot's line with an
+  overshoot inside the zone, or free as Inter has it. Then one rule
+  for all six masters, and `top` follows. Only a hinted static font
+  would show the zone (SW-6). A visual change for his approval.
 
 ## Stage 5: Cyrillic
 
@@ -1673,6 +1752,60 @@ the other 80 of languages under a million speakers. Cut on purpose
 Dagaare `ɦ`, Assyrian Neo-Aramaic `Ḏ ḏ`, Icelandic `Ǫ ǫ`, Algonquin
 `Ȣ ȣ`, Tlingit's and Ume Sami's; and Central Yupik's base clusters
 `u͡g u͡r` (U+0361).
+
+### SW-341 A restored group brings back the old dots (task)
+
+From SW-340 (D-83 to D-95), for SW-364. `restore_glyphs.py` gives a
+glyph back as it was cut. What it builds on a part that stayed takes
+the part's new shape; its own placing, anchors and drawn dots are
+those of `c1d93586`. To redo after each restore, before its diff
+(names of the Roman; the Italic has the same but where said):
+
+- Built on the full stop or the comma: placed for the old head (text
+  Regular 220 by 196, Display Black 400 by 384) and the old tail.
+  `quote_rules.py` `follow` with the heads of D-86, for `punct` (`‼ ⁇
+  ⁈ ⁉ ‽ ⸘ ․ ‥ ‧ ⁏` and their round twins), `greek` (the raised dot
+  and `;`, with the pairs of the `anoteleia` group), `marks` (U+20DB,
+  U+20DC, U+20E8), `ipa` (`raisedcolonmod`), `latrare` (`ǃ`).
+- `‽ ⸘` (`punct`) draw a stem of their own over the full stop, held
+  whole: its foot stands at 466, so the white over the dot is 82 at
+  Black where `! ?` keep 115, and 128 at Display Black for 88 (D-88).
+  Add `interrobang` and its round twin to `BANGS` of
+  `dot_round_two.py` and of `tests/test_quote_rules.py`, and cut or
+  draw the stem (`stems`); `⸘` is `‽` turned and follows.
+- `⁏` in the Italic is drawn, square and round: add it to `TURNED`
+  of `dot_round_two.py`, turn it over and give it its extremes
+  (`turned`, `extremes`; D-93).
+- `circled`: the circled and squared `! ?` hold `! ?` scaled; at
+  Black their stems moved (D-88): look at each in its ring.
+- The comma below: `Ḑ ḑ` (`translit`) and the koronis (`polytonic`)
+  hang `commaaccent`, deeper now (D-87): no sign may end under
+  `LOWEST` of `tests/test_quote_rules.py`.
+- `greek`: `ϊ Ϊ` carry the narrow dieresis of D-83 on the advance of
+  `ι Ι`: measure `ϊϊ`, the arms of D-55 and the floors again.
+  `dieresistonos_narrow` draws the narrow dots: `dot_rules.py`
+  `drawn` with D-83's widths.
+- Round dots built on a part, with `top` on the old dot: `anchors`
+  of `dot_round_two.py`. `translit` 74 glyphs, `latrare` 24, `pinyin`
+  16, `cyrnorth` 11, `polytonic` 5, `greek` 2, `ipa` 1, `marks` 1. A
+  mark set over a round dot inside a glyph (`pinyin` and `translit`:
+  `dieresisacutecomb.lc.round` and the like) keeps its distance from
+  the dot: move it by the dot's rise.
+- Round dots drawn again are Inter's ovals: `circle` of
+  `dot_round_two.py`, by D-89. `greek` `dieresistonos.round`,
+  `dieresistonos_narrow.round`; `polytonic` `ͼ ͽ` round, in the
+  Italic `dialytikavaria.round`; `translit` `acutedotcomb.cn.round`,
+  `acutedotcomb.lc.round`; `marks` U+0352, U+0365, U+1DC0, U+1DC1,
+  U+1DF2 to U+1DF4 round; `punct` `commercialMinusSign.round`,
+  `referencemark.round`; `ipa` U+034B round. `DRAWN_ROUND` of
+  `tests/test_dot_rules.py` rises with each.
+- Then `dot_kerning.py --floors`: the tucks of the group's kerning
+  groups are taken again with the letters that came back (D-85), the
+  floors found for them.
+
+Found by the components and the contours of the cut glyphs at
+`c1d93586` (a dot of 4 or 12 points, a comma of 15 or 23): a list to
+start from, each glyph to be looked at.
 
 ### SW-365 Two lint findings the trim brought (task)
 

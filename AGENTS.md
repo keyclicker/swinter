@@ -24,21 +24,29 @@ the square quotes tuck as Inter's default ones did, and a floor
 keeps a capital off the dots after it and a quote off the mark
 beside it, at every weight (D-53 to D-67). The dot rules followed
 (SW-325): the dot of `i` is as wide as its stem, ends on the capital
-height in every master and keeps one height from Thin to Regular; the
-round dots of `ї` are as heavy as the square ones (D-68 to D-73). The
-quote rules closed it (SW-326): from Thin to Regular the full stop
-and the head of comma and quotes are as tall as the dot of `i`, the
-straight quotes end with the curly ones and stand as their head does,
-and a quote keeps the floor from the letter beside it at `opsz` 14,
-23 and 32 (D-74 to D-82). Then the trim (SW-363): the fonts keep a
-core of 992 characters, 1,445 glyphs in the Roman and 1,413 in the
+height in every master and keeps one height from Thin to Regular
+(D-68 to D-73). The quote rules closed it (SW-326): the full stop is
+the head of comma and quotes, the straight quotes end with the curly
+ones and stand as their head does, and a quote keeps the floor from
+the letter beside it at `opsz` 14, 23 and 32 (D-74 to D-82). Then
+the trim (SW-363): the fonts keep a
+core of 992 characters, 1,446 glyphs in the Roman and 1,414 in the
 Italic: Latin with Vietnamese and the letters of every living language
 of a million speakers or more, Cyrillic, figures, signs and symbols.
 Greek, the phonetic alphabet, the circled characters with `ss01` and
 `ss02`, and 9 more groups wait in `trimmed.toml`, to come back one by
 one; until then Greek and Mandarin and Hakka in Pinyin are the only
-such languages unwritten (D-100 to D-110, SW-364). What comes next:
-"Next" in `.agents/issues.md`.
+such languages unwritten (D-100 to D-110, SW-364). Round two of the
+dot job (SW-340) is what the maintainer chose from its brief: the
+dots of `ї` are as wide as the dot of `i` on a wider letter, and a
+pair keeps the dots of `її` 1.5 gaps apart; the full stop is as tall
+as the dot of `i` in Thin and all of Display, and the square of
+`v0.2` again at text Regular; the comma hangs lower, and the
+combining comma below is that comma, with a round twin, the one glyph
+the trim did not leave; `! ?` hold the full stop whole; with `ss04`
+every dot is a circle, the round dots of `ї` as large as its advance
+holds, and the comma and quotes end in an upright cut (D-83 to D-95).
+What comes next: "Next" in `.agents/issues.md`.
 
 - `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -58,8 +66,9 @@ such languages unwritten (D-100 to D-110, SW-364). What comes next:
 - `promoted-spacing.toml`: the spacing SW-19 changes beyond its
   switches, glyph by glyph (`swinter diff --spacing`)
 - `tucked-pairs.toml`: the pairs the square quotes took from Inter's
-  default ones (D-63), with Inter's values; `dot_kerning.py --floors`
-  takes them again from it
+  default ones (D-63), with Inter's values, and the slack a tuck
+  keeps its level by; `dot_kerning.py --floors` takes them again
+  from it
 - `trimmed.toml`: the groups of glyphs cut from the fonts, each with
   all it took and the revision it was cut at (`swinter.trim`)
 - `tests/switches/`: what every switch does to each character, per
@@ -85,6 +94,7 @@ such languages unwritten (D-100 to D-110, SW-364). What comes next:
   record; `dot_geometry.py`: the same for the dot job's first PR,
   `dot_kerning.py` for its second (SW-296), `dot_rules.py` for the
   dot rules (SW-325), `quote_rules.py` for the quote rules (SW-326),
+  `dot_round_two.py` for the dot job's second round (SW-340),
   `trim_counts.py` for the counts of the trim (SW-363)
 
 ## Commands
@@ -164,9 +174,12 @@ it.
   that name it (`ϊ Ϊ`, the Greek raised dot, `ʘ Ͼ Ͽ`) hold again when
   its group comes back. Tests pass over exactly the glyphs, groups,
   characters and switches it holds (`tests/away.py`), and so does
-  `dot_kerning.py --floors`: a tuck measured with members a cut took
-  keeps its value. The scripts kept for the record and their lists
-  name the design before the cut.
+  `dot_kerning.py --floors`: a tuck on a kerning group a cut took
+  members from is taken over the letters left (D-85). The scripts
+  kept for the record and their lists name the design before the cut.
+- A group comes back with the dots, commas, quotes and stems of the
+  day it was cut, not with the rules made since: SW-341 lists what a
+  restore must redo, glyph by glyph and by which script.
 - Make alternates the default with `scripts/promote_alternates.py`:
   the drawing moves to the default's name, kerning follows it; it
   prints the feature lines to rewrite by hand. `--orphans` takes the
@@ -182,9 +195,13 @@ it.
 - `ї Ї ϊ Ϊ` carry `dieresiscomb.narrow`, not `dieresiscomb`: a part
   no font holds (`public.skipExportGlyphs`, in the masters and the
   designspaces), with a round twin; `ї Ї` are wider than `і І` to
-  hold it. Latin `ï Ï` keep the wide dieresis (D-54). A change to the
-  dieresis needs a look at the narrow one (its glyph note;
-  `tests/test_dots.py` holds what must stay true).
+  hold it. Latin `ï Ï` keep the wide dieresis (D-54). Its dots are as
+  wide as the dot of `i` to Regular, three quarters of the stem at
+  Black; `ї Ї` take their advance from it, and a kerning pair keeps
+  the dots of `її ЇЇ` 1.5 gaps apart (D-83, D-84; `YI` and `GROUPED`
+  of `scripts/dot_round_two.py`): change dots, advance and pair
+  together (its glyph note; `tests/test_dots.py` and
+  `tests/test_dot_rules.py` hold what must stay true).
 - The dot of `i` is `dotaccentcomb`: as wide as the stem of
   `idotless`, from `BOTTOM` of `scripts/dot_rules.py` to the capital
   height, one height from Thin to Regular (D-68). About 240 glyphs
@@ -193,16 +210,44 @@ it.
   rare marks draw it again and must be moved with it (`DRAWN`,
   `BY_RATIO`). A dot under
   an accent stays on its line; `tests/test_dot_rules.py` holds the
-  rules. The round family keeps Inter's dots (D-71).
+  rules.
+- With `ss04` every dot is a circle, as wide as tall, in the Italic
+  one that leans: the round dot of `i` and the round dieresis by the
+  diameters of `scripts/dot_round_two.py` (`ROUND_DOT`, `ROUND_PAIR`).
+  The round full stop keeps its width, but for Black (412 to 410); the
+  dots of the round `! ¡ ?` are the round full stop's (428 to 410 at
+  Black); the small `i j` get a circle of the ink their oval had (189
+  by 164 to 176 at Regular). 16 are drawn (`tests/test_dot_rules.py`);
+  `top` follows the top of the dot it sat on (D-89, D-90).
+- The round dots of `ї` (`dieresiscomb.narrow.round`, `ROUND_YI`)
+  reverse D-71: not as heavy as the square ones but as large as the
+  square letter's advance and pair hold with the dots of `її` 1.5
+  gaps apart, the gap never tighter than Inter's (D-91). A change to
+  the advance or the pair of `ї` changes them.
 - The full stop is `period`, and the head of `comma`; a quote is the
   comma with its head's top on the capital height, a low quote that
-  quote on the baseline, `commaaccent` the comma at nine tenths. From
-  Thin to Regular the full stop is as tall as the dot of `i` (D-74).
+  quote on the baseline, `commaaccent` the comma at nine tenths, and
+  the combining comma below, `commabelowcmb`, is `commaaccent` on its
+  own anchor, with a round twin (D-95). The
+  full stop is as tall as the dot of `i` in Thin and at every weight
+  of Display; text Regular has the square of `v0.2` (D-74, D-86). The
+  comma ends 313 units under the baseline, 303 in Display, deeper at
+  Black (D-87), and no comma below a letter may end under the lowest
+  sign of the fonts.
   A change to one of them goes through all: `scripts/quote_rules.py`
   has the rule of each glyph built on them (the colon keeps its top,
-  the middle dot its middle), and of the three the Italic draws
-  (`MIRRORED`); `ʘ Ͼ Ͽ` draw a dot of their own.
+  the middle dot its middle); `ʘ Ͼ Ͽ` draw a dot of their own.
   `tests/test_quote_rules.py` holds the rules.
+- `! ?` hold the full stop whole, never scaled; in the Black masters
+  their stem keeps Inter's white over it, 115 and 88 units, so a
+  change to the full stop there moves the end of the stem (D-88;
+  `cut_stem` of `scripts/dot_round_two.py`).
+- The round comma and quotes are one drawing, `quoteright.round`: its
+  tail ends in an upright cut (D-92). The Italic draws its reversed
+  quotes, `quotereversed` and the round two: each is its model
+  turned over, with a point more where a curve turns (D-93; `TURNED`,
+  `turned` and `extremes` of `scripts/dot_round_two.py`), to be
+  turned again after a change to `quoteright` or `quoteright.round`.
 - `'` ends where `’` ends and has the side bearings of its head; `"`
   is two of it (D-75). The Greek raised dot has its own kerning
   group, `anoteleia`, not the straight quotes' (D-79).

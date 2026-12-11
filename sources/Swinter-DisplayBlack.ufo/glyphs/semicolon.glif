@@ -4,6 +4,6 @@
   <unicode hex="003B"/>
   <outline>
     <component base="comma"/>
-    <component base="period" yOffset="672"/>
+    <component base="period" yOffset="718"/>
   </outline>
 </glyph>

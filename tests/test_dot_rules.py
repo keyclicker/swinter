@@ -13,8 +13,13 @@ On the sources, every master, both styles:
 - One part above, one on the line: `j`, the dieresis and the dots
   below carry the dot of `i`; `: ; ! ? … ·`, `ŀ Ŀ` and the heads of
   comma and quotes the full stop.
-- The round dots of `ї` stand on the line of the round dieresis and
-  are no lighter than nine tenths of the square ones.
+- The dots of `ї` are as wide as the dot of `i` from Thin to Regular
+  and three quarters of the stem at Black, their own gap apart
+  (D-83).
+- A round dot is a circle, wherever a round glyph draws or sets one;
+  the round dot of `i`, the round dieresis and the round dots of `ї`
+  have the diameter of their master, the last two on one line (D-89
+  to D-91).
 
 A leaning dot is measured with the lean taken out; its corners are
 whole units, so it agrees with its stem to the unit.
@@ -100,8 +105,28 @@ TONOS = {"DisplayBlack": 55}
 """The least room between the tonos of `ΐ` and its dots where it is
 under 70 units: Display Black, as Inter has it."""
 
-INK = 0.9
-"""The least ink of a round dot of `ї` against a square one."""
+YI = {"Thin": (46, 140), "Regular": (180, 108), "Black": (300, 88),
+      "DisplayThin": (46, 96), "Display": (170, 80), "DisplayBlack": (296, 72)}
+"""The square dots of `ї`: width and gap (D-83)."""
+
+ROUND = {"Thin": (106, 106, 106, 92), "Regular": (250, 237, 215, 80),
+         "Black": (402, 352, 325, 68), "DisplayThin": (94, 94, 94, 48),
+         "Display": (232, 232, 195, 60), "DisplayBlack": (400, 402, 317, 55)}
+"""The round dots, by diameter: the dot of `i`, a dot of the dieresis,
+a dot of `ї` and the gap between its two (D-89 to D-91)."""
+
+INTERS_GAP = {"Thin": 80, "Regular": 80, "Black": 68,
+              "DisplayThin": 48, "Display": 60, "DisplayBlack": 52}
+"""The gap Inter left between the round dots of `ї`: ours is never
+tighter (D-91)."""
+
+DRAWN_ROUND = 16
+"""The round dots the sources draw, at the least: a group that comes
+back brings more."""
+
+ROUND_PARTS = ("dotaccentcomb.round", "dieresiscomb.round",
+               "dieresiscomb.narrow.round", "period.round")
+"""The parts that are round dots: set at one scale both ways."""
 
 
 def _lean(font: ufoLib2.Font) -> float:
@@ -375,11 +400,35 @@ def test_the_dot_of_a_superscript_i_is_as_wide_as_its_stem(ufo: Path):
 
 
 # ---------------------------------------------------------------------------
-# The round dots of `ї`
+# The dots of `ї`; the round dots
+
+
+def _master(ufo: Path) -> str:
+    return ufo.stem.removeprefix("Swinter-").removesuffix("Italic") \
+        or "Regular"
+
+
+@pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)
+def test_the_dots_of_yi_have_the_size_of_their_master(ufo: Path):
+    font = ufoLib2.Font.open(ufo)
+    wide, gap = YI[_master(ufo)]
+    left, right = _dots(font, "dieresiscomb.narrow")
+    dot = _tittle(font)
+    unit = _unit(font)
+
+    assert (left[2], right[2]) == pytest.approx((wide, wide), abs=unit)
+    assert right[0] - left[0] - left[2] == pytest.approx(gap, abs=unit)
+    assert left[1::2] == right[1::2] == dot[1::2]
+    if "Black" in ufo.stem:
+        assert 0.7 <= wide / dot[2] <= 0.8
+    else:
+        assert wide == pytest.approx(dot[2], abs=unit)
 
 
 def _ovals(font: ufoLib2.Font, name: str) -> list[tuple]:
-    """Each round dot of ``name``: bottom, top, width along the lean."""
+    """Each round dot ``name`` draws, left to right: its middle along
+    the lean and its height, its width along the lean and its height.
+    A round dot has twelve points, four on the curve, and is no stem."""
 
     lean, out = _lean(font), []
     for contour in font[name].contours:
@@ -387,24 +436,50 @@ def _ovals(font: ufoLib2.Font, name: str) -> list[tuple]:
         bottom, top = min(y for _, y in on), max(y for _, y in on)
         middle = (bottom + top) / 2
         flat = [x - (y - middle) * lean for x, y in on]
-        out.append((bottom, top, max(flat) - min(flat)))
-    return out
+        wide = max(flat) - min(flat)
+        if len(contour) == 12 and len(on) == 4 and top - bottom < 2 * wide:
+            out.append(((min(flat) + max(flat)) / 2, middle, wide,
+                        top - bottom))
+    return sorted(out)
 
 
 @pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)
-def test_the_round_dots_of_yi_match_the_round_dieresis(ufo: Path):
-    """Its line and height, and the weight of the square dots; in the
-    Thin masters it is the round dieresis' own dot, which Inter drew
-    lighter than the tall square one."""
+def test_a_round_dot_is_a_circle(ufo: Path):
+    """As wide as tall to two units, Inter's rounding, and one more
+    along a lean, in every round glyph that draws one; and no glyph
+    flattens a round part."""
 
     font = ufoLib2.Font.open(ufo)
-    wide = _ovals(font, "dieresiscomb.round")
-    narrow = _ovals(font, "dieresiscomb.narrow.round")
-    square = _dots(font, "dieresiscomb.narrow")
+    seen = 0
+    for glyph in font:
+        if ".round" not in glyph.name:
+            continue
+        for _, _, wide, tall in _ovals(font, glyph.name):
+            assert abs(wide - tall) <= 2 + _unit(font), glyph.name
+            seen += 1
+        for part in glyph.components:
+            t = part.transformation
+            if part.baseGlyph in ROUND_PARTS:
+                assert abs(t.xx) == abs(t.yy), glyph.name
 
-    assert {(b, t) for b, t, _ in narrow} == {(b, t) for b, t, _ in wide}
-    assert all(w <= wide[0][2] + 1 for _, _, w in narrow)
-    for (bottom, top, width), dot in zip(narrow, square, strict=True):
-        ink = math.pi / 4 * width * (top - bottom)
-        assert width >= wide[0][2] - 1 or ink >= INK * dot[2] * dot[3], \
-            (ink, dot[2] * dot[3])
+    assert seen >= DRAWN_ROUND
+
+
+@pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)
+def test_the_round_dots_have_the_diameter_of_their_master(ufo: Path):
+    """The round dot of `i`, the round dieresis and the round dots of
+    `ї`, which stand on the line of the round dieresis."""
+
+    font = ufoLib2.Font.open(ufo)
+    dot, pair, narrow, gap = ROUND[_master(ufo)]
+    (tittle,) = _ovals(font, "dotaccentcomb.round")
+    wide = _ovals(font, "dieresiscomb.round")
+    left, right = _ovals(font, "dieresiscomb.narrow.round")
+
+    assert tittle[2] == pytest.approx(dot, abs=1)
+    assert [oval[2] for oval in wide] == pytest.approx([pair, pair], abs=1)
+    assert (left[2], right[2]) == pytest.approx((narrow, narrow), abs=1)
+    assert right[0] - left[0] - narrow == pytest.approx(gap, abs=1)
+    assert gap >= INTERS_GAP[_master(ufo)]
+    assert narrow <= pair
+    assert (left[1], right[1]) == pytest.approx((wide[0][1],) * 2, abs=0.5)
