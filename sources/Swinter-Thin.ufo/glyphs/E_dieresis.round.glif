@@ -5,7 +5,7 @@
   <anchor x="640" y="0" name="cedilla"/>
   <anchor x="1048" y="0" name="ogonek"/>
   <anchor x="232" y="1490" name="tonos"/>
-  <anchor x="640" y="1839" name="top"/>
+  <anchor x="640" y="1845" name="top"/>
   <outline>
     <component base="E"/>
     <component base="dieresiscomb.round" xOffset="42" yOffset="372"/>

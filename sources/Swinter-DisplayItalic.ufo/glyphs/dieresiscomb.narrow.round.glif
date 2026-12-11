@@ -1,38 +1,38 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dieresiscomb.narrow.round" format="2">
   <note>
-The dieresis of the letters one stem wide (/yi-cy /Yi-cy iotadieresis (trimmed: greek) Iotadieresis (trimmed: greek)): its dots are closer than those of /dieresiscomb.round. Redraw together with /dieresiscomb.round.
+The dieresis of the letters one stem wide (/yi-cy /Yi-cy iotadieresis (trimmed: greek) Iotadieresis (trimmed: greek)): circles of its own diameter, closer than those of /dieresiscomb.round. They fill the advance /yi-cy and /Yi-cy take from /dieresiscomb.narrow: change them together.
 </note>
   <anchor x="648" y="1056" name="_top"/>
-  <anchor x="721" y="1494" name="top"/>
+  <anchor x="718" y="1476" name="top"/>
   <outline>
     <contour>
-      <point x="563" y="1262" type="curve" smooth="yes"/>
-      <point x="612" y="1262"/>
-      <point x="661" y="1314"/>
+      <point x="558" y="1281" type="curve" smooth="yes"/>
+      <point x="611" y="1281"/>
+      <point x="663" y="1324"/>
       <point x="671" y="1378" type="curve" smooth="yes"/>
-      <point x="682" y="1442"/>
-      <point x="650" y="1494"/>
-      <point x="601" y="1494" type="curve" smooth="yes"/>
-      <point x="552" y="1494"/>
-      <point x="504" y="1442"/>
-      <point x="493" y="1378" type="curve" smooth="yes"/>
-      <point x="483" y="1314"/>
-      <point x="514" y="1262"/>
+      <point x="680" y="1432"/>
+      <point x="643" y="1476"/>
+      <point x="589" y="1476" type="curve" smooth="yes"/>
+      <point x="536" y="1476"/>
+      <point x="485" y="1432"/>
+      <point x="476" y="1378" type="curve" smooth="yes"/>
+      <point x="468" y="1324"/>
+      <point x="504" y="1281"/>
     </contour>
     <contour>
-      <point x="801" y="1262" type="curve" smooth="yes"/>
-      <point x="850" y="1262"/>
-      <point x="899" y="1314"/>
-      <point x="909" y="1378" type="curve" smooth="yes"/>
-      <point x="920" y="1442"/>
-      <point x="888" y="1494"/>
-      <point x="839" y="1494" type="curve" smooth="yes"/>
-      <point x="790" y="1494"/>
-      <point x="742" y="1442"/>
+      <point x="813" y="1281" type="curve" smooth="yes"/>
+      <point x="866" y="1281"/>
+      <point x="918" y="1324"/>
+      <point x="926" y="1378" type="curve" smooth="yes"/>
+      <point x="935" y="1432"/>
+      <point x="898" y="1476"/>
+      <point x="844" y="1476" type="curve" smooth="yes"/>
+      <point x="791" y="1476"/>
+      <point x="740" y="1432"/>
       <point x="731" y="1378" type="curve" smooth="yes"/>
-      <point x="721" y="1314"/>
-      <point x="752" y="1262"/>
+      <point x="723" y="1324"/>
+      <point x="759" y="1281"/>
     </contour>
   </outline>
 </glyph>

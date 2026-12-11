@@ -7,6 +7,6 @@ Sits right in between center of x-height and center of cap height
 </note>
   <anchor x="19" y="704" name="_centerr"/>
   <outline>
-    <component base="period" xOffset="100" yOffset="606"/>
+    <component base="period" xOffset="97" yOffset="588"/>
   </outline>
 </glyph>

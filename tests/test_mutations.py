@@ -179,7 +179,9 @@ def test_every_target_is_set_or_counted(report: Report):
     sets since every dotted letter has a round twin of its own (SW-19).
     The share set merged was 70.0% before SW-296 gave the square quotes
     their pairs with Greek and Cyrillic groups, 190 more of two scripts.
-    After the trim (D-100): 38,660 pairs and 13,582 attachments."""
+    After the trim (D-100): 38,660 pairs and 13,582 attachments, 97
+    other. `commabelowcmb.round` (D-95) is a second round mark below
+    and brings 124 more of the same: 221."""
 
     for kind, reasons in (("kerning", {"two scripts", "other glyphs"}),
                           ("marks", {"composed", "other glyphs"})):
@@ -193,7 +195,7 @@ def test_every_target_is_set_or_counted(report: Report):
         assert set(by_reason) <= reasons, by_reason
         assert reach["merged"] > 0.69 * reach["targets"]
         assert reach["unreachable"] < 0.25 * reach["targets"]
-        assert by_reason.get("other glyphs", 0) <= 120
+        assert by_reason.get("other glyphs", 0) <= 225
 
 
 def test_nothing_else_differs(report: Report):

@@ -10,6 +10,12 @@
 # its value in every master. A pair goes to the square quotes' group
 # with the value less what the square quote's side bearing is smaller
 # by, never past 0, then eased to the level of Inter's own pairs.
+#
+# `slack`: what a pair may lack of that level and still keep it, in
+# units. A hundredth, far under what an outline flattened to half a
+# unit measures to: a pair 0.003 short is not eased a whole unit.
+
+slack = 0.01
 
 [Roman]
 masters = ["Thin", "DisplayThin", "Regular", "Display", "Black", "DisplayBlack"]

@@ -1065,6 +1065,7 @@
       <string>tildecomb</string>
       <string>dotbelow</string>
       <string>commabelowcmb</string>
+      <string>commabelowcmb.round</string>
       <string>space</string>
       <string>nbspace</string>
       <string>narrownbspace</string>
@@ -2445,6 +2446,8 @@
       <key>commaaccent.round</key>
       <string>mark</string>
       <key>commabelowcmb</key>
+      <string>mark</string>
+      <key>commabelowcmb.round</key>
       <string>mark</string>
       <key>d</key>
       <string>base</string>

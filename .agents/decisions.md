@@ -346,6 +346,344 @@ Tawallammat Tamajaq, 810k. Pinyin, Mandarin's and Hakka's, is a
 transliteration to Hyperglot, outside the 672. The cut groups come
 back later, one by one, each as a visual PR (D-105).
 
+### D-95 The combining comma below is the comma below a letter
+
+2026-12-11, decided in #44's review by the chief of staff, on the
+maintainer's rule that the commas match. U+0326 (`commabelowcmb`),
+set under a letter that has no glyph with the comma (`k̦ d̦ m̦`), was
+Inter's wedge still, -146 to -556 at Regular, beside the comma of
+`ķ ș`, -159 to -650.
+
+- It is `commaaccent` as a part, its `_bottom` on the mark's own
+  anchor, in all 12 masters (`below` of `scripts/quote_rules.py`).
+- Built on a part `ss04` swaps, it gets a round twin by rule,
+  `commabelowcmb.round` on `commaaccent.round` (`complete_twins.py`),
+  and its rule in `ss04`: Inter's wedge was the same in both
+  families. One glyph more: 1,446 in the Roman, 1,414 in the Italic.
+- `tests/test_quote_rules.py` holds it; the round twin is one more
+  round mark below, which no text sets under a letter with a round
+  twin of its own (`tests/test_mutations.py`: 221 such attachments
+  for 97).
+
+### D-94 What round two leaves as it is
+
+2026-12-11, by the design agent, for the maintainer's review.
+
+- The Italic's round `! ?` do not keep the Roman's white over the
+  dot: Inter drew them apart (`?` 346 / 199 / 99 in Display for 258 /
+  167 / 75, `!` 84 at Black for 92). Each keeps its own; a redraw is
+  SW-343.
+- Display Black's round dot of `i` and round dieresis keep Inter's
+  `top`, 13 over the dot and 32 under the top of the dieresis; the
+  other masters' follow the dot (D-89).
+- The turned comma of `ģ` (SW-328) and the raised dots of Thin
+  (SW-330) are as they were.
+- A cut group that comes back brings the dots it was cut with:
+  SW-341 lists what each must redo.
+- Display Black's round dots stand 4 to 8 units over the capital's
+  overshoot zone, where Inter's ended inside it: SW-344.
+- A round dot is as wide as tall and keeps the tension of Inter's
+  curve: its radius differs by up to 7 units around (the dot of the
+  round `!` at Black, 410 across), 4 in Display Black's dieresis.
+
+### D-93 The reversed quotes of the Italic: the Roman's, turned over
+
+2026-12-11, by the design agent. Replaces `mirror` of D-81, which
+moved a drawn glyph by the differences of its model and failed on a
+Black head. The Italic draws `‛` and, in the round family, `‛ ‟`
+where the Roman turns a part over (`quotereversed`,
+`quotereversed.round`, `quotedblreversed.round`).
+
+- Each is its model with the lean taken out, mirrored about the
+  middle of the single glyph's advance, point for point backwards,
+  the lean put back: what the Roman's component does. The double one
+  is two of it, the Roman's step apart.
+- Before, a drawn point stood up to 1.0 unit off that place in the
+  square quote and up to 2.6 in the round one; at Regular the round
+  one 84, where Inter drew its inner edge another way.
+- A glyph turned over leans the other way under its points, so its
+  curves passed them: by up to 18.7 units in the round quote (Thin),
+  11.3 in the square one; Inter's own drawings by up to 10.3. Each
+  curve that passes its ends gets a point where it turns, in all six
+  masters on its own curve (`extremes`): 2 points in the square
+  quote, 4 in the round one. The outline stays within 0.5 units.
+  Found in #44's review.
+- `tests/test_quote_rules.py` holds each against its model, and that
+  no curve of one passes its ends.
+
+### D-92 The round comma and quotes end in an upright cut (SW-250)
+
+2026-12-11, by the maintainer (Q7, answer A); the drawing by the
+design agent. Amends D-60: the round family is part of the dot job's
+second round on his word, SW-250 with it. His words in D-15: "the
+only problem, rounded has not straight terminals".
+
+- One drawing, `quoteright.round`; the round comma, the other round
+  quotes and `;` are built on it. Its tail ended in a cut aslant,
+  the lower end 44 units right of the upper one. The lower end
+  stands under the upper one now, and both edges of the tail arrive
+  level and leave the head upright, their handles 0.6 of the way to
+  the corner, as in the square comma (0.57 to 0.65). The head, the
+  depth, the 23 points and the advance stay.
+- The cut is as tall as the end was: 92 at Regular, 137 at Black, 90
+  and 137 in Display. Thin was a leaning hairline with a ring, its
+  end 8 tall: it gets a hook with a cut of 40, the square comma's,
+  and its outer edge starts at the head's rightmost point.
+- The Italic: the lean is taken out about half the x-height, the
+  rule applied, the lean put back; the cut leans as the square
+  comma's does. Its drawn reversed quotes follow by D-93.
+- Looked at point by point in Thin and Black, and from Thin to Black
+  at 16 px and large, Roman and Italic. Drawn by rule, not by hand:
+  for his eye.
+
+### D-91 The round dots of `ї`: circles the advance holds
+
+2026-12-11, by the maintainer (Q6, answer A: "ї dots should never be
+streched"; of the gap, Q1: "resulting distance between dots looks too
+tight, i would make it just a bit bigger"). Reverses D-71, whose
+ovals were as heavy as the square dots. The gaps were put right in
+#44's review: the first numbers set every gap but Thin's tighter than
+Inter's.
+
+- The round `ї` has the advance and the pair of the square one (D-61,
+  D-62, D-83, D-84). In them the two circles follow one rule: the gap
+  is Inter's or wider, never tighter; the diameter is the largest
+  that leaves the dots of `її` 1.5 gaps apart with the pair counted
+  (two diameters and 2.5 gaps are the advance and the pair), and no
+  larger than a dot of the round dieresis (D-90). Diameter and gap:
+
+  | Master       | Inter's       | Now          |
+  | ------------ | ------------- | ------------ |
+  | Thin         | 94 x 94, 80   | 106, 92      |
+  | Regular      | 196 x 237, 80 | 215, 80      |
+  | Black        | 299 x 338, 68 | 325, 68      |
+  | DisplayThin  | 94 x 94, 48   | 94, 48       |
+  | Display      | 177 x 232, 60 | 195, 60      |
+  | DisplayBlack | 282 x 378, 52 | 317, 55      |
+
+- Thin: the diameter is the round dieresis's and the gap takes the
+  rest. Display Thin keeps Inter's dots and gap (D-90): 2.08 gaps.
+  Display Black: the gap 3 wider than Inter's, the master his remark
+  was about; the diameter is what that leaves.
+- They stand on the middle the pair had and on the centre line of
+  the round dieresis; `top` follows their top (D-89).
+- In the built fonts `її` with `ss04` stands 1.50 gaps apart at
+  Regular and Black of both sizes (1.15 to 1.19 before; without the
+  pair 1.00 to 1.38), and 1.49 to 3.06 from `wght` 100 to 900 at
+  `opsz` 14, 23 and 32: the most is `ЇЇ` in Display Thin.
+- The floor of D-67 from `’` to the round dots of `ї` at Display
+  Black is 80. The sources keep 80.2 (Roman, the pair +16) and 80.6
+  (Italic, +15), on outlines flattened to a hundredth of a unit. The
+  built fonts measure 79.9 and 80.2 there (80.5 and 80.4 before): the
+  compiler's quadratic curves, SW-345.
+
+### D-90 The diameters of the round dots
+
+2026-12-11, by the maintainer (Q6, answer A, and of Display: "i
+would probably make round dots a bit smaller in display sizes, at
+least for light fonts (text is fine)"); the numbers by the design
+agent. Amends D-78's last point and D-59's: the round family has
+rules of its own. His words: "circular dots can be wider than stem,
+like in other fonts. i would make different rules for them".
+
+- The dot of `i`: the stem at Black, Inter's width at Regular (1.39
+  stems), the round full stop at Thin in text (2.3 stems). The round
+  dieresis: the width it had. Before and now:
+
+  | Master       | Dot of `i`      | Dieresis        |
+  | ------------ | --------------- | --------------- |
+  | Thin         | 94 -> 106       | 94 -> 106       |
+  | Regular      | 251 x 238 -> 250 | 237            |
+  | Black        | 396 x 368 -> 402 | 352 x 338 -> 352 |
+  | DisplayThin  | 94              | 94              |
+  | Display      | 232             | 232             |
+  | DisplayBlack | 426 x 384 -> 400 | 402 x 378 -> 402 |
+
+- Display Thin keeps Inter's 94, where answer A had 108: his change.
+  Display Regular keeps 232, looked at beside text Regular from 20
+  to 48 px: its dot is to its full stop (250) as the text one is to
+  its own (250 to 270), so it wants no less. Light and ExtraLight of
+  Display follow between the two.
+- Each keeps its centre: the Black dot of `i` ends 127 units over
+  the capitals for 110, and 97 over its stem for 114; a round dot
+  below a letter comes as much closer to it.
+- Evidence, dot width in stems, lightest / Regular / heaviest: Onest
+  1.88 / 1.35 / 1.21, Fixel 2.25 / 1.34 / 1.12, Inter 2.04 / 1.39 /
+  0.99. Ours: 2.30 / 1.39 / 1.00 in text.
+
+### D-89 A round dot is a true circle
+
+2026-12-11, by the maintainer (Q6: the round dots "should never be
+streched"); which glyphs, by the design agent. Inter flattened its
+round dots as the weight grew: 396 by 368 on `i` at Black, 428 by 398
+under `!`.
+
+- Every round dot drawn in the sources is a circle, as wide as tall
+  within 2 units, in every master: 16 dots. Made so: the dot of `i`,
+  the round dieresis and the narrow one (D-90, D-91), the round full
+  stop of Black (412 by 406 becomes 410), the dots of the round
+  `! ¡ ?` at Black (428 by 398 becomes the round full stop's 410,
+  the edge away from the stem where it was) and of the superscript
+  `i j` (a circle of the ink the oval had: 189 by 164 becomes 176 at
+  Regular). `÷` and the warning sign had circles. What is built on
+  them follows.
+- In the Italic a round dot is that circle, leaning as Inter's did.
+- `top` follows the highest point of a round glyph it sat on (SW-31):
+  29 glyphs at Regular, 60 at Thin and Black, 3 to 7 in Display. A
+  mark stacked on a round dot keeps its distance.
+- Evidence: Onest and PT Root UI keep circles at every weight.
+- `tests/test_dot_rules.py`: a round dot is a circle; the diameters.
+
+### D-88 `! ?` hold the full stop whole; at Black the stem keeps its white
+
+2026-12-11, by the maintainer (Q3, answer A); the stems by the design
+agent. In the Black masters of the text size `! ?` held the full stop
+at 0.914 of its height, 408 by 351 beside 408 by 384: Inter's, from
+before the square dots.
+
+- The dot of `! ?` is the full stop as it is, in every master;
+  `¡ ¿` and the capital forms are these, turned over.
+- At Black the stem keeps the white Inter left over the dot: 115 in
+  text, so the stem ends 33 higher; 88 in Display, where the full
+  stop is 46 shorter (D-86) and the stem 46 longer. The cut of `!`
+  slides along the edges of its stem; the neck of `?`, 34 tall,
+  moves whole, and the curve into it keeps its other end: its handle
+  at the neck takes its share of the rise, no point is added.
+- The round `! ? ¡`: the same white under the new circle (D-89), 92
+  in text, the stem 12 shorter (5 and 13 in the Italic).
+- From Thin to Regular the stems stay, as in D-74: the white follows
+  the full stop, 247 and 217 at Regular as in `v0.2`.
+
+### D-87 The tail of the comma ends lower
+
+2026-12-11, by the maintainer (Q5, answer A). Amends D-74, where the
+comma kept its depth, and the numbers of D-75 and D-77.
+
+- Every point of the comma under the baseline moves down along the
+  lean: 40 units in text, 30 in Display. The head and the hook stay
+  as drawn. The comma ends at -313 in Thin and Regular for -273, -394
+  at Black for -354; Display -303, -303 and -368 for -273, -273 and
+  -338.
+- A quote is that comma with its top on the capital height: `’`
+  begins at 981 / 945 / 712, Display 971 / 971 / 784 (1021 / 1021 /
+  752, 1001 / 1001 / 768). `'` and `"` end with it (D-75), `; ‚ „ ‛
+  ‟` follow.
+- The comma below a letter (D-77) reaches -632 / -650 / -652,
+  Display -639 / -601 / -618 (-596 / -582 / -624, -612 / -574 /
+  -629). The lowest sign of the fonts ends at -654, so no line and
+  no bound of the fonts moves; a test holds the comma above it.
+
+### D-86 The full stop: `v0.2`'s at text Regular, shorter at Display Black
+
+2026-12-11, by the maintainer (Q2 and Q4, answer A). Amends D-74.
+
+- Text Regular: 220 by 196 becomes 234 by 232 again, the square of
+  `v0.2`: D-74 had taken a fifth of its ink. The dot of `i` stays
+  196 tall, so in text only Thin's full stop, 56 by 196, is as tall
+  as its dot.
+- Display Black: 400 by 384 becomes 400 by 338, the height of its
+  dot of `i`. In Display the full stop is as tall as the dot at every
+  weight. Text Black keeps 408 by 384 over a dot of 260.
+- The head of comma and quotes, `: ; ! ? …`, the middle dot and what
+  else `scripts/quote_rules.py` walks follow, by its rules.
+- `'` has the side bearings of the head (D-75): at text Regular 14
+  units narrower, 470 for 484, `"` 810 for 824.
+
+### D-85 What follows in the kerning: `'`, the tucks, the floors
+
+2026-12-11, by the design agent, by the rules of D-62 to D-80; no
+new rule but the last point.
+
+- Inter's pairs of `'` move by what its side bearing lost (D-79):
+  `A'` -97 to -90 at text Regular.
+- The tucks of D-63 are taken again for the new head and tail (D-80).
+  The level, the least distance Inter's own seven pairs leave, square
+  family, before and now: Thin 252 and 234, Regular 248 and 203,
+  Black 162 and 154; Display 161 and 144, 164 and 145, 104 and 109.
+  The longer quote comes down to the letter; Inter's own pairs are
+  not touched.
+- The floors of D-64, D-67 and D-76 are found again. The largest
+  moves: `‘J` -320 to -165 at Black, where the head 40 units lower
+  meets the hook; `ɨ‘` +78 at Black; a low quote before `ғ` 91
+  tighter at Display Black, under the shorter head.
+- One kerning for both families stays (D-62): a floor is taken over
+  both, so the round shapes move pairs the square family sets too.
+  Black Italic: `Yë Yö Уё` 1 unit looser, by the round dieresis.
+- New (SW-374): a pair of the record on a kerning group the trim
+  took members from is taken again like the others, over the letters
+  left; D-105 kept it as it stood, and the longer quote made that
+  stale. Of the 84 pairs per style, 71 are taken; 11 wait for a glyph
+  or an emptied group, 2 for a group left with no written letter
+  (`γ‘`, `’ɛ`), as they stand. What the letters that left give by
+  themselves, measured on the sources before this change: `’C`
+  tighter in ten masters, 0 to -44 at text Regular, once held by
+  the Greek `Ο Θ Φ`; at Black `B‘` -13 to -26 and `s‘` -18 to -41,
+  once held by `β` and `ε`. Every other move of the 50 is the
+  quote's.
+- A tuck within 0.01 units of its level keeps it (`slack` of
+  `tucked-pairs.toml`, read by the script and the test), as the tuck
+  test has always measured.
+  Without it `‘л` at Black, 0.003 short of the level at -130, was
+  eased to -129. A floor has no slack. Found in #44's review.
+
+### D-84 `її ЇЇ`: the dots 1.5 gaps apart, by a pair if need be
+
+2026-12-11, by the maintainer (Q1: "resulting distance between dots
+looks too tight, i would make it just a bit bigger (it's ok, that
+it's becoming wider, we will fix it with god kernings)"); the
+numbers by the design agent. Amends D-53: its 1.15, and "no kerning".
+
+- In `її` and `ЇЇ` the dots stand 1.5 gaps apart across the two
+  letters, so each pair stays with its stem. What the advance (D-83)
+  lacks of that is a kerning pair of the two glyphs: 0 / 20 / 26 in
+  Thin / Regular / Black, Display 0 / 8 / 28 (the Italic a unit
+  less). It is in every master, 0 included, and both families set
+  it (D-62).
+- No pair for `ії`, whose dots stand 1.75 gaps or more from the dot
+  of `і`, and none for `Її`, whose dots stand on two lines. The pair
+  acts across a combining mark too.
+- In the built fonts `її` stands 1.49 to 1.54 gaps apart from `wght`
+  100 to 900 at `opsz` 14, 23 and 32, in the Italic to 1.55 (both
+  ends in Display: `wght` 600 and Thin); it was 1.15 to 1.22.
+- Still no ligature (D-70). Where kerning is off the advance alone
+  holds 1.31 gaps at Regular and 1.11 at Display Black.
+- Evidence (D-53): PT Sans 2.0 at Regular and 1.64 at Bold, Noto
+  Sans 1.5.
+
+### D-83 `ї Ї`: dots as wide as the dot of `i`, a wider letter
+
+2026-12-11, by the maintainer (Q1, answer A, the gap his change: see
+D-84). Reverses D-70; new numbers for D-53.
+
+- The dots of `ї Ї` are as wide as the dot of `i` from Thin to
+  Regular and three quarters of the stem at Black; they were 0.93 of
+  the dot at Regular and 0.69 of the stem at Black. They keep their
+  height and their line (D-68).
+- The gap stays near D-53's; answer A had it tighter (100 and 72,
+  Display 72 and 56). The letter grows by what the dots gained.
+  Dot, gap and advance, before and now:
+
+  | Master       | Dot        | Gap        | `ї`        | `Ї`        |
+  | ------------ | ---------- | ---------- | ---------- | ---------- |
+  | Thin         | 46         | 158 -> 140 | 442        | 510        |
+  | Regular      | 168 -> 180 | 106 -> 108 | 564 -> 610 | 564 -> 610 |
+  | Black        | 276 -> 300 | 90 -> 88   | 746 -> 794 | 746 -> 794 |
+  | DisplayThin  | 46         | 108 -> 96  | 328 -> 336 | 382        |
+  | Display      | 156 -> 170 | 80         | 484 -> 532 | 484 -> 532 |
+  | DisplayBlack | 264 -> 296 | 68 -> 72   | 676 -> 744 | 676 -> 744 |
+
+  The Italic the same, leaning; its advances 1 more where `і`'s are.
+- `ї` is 0 / 114 / 188 units wider than `і`, Display 22 / 110 / 172
+  (0 / 68 / 140 and 14 / 62 / 104). `Ї` has the advance of `ї`, or
+  of `І` where that is wider. The stem stays in the middle: the
+  letter and its anchors move right by half of what it gained. The
+  serif `Ї` of `cv08` keeps its advance, wider already.
+- A quote keeps the floor from the dots (D-66, D-67): the least
+  white from `’` to the dots of `ї` is 190 units in text and 103 in
+  Display (189 and 107).
+- Evidence: Geist sets the dots of `ї` as wide as its dot of `i`
+  (1.00 at every weight).
+
 ### D-82 The dot in `ʘ Ͼ Ͽ` stays a dot; the raised dots follow
 
 2026-12-02, by the chief agent under D-52 (the rule), by the design
@@ -371,7 +709,8 @@ stop; as tall as the dot of `i` (D-74) their dot would be a bar 56 by
 2026-12-02, by the chief agent under D-52. Phase 1 had measured the
 Roman only. Every rule of D-74 to D-80 runs on the six Italic masters
 with the lean taken out and put back; the pictures were looked at from
-Thin to Black, text and Display.
+Thin to Black, text and Display. Its third point is D-93's now
+(2026-12-11).
 
 - The comma, the comma below a letter and the quotes lean as their
   stems do: a head 56 by 196 leaning 9.4 degrees is the dot of `i`
@@ -440,7 +779,9 @@ groups, one value at every weight.
 ### D-78 The round family: `ŀ Ŀ`, the tabular comma, the Thin dot
 
 2026-12-02, by the chief agent under D-52. The round family keeps
-Inter's dots, commas and quotes (D-71); three things of its own:
+Inter's dots, commas and quotes (D-71); three things of its own. Its
+last point is amended by D-90 (2026-12-11): the round dots have
+rules of their own.
 
 - `Ŀ` with `ss04` carried the round dot of `i` moved down, beside a
   round raised full stop in `ŀ`. It takes `periodcentered.round` on the
@@ -573,7 +914,8 @@ of the curly apostrophe) and the chief agent under D-52 (the numbers).
 2026-12-02, by the maintainer (the head of the quote as tall as the
 dot of `i`) and the chief agent under D-52 (which masters, the
 widths). The full stop is the head of comma and quotes (D-69), so it
-is one decision.
+is one decision. Amended 2026-12-11: text Regular and Display Black
+by D-86, the depth of the comma by D-87, `! ?` by D-88.
 
 - Thin 90 by 90 becomes 56 by 196, text Regular 234 by 232 becomes
   220 by 196, Display Thin 80 by 80 becomes 58 by 216. Display Regular
@@ -683,6 +1025,8 @@ not:
 
 ### D-71 The round dots of `ї`: as heavy as the square ones
 
+Reversed by D-89 to D-91 (2026-12-11): the round dots are circles.
+
 2026-12-02, by the chief agent under D-52. The maintainer: the round
 dots of `ї` "doesn't match the boldness of the square ones". #38 had
 fitted circles into the square mark's width: 180 x 180 at Regular
@@ -720,6 +1064,8 @@ shorter than every other round dot.
   dieresis.
 
 ### D-70 The square dots of `ї` keep their width; no ligature
+
+Reversed by D-83 and D-84 (2026-12-11), but for the ligature.
 
 2026-12-02, by the chief agent under D-52. The maintainer wants the
 dots of `ї` to look like the dot of `i`; in Display Regular he tried
@@ -1251,7 +1597,8 @@ Regular): as taken.
 
 ### D-60 What left the dot job: SW-275 and SW-250
 
-2026-12-02, by the chief agent under D-52.
+2026-12-02, by the chief agent under D-52. SW-250 came back into it
+with D-92 (2026-12-11).
 
 - SW-275 (the stress mark on `ї`) is no dot problem: the combining
   acute attaches to no Cyrillic letter, it stands 168 units behind
@@ -1400,6 +1747,9 @@ on Latin too", changed the same day on the review of #38.
   The maintainer's bar: keep Inter where it is fine.
 
 ### D-53 `ї Ї`: a narrow dieresis and their own width, no kerning
+
+Its numbers are D-83's now, its 1.15 and "no kerning" D-84's
+(2026-12-11).
 
 2026-12-02, by the chief agent under D-52 (SW-20, SW-55). The
 maintainer's guess had been closer dots plus kerning; his words on

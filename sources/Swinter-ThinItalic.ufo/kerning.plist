@@ -84,6 +84,20 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>0</integer>
     </dict>
+    <key>Idieresis</key>
+    <dict>
+      <key>quotedbl</key>
+      <integer>0</integer>
+      <key>quotesingle</key>
+      <integer>0</integer>
+    </dict>
+    <key>Idieresis.round</key>
+    <dict>
+      <key>quotedbl</key>
+      <integer>0</integer>
+      <key>quotesingle</key>
+      <integer>0</integer>
+    </dict>
     <key>Istroke</key>
     <dict>
       <key>Dcroat</key>
@@ -148,6 +162,8 @@
     </dict>
     <key>Khook</key>
     <dict>
+      <key>public.kern2.quoteleft.ss08</key>
+      <integer>0</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>0</integer>
       <key>quotedbl</key>
@@ -643,6 +659,20 @@
       <key>quotesingle</key>
       <integer>0</integer>
     </dict>
+    <key>Yi-cy</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.round</key>
+      <integer>0</integer>
+    </dict>
+    <key>Yi-cy.round</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.round</key>
+      <integer>0</integer>
+    </dict>
     <key>Ytilde</key>
     <dict>
       <key>public.kern2.comma</key>
@@ -783,7 +813,7 @@
     <key>chook</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-53</integer>
+      <integer>-50</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-110</integer>
       <key>quotedbl</key>
@@ -1441,7 +1471,7 @@
     <key>ohornacute</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-53</integer>
+      <integer>-50</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-110</integer>
       <key>quotedbl</key>
@@ -1452,7 +1482,7 @@
     <key>ohorndotbelow</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-53</integer>
+      <integer>-50</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-110</integer>
       <key>quotedbl</key>
@@ -1463,7 +1493,7 @@
     <key>ohorndotbelow.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-53</integer>
+      <integer>-50</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-110</integer>
       <key>quotedbl</key>
@@ -1474,7 +1504,7 @@
     <key>ohorngrave</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-53</integer>
+      <integer>-50</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-110</integer>
       <key>quotedbl</key>
@@ -1485,7 +1515,7 @@
     <key>ohornhookabove</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-53</integer>
+      <integer>-50</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-110</integer>
       <key>quotedbl</key>
@@ -1496,7 +1526,7 @@
     <key>ohorntilde</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-53</integer>
+      <integer>-50</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-110</integer>
       <key>quotedbl</key>
@@ -2394,9 +2424,9 @@
       <key>schwa</key>
       <integer>-116</integer>
       <key>yi-cy</key>
-      <integer>-58</integer>
+      <integer>-43</integer>
       <key>yi-cy.round</key>
-      <integer>-58</integer>
+      <integer>-43</integer>
     </dict>
     <key>public.kern1.Z</key>
     <dict>
@@ -3175,7 +3205,7 @@
       <key>public.kern2.quotedbl</key>
       <integer>0</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-53</integer>
+      <integer>-50</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-110</integer>
       <key>public.kern2.registered</key>
@@ -3729,6 +3759,10 @@
       <integer>0</integer>
       <key>Hbar</key>
       <integer>0</integer>
+      <key>Idieresis</key>
+      <integer>0</integer>
+      <key>Idieresis.round</key>
+      <integer>0</integer>
       <key>Istroke</key>
       <integer>0</integer>
       <key>Kabashkircyrillic</key>
@@ -3860,7 +3894,7 @@
       <key>ibreve</key>
       <integer>13</integer>
       <key>icaron</key>
-      <integer>3</integer>
+      <integer>0</integer>
       <key>icircumflex</key>
       <integer>0</integer>
       <key>idieresis</key>
@@ -4000,6 +4034,8 @@
       <key>uni0244</key>
       <integer>0</integer>
       <key>uni024C</key>
+      <integer>0</integer>
+      <key>uni024D</key>
       <integer>0</integer>
       <key>uni2183</key>
       <integer>0</integer>
@@ -4213,7 +4249,7 @@
       <key>imacron</key>
       <integer>0</integer>
       <key>itilde</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>jcircumflex</key>
       <integer>0</integer>
       <key>kabashkircyrillic</key>
@@ -4225,11 +4261,11 @@
       <key>micro</key>
       <integer>-58</integer>
       <key>numbersign</key>
-      <integer>-72</integer>
+      <integer>-67</integer>
       <key>public.kern2.A</key>
       <integer>-270</integer>
       <key>public.kern2.C</key>
-      <integer>-70</integer>
+      <integer>-81</integer>
       <key>public.kern2.Elcyrillic</key>
       <integer>-69</integer>
       <key>public.kern2.J</key>
@@ -4265,7 +4301,7 @@
       <key>public.kern2.s</key>
       <integer>-200</integer>
       <key>public.kern2.seven</key>
-      <integer>-51</integer>
+      <integer>-49</integer>
       <key>public.kern2.six</key>
       <integer>-58</integer>
       <key>public.kern2.slash</key>
@@ -4289,7 +4325,7 @@
       <key>scircumflex</key>
       <integer>-200</integer>
       <key>seven</key>
-      <integer>-51</integer>
+      <integer>-49</integer>
       <key>seveneighths</key>
       <integer>0</integer>
       <key>sevenroman</key>
@@ -6023,10 +6059,18 @@
     <dict>
       <key>public.kern2.quoteright.ss08</key>
       <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.round</key>
+      <integer>0</integer>
     </dict>
     <key>yi-cy.round</key>
     <dict>
       <key>public.kern2.quoteright.ss08</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.round</key>
       <integer>0</integer>
     </dict>
     <key>ytilde</key>

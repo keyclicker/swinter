@@ -58,10 +58,10 @@ AWAY = trim.away(SOURCES.parent)
 """Per style, the glyphs a coverage trim took (`trimmed.toml`): a
 pair or floor that names one waits for it."""
 
-THINNED = trim.thinned(SOURCES.parent)
-"""Per style, the kerning groups a trim took members from: a tuck of
-one is not taken again, it keeps the value found with them until
-they come back."""
+AWAY_GROUPS = trim.away_groups(SOURCES.parent)
+"""Per style, the kerning groups a trim emptied: a pair of one waits
+for it too. A group it only took members from has its tucks taken
+again, over the letters left (SW-374)."""
 
 ROUND = ".round"
 
@@ -317,13 +317,20 @@ def retaken(fonts: list[ufoLib2.Font]) -> list[tuple[str, str]]:
 
 
 def _standing(font: ufoLib2.Font, pairs: list[dict]) -> list[dict]:
-    """The pairs of the record a trim left whole: none of a glyph it
-    took or of a group it took members from (`THINNED`)."""
+    """The pairs of the record that can be taken: none of a glyph a
+    trim took or of a group it emptied, and none of a group it left
+    no written letter in, with nothing to keep the level for. Those
+    wait as they stand."""
 
     style = STYLES[bool(font.info.italicAngle)]
-    away = AWAY[style] | THINNED[style].keys()
-    return [pair for pair in pairs
-            if not set(square((pair["first"], pair["second"]))) & away]
+    away = AWAY[style] | AWAY_GROUPS[style]
+
+    def stands(pair: dict) -> bool:
+        names = square((pair["first"], pair["second"]))
+        return not set(names) & away and all(
+            members(font, name) for name in names)
+
+    return [pair for pair in pairs if stands(pair)]
 
 
 def same_groups(font: ufoLib2.Font) -> None:
@@ -423,6 +430,11 @@ drawn for Inter's wedges, and run a letter into the quote from Bold."""
 
 SLIGHT = 20
 """A tuck under this many units is none: 0.14 px at 14 px."""
+
+SLACK = tomllib.loads(TUCKED.read_text(encoding="utf-8"))["slack"]
+"""What a tuck may lack of its level and still keep it, the record's:
+`tests/test_dots.py` clears a tuck by the same. A floor has no
+slack."""
 
 FACES = {KERN1 + "quoteleft.ss08": ("quoteleft", "quotereversed"),
          KERN1 + "quoteright.ss08": ("quoteright",),
@@ -794,15 +806,16 @@ def under(font: ufoLib2.Font, left: str, right: str,
 def tucks(fonts: list[ufoLib2.Font], lines: list[list[Inks]],
           tucked: list[tuple[str, str]]) -> None:
     """Ease each pair of ``tucked``, the square quotes' new ones, to
-    the level of `OWN` in each family at the masters, for every glyph
-    of `WRITTEN` it stands for, never past 0, one value for both
-    families. One left with less than `SLIGHT` in every master goes."""
+    the level of `OWN`, less `SLACK`, in each family at the masters,
+    for every glyph of `WRITTEN` it stands for, never past 0, one
+    value for both families. One left with less than `SLIGHT` in every
+    master goes."""
 
     font = fonts[0]  # every master has the same glyphs, groups and pairs
 
     def level(first: str, second: str) -> Callable[[Inks], list[Spaced]]:
         return lambda inks: [
-            Spaced(*pair, inks.level(family))
+            Spaced(*pair, inks.level(family) - SLACK)
             for left in members(font, first)
             for right in members(font, second)
             for family, pair in enumerate(families(font, left, right))]

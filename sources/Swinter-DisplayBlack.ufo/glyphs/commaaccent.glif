@@ -2,6 +2,6 @@
 <glyph name="commaaccent" format="2">
   <anchor x="191" y="0" name="_bottom"/>
   <outline>
-    <component base="comma" xScale="0.7" yScale="0.7" yOffset="-392"/>
+    <component base="comma" xScale="0.7" yScale="0.7" yOffset="-360"/>
   </outline>
 </glyph>

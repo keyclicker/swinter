@@ -21,7 +21,9 @@
 # their overlap ids and their round twins, the same drawings, add 3.
 # The trim (D-100, 2026-12-10): the ids of what it cut left, rules
 # split where their fonts lost different ones; no id came in (the two
-# it brought are open, SW-365).
+# it brought are open, SW-365). D-95 (2026-12-11): `commabelowcmb` is
+# the comma below a letter now, `uni0326`, and has a round twin: 2
+# SW-45 overlap ids, the comma's own, measured with skia-pathops.
 
 # -- case_mapping:missing-case-counterparts ------------------------------------
 
@@ -290,6 +292,8 @@ ids = [
     "overlaps_bit:no-overlaps-bit:comma.round",
     "overlaps_bit:no-overlaps-bit:comma.tf",
     "overlaps_bit:no-overlaps-bit:comma.tf.round",
+    "overlaps_bit:no-overlaps-bit:commabelowcmb",
+    "overlaps_bit:no-overlaps-bit:commabelowcmb.round",
     "overlaps_bit:no-overlaps-bit:currency",
     "overlaps_bit:no-overlaps-bit:dagger",
     "overlaps_bit:no-overlaps-bit:daggerdbl",
@@ -862,7 +866,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:zero.sups.slash",
     "overlaps_bit:no-overlaps-bit:zero.tf.slash",
 ]
-hits = 682
+hits = 684
 kind = "defect"
 cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
 
