@@ -86,6 +86,10 @@ KEEP_FOOT = ("period.numr", "threedotsabovecomb", "fourdotsabovecomb")
 HUNG = {"commaaccent": "comma", "tripleunderdotcomb": "ellipsis"}
 """A part hung under the baseline: its top stays, it grows downward."""
 
+SET_BELOW = {"commabelowcmb": "commaaccent"}
+"""The combining comma below (U+0326) to the comma below a letter: the
+same part, on the mark's own anchor (SW-340, `below`)."""
+
 LOWERED = ("quoteright", "quotedblright")
 """The low quotes are these, moved down to the comma's place."""
 
@@ -193,6 +197,26 @@ def follow(font: ufoLib2.Font, was: tuple, now: tuple) -> list[str]:
                 continue
             moved.append(glyph.name)
     return moved
+
+
+def below(font: ufoLib2.Font) -> list[str]:
+    """The marks of `SET_BELOW` in one master: the drawing goes and
+    the comma below a letter comes as a part, its `_bottom` on the
+    mark's own. The mark keeps its anchor and its advance. Not a step
+    of this script: `dot_round_two.py` runs it (D-95)."""
+
+    def bottom(name: str):
+        (anchor,) = [a for a in font[name].anchors if a.name == "_bottom"]
+        return anchor
+
+    for name, model in SET_BELOW.items():
+        own, its = bottom(name), bottom(model)
+        glyph = font[name]
+        glyph.contours.clear()
+        glyph.components.clear()
+        glyph.components.append(Component(
+            model, (1, 0, 0, 1, own.x - its.x, own.y - its.y)))
+    return list(SET_BELOW)
 
 
 def own_dot(font: ufoLib2.Font) -> None:

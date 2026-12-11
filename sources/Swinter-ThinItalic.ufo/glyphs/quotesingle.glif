@@ -4,8 +4,8 @@
   <unicode hex="0027"/>
   <outline>
     <contour>
-      <point x="271" y="1021" type="line"/>
-      <point x="312" y="1021" type="line"/>
+      <point x="264" y="981" type="line"/>
+      <point x="305" y="981" type="line"/>
       <point x="395" y="1490" type="line"/>
       <point x="344" y="1490" type="line"/>
     </contour>

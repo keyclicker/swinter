@@ -1,11 +1,14 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="quoteright.round" format="2">
   <advance width="509"/>
+  <note>
+The tail ends in an upright cut, as the tail of /comma. /comma.round and the round quotes are built on it.
+</note>
   <outline>
     <contour>
-      <point x="235" y="951" type="line"/>
-      <point x="372" y="1010"/>
-      <point x="493" y="1126"/>
+      <point x="190" y="951" type="line"/>
+      <point x="355" y="951"/>
+      <point x="489" y="1097"/>
       <point x="525" y="1316" type="curve" smooth="yes"/>
       <point x="545" y="1435"/>
       <point x="496" y="1506"/>
@@ -23,8 +26,8 @@
       <point x="420" y="1329"/>
       <point x="419" y="1330"/>
       <point x="418" y="1322" type="curve" smooth="yes"/>
-      <point x="390" y="1160"/>
-      <point x="328" y="1103"/>
+      <point x="390" y="1155"/>
+      <point x="305" y="1043"/>
       <point x="205" y="1043" type="curve"/>
     </contour>
   </outline>

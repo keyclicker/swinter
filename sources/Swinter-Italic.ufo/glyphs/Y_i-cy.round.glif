@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Yi-cy.round" format="2">
-  <advance width="564"/>
-  <anchor x="189" y="0" name="bottom"/>
-  <anchor x="316" y="769" name="cross"/>
-  <anchor x="284" y="0" name="ogonek"/>
-  <anchor x="300" y="0" name="right"/>
-  <anchor x="341" y="1490" name="tonos"/>
-  <anchor x="506" y="1910" name="top"/>
+  <advance width="611"/>
+  <anchor x="213" y="0" name="bottom"/>
+  <anchor x="340" y="769" name="cross"/>
+  <anchor x="308" y="0" name="ogonek"/>
+  <anchor x="324" y="0" name="right"/>
+  <anchor x="365" y="1490" name="tonos"/>
+  <anchor x="528" y="1899" name="top"/>
   <outline>
-    <component base="I" xOffset="7"/>
-    <component base="dieresiscomb.narrow.round" xOffset="-262" yOffset="372"/>
+    <component base="I" xOffset="31"/>
+    <component base="dieresiscomb.narrow.round" xOffset="-238" yOffset="372"/>
   </outline>
   <lib>
     <dict>

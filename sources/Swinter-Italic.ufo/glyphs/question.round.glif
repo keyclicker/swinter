@@ -1,6 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="question.round" format="2">
   <advance width="1047"/>
+  <note>
+The dot is the circle of /period.round, drawn again: redraw together with /period.round.
+</note>
   <guideline x="469" y="416" angle="80.6"/>
   <outline>
     <contour>

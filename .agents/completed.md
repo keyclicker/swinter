@@ -72,6 +72,8 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   lacks (41 names); the built fonts differ in build time only.
 - SW-192, 2026-12-02, #30: every kerning and mark test sets its glyphs
   or counts as not reachable by text; a `GPOS` gate compares every value.
+- SW-250, 2026-12-11, #44: the round comma and quotes end in an upright
+  cut, in every master; the Italic's drawn ones are turned over (D-92).
 - SW-251, 2026-12-02, #32: the single-storey `a` is `cv11` again, every
   `a` of the Roman: 41 glyphs back, `ӓ ą̊` new; default text unchanged.
 - SW-260, 2026-12-02, #34: the 8 dotted single-storey `a` are square,
@@ -112,8 +114,12 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   as the dot of `i` to Regular, `'` after `’` (D-74 to D-82).
 - SW-332, 2026-12-02, #41: `tucked-pairs.toml` records D-63's 84 pairs
   per style; `--floors` takes them again, a test works each out.
+- SW-340, 2026-12-11, #44: round two of the dot job: `ї` wider with a
+  pair for `її`, full stops, tails, `! ?`, round circles (D-83 to D-95).
 - SW-362, 2026-12-10, #42: tools to trim glyph groups and bring them
   back byte for byte but SW-360's dead pairs (`trimmed.toml`);
   `swinter diff --trimmed`.
 - SW-363, 2026-12-10, #43: the trim: 12 groups cut, 992 characters
   and 1,445 glyphs left in the Roman (D-100 to D-110).
+- SW-374, 2026-12-11, #44: `--floors` takes the tucks of thinned
+  kerning groups again, over the letters left; the test checks all (D-85).

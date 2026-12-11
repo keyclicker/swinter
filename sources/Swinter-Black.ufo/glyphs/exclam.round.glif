@@ -1,26 +1,29 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="exclam.round" format="2">
   <advance width="776"/>
+  <note>
+The dot is the circle of /period.round, drawn again: redraw together with /period.round.
+</note>
   <outline>
     <contour>
-      <point x="206" y="466" type="line"/>
-      <point x="570" y="466" type="line"/>
+      <point x="206" y="478" type="line"/>
+      <point x="570" y="478" type="line"/>
       <point x="600" y="1490" type="line"/>
       <point x="176" y="1490" type="line"/>
     </contour>
     <contour>
       <point x="388" y="-24" type="curve" smooth="yes"/>
-      <point x="518" y="-24"/>
-      <point x="602" y="52"/>
-      <point x="602" y="175" type="curve" smooth="yes"/>
-      <point x="602" y="298"/>
-      <point x="518" y="374"/>
-      <point x="388" y="374" type="curve" smooth="yes"/>
-      <point x="258" y="374"/>
-      <point x="174" y="298"/>
-      <point x="174" y="175" type="curve" smooth="yes"/>
-      <point x="174" y="52"/>
-      <point x="258" y="-24"/>
+      <point x="513" y="-24"/>
+      <point x="593" y="54"/>
+      <point x="593" y="181" type="curve" smooth="yes"/>
+      <point x="593" y="308"/>
+      <point x="513" y="386"/>
+      <point x="388" y="386" type="curve" smooth="yes"/>
+      <point x="263" y="386"/>
+      <point x="183" y="308"/>
+      <point x="183" y="181" type="curve" smooth="yes"/>
+      <point x="183" y="54"/>
+      <point x="263" y="-24"/>
     </contour>
   </outline>
   <lib>

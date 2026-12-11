@@ -2,7 +2,7 @@
 <glyph name="Wdieresis.round" format="2">
   <advance width="2216"/>
   <anchor x="1015" y="0" name="bottom"/>
-  <anchor x="1339" y="1957" name="top"/>
+  <anchor x="1340" y="1964" name="top"/>
   <outline>
     <component base="W"/>
     <component base="dieresiscomb.round" xOffset="504" yOffset="372"/>

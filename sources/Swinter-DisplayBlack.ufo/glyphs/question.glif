@@ -2,11 +2,14 @@
 <glyph name="question" format="2">
   <advance width="1238"/>
   <unicode hex="003F"/>
+  <note>
+The dot is /period, whole. At Black the stem keeps Inter's white over it: redraw together with /period.
+</note>
   <guideline x="587" y="448" angle="90"/>
   <outline>
     <contour>
-      <point x="416" y="472" type="line"/>
-      <point x="758" y="472" type="line"/>
+      <point x="416" y="426" type="line"/>
+      <point x="758" y="426" type="line"/>
       <point x="758" y="508" type="line" smooth="yes"/>
       <point x="758" y="609"/>
       <point x="852" y="669"/>

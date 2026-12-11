@@ -143,8 +143,9 @@ weights:
 - On Latin `ï` PT Sans, Noto Sans, IBM Plex Sans and Source Sans 3
   keep the wide dieresis (gap 200, 196, 188, 212 at Regular) and give
   `ї` a narrow one of its own; Geist narrows both. Ours: D-54.
-- Ours (D-53): a dieresis 442 wide with a gap of 106 on an advance of
-  564 in Regular, 1.15 gaps across; Display: 123 / 92 for `ʼї` at
+- Ours (D-83, D-84): dots 180 wide with a gap of 108 on an advance
+  of 610 in Regular, 1.5 gaps across by a pair of +20 (D-53 had 168,
+  106, 564 and 1.15); Display: 133 / 108 units from `ʼ` to `ї` at
   `wght` 400 / 900, where it touched.
 
 ## The fonts

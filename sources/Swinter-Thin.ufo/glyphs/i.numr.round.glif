@@ -14,12 +14,12 @@
       <point x="192" y="1690"/>
       <point x="192" y="1710" type="curve" smooth="yes"/>
       <point x="192" y="1731"/>
-      <point x="175" y="1748"/>
-      <point x="154" y="1748" type="curve" smooth="yes"/>
-      <point x="131" y="1748"/>
-      <point x="114" y="1731"/>
-      <point x="114" y="1710" type="curve" smooth="yes"/>
-      <point x="114" y="1690"/>
+      <point x="175" y="1749"/>
+      <point x="154" y="1749" type="curve" smooth="yes"/>
+      <point x="131" y="1749"/>
+      <point x="115" y="1731"/>
+      <point x="115" y="1710" type="curve" smooth="yes"/>
+      <point x="115" y="1690"/>
       <point x="131" y="1673"/>
     </contour>
   </outline>

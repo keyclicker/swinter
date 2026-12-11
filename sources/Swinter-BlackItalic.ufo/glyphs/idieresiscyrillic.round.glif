@@ -2,7 +2,7 @@
 <glyph name="idieresiscyrillic.round" format="2">
   <advance width="1331"/>
   <anchor x="1136" y="0" name="cyrtic"/>
-  <anchor x="835" y="1585" name="top"/>
+  <anchor x="836" y="1592" name="top"/>
   <outline>
     <component base="iicyrillic"/>
     <component base="dieresiscomb.round"/>

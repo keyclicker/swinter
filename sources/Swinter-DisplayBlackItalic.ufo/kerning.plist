@@ -5,7 +5,7 @@
     <key>Chook</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>172</integer>
+      <integer>162</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>217</integer>
       <key>quotedbl</key>
@@ -21,7 +21,7 @@
     <key>F</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
@@ -30,7 +30,7 @@
       <key>public.kern2.comma</key>
       <integer>-93</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
@@ -48,28 +48,28 @@
     <key>Ge-cy</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
     <key>Geupturn-cy</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
     <key>Ghestrokecyrillic</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
     <key>Ghook</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>157</integer>
+      <integer>147</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>202</integer>
       <key>quotedbl</key>
@@ -82,6 +82,20 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>7</integer>
       <key>public.kern2.quoteright.ss08</key>
+      <integer>4</integer>
+    </dict>
+    <key>Idieresis</key>
+    <dict>
+      <key>quotedbl</key>
+      <integer>4</integer>
+      <key>quotesingle</key>
+      <integer>4</integer>
+    </dict>
+    <key>Idieresis.round</key>
+    <dict>
+      <key>quotedbl</key>
+      <integer>4</integer>
+      <key>quotesingle</key>
       <integer>4</integer>
     </dict>
     <key>Istroke</key>
@@ -148,12 +162,14 @@
     </dict>
     <key>Khook</key>
     <dict>
+      <key>public.kern2.quoteleft.ss08</key>
+      <integer>0</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>35</integer>
       <key>quotedbl</key>
-      <integer>33</integer>
+      <integer>32</integer>
       <key>quotesingle</key>
-      <integer>33</integer>
+      <integer>32</integer>
     </dict>
     <key>Lacute</key>
     <dict>
@@ -197,7 +213,7 @@
       <key>public.kern2.asciicircum</key>
       <integer>-69</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>-157</integer>
+      <integer>-158</integer>
     </dict>
     <key>Oslash</key>
     <dict>
@@ -221,7 +237,7 @@
     <key>T</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
@@ -234,7 +250,7 @@
       <key>public.kern2.four.subs</key>
       <integer>0</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
@@ -243,14 +259,14 @@
       <key>public.kern2.hyphen</key>
       <integer>-160</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
     <key>Tcircumflexbelow</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
       <key>public.kern2.u</key>
@@ -263,7 +279,7 @@
       <key>public.kern2.hyphen</key>
       <integer>-160</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
       <key>public.kern2.u</key>
@@ -280,7 +296,7 @@
     <key>Tdotbelow</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
       <key>public.kern2.u</key>
@@ -293,7 +309,7 @@
     <key>Tdotbelow.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
       <key>public.kern2.u</key>
@@ -306,14 +322,14 @@
     <key>Te-cy</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
     <key>Thook</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
@@ -334,7 +350,7 @@
       <key>public.kern2.quotedblbase</key>
       <integer>-256</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-82</integer>
+      <integer>-90</integer>
     </dict>
     <key>U-cy</key>
     <dict>
@@ -366,7 +382,7 @@
     <key>Uhorn</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>39</integer>
+      <integer>34</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>104</integer>
       <key>quotedbl</key>
@@ -377,7 +393,7 @@
     <key>Uhornacute</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>39</integer>
+      <integer>34</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>104</integer>
       <key>quotedbl</key>
@@ -388,7 +404,7 @@
     <key>Uhorndotbelow</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>39</integer>
+      <integer>34</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>104</integer>
       <key>quotedbl</key>
@@ -399,7 +415,7 @@
     <key>Uhorndotbelow.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>39</integer>
+      <integer>34</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>104</integer>
       <key>quotedbl</key>
@@ -410,7 +426,7 @@
     <key>Uhorngrave</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>39</integer>
+      <integer>34</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>104</integer>
       <key>quotedbl</key>
@@ -421,7 +437,7 @@
     <key>Uhornhookabove</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>39</integer>
+      <integer>34</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>104</integer>
       <key>quotedbl</key>
@@ -432,7 +448,7 @@
     <key>Uhorntilde</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>39</integer>
+      <integer>34</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>104</integer>
       <key>quotedbl</key>
@@ -643,6 +659,20 @@
       <key>quotesingle</key>
       <integer>29</integer>
     </dict>
+    <key>Yi-cy</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>27</integer>
+      <key>Yi-cy.round</key>
+      <integer>27</integer>
+    </dict>
+    <key>Yi-cy.round</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>27</integer>
+      <key>Yi-cy.round</key>
+      <integer>27</integer>
+    </dict>
     <key>Ytilde</key>
     <dict>
       <key>public.kern2.comma</key>
@@ -705,7 +735,7 @@
     <key>afii10052</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
@@ -749,7 +779,7 @@
       <key>public.kern2.quotedbl</key>
       <integer>-5</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-13</integer>
+      <integer>-11</integer>
       <key>public.kern2.registered</key>
       <integer>-46</integer>
       <key>public.kern2.v</key>
@@ -771,7 +801,7 @@
       <key>public.kern2.W</key>
       <integer>-119</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-74</integer>
+      <integer>-75</integer>
       <key>public.kern2.v</key>
       <integer>-104</integer>
     </dict>
@@ -785,11 +815,11 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>227</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>222</integer>
+      <integer>224</integer>
       <key>quotedbl</key>
-      <integer>198</integer>
+      <integer>197</integer>
       <key>quotesingle</key>
-      <integer>198</integer>
+      <integer>197</integer>
     </dict>
     <key>dcaron</key>
     <dict>
@@ -815,7 +845,7 @@
       <key>public.kern2.j</key>
       <integer>81</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>89</integer>
+      <integer>90</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>102</integer>
       <key>quotedbl</key>
@@ -849,7 +879,7 @@
       <key>public.kern2.m</key>
       <integer>0</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>174</integer>
+      <integer>173</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>184</integer>
       <key>quotedbl</key>
@@ -860,7 +890,7 @@
     <key>eight.sups</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>7</integer>
+      <integer>6</integer>
     </dict>
     <key>enghecyrillic</key>
     <dict>
@@ -888,7 +918,7 @@
       <key>public.kern2.Y</key>
       <integer>-139</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>0</integer>
+      <integer>-1</integer>
     </dict>
     <key>exclamdown.round</key>
     <dict>
@@ -899,7 +929,7 @@
       <key>public.kern2.Y</key>
       <integer>-139</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>0</integer>
+      <integer>-1</integer>
     </dict>
     <key>f</key>
     <dict>
@@ -938,11 +968,11 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>94</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>57</integer>
+      <integer>58</integer>
       <key>quotedbl</key>
-      <integer>54</integer>
+      <integer>53</integer>
       <key>quotesingle</key>
-      <integer>54</integer>
+      <integer>53</integer>
     </dict>
     <key>florin</key>
     <dict>
@@ -969,22 +999,22 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>10</integer>
+      <integer>16</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>fourroman.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>10</integer>
+      <integer>16</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>gamma</key>
     <dict>
@@ -1016,7 +1046,7 @@
     <key>germandbls</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-45</integer>
+      <integer>-53</integer>
     </dict>
     <key>ghestrokecyrillic</key>
     <dict>
@@ -1037,7 +1067,7 @@
       <key>public.kern2.idieresis</key>
       <integer>69</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>174</integer>
+      <integer>173</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>184</integer>
       <key>quotedbl</key>
@@ -1079,7 +1109,7 @@
       <key>public.kern2.Z</key>
       <integer>-128</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-99</integer>
+      <integer>-97</integer>
       <key>public.kern2.seven</key>
       <integer>-151</integer>
       <key>tenge</key>
@@ -1088,7 +1118,7 @@
     <key>iacute</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>6</integer>
+      <integer>3</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>158</integer>
       <key>quotedbl</key>
@@ -1099,31 +1129,31 @@
     <key>ibar</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>132</integer>
+      <integer>71</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>131</integer>
+      <integer>91</integer>
       <key>quotedbl</key>
-      <integer>94</integer>
+      <integer>53</integer>
       <key>quotesingle</key>
-      <integer>94</integer>
+      <integer>53</integer>
     </dict>
     <key>ibar.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>132</integer>
+      <integer>71</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>131</integer>
+      <integer>91</integer>
       <key>quotedbl</key>
-      <integer>94</integer>
+      <integer>53</integer>
       <key>quotesingle</key>
-      <integer>94</integer>
+      <integer>53</integer>
     </dict>
     <key>ibreve</key>
     <dict>
       <key>public.kern2.i</key>
       <integer>140</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>63</integer>
+      <integer>57</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>135</integer>
       <key>quotedbl</key>
@@ -1136,7 +1166,7 @@
       <key>public.kern2.idieresis</key>
       <integer>140</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>6</integer>
+      <integer>2</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>156</integer>
       <key>quotedbl</key>
@@ -1151,13 +1181,13 @@
       <key>public.kern2.idieresis</key>
       <integer>140</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>157</integer>
+      <integer>158</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>167</integer>
+      <integer>161</integer>
       <key>quotedbl</key>
-      <integer>134</integer>
+      <integer>133</integer>
       <key>quotesingle</key>
-      <integer>134</integer>
+      <integer>133</integer>
     </dict>
     <key>idieresis</key>
     <dict>
@@ -1166,9 +1196,9 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>198</integer>
       <key>quotedbl</key>
-      <integer>170</integer>
+      <integer>169</integer>
       <key>quotesingle</key>
-      <integer>170</integer>
+      <integer>169</integer>
     </dict>
     <key>idieresis.round</key>
     <dict>
@@ -1177,9 +1207,9 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>198</integer>
       <key>quotedbl</key>
-      <integer>170</integer>
+      <integer>169</integer>
       <key>quotesingle</key>
-      <integer>170</integer>
+      <integer>169</integer>
     </dict>
     <key>ihookabove</key>
     <dict>
@@ -1195,7 +1225,7 @@
       <key>public.kern2.j</key>
       <integer>140</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>45</integer>
+      <integer>44</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>61</integer>
       <key>quotedbl</key>
@@ -1215,7 +1245,7 @@
       <key>public.kern2.j</key>
       <integer>69</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>79</integer>
+      <integer>75</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>139</integer>
       <key>quotedbl</key>
@@ -1230,22 +1260,22 @@
       <key>public.kern2.idieresis</key>
       <integer>140</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>157</integer>
+      <integer>158</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>167</integer>
+      <integer>161</integer>
       <key>quotedbl</key>
-      <integer>134</integer>
+      <integer>133</integer>
       <key>quotesingle</key>
-      <integer>134</integer>
+      <integer>133</integer>
     </dict>
     <key>k</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>57</integer>
       <key>quotedbl</key>
-      <integer>17</integer>
+      <integer>16</integer>
       <key>quotesingle</key>
-      <integer>17</integer>
+      <integer>16</integer>
     </dict>
     <key>kabashkircyrillic</key>
     <dict>
@@ -1254,9 +1284,9 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>40</integer>
       <key>quotedbl</key>
-      <integer>27</integer>
+      <integer>26</integer>
       <key>quotesingle</key>
-      <integer>27</integer>
+      <integer>26</integer>
     </dict>
     <key>kacyrillic</key>
     <dict>
@@ -1265,9 +1295,9 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>40</integer>
       <key>quotedbl</key>
-      <integer>27</integer>
+      <integer>26</integer>
       <key>quotesingle</key>
-      <integer>27</integer>
+      <integer>26</integer>
     </dict>
     <key>kaverticalstrokecyrillic</key>
     <dict>
@@ -1276,27 +1306,27 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>40</integer>
       <key>quotedbl</key>
-      <integer>27</integer>
+      <integer>26</integer>
       <key>quotesingle</key>
-      <integer>27</integer>
+      <integer>26</integer>
     </dict>
     <key>kcommaaccent</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>57</integer>
       <key>quotedbl</key>
-      <integer>17</integer>
+      <integer>16</integer>
       <key>quotesingle</key>
-      <integer>17</integer>
+      <integer>16</integer>
     </dict>
     <key>kcommaaccent.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>57</integer>
       <key>quotedbl</key>
-      <integer>17</integer>
+      <integer>16</integer>
       <key>quotesingle</key>
-      <integer>17</integer>
+      <integer>16</integer>
     </dict>
     <key>khacyrillic</key>
     <dict>
@@ -1308,9 +1338,9 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>57</integer>
       <key>quotedbl</key>
-      <integer>17</integer>
+      <integer>16</integer>
       <key>quotesingle</key>
-      <integer>17</integer>
+      <integer>16</integer>
     </dict>
     <key>kjecyrillic</key>
     <dict>
@@ -1319,14 +1349,14 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>40</integer>
       <key>quotedbl</key>
-      <integer>27</integer>
+      <integer>26</integer>
       <key>quotesingle</key>
-      <integer>27</integer>
+      <integer>26</integer>
     </dict>
     <key>lcaron.1</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>23</integer>
+      <integer>22</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>60</integer>
       <key>quotedbl</key>
@@ -1369,13 +1399,13 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>94</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>69</integer>
+      <integer>68</integer>
       <key>public.kern2.t</key>
       <integer>80</integer>
       <key>quotedbl</key>
-      <integer>48</integer>
+      <integer>47</integer>
       <key>quotesingle</key>
-      <integer>48</integer>
+      <integer>47</integer>
     </dict>
     <key>lsquare</key>
     <dict>
@@ -1385,7 +1415,7 @@
     <key>micro</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-21</integer>
+      <integer>-28</integer>
     </dict>
     <key>multiply</key>
     <dict>
@@ -1434,9 +1464,9 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>41</integer>
       <key>quotedbl</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>quotesingle</key>
-      <integer>14</integer>
+      <integer>13</integer>
     </dict>
     <key>ohornacute</key>
     <dict>
@@ -1445,9 +1475,9 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>42</integer>
       <key>quotedbl</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>quotesingle</key>
-      <integer>14</integer>
+      <integer>13</integer>
     </dict>
     <key>ohorndotbelow</key>
     <dict>
@@ -1456,9 +1486,9 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>42</integer>
       <key>quotedbl</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>quotesingle</key>
-      <integer>14</integer>
+      <integer>13</integer>
     </dict>
     <key>ohorndotbelow.round</key>
     <dict>
@@ -1467,9 +1497,9 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>42</integer>
       <key>quotedbl</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>quotesingle</key>
-      <integer>14</integer>
+      <integer>13</integer>
     </dict>
     <key>ohorngrave</key>
     <dict>
@@ -1478,9 +1508,9 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>42</integer>
       <key>quotedbl</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>quotesingle</key>
-      <integer>14</integer>
+      <integer>13</integer>
     </dict>
     <key>ohornhookabove</key>
     <dict>
@@ -1489,9 +1519,9 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>42</integer>
       <key>quotedbl</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>quotesingle</key>
-      <integer>14</integer>
+      <integer>13</integer>
     </dict>
     <key>ohorntilde</key>
     <dict>
@@ -1500,14 +1530,14 @@
       <key>public.kern2.quoteright.ss08</key>
       <integer>42</integer>
       <key>quotedbl</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>quotesingle</key>
-      <integer>14</integer>
+      <integer>13</integer>
     </dict>
     <key>ordmasculine</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>10</integer>
+      <integer>9</integer>
     </dict>
     <key>oslash</key>
     <dict>
@@ -1522,7 +1552,7 @@
     <key>percent</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-115</integer>
+      <integer>-116</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-128</integer>
     </dict>
@@ -1594,7 +1624,7 @@
       <key>public.kern2.quotedbl</key>
       <integer>-98</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-209</integer>
+      <integer>-210</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-200</integer>
       <key>public.kern2.registered</key>
@@ -1893,7 +1923,7 @@
       <key>public.kern2.quotedbl</key>
       <integer>-122</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-86</integer>
+      <integer>-93</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-240</integer>
       <key>public.kern2.registered</key>
@@ -2461,7 +2491,7 @@
       <key>public.kern2.Y</key>
       <integer>-197</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-56</integer>
+      <integer>-64</integer>
       <key>public.kern2.v</key>
       <integer>-81</integer>
       <key>public.kern2.x</key>
@@ -2514,7 +2544,7 @@
       <key>public.kern2.parenright</key>
       <integer>-58</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-132</integer>
+      <integer>-133</integer>
       <key>public.kern2.t</key>
       <integer>-130</integer>
       <key>public.kern2.v</key>
@@ -2550,7 +2580,7 @@
       <key>public.kern2.V</key>
       <integer>-128</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-14</integer>
+      <integer>-22</integer>
     </dict>
     <key>public.kern1.comma</key>
     <dict>
@@ -2892,7 +2922,7 @@
       <key>public.kern2.one</key>
       <integer>-81</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-152</integer>
+      <integer>-160</integer>
       <key>public.kern2.seven</key>
       <integer>-104</integer>
       <key>public.kern2.three</key>
@@ -3102,7 +3132,7 @@
       <key>public.kern2.quotedbl</key>
       <integer>0</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>-47</integer>
+      <integer>-49</integer>
       <key>public.kern2.six</key>
       <integer>-60</integer>
       <key>public.kern2.t</key>
@@ -3257,7 +3287,7 @@
     <key>public.kern1.parenright</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-7</integer>
+      <integer>-15</integer>
     </dict>
     <key>public.kern1.period.dnom</key>
     <dict>
@@ -3297,7 +3327,7 @@
       <key>public.kern2.gammagreek</key>
       <integer>-69</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-115</integer>
+      <integer>-116</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-58</integer>
     </dict>
@@ -3383,129 +3413,129 @@
       <key>Atilde</key>
       <integer>37</integer>
       <key>C</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Cacute</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ccaron</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ccedilla</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ccircumflex</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Cdotaccent</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Cdotaccent.round</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Che-cy</key>
       <integer>-128</integer>
       <key>Chook</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Delta</key>
       <integer>37</integer>
       <key>Esdescendercyrillic</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ezh</key>
       <integer>8</integer>
       <key>Fhook</key>
-      <integer>173</integer>
+      <integer>170</integer>
       <key>Fturn</key>
       <integer>7</integer>
       <key>G</key>
-      <integer>-78</integer>
+      <integer>-99</integer>
       <key>Gbreve</key>
-      <integer>-78</integer>
+      <integer>-99</integer>
       <key>Gcaron</key>
-      <integer>-78</integer>
+      <integer>-99</integer>
       <key>Gcircumflex</key>
-      <integer>-78</integer>
+      <integer>-99</integer>
       <key>Gcommaaccent</key>
-      <integer>-78</integer>
+      <integer>-99</integer>
       <key>Gcommaaccent.round</key>
-      <integer>-78</integer>
+      <integer>-99</integer>
       <key>Gdotaccent</key>
-      <integer>-78</integer>
+      <integer>-99</integer>
       <key>Gdotaccent.round</key>
-      <integer>-78</integer>
+      <integer>-99</integer>
       <key>Ghook</key>
-      <integer>-78</integer>
+      <integer>-99</integer>
       <key>Hadescendercyrillic</key>
       <integer>37</integer>
       <key>Iogonek</key>
-      <integer>28</integer>
+      <integer>31</integer>
       <key>Lambda</key>
       <integer>37</integer>
       <key>Nhook</key>
-      <integer>173</integer>
+      <integer>170</integer>
       <key>O</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>OE</key>
-      <integer>-83</integer>
+      <integer>-106</integer>
       <key>Oacute</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Obarredcyrillic</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Obreve</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ocaron</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ocircumflex</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ocircumflexacute</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ocircumflexdotbelow</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ocircumflexdotbelow.round</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ocircumflexgrave</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ocircumflexhookabove</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ocircumflextilde</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Odieresis</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Odieresis.round</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Odieresiscyrillic</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Odieresiscyrillic.round</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Odotbelow</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Odotbelow.round</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ograve</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ohookabove</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ohorn</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ohornacute</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ohorndotbelow</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ohorndotbelow.round</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ohorngrave</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ohornhookabove</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ohorntilde</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Ohungarumlaut</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Omacron</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Omega</key>
       <integer>2</integer>
       <key>Oopen</key>
-      <integer>-66</integer>
+      <integer>-85</integer>
       <key>Oslash</key>
-      <integer>40</integer>
+      <integer>39</integer>
       <key>Otilde</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>Q</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>U-cy</key>
       <integer>-184</integer>
       <key>X</key>
@@ -3523,107 +3553,107 @@
       <key>Zhedieresiscyrillic.round</key>
       <integer>37</integer>
       <key>aacute</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>abreve</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>abreveacute</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>abrevecyrillic</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>abrevedotbelow</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>abrevedotbelow.round</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>abrevegrave</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>abrevehookabove</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>abrevetilde</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>acaron</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>acircumflex</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>acircumflexacute</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>acircumflexdotbelow</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>acircumflexdotbelow.round</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>acircumflexgrave</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>acircumflexhookabove</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>acircumflextilde</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>acyrillic</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>adieresis</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>adieresis.round</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>adotbelow</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>adotbelow.round</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>ae</key>
       <integer>-14</integer>
       <key>afii10017</key>
       <integer>37</integer>
       <key>afii10032</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>afii10035</key>
-      <integer>-86</integer>
+      <integer>-108</integer>
       <key>afii10038</key>
-      <integer>-98</integer>
+      <integer>-110</integer>
       <key>afii10039</key>
       <integer>37</integer>
       <key>afii10044</key>
       <integer>-104</integer>
       <key>afii10047</key>
-      <integer>-64</integer>
+      <integer>-83</integer>
       <key>afii10049</key>
-      <integer>11</integer>
+      <integer>10</integer>
       <key>afii10053</key>
-      <integer>-77</integer>
+      <integer>-98</integer>
       <key>afii10147</key>
       <integer>-86</integer>
       <key>agrave</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>ahookabove</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>aiecyrillic</key>
       <integer>-14</integer>
       <key>amacron</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>angstrom</key>
       <integer>37</integer>
       <key>aogonek</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>aring</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>atilde</key>
-      <integer>-28</integer>
+      <integer>-37</integer>
       <key>elevenroman</key>
       <integer>41</integer>
       <key>elevenroman.round</key>
       <integer>41</integer>
       <key>f</key>
-      <integer>38</integer>
+      <integer>40</integer>
       <key>f.1</key>
-      <integer>160</integer>
+      <integer>159</integer>
       <key>florin</key>
       <integer>0</integer>
       <key>ghestrokecyrillic</key>
-      <integer>90</integer>
+      <integer>0</integer>
       <key>hadescendercyrillic</key>
       <integer>41</integer>
       <key>iacyrillic</key>
-      <integer>34</integer>
+      <integer>33</integer>
       <key>iogonek</key>
-      <integer>38</integer>
+      <integer>41</integer>
       <key>iogonek.round</key>
-      <integer>38</integer>
+      <integer>41</integer>
       <key>j</key>
       <integer>114</integer>
       <key>j.round</key>
@@ -3639,11 +3669,11 @@
       <key>khacyrillic</key>
       <integer>41</integer>
       <key>lslash.1</key>
-      <integer>65</integer>
+      <integer>29</integer>
       <key>nine.subs</key>
       <integer>4</integer>
       <key>nlfthook</key>
-      <integer>167</integer>
+      <integer>165</integer>
       <key>public.kern2.C</key>
       <integer>-110</integer>
       <key>public.kern2.Elcyrillic</key>
@@ -3667,7 +3697,7 @@
       <key>public.kern2.one</key>
       <integer>-139</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-243</integer>
+      <integer>-244</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>-186</integer>
       <key>public.kern2.v</key>
@@ -3689,7 +3719,7 @@
       <key>twelveroman.round</key>
       <integer>41</integer>
       <key>uni024D</key>
-      <integer>160</integer>
+      <integer>87</integer>
       <key>uni03F4</key>
       <integer>-86</integer>
       <key>vturn</key>
@@ -3701,7 +3731,7 @@
       <key>xdotaccent.round</key>
       <integer>41</integer>
       <key>zero.subs</key>
-      <integer>7</integer>
+      <integer>6</integer>
       <key>zhecyrillic</key>
       <integer>41</integer>
       <key>zhedescendercyrillic</key>
@@ -3716,21 +3746,25 @@
       <key>Bhook</key>
       <integer>25</integer>
       <key>Dbar1</key>
-      <integer>14</integer>
+      <integer>15</integer>
       <key>Dcroat</key>
-      <integer>14</integer>
+      <integer>15</integer>
       <key>Dhook</key>
       <integer>24</integer>
       <key>Eth</key>
-      <integer>14</integer>
+      <integer>15</integer>
       <key>Gamma1</key>
       <integer>0</integer>
       <key>Ghestrokecyrillic</key>
-      <integer>157</integer>
+      <integer>166</integer>
       <key>Hbar</key>
       <integer>7</integer>
+      <key>Idieresis</key>
+      <integer>11</integer>
+      <key>Idieresis.round</key>
+      <integer>11</integer>
       <key>Istroke</key>
-      <integer>9</integer>
+      <integer>10</integer>
       <key>Kabashkircyrillic</key>
       <integer>8</integer>
       <key>Phook</key>
@@ -3820,7 +3854,7 @@
       <key>afii10062</key>
       <integer>28</integer>
       <key>ampersand</key>
-      <integer>-97</integer>
+      <integer>-104</integer>
       <key>decyrillic</key>
       <integer>-104</integer>
       <key>djecyrillic</key>
@@ -3834,7 +3868,7 @@
       <key>elevenroman.round</key>
       <integer>12</integer>
       <key>eturn</key>
-      <integer>-23</integer>
+      <integer>-27</integer>
       <key>f</key>
       <integer>40</integer>
       <key>fiveeighths</key>
@@ -3854,19 +3888,19 @@
       <key>hbar</key>
       <integer>100</integer>
       <key>ibar</key>
-      <integer>155</integer>
+      <integer>104</integer>
       <key>ibar.round</key>
-      <integer>155</integer>
+      <integer>104</integer>
       <key>ibreve</key>
       <integer>136</integer>
       <key>icaron</key>
-      <integer>150</integer>
+      <integer>148</integer>
       <key>icircumflex</key>
-      <integer>150</integer>
+      <integer>155</integer>
       <key>idieresis</key>
-      <integer>197</integer>
+      <integer>198</integer>
       <key>idieresis.round</key>
-      <integer>197</integer>
+      <integer>198</integer>
       <key>igrave</key>
       <integer>154</integer>
       <key>ihookabove</key>
@@ -3876,11 +3910,11 @@
       <key>itilde</key>
       <integer>153</integer>
       <key>jcircumflex</key>
-      <integer>148</integer>
+      <integer>153</integer>
       <key>kabashkircyrillic</key>
       <integer>40</integer>
       <key>lslash.1</key>
-      <integer>34</integer>
+      <integer>28</integer>
       <key>nine</key>
       <integer>8</integer>
       <key>ordmasculine</key>
@@ -3898,11 +3932,11 @@
       <key>public.kern2.comma</key>
       <integer>-244</integer>
       <key>public.kern2.elcyrillic</key>
-      <integer>-107</integer>
+      <integer>-115</integer>
       <key>public.kern2.f</key>
       <integer>40</integer>
       <key>public.kern2.four</key>
-      <integer>-106</integer>
+      <integer>-86</integer>
       <key>public.kern2.o</key>
       <integer>-30</integer>
       <key>public.kern2.questiondown</key>
@@ -3934,9 +3968,9 @@
       <key>romansix</key>
       <integer>28</integer>
       <key>schwa</key>
-      <integer>-23</integer>
+      <integer>-27</integer>
       <key>schwacyrillic</key>
-      <integer>-23</integer>
+      <integer>-27</integer>
       <key>seven</key>
       <integer>8</integer>
       <key>seveneighths</key>
@@ -3998,9 +4032,11 @@
       <key>uni021A.round</key>
       <integer>8</integer>
       <key>uni0244</key>
-      <integer>75</integer>
+      <integer>88</integer>
       <key>uni024C</key>
-      <integer>34</integer>
+      <integer>33</integer>
+      <key>uni024D</key>
+      <integer>0</integer>
       <key>uni2183</key>
       <integer>0</integer>
       <key>ushortcyrillic</key>
@@ -4044,9 +4080,9 @@
       <key>yhookabove</key>
       <integer>42</integer>
       <key>yi-cy</key>
-      <integer>16</integer>
+      <integer>18</integer>
       <key>yi-cy.round</key>
-      <integer>16</integer>
+      <integer>18</integer>
       <key>ytilde</key>
       <integer>42</integer>
       <key>zero.sups</key>
@@ -4065,19 +4101,19 @@
     <key>public.kern1.quoteright.ss08</key>
     <dict>
       <key>Bhook</key>
-      <integer>25</integer>
-      <key>Dhook</key>
       <integer>24</integer>
+      <key>Dhook</key>
+      <integer>23</integer>
       <key>Gamma1</key>
       <integer>0</integer>
       <key>Ghestrokecyrillic</key>
-      <integer>80</integer>
+      <integer>69</integer>
       <key>Hbar</key>
       <integer>8</integer>
       <key>Kabashkircyrillic</key>
       <integer>8</integer>
       <key>Phook</key>
-      <integer>20</integer>
+      <integer>19</integer>
       <key>T</key>
       <integer>8</integer>
       <key>Tbar</key>
@@ -4163,39 +4199,39 @@
       <key>afii10062</key>
       <integer>29</integer>
       <key>ampersand</key>
-      <integer>-86</integer>
+      <integer>-95</integer>
       <key>asciitilde</key>
       <integer>-81</integer>
       <key>chedescendercyrillic</key>
-      <integer>-58</integer>
+      <integer>-61</integer>
       <key>cheverticalstrokecyrillic</key>
-      <integer>-58</integer>
+      <integer>-61</integer>
       <key>decyrillic</key>
       <integer>-104</integer>
       <key>djecyrillic</key>
       <integer>97</integer>
       <key>eightroman</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>eightroman.round</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>elevenroman</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>elevenroman.round</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>eturn</key>
-      <integer>-128</integer>
+      <integer>-130</integer>
       <key>f</key>
-      <integer>7</integer>
+      <integer>4</integer>
       <key>five.sups</key>
       <integer>3</integer>
       <key>fiveroman</key>
-      <integer>26</integer>
+      <integer>23</integer>
       <key>gamma</key>
       <integer>32</integer>
       <key>hadescendercyrillic</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>hardsigncyrillic</key>
-      <integer>7</integer>
+      <integer>4</integer>
       <key>hbar</key>
       <integer>97</integer>
       <key>ibreve</key>
@@ -4217,19 +4253,19 @@
       <key>jcircumflex</key>
       <integer>163</integer>
       <key>kabashkircyrillic</key>
-      <integer>7</integer>
+      <integer>4</integer>
       <key>khacyrillic</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>less</key>
       <integer>-185</integer>
       <key>micro</key>
-      <integer>-4</integer>
+      <integer>-14</integer>
       <key>numbersign</key>
-      <integer>-31</integer>
+      <integer>-40</integer>
       <key>public.kern2.A</key>
       <integer>-230</integer>
       <key>public.kern2.C</key>
-      <integer>0</integer>
+      <integer>-5</integer>
       <key>public.kern2.Elcyrillic</key>
       <integer>-92</integer>
       <key>public.kern2.J</key>
@@ -4237,9 +4273,9 @@
       <key>public.kern2.a</key>
       <integer>-104</integer>
       <key>public.kern2.approxequal</key>
-      <integer>-83</integer>
+      <integer>-92</integer>
       <key>public.kern2.colon</key>
-      <integer>-30</integer>
+      <integer>-29</integer>
       <key>public.kern2.comma</key>
       <integer>-306</integer>
       <key>public.kern2.eight</key>
@@ -4253,7 +4289,7 @@
       <key>public.kern2.guillemetleft</key>
       <integer>-162</integer>
       <key>public.kern2.hyphen</key>
-      <integer>-67</integer>
+      <integer>-81</integer>
       <key>public.kern2.m</key>
       <integer>-30</integer>
       <key>public.kern2.o</key>
@@ -4267,11 +4303,11 @@
       <key>public.kern2.seven</key>
       <integer>0</integer>
       <key>public.kern2.six</key>
-      <integer>0</integer>
+      <integer>-5</integer>
       <key>public.kern2.slash</key>
-      <integer>-259</integer>
+      <integer>-268</integer>
       <key>public.kern2.u</key>
-      <integer>-4</integer>
+      <integer>-14</integer>
       <key>romaneight</key>
       <integer>29</integer>
       <key>romanfive</key>
@@ -4283,9 +4319,9 @@
       <key>scaron</key>
       <integer>-90</integer>
       <key>schwa</key>
-      <integer>-128</integer>
+      <integer>-130</integer>
       <key>schwacyrillic</key>
-      <integer>-128</integer>
+      <integer>-130</integer>
       <key>scircumflex</key>
       <integer>-90</integer>
       <key>seven</key>
@@ -4293,57 +4329,57 @@
       <key>seveneighths</key>
       <integer>5</integer>
       <key>sevenroman</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>sevenroman.round</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>six.sups</key>
       <integer>7</integer>
       <key>sixroman</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>sixroman.round</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>t</key>
-      <integer>7</integer>
+      <integer>4</integer>
       <key>t.sc</key>
       <integer>8</integer>
       <key>tbar</key>
-      <integer>6</integer>
-      <key>tcaron</key>
-      <integer>7</integer>
-      <key>tcedilla</key>
-      <integer>7</integer>
-      <key>tcircumflexbelow</key>
-      <integer>7</integer>
-      <key>tcommaaccent</key>
-      <integer>7</integer>
-      <key>tcommaaccent.round</key>
-      <integer>7</integer>
-      <key>tdotbelow</key>
-      <integer>7</integer>
-      <key>tdotbelow.round</key>
-      <integer>7</integer>
-      <key>tecyrillic</key>
-      <integer>8</integer>
-      <key>tenroman</key>
-      <integer>2</integer>
-      <key>thook</key>
       <integer>3</integer>
+      <key>tcaron</key>
+      <integer>4</integer>
+      <key>tcedilla</key>
+      <integer>4</integer>
+      <key>tcircumflexbelow</key>
+      <integer>4</integer>
+      <key>tcommaaccent</key>
+      <integer>4</integer>
+      <key>tcommaaccent.round</key>
+      <integer>4</integer>
+      <key>tdotbelow</key>
+      <integer>4</integer>
+      <key>tdotbelow.round</key>
+      <integer>4</integer>
+      <key>tecyrillic</key>
+      <integer>5</integer>
+      <key>tenroman</key>
+      <integer>0</integer>
+      <key>thook</key>
+      <integer>0</integer>
       <key>tshecyrillic</key>
       <integer>97</integer>
       <key>twelveroman</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>twelveroman.round</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>ucyrillic</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>udieresiscyrillic</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>udieresiscyrillic.round</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>uhungarumlautcyrillic</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>umacroncyrillic</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>underscore</key>
       <integer>-69</integer>
       <key>uni021A</key>
@@ -4353,69 +4389,69 @@
       <key>uni2183</key>
       <integer>0</integer>
       <key>ushortcyrillic</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>ustraightcyrillic</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>ustraightstrokecyrillic</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>v</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>w</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>wacute</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>wcircumflex</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>wdieresis</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>wdieresis.round</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>wgrave</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>x</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>xdotaccent</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>xdotaccent.round</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>y</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>yacute</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>ycircumflex</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>ydieresis</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>ydieresis.round</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>ydotbelow</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>ydotbelow.round</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>ygrave</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>yhook</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>yhookabove</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>yi-cy</key>
-      <integer>13</integer>
+      <integer>15</integer>
       <key>yi-cy.round</key>
-      <integer>13</integer>
+      <integer>15</integer>
       <key>ytilde</key>
-      <integer>32</integer>
+      <integer>29</integer>
       <key>zecyrillic</key>
-      <integer>-119</integer>
+      <integer>-130</integer>
       <key>zero.sups</key>
       <integer>8</integer>
       <key>zhecyrillic</key>
-      <integer>31</integer>
+      <integer>28</integer>
       <key>zhedescendercyrillic</key>
-      <integer>31</integer>
+      <integer>28</integer>
       <key>zhedieresiscyrillic</key>
-      <integer>31</integer>
+      <integer>28</integer>
       <key>zhedieresiscyrillic.round</key>
-      <integer>31</integer>
+      <integer>28</integer>
     </dict>
     <key>public.kern1.r</key>
     <dict>
@@ -4548,7 +4584,7 @@
       <key>public.kern2.quotedblbase</key>
       <integer>0</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-15</integer>
+      <integer>-24</integer>
       <key>public.kern2.registered</key>
       <integer>-17</integer>
       <key>public.kern2.t</key>
@@ -5057,25 +5093,25 @@
       <key>djecyrillic</key>
       <integer>74</integer>
       <key>eightroman</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>eightroman.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>fiveroman</key>
-      <integer>8</integer>
+      <integer>7</integer>
       <key>gamma</key>
       <integer>14</integer>
       <key>hbar</key>
       <integer>74</integer>
       <key>ibar</key>
-      <integer>121</integer>
+      <integer>67</integer>
       <key>ibar.round</key>
-      <integer>121</integer>
+      <integer>67</integer>
       <key>ibreve</key>
       <integer>136</integer>
       <key>icaron</key>
       <integer>150</integer>
       <key>icircumflex</key>
-      <integer>135</integer>
+      <integer>134</integer>
       <key>idieresis</key>
       <integer>170</integer>
       <key>idieresis.round</key>
@@ -5087,7 +5123,7 @@
       <key>itilde</key>
       <integer>126</integer>
       <key>jcircumflex</key>
-      <integer>133</integer>
+      <integer>132</integer>
       <key>romaneight</key>
       <integer>28</integer>
       <key>romanfive</key>
@@ -5097,81 +5133,81 @@
       <key>romansix</key>
       <integer>28</integer>
       <key>sevenroman</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>sevenroman.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>sixroman</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>sixroman.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>tshecyrillic</key>
       <integer>74</integer>
       <key>ucyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>udieresiscyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>udieresiscyrillic.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>uhungarumlautcyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>umacroncyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>uni0244</key>
       <integer>34</integer>
       <key>uni024C</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>uni2183</key>
       <integer>0</integer>
       <key>ushortcyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ustraightcyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ustraightstrokecyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>v</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>w</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>wacute</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>wcircumflex</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>wdieresis</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>wdieresis.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>wgrave</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>y</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>yacute</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ycircumflex</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ydieresis</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ydieresis.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ydotbelow</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ydotbelow.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ygrave</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>yhook</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>yhookabove</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ytilde</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>zhecyrillic</key>
-      <integer>13</integer>
+      <integer>12</integer>
       <key>zhedescendercyrillic</key>
-      <integer>13</integer>
+      <integer>12</integer>
       <key>zhedieresiscyrillic</key>
-      <integer>13</integer>
+      <integer>12</integer>
       <key>zhedieresiscyrillic.round</key>
-      <integer>13</integer>
+      <integer>12</integer>
     </dict>
     <key>quotesingle</key>
     <dict>
@@ -5242,25 +5278,25 @@
       <key>djecyrillic</key>
       <integer>74</integer>
       <key>eightroman</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>eightroman.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>fiveroman</key>
-      <integer>8</integer>
+      <integer>7</integer>
       <key>gamma</key>
       <integer>14</integer>
       <key>hbar</key>
       <integer>74</integer>
       <key>ibar</key>
-      <integer>121</integer>
+      <integer>67</integer>
       <key>ibar.round</key>
-      <integer>121</integer>
+      <integer>67</integer>
       <key>ibreve</key>
       <integer>136</integer>
       <key>icaron</key>
       <integer>150</integer>
       <key>icircumflex</key>
-      <integer>135</integer>
+      <integer>134</integer>
       <key>idieresis</key>
       <integer>170</integer>
       <key>idieresis.round</key>
@@ -5272,7 +5308,7 @@
       <key>itilde</key>
       <integer>126</integer>
       <key>jcircumflex</key>
-      <integer>133</integer>
+      <integer>132</integer>
       <key>romaneight</key>
       <integer>28</integer>
       <key>romanfive</key>
@@ -5282,81 +5318,81 @@
       <key>romansix</key>
       <integer>28</integer>
       <key>sevenroman</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>sevenroman.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>sixroman</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>sixroman.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>tshecyrillic</key>
       <integer>74</integer>
       <key>ucyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>udieresiscyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>udieresiscyrillic.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>uhungarumlautcyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>umacroncyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>uni0244</key>
       <integer>34</integer>
       <key>uni024C</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>uni2183</key>
       <integer>0</integer>
       <key>ushortcyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ustraightcyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ustraightstrokecyrillic</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>v</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>w</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>wacute</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>wcircumflex</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>wdieresis</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>wdieresis.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>wgrave</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>y</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>yacute</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ycircumflex</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ydieresis</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ydieresis.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ydotbelow</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ydotbelow.round</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ygrave</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>yhook</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>yhookabove</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>ytilde</key>
-      <integer>14</integer>
+      <integer>13</integer>
       <key>zhecyrillic</key>
-      <integer>13</integer>
+      <integer>12</integer>
       <key>zhedescendercyrillic</key>
-      <integer>13</integer>
+      <integer>12</integer>
       <key>zhedieresiscyrillic</key>
-      <integer>13</integer>
+      <integer>12</integer>
       <key>zhedieresiscyrillic.round</key>
-      <integer>13</integer>
+      <integer>12</integer>
     </dict>
     <key>r</key>
     <dict>
@@ -5498,7 +5534,7 @@
     <key>tcaron</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>65</integer>
+      <integer>64</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>102</integer>
       <key>quotedbl</key>
@@ -5509,7 +5545,7 @@
     <key>tcaron.1</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>128</integer>
+      <integer>127</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>165</integer>
       <key>quotedbl</key>
@@ -5625,27 +5661,27 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>udieresiscyrillic</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>udieresiscyrillic.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>uhorn</key>
     <dict>
@@ -5701,18 +5737,18 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>umacroncyrillic</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>underscore</key>
     <dict>
@@ -5759,7 +5795,7 @@
       <key>public.kern2.one</key>
       <integer>-221</integer>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>-68</integer>
+      <integer>-69</integer>
       <key>public.kern2.six</key>
       <integer>-93</integer>
       <key>public.kern2.three</key>
@@ -5772,27 +5808,27 @@
     <key>uni021A</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
     <key>uni021A.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>2</integer>
+      <integer>1</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>7</integer>
     </dict>
     <key>uni0244</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>69</integer>
+      <integer>70</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>67</integer>
+      <integer>76</integer>
       <key>quotedbl</key>
-      <integer>29</integer>
+      <integer>28</integer>
       <key>quotesingle</key>
-      <integer>29</integer>
+      <integer>28</integer>
     </dict>
     <key>uni024D</key>
     <dict>
@@ -5833,90 +5869,90 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>ustraightcyrillic</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>ustraightstrokecyrillic</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>v</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>w</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>wacute</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>wcircumflex</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>wdieresis</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>wdieresis.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>wgrave</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>x</key>
     <dict>
@@ -5938,63 +5974,63 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>yacute</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>ycircumflex</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>ydieresis</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>ydieresis.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>ydotbelow</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>ydotbelow.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>yen</key>
     <dict>
@@ -6006,37 +6042,45 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>yhookabove</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>yi-cy</key>
     <dict>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>18</integer>
+      <integer>21</integer>
+      <key>yi-cy</key>
+      <integer>27</integer>
+      <key>yi-cy.round</key>
+      <integer>27</integer>
     </dict>
     <key>yi-cy.round</key>
     <dict>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>18</integer>
+      <integer>21</integer>
+      <key>yi-cy</key>
+      <integer>27</integer>
+      <key>yi-cy.round</key>
+      <integer>27</integer>
     </dict>
     <key>ytilde</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>zero.numr</key>
     <dict>
@@ -6053,31 +6097,31 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>zhedieresiscyrillic</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>6</integer>
+      <integer>7</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
     <key>zhedieresiscyrillic.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>51</integer>
       <key>public.kern2.quoteright.ss08</key>
-      <integer>6</integer>
+      <integer>7</integer>
       <key>quotedbl</key>
-      <integer>12</integer>
+      <integer>11</integer>
       <key>quotesingle</key>
-      <integer>12</integer>
+      <integer>11</integer>
     </dict>
   </dict>
 </plist>
