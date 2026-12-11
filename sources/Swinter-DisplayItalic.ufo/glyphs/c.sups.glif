@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="c.sups" format="2">
   <advance width="736"/>
-  <unicode hex="1D9C"/>
   <anchor x="438" y="874" name="bottom"/>
   <anchor x="437" y="874" name="cedilla"/>
   <anchor x="488" y="1162" name="center"/>

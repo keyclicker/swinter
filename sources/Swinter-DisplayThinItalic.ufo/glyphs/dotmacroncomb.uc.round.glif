@@ -1,8 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<glyph name="dotmacroncomb.uc.round" format="2">
-  <advance width="244"/>
-  <guideline x="-848" y="2228" angle="80.6"/>
-  <outline>
-    <component base="dotmacron.lc.round"/>
-  </outline>
-</glyph>

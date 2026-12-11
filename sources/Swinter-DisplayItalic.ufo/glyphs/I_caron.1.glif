@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Icaron.1" format="2">
   <advance width="695"/>
-  <unicode hex="E019"/>
   <anchor x="260" y="0" name="bottom"/>
   <anchor x="387" y="768" name="cross"/>
   <anchor x="527" y="0" name="ogonek"/>

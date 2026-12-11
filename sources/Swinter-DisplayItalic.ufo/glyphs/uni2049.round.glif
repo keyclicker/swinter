@@ -1,8 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<glyph name="uni2049.round" format="2">
-  <advance width="1489"/>
-  <outline>
-    <component base="exclam.round"/>
-    <component base="question.round" xOffset="417"/>
-  </outline>
-</glyph>

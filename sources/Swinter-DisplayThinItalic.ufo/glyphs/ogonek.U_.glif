@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ogonek.U" format="2">
   <advance width="691"/>
-  <unicode hex="EEA1"/>
   <anchor x="688" y="508" name="_ogonek"/>
   <outline>
     <contour>

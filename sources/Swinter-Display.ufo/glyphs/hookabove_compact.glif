@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="hookabove_compact" format="2">
   <advance width="510"/>
-  <unicode hex="EEB8"/>
   <anchor x="265" y="1056" name="_top"/>
   <outline>
     <contour>

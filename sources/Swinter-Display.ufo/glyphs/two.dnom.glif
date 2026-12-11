@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="two.dnom" format="2">
   <advance width="727"/>
-  <unicode hex="E0B6"/>
   <anchor x="412" y="341" name="cross"/>
   <anchor x="361" y="812" name="top"/>
   <outline>

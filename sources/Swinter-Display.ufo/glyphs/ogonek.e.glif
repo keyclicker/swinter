@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ogonek.e" format="2">
   <advance width="633"/>
-  <unicode hex="EEA3"/>
   <note>
 based on ogonek.a, deleted in SW-18
 </note>

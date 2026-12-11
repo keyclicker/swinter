@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="three.numr" format="2">
   <advance width="775"/>
-  <unicode hex="E0DF"/>
   <anchor x="394" y="1490" name="top"/>
   <outline>
     <component base="three.dnom" yOffset="648"/>

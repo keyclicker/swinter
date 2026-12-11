@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="m.sups" format="2">
   <advance width="1191"/>
-  <unicode hex="1D50"/>
   <anchor x="596" y="854" name="bottom"/>
   <anchor x="857" y="854" name="lfthook"/>
   <anchor x="596" y="1451" name="top"/>

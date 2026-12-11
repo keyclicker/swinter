@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="h.sc" format="2">
   <advance width="1061"/>
-  <unicode hex="029C"/>
   <anchor x="446" y="0" name="bottom"/>
   <anchor x="839" y="0" name="cyrtic"/>
   <anchor x="793" y="0" name="lfthook"/>

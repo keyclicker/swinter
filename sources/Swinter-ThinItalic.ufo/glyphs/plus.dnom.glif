@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="plus.dnom" format="2">
   <advance width="763"/>
-  <unicode hex="E0C8"/>
   <guideline x="913" y="192" angle="0"/>
   <outline>
     <contour>

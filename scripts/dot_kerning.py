@@ -47,11 +47,22 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 from ufoLib2.objects import Contour, Glyph
 
+from swinter import trim
 from swinter.geometry import OpsPen, flatten
 
 STYLES = ("Roman", "Italic")
 TUCKED = SOURCES.parent / "tucked-pairs.toml"
 """The record of the pairs D-63 took from Inter's default quotes."""
+
+AWAY = trim.away(SOURCES.parent)
+"""Per style, the glyphs a coverage trim took (`trimmed.toml`): a
+pair or floor that names one waits for it."""
+
+THINNED = trim.thinned(SOURCES.parent)
+"""Per style, the kerning groups a trim took members from: a tuck of
+one is not taken again, it keeps the value found with them until
+they come back."""
+
 ROUND = ".round"
 
 
@@ -299,10 +310,20 @@ def retaken(fonts: list[ufoLib2.Font]) -> list[tuple[str, str]]:
     for font in fonts:
         table, i = record(font)
         take(font, {(pair["first"], pair["second"]): pair["inter"][i]
-                    for pair in table["pairs"]},
+                    for pair in _standing(font, table["pairs"])},
              {group: sides[i] for group, sides in table["bearings"].items()})
     return [square((pair["first"], pair["second"]))
-            for pair in table["pairs"]]
+            for pair in _standing(fonts[0], table["pairs"])]
+
+
+def _standing(font: ufoLib2.Font, pairs: list[dict]) -> list[dict]:
+    """The pairs of the record a trim left whole: none of a glyph it
+    took or of a group it took members from (`THINNED`)."""
+
+    style = STYLES[bool(font.info.italicAngle)]
+    away = AWAY[style] | THINNED[style].keys()
+    return [pair for pair in pairs
+            if not set(square((pair["first"], pair["second"]))) & away]
 
 
 def same_groups(font: ufoLib2.Font) -> None:
@@ -857,6 +878,8 @@ def floors(fonts: list[ufoLib2.Font], lines: list[list[Inks]],
                              in CAPITALS.items() for right in letters]),
                         (400, FLOORED)):
         for left, right in pairs:
+            if {left, right} & AWAY[STYLES[bool(font.info.italicAngle)]]:
+                continue  # comes back with its trimmed group
             group = group_of(font, KERN1, left)
             capitals.setdefault((group, right), ([], past))[0].extend(
                 both(left, right))

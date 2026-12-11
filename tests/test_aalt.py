@@ -16,6 +16,7 @@ import pytest
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
+from away import FLOORS
 from swinter import aalt
 from swinter.diff.alternates import joined_lists
 from swinter.paths import repo_root
@@ -61,7 +62,7 @@ def test_every_glyph_gets_its_own_list_at_every_number(style, request):
     gid = {name: i for i, name in enumerate(order)}
     font = _by_id(path)
 
-    assert len(lists) > 500
+    assert len(lists) >= FLOORS["aalt lists"][STYLES[style]]
     wrong = []
     for name in order:
         own = lists.get(name, [])

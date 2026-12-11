@@ -39,6 +39,7 @@ import pytest
 import ufoLib2
 from fontTools.pens.boundsPen import BoundsPen
 
+from away import here, need
 from swinter.geometry import OpsPen, flatten
 from test_dot_rules import (
     UFOS,
@@ -158,8 +159,9 @@ def test_what_stands_on_the_full_stop_keeps_its_line(ufo: Path):
 
     for name in ("colon", "semicolon"):
         assert _box(font, name)[3] == COLON_TOP[_master(ufo)], name
-    assert _box(font, "anoteleia")[3] == font.info.xHeight
-    assert _box(font, "anoteleia")[1] == font.info.xHeight - height
+    for name in here(ufo, ["anoteleia"]):
+        assert _box(font, name)[3] == font.info.xHeight
+        assert _box(font, name)[1] == font.info.xHeight - height
 
     _, low, _, high = _box(font, "periodcentered")
     assert high - low == height
@@ -169,7 +171,7 @@ def test_what_stands_on_the_full_stop_keeps_its_line(ufo: Path):
 @pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)
 def test_the_dot_in_a_ring_is_no_full_stop(ufo: Path):
     font = ufoLib2.Font.open(ufo)
-    for name in OWN_DOT:
+    for name in here(ufo, OWN_DOT):
         assert _built_on(font, name, "period") == 0, name
         (dot,) = _dots(font, name)
         assert dot[3] <= dot[2] + 1, name
@@ -193,8 +195,8 @@ def test_a_quote_is_the_comma_on_the_capital_height(ufo: Path):
         box = _box(font, name)
         assert box[3] == font.info.capHeight, name
         assert box[3] - box[1] == top - bottom, name
-    assert _box(font, "reversedsemicolon")[1::2] \
-        == _box(font, "semicolon")[1::2]
+    for name in here(ufo, ["reversedsemicolon"]):
+        assert _box(font, name)[1::2] == _box(font, "semicolon")[1::2]
     for name, high in LOW.items():
         assert _built_on(font, name, high) == 1, name
         assert (_box(font, name)[1], _box(font, name)[3]) == (bottom, top)
@@ -267,7 +269,8 @@ def test_a_reversed_sign_is_its_model_turned_over(ufo: Path):
                               for x, y in flat))
         return sorted(out)
 
-    for name, model in MIRRORED.items():
+    for name in here(ufo, MIRRORED):
+        model = MIRRORED[name]
         drawn, turned = shapes(name, False), shapes(model, True)
         assert len(drawn) == len(turned), name
         for one, other in zip(drawn, turned, strict=True):
@@ -283,6 +286,7 @@ def test_the_straight_quotes_pairs_keep_inters_white(ufo: Path):
     side, what the stroke's side bearing lost; a pair that tucked by
     less than that is 0, and none passes 0 that did not."""
 
+    need(ufo, "anoteleia")
     font = ufoLib2.Font.open(ufo)
     for side, kern in enumerate(KERN):
         moved = {}
@@ -319,10 +323,12 @@ def test_the_comma_below_a_letter_is_the_comma(ufo: Path):
 @pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)
 def test_the_raised_dot_kerns_by_a_group_of_its_own(ufo: Path):
     font = ufoLib2.Font.open(ufo)
+    for kern in KERN:
+        assert set(font.groups[kern + "quotedbl"]) == set(STRAIGHT)
 
+    need(ufo, "anoteleia")
     for side, kern in enumerate(KERN):
         assert set(font.groups[kern + "anoteleia"]) == RAISED_DOT
-        assert set(font.groups[kern + "quotedbl"]) == set(STRAIGHT)
         quotes = {pair[1 - side] for pair in font.kerning
                   if pair[side] == kern + "quotedbl"
                   and pair[1 - side].startswith("public.")}

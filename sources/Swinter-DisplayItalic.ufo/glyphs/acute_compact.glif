@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="acute_compact" format="2">
   <advance width="495"/>
-  <unicode hex="EE9E"/>
   <guideline x="1" y="1241" angle="0"/>
   <guideline x="1" y="1515" angle="0"/>
   <anchor x="252" y="1056" name="_top"/>

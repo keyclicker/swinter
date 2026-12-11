@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="iota" format="2">
   <advance width="634"/>
-  <unicode hex="03B9"/>
   <unicode hex="0269"/>
   <anchor x="286" y="1056" name="top"/>
   <outline>

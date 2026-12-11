@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="tcedilla.1" format="2">
   <advance width="517"/>
-  <unicode hex="EE1E"/>
   <anchor x="242" y="0" name="bottom"/>
   <anchor x="242" y="0" name="cedilla"/>
   <anchor x="385" y="4" name="lfthook"/>
