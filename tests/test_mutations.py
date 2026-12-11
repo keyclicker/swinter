@@ -14,6 +14,7 @@ import pytest
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._g_l_y_f import flagOnCurve, flagOverlapSimple
 
+from away import FLOORS
 from swinter.diff.engine import run_diff
 from swinter.diff.report import Report
 
@@ -169,21 +170,23 @@ def test_the_table_gate_finds_each_value(report: Report):
 def test_every_target_is_set_or_counted(report: Report):
     """Each glyph pair and mark attachment the reference's tables give
     is set by a shaped test, or counted not reachable by text, with a
-    reason. Pinned loosely; measured on SW-296's sources, Roman: 73,692
+    reason. At least the trim's counts (`away.FLOORS`); measured on
+    SW-296's sources, before the trim, Roman: 73,692
     pairs, 51,414 set merged, 6,513 isolated, 568 respelled, 15,196 of
     two scripts, 1 other; 46,133 attachments, 40,900 merged, 2,086
     isolated, 582 respelled, 2,450 composed, 115 other. The 115: a round
     mark below a square letter (`Ậ` and `dotbelow.round`), which no text
     sets since every dotted letter has a round twin of its own (SW-19).
     The share set merged was 70.0% before SW-296 gave the square quotes
-    their pairs with Greek and Cyrillic groups, 190 more of two scripts."""
+    their pairs with Greek and Cyrillic groups, 190 more of two scripts.
+    After the trim (D-100): 38,660 pairs and 13,582 attachments."""
 
     for kind, reasons in (("kerning", {"two scripts", "other glyphs"}),
                           ("marks", {"composed", "other glyphs"})):
         reach = report.coverage[kind].extra["reach"]["reference"]
         by_reason = {k: v["count"] for k, v in
                      reach["unreachable_by_reason"].items()}
-        assert reach["targets"] > 30_000
+        assert reach["targets"] >= FLOORS["reach targets"][kind]
         assert reach["merged"] + reach["isolated"] + reach["respelled"] \
             + reach["unreachable"] == reach["targets"]
         assert reach["unreachable"] == sum(by_reason.values())

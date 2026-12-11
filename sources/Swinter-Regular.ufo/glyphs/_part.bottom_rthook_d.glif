@@ -2,7 +2,7 @@
 <glyph name="_part.bottom_rthook_d" format="2">
   <advance width="650"/>
   <note>
-Based on /_part.bottom_rthook
+Based on _part.bottom_rthook (trimmed: latrare)
 </note>
   <anchor x="308" y="0" name="_bottomr"/>
   <outline>

@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="exclamdown.case" format="2">
   <advance width="554"/>
-  <unicode hex="E1E1"/>
   <outline>
     <component base="exclamdown" yOffset="361"/>
   </outline>

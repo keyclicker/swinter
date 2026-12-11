@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="germandbls.1" format="2">
   <advance width="1301"/>
-  <unicode hex="E06A"/>
   <outline>
     <contour>
       <point x="445" y="1061" type="line" name="hr00"/>

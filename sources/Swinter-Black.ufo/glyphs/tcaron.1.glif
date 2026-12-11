@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="tcaron.1" format="2">
   <advance width="958"/>
-  <unicode hex="EE1F"/>
   <anchor x="392" y="0" name="bottom"/>
   <anchor x="435" y="0" name="cedilla"/>
   <anchor x="726" y="15" name="lfthook"/>

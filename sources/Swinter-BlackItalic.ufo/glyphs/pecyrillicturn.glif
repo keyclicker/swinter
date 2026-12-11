@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="pecyrillicturn" format="2">
   <advance width="1301"/>
-  <unicode hex="EED3"/>
   <anchor x="1104" y="0" name="cyrtic"/>
   <anchor x="558" y="0" name="cyrtic_center"/>
   <outline>

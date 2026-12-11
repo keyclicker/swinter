@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="zero.slash" format="2">
   <advance width="1256"/>
-  <unicode hex="E06B"/>
   <anchor x="664" y="745" name="center"/>
   <anchor x="788" y="1490" name="top"/>
   <outline>

@@ -3,6 +3,8 @@ code and designspaces, and the way back."""
 
 from __future__ import annotations
 
+import ast
+import re
 from pathlib import Path
 
 import pytest
@@ -232,3 +234,25 @@ def test_the_record_is_as_trim_writes_it(tmp_path: Path):
     text = path.read_text(encoding="utf-8")
     assert text.startswith(trim.HEADER)
     assert (tmp_path / trim.RECORD).read_text(encoding="utf-8") == text
+
+
+def test_what_reads_the_record_needs_no_history():
+    """The tests that pass over what a trim holds, and `dot_kerning.py
+    --floors`, read the record only: they hold in a shallow clone, and
+    after landing rewrites `cut_at`. None of them runs git."""
+
+    root = repo_root(Path(__file__).parent)
+    readers = [root / "tools/swinter/trim.py", root / "tests/away.py",
+               root / "scripts/dot_kerning.py"]
+    readers += [p for p in sorted((root / "tests").glob("test_*.py"))
+                if re.search(r"^from away import", p.read_text(
+                    encoding="utf-8"), re.M)]
+
+    for path in readers:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        imported = {a.name.split(".")[0] for node in ast.walk(tree)
+                    if isinstance(node, ast.Import) for a in node.names}
+        imported |= {node.module.split(".")[0] for node in ast.walk(tree)
+                     if isinstance(node, ast.ImportFrom) and node.module}
+        assert not imported & {"subprocess", "pygit2", "git"}, path.name
+    assert len(readers) > 3

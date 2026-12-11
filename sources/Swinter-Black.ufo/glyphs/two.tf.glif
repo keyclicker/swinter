@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="two.tf" format="2">
   <advance width="1320"/>
-  <unicode hex="E073"/>
   <anchor x="786" y="673" name="cross"/>
   <anchor x="666" y="1490" name="top"/>
   <outline>

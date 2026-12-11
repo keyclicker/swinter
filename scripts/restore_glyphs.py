@@ -49,6 +49,7 @@ named nothing at REV either stays out. The entry leaves the record;
 what is left to do by hand is printed. Groups cut at one revision and
 restored in any order leave the sources as they were, byte for byte,
 but the dead pairs: a pair whose side named nothing at REV (SW-360).
+Text the record does not hold, written by hand, stays as it is.
 A group cut at another revision comes back where its text still
 stands; what found no place is printed for a hand.
 """

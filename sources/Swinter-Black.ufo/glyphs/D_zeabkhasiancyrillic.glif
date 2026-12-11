@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Dzeabkhasiancyrillic" format="2">
   <advance width="1370"/>
-  <unicode hex="04E0"/>
   <guideline x="-108" y="2280" angle="0"/>
   <guideline x="-108" y="764" angle="0"/>
   <anchor x="691" y="1490" name="top"/>

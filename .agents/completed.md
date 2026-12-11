@@ -115,3 +115,5 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
 - SW-362, 2026-12-10, #42: tools to trim glyph groups and bring them
   back byte for byte but SW-360's dead pairs (`trimmed.toml`);
   `swinter diff --trimmed`.
+- SW-363, 2026-12-10, #43: the trim: 12 groups cut, 992 characters
+  and 1,445 glyphs left in the Roman (D-100 to D-110).

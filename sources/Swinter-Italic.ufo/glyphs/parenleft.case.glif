@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="parenleft.case" format="2">
   <advance width="747"/>
-  <unicode hex="E081"/>
   <guideline x="-52" y="-128" angle="90"/>
   <guideline x="216" y="4" angle="90"/>
   <guideline x="888" y="1752" angle="0"/>

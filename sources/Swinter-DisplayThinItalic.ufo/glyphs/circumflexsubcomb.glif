@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="circumflexsubcomb" format="2">
   <advance width="1"/>
-  <unicode hex="EEB1"/>
   <anchor x="-611" y="0" name="_bottom"/>
   <outline>
     <component base="circumflexcomb" xOffset="-1157" yOffset="-1700"/>

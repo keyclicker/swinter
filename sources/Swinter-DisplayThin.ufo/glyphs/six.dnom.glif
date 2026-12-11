@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="six.dnom" format="2">
   <advance width="691"/>
-  <unicode hex="E0BA"/>
   <outline>
     <contour>
       <point x="352" y="-10" type="curve" smooth="yes"/>

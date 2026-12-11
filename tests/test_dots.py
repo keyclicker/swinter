@@ -38,6 +38,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 from fontTools.pens.transformPen import TransformPen
 
+from away import AWAY, AWAY_GROUPS, THINNED, here, need
 from swinter.geometry import OpsPen, Polyline, flatten
 from swinter.paths import repo_root
 from swinter.shape.shaper import open_font, shape_line
@@ -262,6 +263,8 @@ def test_capitals_keep_the_floor_from_the_narrow_dots(ufo: Path):
     font = ufoLib2.Font.open(ufo)
     least = FLOOR["Display" if "Display" in ufo.stem else "text"]
     for left, letter in FLOORED:
+        if here(ufo, (left, letter)) != [left, letter]:
+            continue
         for right in (letter, letter + ".round"):
             at = font[left].width + _kerning(font, left, right)
             room = _distance(_lines(font, left), _lines(font, right, at))
@@ -325,7 +328,12 @@ def test_every_tuck_follows_the_rule_of_d63(style: str):
     the pair stands for keeps the level of Inter's own pairs, each
     family by its own, and no further. One that comes to less than
     `SLIGHT` in every master is no pair. A pair that names a letter
-    may be eased further, by a floor."""
+    may be eased further, by a floor.
+
+    A pair on a kerning group a trim thinned keeps its value: it still
+    stands between Inter's and 0, and every letter left clears it, but
+    "no further" was measured with the letters the trim took, and
+    sleeps until they come back (`dot_kerning.py --floors` keeps it)."""
 
     table = RECORD[style]
     weights = [Weight((Master(ROOT / "sources" / f"Swinter-{name}.ufo"),),
@@ -335,7 +343,7 @@ def test_every_tuck_follows_the_rule_of_d63(style: str):
     def twin(name: str) -> str:
         return name + ".round" if name + ".round" in font else name
 
-    slight = {}
+    slight, gone = {}, set()
     for i, weight in enumerate(weights):
         master = weight.masters[0].font
         levels = [min(weight.room(family(left), family(right), math.inf)
@@ -347,6 +355,10 @@ def test_every_tuck_follows_the_rule_of_d63(style: str):
         for pair in table["pairs"]:
             inter = (pair["first"], pair["second"])
             names = tuple(SQUARE.get(name, (name,))[0] for name in inter)
+            if set(names) & (AWAY[style] | AWAY_GROUPS[style]):
+                gone.add(names)
+                continue
+            thinned = bool(set(names) & THINNED[style].keys())
             start = min(0, pair["inter"][i] + round(sum(
                 wider.get(name, 0) for name in inter))) \
                 if pair["inter"][i] else 0
@@ -363,14 +375,14 @@ def test_every_tuck_follows_the_rule_of_d63(style: str):
 
             if names not in master.kerning:
                 slight.setdefault(names, []).append(
-                    start > -SLIGHT or not clear(-SLIGHT))
+                    thinned or start > -SLIGHT or not clear(-SLIGHT))
                 continue
             value = master.kerning[names]
             slight.setdefault(names, []).append(value > -SLIGHT)
             assert start <= value <= 0, (master.path, names)
             if all(name.startswith("public.") for name in names):
                 assert value == 0 or clear(value), (master.path, names)
-                assert value == start or not clear(value - 1), \
+                assert thinned or value == start or not clear(value - 1), \
                     (master.path, names)
 
     # No pair left that is slight everywhere; none gone that is not
@@ -388,17 +400,19 @@ def test_inters_named_pairs_of_the_low_quote_stand(ufo: Path):
     font = ufoLib2.Font.open(ufo)
     for letter, inter in (("Che-cy", -128), ("Psi", -209),
                           ("afii10044", -104), ("tecyrillic", -104)):
+        if not here(ufo, [letter]):
+            continue
         assert font.kerning[KERN[0] + "quotedblbase", letter] >= inter
 
 
 @pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)
 def test_latin_idieresis_keeps_the_wide_dieresis(ufo: Path):
     font = ufoLib2.Font.open(ufo)
-    for name in WIDE:
+    for name in here(ufo, WIDE):
         assert font[name].components[-1].baseGlyph == "dieresiscomb"
         assert font[name + ".round"].components[-1].baseGlyph == \
             "dieresiscomb.round"
-    for name in NARROW:
+    for name in here(ufo, NARROW):
         assert font[name].components[-1].baseGlyph == "dieresiscomb.narrow"
 
 
@@ -407,6 +421,7 @@ def test_the_dots_of_the_dotted_lunate_sigmas_are_one_size(ufo: Path):
     """`ͼ ͽ`: each is the other mirrored, its dot a rectangle of its
     own; a leaning one is measured with the lean taken out."""
 
+    need(ufo, "uni037C", "uni037D")
     font = ufoLib2.Font.open(ufo)
     (one,), (other,) = (
         [(b[2] - b[0], b[3] - b[1]) for b in _upright_boxes(font, name)
@@ -419,7 +434,8 @@ def test_the_dots_of_the_dotted_lunate_sigmas_are_one_size(ufo: Path):
 @pytest.mark.parametrize("ufo", BLACK, ids=lambda p: p.stem)
 def test_inner_dots_stand_off_their_letter_at_black(ufo: Path):
     font = ufoLib2.Font.open(ufo)
-    for name, dot in INNER_DOTS.items():
+    for name in here(ufo, INNER_DOTS):
+        dot = INNER_DOTS[name]
         room = _distance(_lines(font, name, part=dot),
                          _lines(font, name, without=dot))
         assert room >= 79, (name, room)

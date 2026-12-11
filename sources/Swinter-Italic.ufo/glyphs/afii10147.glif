@@ -1,9 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="afii10147" format="2">
   <advance width="1566"/>
-  <unicode hex="0472"/>
   <note>
-Note: Glyph reused for /obar
+Note: Glyph reused for obar (trimmed: ipa)
 </note>
   <guideline x="1192" y="1104" angle="90"/>
   <guideline x="808" y="1280" angle="90"/>

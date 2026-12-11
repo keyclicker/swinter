@@ -25,6 +25,9 @@ SW-328 (the turned comma of `ģ`), SW-330 (the raised dots of Thin).
 
 Automatic casing waits for his call on D-50 (SW-297).
 
+The trim (SW-363, D-100 to D-110) cut the fonts to a core of 992
+characters; the 12 groups come back later, one by one: SW-364.
+
 Any time, on the maintainer's word only: SW-151 (the kerning that
 fuses `ff`, `ft`).
 
@@ -1233,6 +1236,35 @@ glyphs the subsetter's closure says kept text reaches, 58 show only in
 records filed as following (under `aalt` where looked), 30 in no
 kept-text record at all. Check each once. Before the first restore.
 
+### SW-374 `--floors` keeps the tucks of thinned groups frozen (bug)
+
+Found 2026-12-11 in #43's review. Of D-63's 84 tucked pairs per
+style, 52 name a kerning group the trim thinned (`THINNED` of
+`scripts/dot_kerning.py`): `--floors` keeps their values as they were,
+and `test_every_tuck_follows_the_rule_of_d63` lets "eased no further"
+sleep for the same 52. They hold until a dot, a quote or a letter
+beside one changes; then they go stale. Blocks nothing in the trim;
+the next round of the dot rules meets it first (SW-330, SW-321).
+Take each tuck again over the members left, or over the record's.
+
+### SW-375 `swinter proof` holds every diff report whole (bug)
+
+Found 2026-12-11 in #43's review. `load_reports` reads each `swinter
+diff` JSON whole; the trim's 36 static reports hold 3.8M open
+differences. Its page was built under `ulimit -v 20000000`: 2 min 6 s,
+peak resident 15.0 GB (`/usr/bin/time -v`); at 12 GB it runs out of
+memory. The page draws no static glyph: read the static reports as a
+stream and keep their counts.
+
+### SW-376 The kept groups are in prose only (task)
+
+Found 2026-12-11 in #43's review. `trimmed.toml` holds the cut groups;
+the kept ones, `living` (D-109) and `greeksym` with `Ω Δ μ` (D-110),
+were a script outside the repo. No record a tool reads says which
+letter stays for which language, so a restore or a new cut cannot
+check it. Record them too, `living` with its languages and
+Hyperglot's version, and test that each language stays written.
+
 
 ## Stage 2: shaping
 
@@ -1601,6 +1633,86 @@ To do, in this order:
   one database (CLDR exemplar characters, `gflanguages`).
 - Draw the letters after Stages 4 and 5, so they are born in the
   final design, in all 12 masters, each on a proof page.
+
+### SW-364 Bring back the trimmed groups (task)
+
+D-100, D-105. The maintainer wants most of them back once the core is
+stable. Each is a visual PR of its own: `uv run
+scripts/restore_glyphs.py --group ID`, then what it prints (rules made
+since the cut, the floors, snapshots, `swinter diff` against the base,
+the proof page). First fix SW-369 to SW-373: before them, no real
+restore. Cut at the revision the record names; characters (Roman
+glyphs):
+
+- [ ] `greek` 73 (83): modern Greek. Its return wakes the checks that
+  sleep for it (`pytest -rs` names them): the straight quotes' pairs
+  against the raised dot's group, the dots of `ϊ Ϊ`, two arms of D-55.
+- [ ] `polytonic` 263 (311): after `greek`; most of its lines wait
+  for it.
+- [ ] `cyrnorth` 53 (67), `cyrhist` 38 (40): Cyrillic.
+- [ ] `translit` 136 (252), `latrare` 151 (219), `pinyin` 10 (34):
+  Latin.
+- [ ] `ipa` 184 (176), `marks` 92 (108), `punct` 41 (59).
+- [ ] `circled` 74 (115): with `ss01` and `ss02` (D-104); 107 of its
+  feature lines wait for `marks`.
+- [ ] `pua` 360 (55): Inter's private-use code points. `--group pua`
+  brings them all back, though D-15 dropped them: likely never.
+
+What a group needs of another waits for it in the record and comes
+back with it; `tests/away.py` `FLOORS` rise with each. SW-53's counts
+are of the set before the trim.
+
+Unwritten until then (Hyperglot 0.8.2; D-100, D-109): Greek 13.4M,
+its alphabet but `Ω Δ μ` (D-110); Mandarin 920M and Hakka 48M in
+Pinyin, which lack `Ǔ ǔ Ǖ ǖ Ǘ ǘ Ǚ ǚ Ǜ ǜ Ẑ ẑ` (`pinyin`, `translit`);
+Romanian in Cyrillic, its secondary orthography (`Ӂ ӂ`, `cyrnorth`).
+Of the 672 orthographies the fonts wrote, 82 are no longer written,
+the other 80 of languages under a million speakers. Cut on purpose
+(D-109): auxiliary letters of 11 languages, Serbian and Bosnian
+`ǅ ǆ Ǉ ǈ ǉ Ǌ ǋ ǌ`, Danish `Ǻ ǻ`, Agni and Bissa `Ʊ ʊ`, Southern
+Dagaare `ɦ`, Assyrian Neo-Aramaic `Ḏ ḏ`, Icelandic `Ǫ ǫ`, Algonquin
+`Ȣ ȣ`, Tlingit's and Ume Sami's; and Central Yupik's base clusters
+`u͡g u͡r` (U+0361).
+
+### SW-365 Two lint findings the trim brought (task)
+
+Found 2026-12-10 (SW-363); `swinter lint` has them open, the trim may
+only take ids out of `accepted-lint.toml`. Neither is a change to a
+glyph that stays:
+
+- `contour_count:contour-count:plusminus.tf`, both variable fonts:
+  the glyph lost its private-use code point (`pua`), and the check now
+  takes its expected count from the name, `±`'s: a heuristic, not a
+  statistic.
+- `suspicious_sidebearings:large-rsb-variation:tcaron`, the Italic
+  variable font: a z-score over all glyphs (11.13); fewer glyphs move
+  it, `ť` is as before.
+
+Both read as kind `check`; accepting them is the maintainer's call.
+
+### SW-368 The fonts still set cut letters, some with a stray mark (bug)
+
+Found 2026-12-10 (SW-363). A letter the trim cut is still set by
+the font, not by a fallback font, two ways:
+
+- Typed composed: HarfBuzz decomposes a precomposed character the
+  font lacks into parts it has. 161 cut characters per style; in
+  Regular 92 draw the base's ink, 69 other ink, 53 of them by 50
+  units or more (Italic 91, 70, 53; Black 87, 74, 65). Set and other
+  ink by group, Regular: translit 89/24, latrare 39/16, cyrnorth
+  12/12, pinyin 10/8, polytonic 6/6, greek 4/3, marks 1/0.
+- Typed decomposed (`d` + U+0327 for `ḑ`, `O` + U+0328 for `Ǫ`,
+  `ж` + U+0306 for `ӂ`): the shaper composed it into its glyph; now
+  the mark sits by its anchors. Of the 442 such spellings `swinter
+  diff` names (`cut_glyphs`, `aalt` aside), 205 draw other ink in
+  Regular, 169 by 50 units or more (Italic 208, 163; Black 211, 190).
+
+Both counted on static fonts against a build of the base: each text
+shaped alone, its contours compared. Where the base glyph lacks the
+anchor, the mark strays: `d` has `bottomr`, not `bottom`; `O`'s
+`ogonek` is at y 744; the 12 Cyrillic letters `Ӂ ӂ Ӓ ӓ Ӛ ӛ Ӫ ӫ Ӭ ӭ
+Ӹ ӹ` set their mark beside the letter, unattached (SW-33). Fix the
+anchors, or let each come back with its group.
 
 ## Stage 7: upstream issues and release
 

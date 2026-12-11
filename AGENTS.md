@@ -30,8 +30,15 @@ quote rules closed it (SW-326): from Thin to Regular the full stop
 and the head of comma and quotes are as tall as the dot of `i`, the
 straight quotes end with the curly ones and stand as their head does,
 and a quote keeps the floor from the letter beside it at `opsz` 14,
-23 and 32 (D-74 to D-82). What comes next: "Next" in
-`.agents/issues.md`.
+23 and 32 (D-74 to D-82). Then the trim (SW-363): the fonts keep a
+core of 992 characters, 1,445 glyphs in the Roman and 1,413 in the
+Italic: Latin with Vietnamese and the letters of every living language
+of a million speakers or more, Cyrillic, figures, signs and symbols.
+Greek, the phonetic alphabet, the circled characters with `ss01` and
+`ss02`, and 9 more groups wait in `trimmed.toml`, to come back one by
+one; until then Greek and Mandarin and Hakka in Pinyin are the only
+such languages unwritten (D-100 to D-110, SW-364). What comes next:
+"Next" in `.agents/issues.md`.
 
 - `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -77,7 +84,8 @@ and a quote keeps the floor from the letter beside it at `opsz` 14,
   `square_punctuation.py`: SW-19's edit of the sources, for the
   record; `dot_geometry.py`: the same for the dot job's first PR,
   `dot_kerning.py` for its second (SW-296), `dot_rules.py` for the
-  dot rules (SW-325), `quote_rules.py` for the quote rules (SW-326)
+  dot rules (SW-325), `quote_rules.py` for the quote rules (SW-326),
+  `trim_counts.py` for the counts of the trim (SW-363)
 
 ## Commands
 
@@ -142,12 +150,23 @@ it.
 - Cut a group of glyphs with `scripts/trim_glyphs.py ID`, from its
   entry in `trimmed.toml`: every master, the skip lists, notes, code
   points, the feature lines and class members that name it, its
-  switches' files; the record takes all of it. `restore_glyphs.py
-  --group ID` brings it back and prints what is left by hand: groups
-  cut at one revision and restored in any order leave the sources
-  byte for byte as they were, but the dead pair of SW-360 in each
-  master (`tests/test_trim_glyphs.py`). A line naming two groups comes
-  back with the last of them; a class member, with its own.
+  switches' files; a part it leaves to kept glyphs only stays in the
+  sources and leaves the fonts (`skipped`); the record takes all of
+  it. `restore_glyphs.py --group ID` brings it back and prints what is
+  left by hand: groups cut at one revision and restored in any order
+  leave the sources byte for byte as they were, but the dead pair of
+  SW-360 in each master and text written by hand, such as
+  `sources/features/README.md` on `ss01` and `ss02`
+  (`tests/test_trim_glyphs.py`). A line naming
+  two groups comes back with the last of them; a class member, with
+  its own.
+- What `trimmed.toml` holds is out of the sources, and the rules here
+  that name it (`ϊ Ϊ`, the Greek raised dot, `ʘ Ͼ Ͽ`) hold again when
+  its group comes back. Tests pass over exactly the glyphs, groups,
+  characters and switches it holds (`tests/away.py`), and so does
+  `dot_kerning.py --floors`: a tuck measured with members a cut took
+  keeps its value. The scripts kept for the record and their lists
+  name the design before the cut.
 - Make alternates the default with `scripts/promote_alternates.py`:
   the drawing moves to the default's name, kerning follows it; it
   prints the feature lines to rewrite by hand. `--orphans` takes the

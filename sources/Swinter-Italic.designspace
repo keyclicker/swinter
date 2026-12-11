@@ -152,53 +152,43 @@
       <array>
         <string>_part.bottom_lfthook</string>
         <string>_part.bottom_lfthook2_uc</string>
-        <string>_part.bottom_lfthook_t</string>
         <string>_part.bottom_lfthook_uc</string>
-        <string>_part.bottom_rthook</string>
         <string>_part.bottom_rthook_d</string>
         <string>_part.bottom_rthook_left_lc</string>
-        <string>_part.bottom_rthook_left_uc</string>
-        <string>_part.bottom_rthook_r</string>
-        <string>_part.bottom_rthook_s</string>
         <string>_part.bottom_rthook_uc</string>
-        <string>_part.bottomr_descend</string>
-        <string>_part.brackquill_left</string>
-        <string>_part.brackquill_right</string>
-        <string>_part.curl_sw</string>
         <string>_part.divfrac</string>
         <string>_part.obar</string>
-        <string>_part.q_big</string>
-        <string>_part.rtopbar</string>
         <string>_part.top_left_hook</string>
         <string>_part.top_r_hook</string>
         <string>_part.top_r_hook_C</string>
         <string>_part.top_r_hook_G</string>
         <string>_part.top_r_hook_c</string>
-        <string>_part.top_r_hook_g_sc</string>
-        <string>_part.topbar</string>
         <string>_part.zeroslash</string>
         <string>_zero_percent</string>
         <string>_zero_percent1</string>
         <string>dieresiscomb.narrow</string>
         <string>dieresiscomb.narrow.round</string>
         <string>f.1</string>
-        <string>fdotaccent.1</string>
-        <string>fdotaccent.1.round</string>
-        <string>feng.1</string>
         <string>t.1</string>
         <string>tcaron.1</string>
         <string>tcedilla.1</string>
         <string>tcircumflexbelow.1</string>
         <string>tcommaaccent.1</string>
         <string>tcommaaccent.1.round</string>
-        <string>tdieresis.1</string>
-        <string>tdieresis.1.round</string>
-        <string>tdotaccent.1</string>
-        <string>tdotaccent.1.round</string>
         <string>tdotbelow.1</string>
         <string>tdotbelow.1.round</string>
-        <string>tlinebelow.1</string>
-        <string>tpalatalhook.1</string>
+        <string>acute_compact</string>
+        <string>grave_compact</string>
+        <string>circumflexsubcomb</string>
+        <string>_part.f_base</string>
+        <string>Dzeabkhasiancyrillic</string>
+        <string>dzeabkhasiancyrillic</string>
+        <string>afii10147</string>
+        <string>Lambda</string>
+        <string>dblgravecmb</string>
+        <string>Thook.base</string>
+        <string>hookabove_compact</string>
+        <string>k.base</string>
       </array>
     </dict>
   </lib>

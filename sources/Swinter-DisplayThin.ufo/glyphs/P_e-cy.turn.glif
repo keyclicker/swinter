@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Pe-cy.turn" format="2">
   <advance width="1334"/>
-  <unicode hex="EE87"/>
   <anchor x="1166" y="0" name="cyrtic"/>
   <anchor x="669" y="0" name="cyrtic_center"/>
   <anchor x="667" y="1490" name="top"/>

@@ -22,8 +22,10 @@ from pathlib import Path
 import pytest
 import ufoLib2
 
+from away import FLOORS
 from swinter.paths import repo_root
 from swinter.shape.shaper import open_font, shape_line
+from swinter.trim import style_of
 
 ROOT = repo_root(Path(__file__).parent)
 UFOS = sorted((ROOT / "sources").glob("*.ufo"))
@@ -65,7 +67,7 @@ def test_a_round_glyph_has_the_advance_of_its_square_twin(master):
              for name, twin in twins.items()
              if master[name].width != master[twin].width}
 
-    assert len(twins) > 350
+    assert len(twins) >= FLOORS["round twins"][style_of(master.path)]
     assert apart == {}
 
 
