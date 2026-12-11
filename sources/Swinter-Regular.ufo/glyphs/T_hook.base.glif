@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Thook.base" format="2">
   <advance width="1319"/>
-  <unicode hex="EE0C"/>
   <guideline x="1264" y="176" angle="90"/>
   <anchor x="658" y="1490" name="top"/>
   <anchor x="456" y="1490" name="topl"/>

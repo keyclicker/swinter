@@ -46,3 +46,23 @@ def test_binary_suffixes_go_to_lfs(name):
     assert _git("check-attr", "filter", "--", name).strip().endswith(
         "filter: lfs"
     )
+
+
+def test_the_trims_were_cut_on_this_history():
+    """Each group of `trimmed.toml` was cut at a revision of this
+    history: the restore reads its glyphs there. A clone without that
+    history (a shallow one) cannot tell, and skips."""
+
+    from swinter import trim
+
+    groups = trim.load(ROOT / trim.RECORD)
+    if not groups:
+        pytest.skip("no trim recorded")
+    for rev in sorted({g.cut_at for g in groups}):
+        known = subprocess.run(["git", "cat-file", "-e", f"{rev}^{{commit}}"],
+                               cwd=ROOT, capture_output=True)
+        if known.returncode != 0:
+            pytest.skip(f"{rev} is not in this clone's history")
+        done = subprocess.run(["git", "merge-base", "--is-ancestor", rev,
+                               "HEAD"], cwd=ROOT, capture_output=True)
+        assert done.returncode == 0, f"{rev} is not an ancestor of HEAD"

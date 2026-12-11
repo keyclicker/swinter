@@ -1,9 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni03F4" format="2">
   <advance width="1534"/>
-  <unicode hex="03F4"/>
   <note>
-Note: Glyph reused for /obar
+Note: Glyph reused for obar (trimmed: ipa)
 </note>
   <anchor x="767" y="0" name="bottom"/>
   <anchor x="767" y="745" name="center"/>

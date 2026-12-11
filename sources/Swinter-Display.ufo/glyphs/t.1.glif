@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="t.1" format="2">
   <advance width="560"/>
-  <unicode hex="EE06"/>
   <anchor x="422" y="1490" name="raccent"/>
   <anchor x="310" y="0" name="bottom"/>
   <anchor x="324" y="0" name="cedilla"/>

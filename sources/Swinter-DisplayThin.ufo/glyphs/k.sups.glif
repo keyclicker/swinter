@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="k.sups" format="2">
   <advance width="617"/>
-  <unicode hex="1D4F"/>
   <anchor x="335" y="886" name="bottom"/>
   <anchor x="142" y="1653" name="top"/>
   <outline>

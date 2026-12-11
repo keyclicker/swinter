@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="slashshort.lc" format="2">
   <advance width="518"/>
-  <unicode hex="EEE0"/>
   <guideline x="0" y="829" angle="30"/>
   <anchor x="259" y="768" name="_cross"/>
   <outline>

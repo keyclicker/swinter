@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="k.base" format="2">
   <advance width="1039"/>
-  <unicode hex="EE17"/>
   <guideline x="45" y="1872" angle="80.6"/>
   <guideline x="-48" y="1502" angle="80.6"/>
   <anchor x="457" y="0" name="bottom"/>

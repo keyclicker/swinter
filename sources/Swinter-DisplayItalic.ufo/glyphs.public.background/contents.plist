@@ -4,8 +4,6 @@
   <dict>
     <key>AE</key>
     <string>A_E_.glif</string>
-    <key>Cheabkhasiancyrillic</key>
-    <string>C_heabkhasiancyrillic.glif</string>
     <key>Delta</key>
     <string>D_elta.glif</string>
     <key>Ezh</key>
@@ -22,16 +20,10 @@
     <string>K_acyr.glif</string>
     <key>Khook</key>
     <string>K_hook.glif</string>
-    <key>Koppacyrillic</key>
-    <string>K_oppacyrillic.glif</string>
-    <key>Ksicyrillic</key>
-    <string>K_sicyrillic.glif</string>
     <key>Lambda</key>
     <string>L_ambda.glif</string>
     <key>N</key>
     <string>N_.glif</string>
-    <key>OI</key>
-    <string>O_I_.glif</string>
     <key>Omega</key>
     <string>O_mega.glif</string>
     <key>Oopen</key>
@@ -44,10 +36,6 @@
     <string>R_.glif</string>
     <key>Rx</key>
     <string>R_x.glif</string>
-    <key>Sigma</key>
-    <string>S_igma.glif</string>
-    <key>Tetsecyrillic</key>
-    <string>T_etsecyrillic.glif</string>
     <key>Thook.base</key>
     <string>T_hook.base.glif</string>
     <key>Tshe-cy</key>
@@ -56,24 +44,12 @@
     <string>U_.glif</string>
     <key>Vcursive</key>
     <string>V_cursive.glif</string>
-    <key>Xi</key>
-    <string>X_i.glif</string>
-    <key>YR</key>
-    <string>Y_R_.glif</string>
     <key>Yhook</key>
     <string>Y_hook.glif</string>
     <key>_part.A_frac</key>
     <string>_part.A__frac.glif</string>
     <key>_part.f_base</key>
     <string>_part.f_base.glif</string>
-    <key>_part.fita-cy_bar</key>
-    <string>_part.fita-cy_bar.glif</string>
-    <key>_part.q_big</key>
-    <string>_part.q_big.glif</string>
-    <key>_part.tcurl_base</key>
-    <string>_part.tcurl_base.glif</string>
-    <key>acutedotcomb.lc</key>
-    <string>acutedotcomb.lc.glif</string>
     <key>afii10018</key>
     <string>afii10018.glif</string>
     <key>afii10021</key>
@@ -84,10 +60,6 @@
     <string>afii10047.glif</string>
     <key>afii10059</key>
     <string>afii10059.glif</string>
-    <key>afii10148</key>
-    <string>afii10148.glif</string>
-    <key>alpha</key>
-    <string>alpha.glif</string>
     <key>asterisk</key>
     <string>asterisk.glif</string>
     <key>asterisk.case</key>
@@ -96,8 +68,6 @@
     <string>austral.glif</string>
     <key>b</key>
     <string>b.glif</string>
-    <key>babygamma</key>
-    <string>babygamma.glif</string>
     <key>blackstar</key>
     <string>blackstar.glif</string>
     <key>braceleft</key>
@@ -124,18 +94,10 @@
     <string>commaturnedmod.glif</string>
     <key>copyright</key>
     <string>copyright.glif</string>
-    <key>cstretch</key>
-    <string>cstretch.glif</string>
     <key>dagger</key>
     <string>dagger.glif</string>
     <key>dblgravecmb</key>
     <string>dblgravecmb.glif</string>
-    <key>deltaturn</key>
-    <string>deltaturn.glif</string>
-    <key>dieresis.three</key>
-    <string>dieresis.three.glif</string>
-    <key>dieresistonos</key>
-    <string>dieresistonos.glif</string>
     <key>dngb_ballotx</key>
     <string>dngb_ballotx.glif</string>
     <key>dotaccentcomb</key>
@@ -146,12 +108,6 @@
     <string>epsilon.glif</string>
     <key>equal</key>
     <string>equal.glif</string>
-    <key>erev</key>
-    <string>erev.glif</string>
-    <key>eshlooprev</key>
-    <string>eshlooprev.glif</string>
-    <key>eta</key>
-    <string>eta.glif</string>
     <key>exclam</key>
     <string>exclam.glif</string>
     <key>f</key>
@@ -164,24 +120,12 @@
     <string>florin.glif</string>
     <key>g</key>
     <string>g.glif</string>
-    <key>g.sc</key>
-    <string>g.sc.glif</string>
     <key>gamma</key>
     <string>gamma.glif</string>
     <key>ghemiddlehookcyrillic</key>
     <string>ghemiddlehookcyrillic.glif</string>
-    <key>glottalstopbar</key>
-    <string>glottalstopbar.glif</string>
-    <key>glottalstopinv</key>
-    <string>glottalstopinv.glif</string>
-    <key>glottalstopmod</key>
-    <string>glottalstopmod.glif</string>
-    <key>glottalstoprevinv</key>
-    <string>glottalstoprevinv.glif</string>
     <key>h</key>
     <string>h.glif</string>
-    <key>hahook-cy</key>
-    <string>hahook-cy.glif</string>
     <key>hookabove_compact</key>
     <string>hookabove_compact.glif</string>
     <key>hookabovecomb</key>
@@ -192,56 +136,26 @@
     <string>i.glif</string>
     <key>iicyrillic</key>
     <string>iicyrillic.glif</string>
-    <key>interrobang.round</key>
-    <string>interrobang.round.glif</string>
-    <key>izhitsacyrillic</key>
-    <string>izhitsacyrillic.glif</string>
-    <key>jcrosstail.ccmp</key>
-    <string>jcrosstail.ccmp.glif</string>
     <key>jdotless</key>
     <string>jdotless.glif</string>
-    <key>kahookcyrillic</key>
-    <string>kahookcyrillic.glif</string>
-    <key>kappa1</key>
-    <string>kappa1.glif</string>
     <key>kaverticalstrokecyrillic</key>
     <string>kaverticalstrokecyrillic.glif</string>
-    <key>lambdabar</key>
-    <string>lambdabar.glif</string>
     <key>largerighthook</key>
     <string>largerighthook.glif</string>
     <key>leftHookArrow</key>
     <string>leftH_ookA_rrow.glif</string>
-    <key>longs</key>
-    <string>longs.glif</string>
-    <key>lyogh</key>
-    <string>lyogh.glif</string>
-    <key>macrongravecomb.cn</key>
-    <string>macrongravecomb.cn.glif</string>
-    <key>mcapturn</key>
-    <string>mcapturn.glif</string>
     <key>micro</key>
     <string>micro.glif</string>
     <key>minus</key>
     <string>minus.glif</string>
     <key>odieresis</key>
     <string>odieresis.glif</string>
-    <key>oe.sc</key>
-    <string>oe.sc.glif</string>
-    <key>ogonek.O</key>
-    <string>ogonek.O_.glif</string>
     <key>ogonek.U</key>
     <string>ogonek.U_.glif</string>
     <key>ogonek.e</key>
     <string>ogonek.e.glif</string>
-    <key>ogonek.o</key>
-    <string>ogonek.o.glif</string>
     <key>ogonekcomb</key>
     <string>ogonekcomb.glif</string>
-    <key>oi</key>
-    <string>oi.glif</string>
-    <key>omegaclosed</key>
-    <string>omegaclosed.glif</string>
     <key>one.dnom</key>
     <string>one.dnom.glif</string>
     <key>one.tf</key>
@@ -254,14 +168,10 @@
     <string>ordfeminine.glif</string>
     <key>ordmasculine</key>
     <string>ordmasculine.glif</string>
-    <key>pemiddlehookcyrillic</key>
-    <string>pemiddlehookcyrillic.glif</string>
     <key>period</key>
     <string>period.glif</string>
     <key>pi</key>
     <string>pi.glif</string>
-    <key>pisymbolgreek</key>
-    <string>pisymbolgreek.glif</string>
     <key>plus</key>
     <string>plus.glif</string>
     <key>q</key>
@@ -274,93 +184,31 @@
     <string>quoteright.round.glif</string>
     <key>quotesinglbase.round</key>
     <string>quotesinglbase.round.glif</string>
-    <key>rfishhook</key>
-    <string>rfishhook.glif</string>
-    <key>rho</key>
-    <string>rho.glif</string>
-    <key>rho1</key>
-    <string>rho1.glif</string>
     <key>semicolon</key>
     <string>semicolon.glif</string>
-    <key>semisoftsign-cy</key>
-    <string>semisoftsign-cy.glif</string>
-    <key>sigma</key>
-    <string>sigma.glif</string>
     <key>six.dnom</key>
     <string>six.dnom.glif</string>
     <key>t</key>
     <string>t.glif</string>
-    <key>tccurl</key>
-    <string>tccurl.glif</string>
-    <key>tcurl</key>
-    <string>tcurl.glif</string>
-    <key>tesh</key>
-    <string>tesh.glif</string>
-    <key>theta</key>
-    <string>theta.glif</string>
-    <key>thetasymbolgreek</key>
-    <string>thetasymbolgreek.glif</string>
     <key>thorn</key>
     <string>thorn.glif</string>
     <key>three</key>
     <string>three.glif</string>
-    <key>trianglebullet</key>
-    <string>trianglebullet.glif</string>
     <key>two</key>
     <string>two.glif</string>
-    <key>u.1</key>
-    <string>u.1.glif</string>
-    <key>uni01F6</key>
-    <string>uni01F_6.glif</string>
-    <key>uni01F7</key>
-    <string>uni01F_7.glif</string>
-    <key>uni021C</key>
-    <string>uni021C_.glif</string>
-    <key>uni021D</key>
-    <string>uni021D_.glif</string>
-    <key>uni0220</key>
-    <string>uni0220.glif</string>
-    <key>uni0222</key>
-    <string>uni0222.glif</string>
-    <key>uni0238</key>
-    <string>uni0238.glif</string>
-    <key>uni0239</key>
-    <string>uni0239.glif</string>
-    <key>uni0241</key>
-    <string>uni0241.glif</string>
-    <key>uni0242</key>
-    <string>uni0242.glif</string>
     <key>uni0245</key>
     <string>uni0245.glif</string>
-    <key>uni03F5</key>
-    <string>uni03F_5.glif</string>
-    <key>uni1FBE</key>
-    <string>uni1F_B_E_.glif</string>
     <key>uni2183</key>
     <string>uni2183.glif</string>
     <key>uni2184</key>
     <string>uni2184.glif</string>
     <key>uni2185</key>
     <string>uni2185.glif</string>
-    <key>upsilonlatin</key>
-    <string>upsilonlatin.glif</string>
     <key>vscript</key>
     <string>vscript.glif</string>
-    <key>wynn</key>
-    <string>wynn.glif</string>
     <key>x</key>
     <string>x.glif</string>
     <key>y</key>
     <string>y.glif</string>
-    <key>yatcyrillic</key>
-    <string>yatcyrillic.glif</string>
-    <key>yuslittlecyrillic</key>
-    <string>yuslittlecyrillic.glif</string>
-    <key>yuslittleiotifiedcyrillic</key>
-    <string>yuslittleiotifiedcyrillic.glif</string>
-    <key>zeta</key>
-    <string>zeta.glif</string>
-    <key>zhook</key>
-    <string>zhook.glif</string>
   </dict>
 </plist>

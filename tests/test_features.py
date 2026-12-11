@@ -19,6 +19,7 @@ from fontTools.designspaceLib import DesignSpaceDocument
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
+from away import CUT_FEATURES, here
 from swinter.paths import repo_root
 
 ROOT = repo_root(Path(__file__).parent)
@@ -76,7 +77,8 @@ def _tags(path: Path, table: str) -> set[str]:
 def test_the_fonts_have_d15s_features_only(style, request):
     font = request.getfixturevalue(style)
 
-    assert _tags(font, "GSUB") == STANDARD | SWITCHES | UPRIGHT[style]
+    assert _tags(font, "GSUB") == STANDARD | (
+        SWITCHES | UPRIGHT[style]) - CUT_FEATURES
     assert _tags(font, "GPOS") == POSITIONING
 
 
@@ -92,7 +94,7 @@ def test_every_switch_has_its_name(style, request):
             names[rec.FeatureTag] = tt["name"].getDebugName(name_id)
 
     assert names == {t: n for t, n in NAMES.items()
-                     if t in SWITCHES | UPRIGHT[style]}
+                     if t in (SWITCHES | UPRIGHT[style]) - CUT_FEATURES}
 
 
 @pytest.mark.parametrize("style", ["roman", "italic"])
@@ -105,15 +107,16 @@ def test_held_glyphs_reach_no_font(style, request):
                          ids=lambda p: p.stem)
 def test_held_glyphs_stay_in_every_master(ufo: Path):
     font = ufoLib2.Font.open(ufo)
-    assert set(font.keys()) >= HELD
-    assert set(font.lib["public.skipExportGlyphs"]) >= HELD
+    held = set(here(ufo, HELD))
+    assert set(font.keys()) >= held
+    assert set(font.lib["public.skipExportGlyphs"]) >= held
 
 
 def test_held_glyphs_are_skipped_by_every_designspace():
     for path in sorted(SOURCES.glob("*.designspace")):
         skipped = DesignSpaceDocument.fromfile(path).lib[
             "public.skipExportGlyphs"]
-        assert set(skipped) >= HELD, path.name
+        assert set(skipped) >= set(here(path, HELD)), path.name
 
 
 def test_no_feature_names_a_held_glyph():
@@ -296,7 +299,7 @@ def test_every_dot_comma_and_quote_has_a_round_twin(ufo: Path):
     style = "Italic" if "Italic" in ufo.stem else "Roman"
     font = ufoLib2.Font.open(ufo)
     rules = _ss04(style)
-    square = set(SQUARE_PARTS[style])
+    square = set(here(ufo, SQUARE_PARTS[style]))
     skipped = set(font.lib["public.skipExportGlyphs"])
     # a part no font holds has its round twin by name, as any skipped glyph
     round_ = set(rules.values()) | {p + ".round" for p in square & skipped}

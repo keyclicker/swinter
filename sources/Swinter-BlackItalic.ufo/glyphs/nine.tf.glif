@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="nine.tf" format="2">
   <advance width="1320"/>
-  <unicode hex="E07A"/>
   <guideline x="-11" y="764" angle="0"/>
   <guideline x="-11" y="1240" angle="0"/>
   <outline>

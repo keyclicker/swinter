@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="n.numr" format="2">
   <advance width="891"/>
-  <unicode hex="E0A6"/>
   <outline>
     <contour>
       <point x="367" y="1238" type="line" smooth="yes"/>

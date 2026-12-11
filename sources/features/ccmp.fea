@@ -2,29 +2,10 @@
   gravecomb acutecomb tildecomb brevetildecomb.cn brevecomb_hookabovecomb
   breveacutecomb.cn circumflextildecomb.cn circumflexhookcomb.cn
   circumflexgravecomb.cn circumflexacutecomb.cn brevegravecomb.cn
-  macroncomb dieresismacroncomb.uc dieresisacutecomb.uc
-  dieresiscaroncomb.uc dieresisgravecomb.uc dotmacroncomb.uc
-  tildeacutecomb.uc macrongravecomb.cn macronacutecomb
-  macrondieresiscomb.cn acutedotcomb.cn carondot.lc carondot.uc
-  tildemacroncomb.cn tildedieresiscomb.uc circumflexcomb overscorecomb
-  brevecomb dotaccentcomb dieresiscomb hookabovecomb ringcomb acutedblcomb caroncomb
-  linevertcomb linevertdblcomb dblgravecmb candrabinducomb breveinvcomb
-  commaturnsupcomb commaabovecmb commasuprevcomb commaaboverightcmb
-  anglesupcomb horncomb xsupcomb tildevertsupcomb overscoredblcomb
-  graveleftcomb acuterightcomb perispomenigreekcmb koroniscmb
-  diaeresistonoscomb uni0346 uni034A uni034B uni034C arrowheadrightabovecomb uni0351
-  uni0352 righthalfringabovecomb dotaboverightcomb uni035B uni1DC0 uni1DC1 uni1DC3
-  uni1DC5 uni1DC6 uni1DC7 uni1DC8 uni1DC9 uni1DCB uni1DCC uni1DCD
-  uni1DCE uni1DD1 uni1DD2 uni1DD3 uni1DD4 uni1DD5 uni1DD6 uni1DD7
-  uni1DD8 uni1DD9 uni1DDA uni1DDB uni1DDC uni1DDD uni1DDE uni1DDF
-  uni1DE0 uni1DE1 uni1DE2 uni1DE3 uni1DE4 uni1DE5 uni1DE6 uni1DE7
-  uni1DE8 uni1DE9 uni1DEA uni1DEB uni1DEC uni1DED uni1DEE uni1DEF
-  uni1DF0 uni1DF1 uni1DF2 uni1DF3 uni1DF4 uni1DF5 uni1DFE uni0363
-  uni0364 uni0365 uni0366 uni0367 uni0368 uni0369 uni036A uni036B
-  uni036C uni036D uni036E uni036F titlocyrilliccmb
-  palatalizationcyrilliccmb dasiapneumatacyrilliccmb
-  psilipneumatacyrilliccmb uni0487 uni20F0 uniA69F uni2DFF
-  fourdotsabovecomb
+  macroncomb
+  circumflexcomb
+  brevecomb dotaccentcomb dieresiscomb hookabovecomb ringcomb caroncomb
+  horncomb
 ];
 
 # Transpose sequences like /i /gravecomb -> /idotless /gravecomb
@@ -33,12 +14,8 @@ lookup ccmp02 {
   sub j' @CCMP_ACC by jdotless;
   sub ibar' @CCMP_ACC by uni0268.ccmp;
   sub iogonek' @CCMP_ACC by uni012F.ccmp; # iogonek is generated
-  sub uni0249' @CCMP_ACC by uni0249.ccmp;
-  sub jcrosstail' @CCMP_ACC by jcrosstail.ccmp;
-  sub yotgreek' @CCMP_ACC by jdotless;
   sub icyrillic' @CCMP_ACC by idotless;
   sub jecyrillic' @CCMP_ACC by jdotless;
-  sub itildebelow' @CCMP_ACC by uni1E2D.ccmp; # uni1E2D.ccmp is generated
   sub idotbelow' @CCMP_ACC by uni1ECB.ccmp; # both are generated
   sub i.numr' @CCMP_ACC by uni2071.ccmp;
 } ccmp02;
@@ -54,8 +31,6 @@ lookup ccmp03 {
   sub A tildecomb by Atilde;
   sub A dieresiscomb by Adieresis;
   sub A ringcomb by Aring;
-  sub A ringacute.uc by Aringacute;
-  sub Aogonek ringcomb by Aringogonek;
   sub C cedillacomb by Ccedilla;
   sub E gravecomb by Egrave;
   sub E acutecomb by Eacute;
@@ -76,17 +51,13 @@ lookup ccmp03 {
   sub U circumflexcomb by Ucircumflex;
   sub U dieresiscomb by Udieresis;
   sub Y acutecomb by Yacute;
-  sub Y ogonekcomb by Yogonek;
   sub a gravecomb by agrave;
   sub a acutecomb by aacute;
   sub a circumflexcomb by acircumflex;
   sub a tildecomb by atilde;
   sub a dieresiscomb by adieresis;
   sub a ringcomb by aring;
-  sub a ringacute.lc by aringacute;
   sub c cedillacomb by ccedilla;
-  sub C slashlongcomb by Cstroke;
-  sub c slashlongcomb by cstroke;
   sub e gravecomb by egrave;
   sub e acutecomb by eacute;
   sub e circumflexcomb by ecircumflex;
@@ -106,7 +77,6 @@ lookup ccmp03 {
   sub u circumflexcomb by ucircumflex;
   sub u dieresiscomb by udieresis;
   sub y acutecomb by yacute;
-  sub y ogonekcomb by yogonek;
   sub y dieresiscomb by ydieresis;
   sub A macroncomb by Amacron;
   sub a macroncomb by amacron;
@@ -114,7 +84,6 @@ lookup ccmp03 {
   sub a brevecomb by abreve;
   sub A ogonekcomb by Aogonek;
   sub a ogonekcomb by aogonek;
-  sub aogonek ringcomb by aringogonek;
   sub C acutecomb by Cacute;
   sub c acutecomb by cacute;
   sub C circumflexcomb by Ccircumflex;
@@ -163,8 +132,6 @@ lookup ccmp03 {
   sub l commaaccent by lcommaaccent;
   sub L dotaccentcomb by Ldot;
   sub l dotaccentcomb by ldot;
-  sub L slashlongcomb by Lslash;
-  sub l slashlongcomb by lslash;
   sub N acutecomb by Nacute;
   sub n acutecomb by nacute;
   sub N commaaccent by Ncommaaccent;
@@ -175,10 +142,6 @@ lookup ccmp03 {
   sub o macroncomb by omacron;
   sub O brevecomb by Obreve;
   sub o brevecomb by obreve;
-  sub O acutedblcomb by Ohungarumlaut;
-  sub o acutedblcomb by ohungarumlaut;
-  sub O slashlongcomb by Oslash;
-  sub o slashlongcomb by oslash;
   sub R acutecomb by Racute;
   sub r acutecomb by racute;
   sub R commaaccent by Rcommaaccent;
@@ -208,8 +171,6 @@ lookup ccmp03 {
   sub u brevecomb by ubreve;
   sub U ringcomb by Uring;
   sub u ringcomb by uring;
-  sub U acutedblcomb by Uhungarumlaut;
-  sub u acutedblcomb by uhungarumlaut;
   sub U ogonekcomb by Uogonek;
   sub u ogonekcomb by uogonek;
   sub W circumflexcomb by Wcircumflex;
@@ -223,10 +184,6 @@ lookup ccmp03 {
   sub z dotaccentcomb by zdotaccent;
   sub Z caroncomb by Zcaron;
   sub z caroncomb by zcaron;
-  sub AE acutecomb by AEacute;
-  sub ae acutecomb by aeacute;
-  sub Oslash acutecomb by Oslashacute;
-  sub oslash acutecomb by oslashacute;
   sub W gravecomb by Wgrave;
   sub w gravecomb by wgrave;
   sub W acutecomb by Wacute;
@@ -235,7 +192,6 @@ lookup ccmp03 {
   sub w dieresiscomb by wdieresis;
   sub Y gravecomb by Ygrave;
   sub y gravecomb by ygrave;
-  sub jdotless caroncomb by jcaron;
   sub A dotbelow by Adotbelow;
   sub a dotbelow by adotbelow;
   sub A hookabovecomb by Ahookabove;
@@ -322,328 +278,28 @@ lookup ccmp03 {
   sub idotless caroncomb by icaron;
   sub O caroncomb by Ocaron;
   sub o caroncomb by ocaron;
-  sub U caroncomb by Ucaron;
-  sub u caroncomb by ucaron;
-  sub U dieresiscomb macroncomb by Udieresismacron;
-  sub u dieresismacroncomb.uc by udieresismacron;
-  sub U dieresiscomb acutecomb by Udieresisacute;
-  sub u dieresisacutecomb.uc by udieresisacute;
-  sub U dieresiscomb caroncomb by Udieresiscaron;
-  sub u dieresiscaroncomb.uc by udieresiscaron;
-  sub U dieresiscomb gravecomb by Udieresisgrave;
-  sub u dieresisgravecomb.uc by udieresisgrave;
-  sub A dieresiscomb macroncomb by Adieresismacron;
-  sub a dieresismacroncomb.uc by adieresismacron;
-  sub A dotaccentcomb macroncomb by Adotmacron;
-  sub a dotmacroncomb.uc by adotmacron;
-  sub AE macroncomb by AEmacron;
-  sub ae macroncomb by aemacron;
   sub G caroncomb by Gcaron;
   sub g caroncomb by gcaron;
-  sub K caroncomb by Kcaron;
-  sub k caroncomb by kcaron;
-  sub O ogonekcomb by Oogonek;
-  sub o ogonekcomb by oogonek;
-  sub G acutecomb by Gacute;
-  sub g acutecomb by gacute;
   sub N gravecomb by uni01F8;
   sub n gravecomb by uni01F9;
-  sub A dblgravecmb by Adblgrave;
-  sub a dblgravecmb by adblgrave;
-  sub A breveinvcomb by Ainvertedbreve;
-  sub a breveinvcomb by ainvertedbreve;
-  sub E dblgravecmb by Edblgrave;
-  sub e dblgravecmb by edblgrave;
-  sub E breveinvcomb by Einvertedbreve;
-  sub e breveinvcomb by einvertedbreve;
-  sub I dblgravecmb by Idblgrave;
-  sub idotless dblgravecmb by idblgrave;
-  sub I breveinvcomb by Iinvertedbreve;
-  sub idotless breveinvcomb by iinvertedbreve;
-  sub O dblgravecmb by Odblgrave;
-  sub o dblgravecmb by odblgrave;
-  sub O breveinvcomb by Oinvertedbreve;
-  sub o breveinvcomb by oinvertedbreve;
-  sub R dblgravecmb by Rdblgrave;
-  sub r dblgravecmb by rdblgrave;
-  sub R breveinvcomb by Rinvertedbreve;
-  sub r breveinvcomb by rinvertedbreve;
-  sub U dblgravecmb by Udblgrave;
-  sub u dblgravecmb by udblgrave;
-  sub U breveinvcomb by Uinvertedbreve;
-  sub u breveinvcomb by uinvertedbreve;
-  sub H caroncomb by uni021E;
-  sub h caroncomb by uni021F;
-  sub A dotaccentcomb by uni0226;
-  sub a dotaccentcomb by adotaccent;
-  sub E cedillacomb by uni0228;
-  sub e cedillacomb by uni0229;
-  sub O dieresiscomb macroncomb by uni022A;
-  sub o dieresismacroncomb.uc by uni022B;
-  sub O tildecomb macroncomb by uni022C;
-  sub o tildemacroncomb.cn by uni022D;
-  sub O dotaccentcomb by uni022E;
-  sub o dotaccentcomb by uni022F;
-  sub O dotaccentcomb macroncomb by uni0230;
-  sub o dotmacroncomb.uc by uni0231;
-  sub Y macroncomb by uni0232;
-  sub y macroncomb by uni0233;
-  sub Upsilonhooksymbol acutecomb by Upsilonacutehooksymbolgreek;
-  sub Upsilonhooksymbol dieresiscomb by Upsilondieresishooksymbolgreek;
-  sub B dotaccentcomb by Bdotaccent;
-  sub b dotaccentcomb by bdotaccent;
-  sub B dotbelow by Bdotbelow;
-  sub b dotbelow by bdotbelow;
-  sub B macronsubcomb by Blinebelow;
-  sub b macronsubcomb by blinebelow;
-  sub D dotaccentcomb by Ddotaccent;
-  sub d dotaccentcomb by ddotaccent;
   sub D dotbelow by Ddotbelow;
   sub d dotbelow by ddotbelow;
-  sub D macronsubcomb by Dlinebelow;
-  sub d macronsubcomb by dlinebelow;
-  sub D commaaccent by Dcedilla;
-  sub d commaaccent by dcedilla;
-  sub D circumflexsubcomb by Dcircumflexbelow;
-  sub d circumflexsubcomb by dcircumflexbelow;
-  sub E macroncomb gravecomb by Emacrongrave;
-  sub e macrongravecomb.cn by emacrongrave;
-  sub E macroncomb acutecomb by Emacronacute;
-  sub e macronacutecomb.cn by emacronacute;
-  sub E circumflexsubcomb by Ecircumflexbelow;
-  sub e circumflexsubcomb by ecircumflexbelow;
-  sub E tildesubcomb by Etildebelow;
-  sub e tildesubcomb by etildebelow;
-  sub F dotaccentcomb by Fdotaccent;
-  sub f dotaccentcomb by fdotaccent;
-  sub G macroncomb by Gmacron;
-  sub g macroncomb by gmacron;
-  sub H dotaccentcomb by Hdotaccent;
-  sub h dotaccentcomb by hdotaccent;
   sub H dotbelow by Hdotbelow;
   sub h dotbelow by hdotbelow;
-  sub H dieresiscomb by Hdieresis;
-  sub h dieresiscomb by hdieresis;
-  sub H brevesubcomb by Hbrevebelow;
-  sub h brevesubcomb by hbrevebelow;
-  sub I tildesubcomb by Itildebelow;
-  sub i tildesubcomb by itildebelow;
-  sub I dieresiscomb acutecomb by Idieresisacute;
-  sub idotless dieresisacutecomb.uc by idieresisacute;
-  sub K acutecomb by Kacute;
-  sub k acutecomb by kacute;
-  sub K dotbelow by Kdotbelow;
-  sub k dotbelow by kdotbelow;
-  sub K macronsubcomb by Klinebelow;
-  sub k macronsubcomb by klinebelow;
-  sub L dotbelow by Ldotbelow;
-  sub l dotbelow by ldotbelow;
-  sub L macronsubcomb by Llinebelow;
-  sub l macronsubcomb by llinebelow;
-  sub L circumflexsubcomb by Lcircumflexbelow;
-  sub l circumflexsubcomb by lcircumflexbelow;
   sub M acutecomb by Macute;
   sub m acutecomb by macute;
-  sub M dotaccentcomb by Mdotaccent;
-  sub m dotaccentcomb by mdotaccent;
-  sub M dotbelow by Mdotbelow;
-  sub m dotbelow by mdotbelow;
   sub N dotaccentcomb by Ndotaccent;
   sub n dotaccentcomb by ndotaccent;
-  sub N dotbelow by Ndotbelow;
-  sub n dotbelow by ndotbelow;
-  sub N macronsubcomb by Nlinebelow;
-  sub n macronsubcomb by nlinebelow;
-  sub N circumflexsubcomb by Ncircumflexbelow;
-  sub n circumflexsubcomb by ncircumflexbelow;
-  sub O tildecomb acutecomb by Otildeacute;
-  sub o tildeacutecomb.uc by otildeacute;
-  sub O tildecomb dieresiscomb by Otildedieresis;
-  sub o tildedieresiscomb.uc by otildedieresis;
-  sub O macroncomb gravecomb by Omacrongrave;
-  sub o macrongravecomb.cn by omacrongrave;
-  sub O macroncomb acutecomb by Omacronacute;
-  sub o macronacutecomb.cn by omacronacute;
-  sub P acutecomb by Pacute;
-  sub p acutecomb by pacute;
-  sub P dotaccentcomb by Pdotaccent;
-  sub p dotaccentcomb by pdotaccent;
-  sub R dotaccentcomb by Rdotaccent;
-  sub r dotaccentcomb by rdotaccent;
   sub R dotbelow by Rdotbelow;
   sub r dotbelow by rdotbelow;
-  sub R macronsubcomb by Rlinebelow;
-  sub r macronsubcomb by rlinebelow;
-  sub S dotaccentcomb by Sdotaccent;
-  sub s dotaccentcomb by sdotaccent;
   sub S dotbelow by Sdotbelow;
   sub s dotbelow by sdotbelow;
-  sub S acutecomb dotaccentcomb by Sacutedotaccent;
-  sub s acutedotcomb.cn by sacutedotaccent;
-  sub S carondot.uc by Scarondotaccent;
-  sub S caroncomb dotaccentcomb by Scarondotaccent;
-  sub s carondot.lc by scarondotaccent;
-  sub T dotaccentcomb by Tdotaccent;
-  sub t dotaccentcomb by tdotaccent;
   sub T dotbelow by Tdotbelow;
   sub t dotbelow by tdotbelow;
-  sub T macronsubcomb by Tlinebelow;
-  sub t macronsubcomb by tlinebelow;
-  sub T circumflexsubcomb by Tcircumflexbelow;
-  sub t circumflexsubcomb by tcircumflexbelow;
-  sub U dotdblsubcomb by Udieresisbelow;
-  sub u dotdblsubcomb by udieresisbelow;
-  sub U tildesubcomb by Utildebelow;
-  sub u tildesubcomb by utildebelow;
-  sub U circumflexsubcomb by Ucircumflexbelow;
-  sub u circumflexsubcomb by ucircumflexbelow;
-  sub U tildecomb acutecomb by Utildeacute;
-  sub u tildeacutecomb.uc by utildeacute;
-  sub U macroncomb dieresiscomb by Umacrondieresis;
-  sub u macrondieresiscomb.cn by umacrondieresis;
-  sub V tildecomb by Vtilde;
-  sub v tildecomb by vtilde;
-  sub V dotbelow by Vdotbelow;
-  sub v dotbelow by vdotbelow;
-  sub W dotaccentcomb by Wdotaccent;
-  sub w dotaccentcomb by wdotaccent;
-  sub W dotbelow by Wdotbelow;
-  sub w dotbelow by wdotbelow;
   sub X dotaccentcomb by Xdotaccent;
   sub x dotaccentcomb by xdotaccent;
-  sub X dieresiscomb by Xdieresis;
-  sub x dieresiscomb by xdieresis;
-  sub Y dotaccentcomb by Ydotaccent;
-  sub y dotaccentcomb by ydotaccent;
-  sub Z circumflexcomb by Zcircumflex;
-  sub z circumflexcomb by zcircumflex;
   sub Z dotbelow by Zdotbelow;
   sub z dotbelow by zdotbelow;
-  sub Z macronsubcomb by Zlinebelow;
-  sub z macronsubcomb by zlinebelow;
-  sub h macronsubcomb by hlinebelow;
-  sub t dieresiscomb by tdieresis;
-  sub w ringcomb by wring;
-  sub y ringcomb by yring;
-  sub longs dotaccentcomb by slongdotaccent;
-  sub A ringsubcomb by Aringbelow;
-  sub a ringsubcomb by aringbelow;
-  sub zero slashlongcomb by zero.slash;
-  sub zero.tf slashlongcomb by zero.tf.slash;
 } ccmp03;
 
-# * enclosingsquarecomb -> composite
-sub A' enclosingsquarecomb' by A.squared;
-sub B enclosingsquarecomb by B.squared;
-sub C enclosingsquarecomb by C.squared;
-sub D enclosingsquarecomb by D.squared;
-sub E enclosingsquarecomb by E.squared;
-sub F enclosingsquarecomb by F.squared;
-sub G enclosingsquarecomb by G.squared;
-sub H enclosingsquarecomb by H.squared;
-sub I enclosingsquarecomb by I.squared;
-sub J enclosingsquarecomb by J.squared;
-sub K enclosingsquarecomb by K.squared;
-sub L enclosingsquarecomb by L.squared;
-sub M enclosingsquarecomb by M.squared;
-sub N enclosingsquarecomb by N.squared;
-sub O enclosingsquarecomb by O.squared;
-sub P enclosingsquarecomb by P.squared;
-sub Q enclosingsquarecomb by Q.squared;
-sub R enclosingsquarecomb by R.squared;
-sub S enclosingsquarecomb by S.squared;
-sub T enclosingsquarecomb by T.squared;
-sub U enclosingsquarecomb by U.squared;
-sub V enclosingsquarecomb by V.squared;
-sub W enclosingsquarecomb by W.squared;
-sub X enclosingsquarecomb by X.squared;
-sub Y enclosingsquarecomb by Y.squared;
-sub Z enclosingsquarecomb by Z.squared;
-sub zero enclosingsquarecomb by zero.squared;
-sub one enclosingsquarecomb by one.squared;
-sub two enclosingsquarecomb by two.squared;
-sub three enclosingsquarecomb by three.squared;
-sub four enclosingsquarecomb by four.squared;
-sub five enclosingsquarecomb by five.squared;
-sub six enclosingsquarecomb by six.squared;
-sub seven enclosingsquarecomb by seven.squared;
-sub eight enclosingsquarecomb by eight.squared;
-sub nine enclosingsquarecomb by nine.squared;
-sub zero.slash enclosingsquarecomb by zero.slash.squared;
-sub exclam enclosingsquarecomb by exclam.squared;
-sub question enclosingsquarecomb by question.squared;
-sub numbersign enclosingsquarecomb by numbersign.squared;
-sub hyphen enclosingsquarecomb by hyphen.squared;
-sub less enclosingsquarecomb by less.squared;
-sub greater enclosingsquarecomb by greater.squared;
-sub equal enclosingsquarecomb by equal.squared;
-sub plus enclosingsquarecomb by plus.squared;
-sub minus enclosingsquarecomb by minus.squared;
-sub multiply enclosingsquarecomb by multiply.squared;
-sub [ fraction slash ] enclosingsquarecomb by fraction.squared;
-sub divide enclosingsquarecomb by divide.squared;
-sub upArrow enclosingsquarecomb by upArrow.squared;
-sub downArrow enclosingsquarecomb by downArrow.squared;
-sub downArrowToBar enclosingsquarecomb by downArrowToBar.squared;
-sub leftArrow enclosingsquarecomb by leftArrow.squared;
-sub rightArrow enclosingsquarecomb by rightArrow.squared;
-sub dngb_check enclosingsquarecomb by dngb_check.squared;
-sub dngb_ballotx enclosingsquarecomb by dngb_ballotx.squared;
 
-# * enclosingcirclecomb -> composite
-sub A' enclosingcirclecomb' by A.circled;
-sub B enclosingcirclecomb by B.circled;
-sub C enclosingcirclecomb by C.circled;
-sub D enclosingcirclecomb by D.circled;
-sub E enclosingcirclecomb by E.circled;
-sub F enclosingcirclecomb by F.circled;
-sub G enclosingcirclecomb by G.circled;
-sub H enclosingcirclecomb by H.circled;
-sub I enclosingcirclecomb by I.circled;
-sub J enclosingcirclecomb by J.circled;
-sub K enclosingcirclecomb by K.circled;
-sub L enclosingcirclecomb by L.circled;
-sub M enclosingcirclecomb by M.circled;
-sub N enclosingcirclecomb by N.circled;
-sub O enclosingcirclecomb by O.circled;
-sub P enclosingcirclecomb by P.circled;
-sub Q enclosingcirclecomb by Q.circled;
-sub R enclosingcirclecomb by R.circled;
-sub S enclosingcirclecomb by S.circled;
-sub T enclosingcirclecomb by T.circled;
-sub U enclosingcirclecomb by U.circled;
-sub V enclosingcirclecomb by V.circled;
-sub W enclosingcirclecomb by W.circled;
-sub X enclosingcirclecomb by X.circled;
-sub Y enclosingcirclecomb by Y.circled;
-sub Z enclosingcirclecomb by Z.circled;
-sub zero enclosingcirclecomb by zero.circled;
-sub one enclosingcirclecomb by one.circled;
-sub two enclosingcirclecomb by two.circled;
-sub three enclosingcirclecomb by three.circled;
-sub four enclosingcirclecomb by four.circled;
-sub five enclosingcirclecomb by five.circled;
-sub six enclosingcirclecomb by six.circled;
-sub seven enclosingcirclecomb by seven.circled;
-sub eight enclosingcirclecomb by eight.circled;
-sub nine enclosingcirclecomb by nine.circled;
-sub zero.slash enclosingcirclecomb by zero.slash.circled;
-sub exclam enclosingcirclecomb by exclam.circled;
-sub question enclosingcirclecomb by question.circled;
-sub numbersign enclosingcirclecomb by numbersign.circled;
-sub hyphen enclosingcirclecomb by hyphen.circled;
-sub less enclosingcirclecomb by less.circled;
-sub greater enclosingcirclecomb by greater.circled;
-sub equal enclosingcirclecomb by equal.circled;
-sub plus enclosingcirclecomb by plus.circled;
-sub minus enclosingcirclecomb by minus.circled;
-sub multiply enclosingcirclecomb by multiply.circled;
-sub [ fraction slash ] enclosingcirclecomb by fraction.circled;
-sub divide enclosingcirclecomb by divide.circled;
-sub upArrow enclosingcirclecomb by upArrow.circled;
-sub downArrow enclosingcirclecomb by downArrow.circled;
-sub downArrowToBar enclosingcirclecomb by downArrowToBar.circled;
-sub leftArrow enclosingcirclecomb by leftArrow.circled;
-sub rightArrow enclosingcirclecomb by rightArrow.circled;
-sub dngb_check enclosingcirclecomb by dngb_check.circled;
-sub dngb_ballotx enclosingcirclecomb by dngb_ballotx.circled;

@@ -1,9 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<glyph name="threedotsabovecomb" format="2">
-  <unicode hex="20DB"/>
-  <outline>
-    <component base="period" yOffset="1337"/>
-    <component base="period" xOffset="400" yOffset="1337"/>
-    <component base="period" xOffset="800" yOffset="1337"/>
-  </outline>
-</glyph>

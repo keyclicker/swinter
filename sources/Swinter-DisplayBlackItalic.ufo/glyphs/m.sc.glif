@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="m.sc" format="2">
   <advance width="1677"/>
-  <unicode hex="1D0D"/>
   <anchor x="751" y="0" name="bottom"/>
   <anchor x="1503" y="0" name="cyrtic"/>
   <anchor x="926" y="1056" name="top"/>
