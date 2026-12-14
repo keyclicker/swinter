@@ -402,18 +402,30 @@
       <string>Q</string>
       <string>Q_rthook</string>
       <string>R</string>
+      <string>R.1</string>
       <string>Racute</string>
+      <string>Racute.1</string>
       <string>Rcommaaccent</string>
+      <string>Rcommaaccent.1</string>
       <string>Rcaron</string>
+      <string>Rcaron.1</string>
       <string>Rdblgrave</string>
+      <string>Rdblgrave.1</string>
       <string>Rinvertedbreve</string>
+      <string>Rinvertedbreve.1</string>
       <string>Rdotaccent</string>
+      <string>Rdotaccent.1</string>
       <string>Rdotbelow</string>
+      <string>Rdotbelow.1</string>
       <string>Rdotbelowmacron</string>
+      <string>Rdotbelowmacron.1</string>
       <string>Rlinebelow</string>
+      <string>Rlinebelow.1</string>
       <string>response</string>
+      <string>response.1</string>
       <string>Rx</string>
       <string>uni024C</string>
+      <string>uni024C.1</string>
       <string>S</string>
       <string>Sacute</string>
       <string>Scircumflex</string>
@@ -1348,6 +1360,7 @@
       <string>afii57636</string>
       <string>manat</string>
       <string>rupee</string>
+      <string>rupee.1</string>
       <string>lari</string>
       <string>franc</string>
       <string>baht</string>
@@ -1929,6 +1942,7 @@
       <string>P.circled</string>
       <string>Q.circled</string>
       <string>R.circled</string>
+      <string>R.circled.1</string>
       <string>S.circled</string>
       <string>T.circled</string>
       <string>U.circled</string>
@@ -1988,6 +2002,7 @@
       <string>P.squared</string>
       <string>Q.squared</string>
       <string>R.squared</string>
+      <string>R.squared.1</string>
       <string>S.squared</string>
       <string>T.squared</string>
       <string>U.squared</string>
@@ -2069,8 +2084,11 @@
       <string>Otildedieresis.round</string>
       <string>Pdotaccent.round</string>
       <string>Rdotaccent.round</string>
+      <string>Rdotaccent.1.round</string>
       <string>Rdotbelow.round</string>
+      <string>Rdotbelow.1.round</string>
       <string>Rdotbelowmacron.round</string>
+      <string>Rdotbelowmacron.1.round</string>
       <string>Scarondotaccent.round</string>
       <string>Sdotaccent.round</string>
       <string>Sdotbelow.round</string>
@@ -2275,6 +2293,7 @@
       <string>Lcommaaccent.round</string>
       <string>Ncommaaccent.round</string>
       <string>Rcommaaccent.round</string>
+      <string>Rcommaaccent.1.round</string>
       <string>Scommaaccent.round</string>
       <string>kcommaaccent.round</string>
       <string>lcommaaccent.round</string>
@@ -3727,29 +3746,57 @@
       <string>base</string>
       <key>R</key>
       <string>base</string>
+      <key>R.1</key>
+      <string>base</string>
       <key>R.circled</key>
+      <string>base</string>
+      <key>R.circled.1</key>
       <string>base</string>
       <key>R.squared</key>
       <string>base</string>
+      <key>R.squared.1</key>
+      <string>base</string>
       <key>Racute</key>
+      <string>base</string>
+      <key>Racute.1</key>
       <string>base</string>
       <key>Rcaron</key>
       <string>base</string>
+      <key>Rcaron.1</key>
+      <string>base</string>
       <key>Rcommaaccent</key>
+      <string>base</string>
+      <key>Rcommaaccent.1</key>
+      <string>base</string>
+      <key>Rcommaaccent.1.round</key>
       <string>base</string>
       <key>Rcommaaccent.round</key>
       <string>base</string>
       <key>Rdblgrave</key>
       <string>base</string>
+      <key>Rdblgrave.1</key>
+      <string>base</string>
       <key>Rdotaccent</key>
+      <string>base</string>
+      <key>Rdotaccent.1</key>
+      <string>base</string>
+      <key>Rdotaccent.1.round</key>
       <string>base</string>
       <key>Rdotaccent.round</key>
       <string>base</string>
       <key>Rdotbelow</key>
       <string>base</string>
+      <key>Rdotbelow.1</key>
+      <string>base</string>
+      <key>Rdotbelow.1.round</key>
+      <string>base</string>
       <key>Rdotbelow.round</key>
       <string>base</string>
       <key>Rdotbelowmacron</key>
+      <string>base</string>
+      <key>Rdotbelowmacron.1</key>
+      <string>base</string>
+      <key>Rdotbelowmacron.1.round</key>
       <string>base</string>
       <key>Rdotbelowmacron.round</key>
       <string>base</string>
@@ -3757,7 +3804,11 @@
       <string>base</string>
       <key>Rinvertedbreve</key>
       <string>base</string>
+      <key>Rinvertedbreve.1</key>
+      <string>base</string>
       <key>Rlinebelow</key>
+      <string>base</string>
+      <key>Rlinebelow.1</key>
       <string>base</string>
       <key>S</key>
       <string>base</string>
@@ -5435,6 +5486,8 @@
       <string>base</string>
       <key>response</key>
       <string>base</string>
+      <key>response.1</key>
+      <string>base</string>
       <key>rho</key>
       <string>base</string>
       <key>righthalfringabovecomb</key>
@@ -5486,6 +5539,8 @@
       <key>rturnrthook</key>
       <string>base</string>
       <key>rupee</key>
+      <string>base</string>
+      <key>rupee.1</key>
       <string>base</string>
       <key>s</key>
       <string>base</string>
@@ -5880,6 +5935,8 @@
       <key>uni0248</key>
       <string>base</string>
       <key>uni024C</key>
+      <string>base</string>
+      <key>uni024C.1</key>
       <string>base</string>
       <key>uni024D</key>
       <string>base</string>
@@ -7352,28 +7409,52 @@
       <string>uni24C6</string>
       <key>R.circled</key>
       <string>uni24C7</string>
+      <key>R.circled.1</key>
+      <string>uni24C7.1</string>
       <key>Rcommaaccent</key>
       <string>uni0156</string>
+      <key>Rcommaaccent.1</key>
+      <string>uni0156.1</string>
+      <key>Rcommaaccent.1.round</key>
+      <string>uni0156.1.round</string>
       <key>Rcommaaccent.round</key>
       <string>uni0156.round</string>
       <key>Rdblgrave</key>
       <string>uni0210</string>
+      <key>Rdblgrave.1</key>
+      <string>uni0210.1</string>
       <key>Rdotaccent</key>
       <string>uni1E58</string>
+      <key>Rdotaccent.1</key>
+      <string>uni1E58.1</string>
+      <key>Rdotaccent.1.round</key>
+      <string>uni1E58.1.round</string>
       <key>Rdotaccent.round</key>
       <string>uni1E58.round</string>
       <key>Rdotbelow</key>
       <string>uni1E5A</string>
+      <key>Rdotbelow.1</key>
+      <string>uni1E5A.1</string>
+      <key>Rdotbelow.1.round</key>
+      <string>uni1E5A.1.round</string>
       <key>Rdotbelow.round</key>
       <string>uni1E5A.round</string>
       <key>Rdotbelowmacron</key>
       <string>uni1E5C</string>
+      <key>Rdotbelowmacron.1</key>
+      <string>uni1E5C.1</string>
+      <key>Rdotbelowmacron.1.round</key>
+      <string>uni1E5C.1.round</string>
       <key>Rdotbelowmacron.round</key>
       <string>uni1E5C.round</string>
       <key>Rinvertedbreve</key>
       <string>uni0212</string>
+      <key>Rinvertedbreve.1</key>
+      <string>uni0212.1</string>
       <key>Rlinebelow</key>
       <string>uni1E5E</string>
+      <key>Rlinebelow.1</key>
+      <string>uni1E5E.1</string>
       <key>S.circled</key>
       <string>uni24C8</string>
       <key>Sacutedotaccent</key>
@@ -8838,6 +8919,8 @@
       <string>uni203B.round</string>
       <key>response</key>
       <string>uni211F</string>
+      <key>response.1</key>
+      <string>uni211F.1</string>
       <key>returnsymbol</key>
       <string>uni23CE</string>
       <key>reversedsemicolon</key>
@@ -8894,6 +8977,8 @@
       <string>uni1E5F</string>
       <key>rupee</key>
       <string>uni20A8</string>
+      <key>rupee.1</key>
+      <string>uni20A8.1</string>
       <key>sacutedotaccent</key>
       <string>uni1E65</string>
       <key>sacutedotaccent.round</key>

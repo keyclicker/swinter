@@ -603,6 +603,38 @@
     <key>public.kern1.R</key>
     <array>
       <string>G</string>
+      <string>Rx</string>
+      <string>Gbar</string>
+      <string>Ghook</string>
+      <string>Gcircumflex</string>
+      <string>Gbreve</string>
+      <string>Gdotaccent.round</string>
+      <string>Gdotaccent</string>
+      <string>Gcommaaccent.round</string>
+      <string>Gcommaaccent</string>
+      <string>Gcaron</string>
+      <string>Gacute</string>
+      <string>Gmacron</string>
+      <string>guarani</string>
+      <string>R.1</string>
+      <string>Racute.1</string>
+      <string>Rcaron.1</string>
+      <string>Rdblgrave.1</string>
+      <string>Rdotaccent.1</string>
+      <string>Rdotaccent.1.round</string>
+      <string>Rinvertedbreve.1</string>
+      <string>response.1</string>
+      <string>uni024C.1</string>
+      <string>Rcommaaccent.1</string>
+      <string>Rdotbelow.1</string>
+      <string>Rdotbelow.1.round</string>
+      <string>Rdotbelowmacron.1</string>
+      <string>Rdotbelowmacron.1.round</string>
+      <string>Rlinebelow.1</string>
+      <string>Rcommaaccent.1.round</string>
+    </array>
+    <key>public.kern1.R.curved</key>
+    <array>
       <string>R</string>
       <string>Racute</string>
       <string>Rcommaaccent.round</string>
@@ -618,20 +650,7 @@
       <string>Rdotbelowmacron</string>
       <string>Rlinebelow</string>
       <string>response</string>
-      <string>Rx</string>
       <string>uni024C</string>
-      <string>Gbar</string>
-      <string>Ghook</string>
-      <string>Gcircumflex</string>
-      <string>Gbreve</string>
-      <string>Gdotaccent.round</string>
-      <string>Gdotaccent</string>
-      <string>Gcommaaccent.round</string>
-      <string>Gcommaaccent</string>
-      <string>Gcaron</string>
-      <string>Gacute</string>
-      <string>Gmacron</string>
-      <string>guarani</string>
     </array>
     <key>public.kern1.S</key>
     <array>
@@ -1805,6 +1824,7 @@
       <string>rupee</string>
       <string>finalkaf</string>
       <string>ts</string>
+      <string>rupee.1</string>
     </array>
     <key>public.kern1.s.sups</key>
     <array>
@@ -2689,6 +2709,23 @@
       <string>Iotadieresis</string>
       <string>Iotadieresis.round</string>
       <string>exclamdown.case.round</string>
+      <string>R.1</string>
+      <string>Racute.1</string>
+      <string>Rcaron.1</string>
+      <string>Rdblgrave.1</string>
+      <string>Rdotaccent.1</string>
+      <string>Rdotaccent.1.round</string>
+      <string>Rinvertedbreve.1</string>
+      <string>response.1</string>
+      <string>rupee.1</string>
+      <string>uni024C.1</string>
+      <string>Rcommaaccent.1</string>
+      <string>Rdotbelow.1</string>
+      <string>Rdotbelow.1.round</string>
+      <string>Rdotbelowmacron.1</string>
+      <string>Rdotbelowmacron.1.round</string>
+      <string>Rlinebelow.1</string>
+      <string>Rcommaaccent.1.round</string>
     </array>
     <key>public.kern2.B.sups</key>
     <array>

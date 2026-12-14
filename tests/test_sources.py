@@ -507,3 +507,26 @@ def test_twins_are_what_the_snapshot_says(masters, single_storey_rules,
         if style == "Roman" else []
     _check_snapshot(_pinned_lines(masters, twins), TWINS, style,
                     "--write-twins", request)
+
+
+def test_the_straight_leg_keeps_the_parts_of_every_r(masters, straight_r_rules):
+    """Carry every part of a composite across `cv06` at its offset.
+    Check before the compiler flattens the letters with a stroke.
+    Cyrillic Я keeps its own leg in both styles.
+    """
+
+    rules = straight_r_rules
+    for font in masters:
+        assert not font["afii10049"].components
+        assert set(rules) == {"R"} | {
+            g.name for g in font
+            if any(c.baseGlyph == "R" for c in g.components)
+        }
+        for name, alt in rules.items():
+            assert font[name].width == font[alt].width
+            assert _anchors(font, name) == _anchors(font, alt)
+            assert not font[alt].unicodes
+
+            expected = [(rules.get(base, base), x, y)
+                        for base, x, y in _placed(font, name)]
+            assert _placed(font, alt) == expected

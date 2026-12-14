@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni024C.1" format="2">
+  <advance width="1142"/>
+  <anchor x="511" y="0" name="bottom"/>
+  <anchor x="758" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="204.873" y="642" type="line"/>
+      <point x="212.819" y="690" type="line"/>
+      <point x="-5.181" y="690" type="line"/>
+      <point x="-13.127" y="642" type="line"/>
+    </contour>
+    <component base="R.1" xOffset="2"/>
+  </outline>
+</glyph>

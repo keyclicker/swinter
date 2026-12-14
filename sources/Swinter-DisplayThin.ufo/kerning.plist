@@ -2915,6 +2915,67 @@
       <key>public.kern2.o</key>
       <integer>-60</integer>
     </dict>
+    <key>public.kern1.R.curved</key>
+    <dict>
+      <key>edieresis</key>
+      <integer>-60</integer>
+      <key>edieresis.round</key>
+      <integer>-60</integer>
+      <key>edotaccent</key>
+      <integer>-60</integer>
+      <key>edotaccent.round</key>
+      <integer>-60</integer>
+      <key>ibar</key>
+      <integer>40</integer>
+      <key>ibar.round</key>
+      <integer>40</integer>
+      <key>icircumflex</key>
+      <integer>72</integer>
+      <key>jcircumflex</key>
+      <integer>72</integer>
+      <key>jcrosstail</key>
+      <integer>88</integer>
+      <key>jcrosstail.ccmp</key>
+      <integer>88</integer>
+      <key>jcrosstail.round</key>
+      <integer>88</integer>
+      <key>jdotlessbar</key>
+      <integer>16</integer>
+      <key>jhookdblbar</key>
+      <integer>40</integer>
+      <key>odieresis</key>
+      <integer>-60</integer>
+      <key>odieresis.round</key>
+      <integer>-60</integer>
+      <key>pipedblbar</key>
+      <integer>96</integer>
+      <key>public.kern2.C</key>
+      <integer>-10</integer>
+      <key>public.kern2.T</key>
+      <integer>0</integer>
+      <key>public.kern2.V</key>
+      <integer>-23</integer>
+      <key>public.kern2.Y</key>
+      <integer>-69</integer>
+      <key>public.kern2.a</key>
+      <integer>-20</integer>
+      <key>public.kern2.idieresis</key>
+      <integer>93</integer>
+      <key>public.kern2.o</key>
+      <integer>-60</integer>
+      <key>tcurl</key>
+      <integer>16</integer>
+      <key>underscoredbl</key>
+      <integer>88</integer>
+      <key>uni0249</key>
+      <integer>16</integer>
+      <key>uni0249.ccmp</key>
+      <integer>16</integer>
+      <key>uni0249.round</key>
+      <integer>16</integer>
+      <key>uni024D</key>
+      <integer>48</integer>
+    </dict>
     <key>public.kern1.S</key>
     <dict>
       <key>public.kern2.A</key>
@@ -5781,6 +5842,8 @@
       <integer>0</integer>
       <key>uni024C</key>
       <integer>0</integer>
+      <key>uni024C.1</key>
+      <integer>0</integer>
       <key>uni024E</key>
       <integer>69</integer>
       <key>uni02AC</key>
@@ -7865,6 +7928,8 @@
       <integer>0</integer>
       <key>uni0249.round</key>
       <integer>0</integer>
+      <key>uni024C</key>
+      <integer>0</integer>
       <key>uni024E</key>
       <integer>37</integer>
       <key>uni024F</key>
@@ -8261,6 +8326,8 @@
       <key>uni0249</key>
       <integer>0</integer>
       <key>uni0249.round</key>
+      <integer>0</integer>
+      <key>uni024C</key>
       <integer>0</integer>
       <key>uni024E</key>
       <integer>37</integer>

@@ -705,7 +705,7 @@ def _letter(codes: list[int]) -> bool:
 
 def letters_of(font: ufoLib2.Font) -> list[str]:
     """Every letter and figure the fonts encode, and the form `cv01`
-    to `cv05` give each: what a quote stands beside. All of them, not
+    to `cv06` give each: what a quote stands beside. All of them, not
     those of `WRITTEN` alone: the straight quote, 99 units narrower a
     side at Display Regular (D-75), reached `Ư ǐ ɗ ῒ` too. Not the
     modifier letters (the caron U+02C7, and the apostrophe U+02BC, a

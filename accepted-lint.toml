@@ -20,6 +20,9 @@
 # skia-pathops. SW-271 (2026-12-02): `uni1DF2 uni1DF4 uni203B` keep
 # their overlap ids and their round twins, the same drawings, add 3.
 
+# SW-22 moves 15 overlap ids to the straight R. Four stay on both
+# forms (Ŗ with either comma, Ɍ and ℟). The same SW-45 flag is missing.
+
 # -- base_has_width:zero-width-bases -------------------------------------------
 
 [[accept]]
@@ -756,10 +759,10 @@ ids = [
     "overlaps_bit:no-overlaps-bit:Psi",
     "overlaps_bit:no-overlaps-bit:Q",
     "overlaps_bit:no-overlaps-bit:Q.squared",
-    "overlaps_bit:no-overlaps-bit:R",
-    "overlaps_bit:no-overlaps-bit:R.squared",
-    "overlaps_bit:no-overlaps-bit:Racute",
-    "overlaps_bit:no-overlaps-bit:Rcaron",
+    "overlaps_bit:no-overlaps-bit:R.1",
+    "overlaps_bit:no-overlaps-bit:R.squared.1",
+    "overlaps_bit:no-overlaps-bit:Racute.1",
+    "overlaps_bit:no-overlaps-bit:Rcaron.1",
     "overlaps_bit:no-overlaps-bit:Rho",
     "overlaps_bit:no-overlaps-bit:Rturnsuper",
     "overlaps_bit:no-overlaps-bit:Rx",
@@ -1153,6 +1156,8 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni0146",
     "overlaps_bit:no-overlaps-bit:uni0146.round",
     "overlaps_bit:no-overlaps-bit:uni0156",
+    "overlaps_bit:no-overlaps-bit:uni0156.1",
+    "overlaps_bit:no-overlaps-bit:uni0156.1.round",
     "overlaps_bit:no-overlaps-bit:uni0156.round",
     "overlaps_bit:no-overlaps-bit:uni0157",
     "overlaps_bit:no-overlaps-bit:uni0157.round",
@@ -1227,8 +1232,8 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni0202",
     "overlaps_bit:no-overlaps-bit:uni0205",
     "overlaps_bit:no-overlaps-bit:uni0207",
-    "overlaps_bit:no-overlaps-bit:uni0210",
-    "overlaps_bit:no-overlaps-bit:uni0212",
+    "overlaps_bit:no-overlaps-bit:uni0210.1",
+    "overlaps_bit:no-overlaps-bit:uni0212.1",
     "overlaps_bit:no-overlaps-bit:uni0215",
     "overlaps_bit:no-overlaps-bit:uni0217",
     "overlaps_bit:no-overlaps-bit:uni0218",
@@ -1277,6 +1282,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni0249.ccmp",
     "overlaps_bit:no-overlaps-bit:uni0249.round",
     "overlaps_bit:no-overlaps-bit:uni024C",
+    "overlaps_bit:no-overlaps-bit:uni024C.1",
     "overlaps_bit:no-overlaps-bit:uni024D",
     "overlaps_bit:no-overlaps-bit:uni024E",
     "overlaps_bit:no-overlaps-bit:uni024F",
@@ -1667,13 +1673,13 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni1E54",
     "overlaps_bit:no-overlaps-bit:uni1E56",
     "overlaps_bit:no-overlaps-bit:uni1E56.round",
-    "overlaps_bit:no-overlaps-bit:uni1E58",
-    "overlaps_bit:no-overlaps-bit:uni1E58.round",
-    "overlaps_bit:no-overlaps-bit:uni1E5A",
-    "overlaps_bit:no-overlaps-bit:uni1E5A.round",
-    "overlaps_bit:no-overlaps-bit:uni1E5C",
-    "overlaps_bit:no-overlaps-bit:uni1E5C.round",
-    "overlaps_bit:no-overlaps-bit:uni1E5E",
+    "overlaps_bit:no-overlaps-bit:uni1E58.1",
+    "overlaps_bit:no-overlaps-bit:uni1E58.1.round",
+    "overlaps_bit:no-overlaps-bit:uni1E5A.1",
+    "overlaps_bit:no-overlaps-bit:uni1E5A.1.round",
+    "overlaps_bit:no-overlaps-bit:uni1E5C.1",
+    "overlaps_bit:no-overlaps-bit:uni1E5C.1.round",
+    "overlaps_bit:no-overlaps-bit:uni1E5E.1",
     "overlaps_bit:no-overlaps-bit:uni1E6B",
     "overlaps_bit:no-overlaps-bit:uni1E6B.round",
     "overlaps_bit:no-overlaps-bit:uni1E6D",
@@ -1916,7 +1922,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni20A2",
     "overlaps_bit:no-overlaps-bit:uni20A5",
     "overlaps_bit:no-overlaps-bit:uni20A6",
-    "overlaps_bit:no-overlaps-bit:uni20A8",
+    "overlaps_bit:no-overlaps-bit:uni20A8.1",
     "overlaps_bit:no-overlaps-bit:uni20A9",
     "overlaps_bit:no-overlaps-bit:uni20AD",
     "overlaps_bit:no-overlaps-bit:uni20AE",
@@ -1937,6 +1943,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni2113",
     "overlaps_bit:no-overlaps-bit:uni2117",
     "overlaps_bit:no-overlaps-bit:uni211F",
+    "overlaps_bit:no-overlaps-bit:uni211F.1",
     "overlaps_bit:no-overlaps-bit:uni2120",
     "overlaps_bit:no-overlaps-bit:uni212B",
     "overlaps_bit:no-overlaps-bit:uni213B",
@@ -2003,7 +2010,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni24C3",
     "overlaps_bit:no-overlaps-bit:uni24C5",
     "overlaps_bit:no-overlaps-bit:uni24C6",
-    "overlaps_bit:no-overlaps-bit:uni24C7",
+    "overlaps_bit:no-overlaps-bit:uni24C7.1",
     "overlaps_bit:no-overlaps-bit:uni24CB",
     "overlaps_bit:no-overlaps-bit:uni24CC",
     "overlaps_bit:no-overlaps-bit:uni24CD",
@@ -2076,7 +2083,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:zero.tf.slash",
     "overlaps_bit:no-overlaps-bit:zeta",
 ]
-hits = 1388
+hits = 1392
 kind = "defect"
 cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
 

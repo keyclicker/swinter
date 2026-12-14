@@ -138,6 +138,25 @@ Recommendation: 1, and revisit only if Word breaks.
 
 All by the maintainer, unless the entry says otherwise.
 
+### D-111 The leg of R turns more in Display (SW-22)
+
+2026-12-14, the maintainer chose “Glide at Text, Bend at Display”
+with interpolation along `opsz`. The bowl closes higher. The foot
+keeps the curve without the sharp flare at the baseline.
+
+- Over the last 80 units of descent the outside edge moves right
+  13.6 units in Text Regular and 18.0 in Display Regular
+  (`tests/test_r.py`, cuts through the built Roman). Halfway at
+  `opsz` 23 it moves 15.8. The Italic leans the drawing 9.4°.
+- Keep the advances and anchors. Inter's straight leg is `cv06`
+  (D-15), last in `aalt` to preserve the numbers already in use.
+  The bar of `Ɍ` follows the bar of `R`. The Roman `Я` keeps its
+  old shape on its own, as the Italic already did.
+- The curved letters have their own right-side kerning. The lower
+  leg can reach a bar that fit beside the diagonal, as in `Rɍ`.
+  The straight letters keep their old pairs with `G` in
+  `public.kern1.R`.
+
 ### D-82 The dot in `ʘ Ͼ Ͽ` stays a dot; the raised dots follow
 
 2026-12-02, by the chief agent under D-52 (the rule), by the design

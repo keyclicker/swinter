@@ -297,7 +297,7 @@ def test_a_capital_keeps_the_floor_from_the_dots_at_every_weight(style, size):
 @pytest.mark.parametrize(("style", "size"), LINES)
 def test_a_quote_keeps_the_floor_from_the_letter_beside_it(style, size):
     """Every letter and figure the fonts encode, modifier letters
-    aside, and the form `cv01` to `cv05` give it, beside every quote,
+    aside, and the form `cv01` to `cv06` give it, beside every quote,
     each family by itself: whole glyphs, the mark of a letter with
     it."""
 
@@ -324,3 +324,16 @@ def test_a_quote_keeps_the_floor_from_the_letter_beside_it(style, size):
                       if at.room(*pair, least) < least - 1]
 
     assert close == []
+
+
+@pytest.mark.parametrize(("style", "size"), LINES)
+def test_the_curved_leg_clears_overhanging_letters(style, size):
+    """The bars of ɍ and ɨ used to fit beside Inter's diagonal.
+    Try the narrow right bearings of Ɍ and ℟ too (SW-22)."""
+
+    for weight, at in _line(style, size):
+        font = at.masters[0].font
+        for left in ("R", "uni024C", "response"):
+            for right in ("icircumflex", "uni024D", "ibar"):
+                for pair in _families(font, left, right):
+                    assert at.room(*pair, 1) > 0, (weight, pair)
