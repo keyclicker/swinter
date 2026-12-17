@@ -1,8 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<glyph name="tildesubcomb" format="2">
-  <unicode hex="EEC7"/>
-  <anchor x="-692" y="0" name="_bottom"/>
-  <outline>
-    <component base="tildecomb" xOffset="-1397" yOffset="-1722"/>
-  </outline>
-</glyph>

@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="t.sc" format="2">
   <advance width="937"/>
-  <unicode hex="1D1B"/>
   <note>
 used by cyrillic glyphs
 </note>

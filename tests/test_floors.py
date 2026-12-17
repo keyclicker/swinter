@@ -33,6 +33,7 @@ import ufoLib2
 from fontTools.designspaceLib import DesignSpaceDocument
 from fontTools.pens.transformPen import TransformPen
 
+from away import FLOORS, need
 from swinter.geometry import OpsPen, flatten
 from swinter.paths import repo_root
 
@@ -289,9 +290,20 @@ def test_a_capital_keeps_the_floor_from_the_dots_at_every_weight(style, size):
                 assert kerning == 0 or at.room(*pair, least) >= least - 1, \
                     (weight, pair)
 
-        for left, right in ARMS:
-            for pair in _families(font, left, right):
-                assert at.room(*pair, least) >= least - 1, (weight, pair)
+
+
+@pytest.mark.parametrize("arm", ARMS, ids="-".join)
+@pytest.mark.parametrize(("style", "size"), LINES)
+def test_an_arm_keeps_the_floor_from_the_dots_at_every_weight(style, size,
+                                                              arm):
+    """D-55: a capital whose arm reaches over the narrow dots after
+    it, whole glyphs."""
+
+    need(style, *arm)
+    least = _floor(size)
+    for weight, at in _line(style, size):
+        for pair in _families(at.masters[0].font, *arm):
+            assert at.room(*pair, least) >= least - 1, (weight, pair)
 
 
 @pytest.mark.parametrize(("style", "size"), LINES)
@@ -308,7 +320,7 @@ def test_a_quote_keeps_the_floor_from_the_letter_beside_it(style, size):
         name for glyph in font for name in (glyph.name, glyph.name + ".1")
         if name in font and glyph.name not in held
         and _letter(glyph.unicodes))
-    assert len(letters) > 1500
+    assert len(letters) >= FLOORS["letters beside quotes"][style]
     assert sum(1 for name in letters if any(
         _marked(code) for code in font[name.removesuffix(".1")].unicodes)) \
         > 170

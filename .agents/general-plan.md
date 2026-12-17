@@ -26,7 +26,9 @@ time.
    `rsms/inter`.
 9. Finish the coverage of Latin, Cyrillic and Greek: every living
    language written in them has its letters and shapes right. Other
-   scripts: maybe later, not now.
+   scripts: maybe later, not now. A stable core first: the fonts are
+   trimmed to 992 characters, and the cut groups, Greek among them,
+   come back one by one (D-100, D-105).
 
 ## Rules
 
@@ -109,7 +111,7 @@ Not used:
 | 3 | Outline cleanup                                       | 7     |
 | 4 | Latin: `R`, `a`, `Q`, the `i` dot                     | 3, 4  |
 | 5 | Cyrillic: research report, then redraw in batches     | 6     |
-| 6 | Coverage: the missing letters of the three scripts    | 9     |
+| 6 | Coverage: the trimmed groups, the missing letters     | 9     |
 | 7 | Upstream issues, then the first release               | 8     |
 
 Design stages (4, 5) work the same way: a reference study, two or

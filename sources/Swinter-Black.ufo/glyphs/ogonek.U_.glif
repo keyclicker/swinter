@@ -1,9 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ogonek.U" format="2">
   <advance width="919"/>
-  <unicode hex="EEA1"/>
   <note>
-should match /ogonek.O
+should match ogonek.O (trimmed: latrare)
 </note>
   <anchor x="919" y="536" name="_ogonek"/>
   <outline>

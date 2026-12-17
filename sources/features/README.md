@@ -33,17 +33,17 @@ or regenerates anything here (SW-32).
   | `cv03` | alternate `ß`        | `cv03-germandbls.fea`      |
   | `cv04` | footless tabular `1` | `cv04-one_tf.fea`          |
   | `cv05` | single-storey `a`    | `cv05-single-storey-a.fea` |
-  | `ss01` | circled characters   | `ss01-circled.fea`         |
-  | `ss02` | squared characters   | `ss02-squared.fea`         |
   | `ss03` | arrows: `->`, `<=>`  | `ss03-arrows.fea`          |
   | `ss04` | round punctuation    | the style's file           |
 
   `cv05` is the Roman's only: the Italic `a` is single-storey.
+  `ss01` (circled) and `ss02` (squared) went with the circled group
+  (D-104): their tags wait for it in `trimmed.toml`.
 
 - The block order is the lookup order, Inter's: `ss03` and `calt`
-  stand where Inter's `calt` stood, `ss04` after `ss01` and `ss02` (it
-  turns their `! ?` round). The `cvNN` come last, in tag order: no two
-  of them read the same glyph, so their order changes nothing.
+  stand where Inter's `calt` stood, `ss04` after them. The `cvNN` come
+  last, in tag order: no two of them read the same glyph, so their
+  order changes nothing.
 - `calt.fea` holds one rule: the colon between figures rises (`12:30`).
   `case` raises the other signs on request.
 - `cv01-l-straight.fea` goes back from the tailed `l`, the default

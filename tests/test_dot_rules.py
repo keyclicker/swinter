@@ -29,7 +29,9 @@ import pytest
 import ufoLib2
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 
+from away import FLOORS, here, kept, need
 from swinter.paths import repo_root
+from swinter.trim import style_of
 
 ROOT = repo_root(Path(__file__).parent)
 UFOS = sorted((ROOT / "sources").glob("*.ufo"))
@@ -249,7 +251,7 @@ def test_the_dots_on_top_sit_on_one_line(ufo: Path):
                                (STACKED[0], font.info.xHeight, -low),
                                (STACKED[1], font.info.capHeight,
                                 lift - low)):
-        for char in chars:
+        for char in kept(chars):
             dots = [d for d in _dots(font, _name(font, char))
                     if d[1] > floor and d[3] == height
                     and d[2] <= width + 1]
@@ -292,7 +294,7 @@ def test_every_glyph_sets_its_dots_on_the_line(ufo: Path):
                     assert kept is None or t.dy == kept[master], glyph.name
                     continue
             assert t.dy in (0, lift) and t.yy == 1, (glyph.name, t.dy, t.yy)
-    assert seen > 200
+    assert seen >= FLOORS["dot parts"][style_of(ufo)]
 
 
 def _to_segment(p: tuple, a: tuple, b: tuple) -> float:
@@ -307,6 +309,7 @@ def test_the_tonos_keeps_its_room_from_the_dots(ufo: Path):
     """`ΐ`: its dots are on the line of the dieresis and the tonos
     stands between or over them, 70 units off."""
 
+    need(ufo, "dieresistonos_narrow")
     font = ufoLib2.Font.open(ufo)
     master = ufo.stem.removeprefix("Swinter-").removesuffix("Italic")
     contours = [[p for p, _ in c]
@@ -328,7 +331,7 @@ def test_the_tonos_keeps_its_room_from_the_dots(ufo: Path):
 @pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)
 def test_one_part_above_and_one_on_the_line(ufo: Path):
     font = ufoLib2.Font.open(ufo)
-    for name in CARRY:
+    for name in here(ufo, CARRY):
         assert _built_on(font, name, TITTLE) >= 1, name
     for name, stops in ON_THE_LINE.items():
         assert _built_on(font, name, "period") == stops, name
@@ -358,7 +361,7 @@ def test_one_part_above_and_one_on_the_line(ufo: Path):
 @pytest.mark.parametrize("ufo", UFOS, ids=lambda p: p.stem)
 def test_the_dot_of_a_superscript_i_is_as_wide_as_its_stem(ufo: Path):
     font = ufoLib2.Font.open(ufo)
-    for name in SUPERSCRIPT:
+    for name in here(ufo, SUPERSCRIPT):
         contours = sorted(_contours(font, name),
                           key=lambda c: min(y for (_, y), _ in c))
         low = contours[0]

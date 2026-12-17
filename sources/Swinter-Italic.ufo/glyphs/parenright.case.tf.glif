@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="parenright.case.tf" format="2">
   <advance width="799"/>
-  <unicode hex="EE4F"/>
   <outline>
     <component base="parenright.tf" xOffset="16" yOffset="94"/>
   </outline>

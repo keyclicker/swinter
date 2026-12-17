@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="r.subs" format="2">
   <advance width="585"/>
-  <unicode hex="1D63"/>
   <anchor x="60" y="-302" name="bottom"/>
   <anchor x="144" y="-302" name="bottomr"/>
   <anchor x="107" y="-9" name="cross"/>

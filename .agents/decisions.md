@@ -138,6 +138,214 @@ Recommendation: 1, and revisit only if Word breaks.
 
 All by the maintainer, unless the entry says otherwise.
 
+### D-110 `Ω Δ µ` keep their Greek code points
+
+2026-12-11, by the chief agent. The trim kept `Omega` and `Delta` for
+the ohm sign U+2126 and the increment U+2206, and `micro` for U+00B5,
+but cut U+03A9, U+0394 and U+03BC with `greek`. People type the Greek
+code points, and NFC turns U+2126 into U+03A9: `.notdef` for a glyph
+the font holds. The three join the kept group `greeksym`, Greek
+letters used as symbols: `Ω Δ` carry both code points again and `μ`
+is `mugreek` again, a component of `micro`, as the base had them; no
+drawing. D-108's bits are the same: Greek and Coptic was claimed for
+`π` already, code page 1253 stays off. 989 characters become 992.
+
+### D-109 Every living language of a million speakers stays written
+
+2026-12-11, by the chief agent, by the rule the maintainer agreed to
+(he may reverse it): every living language of a million speakers or
+more (Hyperglot 0.8.2, its `speakers`) that the fonts wrote stays
+written, its base letters capital and small, typed composed or
+decomposed. Greek, and Mandarin and Hakka in Pinyin, stay cut, as he
+chose: they are the only three such languages the fonts no longer
+write. The letters, 58 characters, leave their dropped groups
+(`pinyin`, `translit`, `latrare`, `ipa`) for a kept group of their
+own, `living`, with their suffixed forms, round twins and parts (no
+record a tool reads holds it yet: SW-376):
+
+- Lingala 15M `Ǎ ǎ Ǐ ǐ Ǒ ǒ`, Zarma 3.6M `Ǎ ǎ Ǒ ǒ`;
+- Kanuri 8.6M `Ǝ ǝ Ɍ ɍ`; Mossi 7.8M and Agni 1.5M `Ɩ Ʋ ɩ ʋ`;
+- Madurese 6.7M `Ḍ ḍ Ṭ ṭ`; Hassaniyya 3.1M `Ḍ ḍ Ḥ ḥ Ṭ ṭ Ẋ ẋ Ẓ ẓ`;
+- Kabyle 5.6M `Ɣ ɣ Ǧ ǧ Ḍ ḍ Ḥ ḥ Ṛ ṛ Ṭ ṭ Ẓ ẓ`; Atlas Tamazight 5M and
+  Tachelhit 4.7M `Ɣ ɣ ʷ Ḍ ḍ Ḥ ḥ Ṛ ṛ Ṭ ṭ`;
+- Ewe 5M `Ɖ ɖ Ƒ Ɣ ɣ Ʋ ʋ`; Fon 2.2M `Ɖ ɖ`; Kabiyè 1M `Ɖ ɖ Ɣ ɣ Ɩ ɩ Ʋ ʋ`;
+- Pular 3.8M `Ɠ ɠ`; Timne 2.5M and Ibibio 2M `Ʌ ʌ`;
+- Nuer 1.7M, Dinka, Northeastern Dinka and Guinea Kpelle 1.3M each
+  `Ɣ ɣ`; Dagbani 1.2M `Ɣ ɣ Ɨ ɨ Ʒ ʒ`; Masai 1.5M `Ɨ ɨ Ʉ ʉ`;
+- Kirmanjki and Dimli 1.5M each `Ǧ ǧ`; Serer 1.4M `Ƈ ƈ Ƥ ƥ Ƭ ƭ`;
+  Venda 1.3M `Ḓ ḓ Ḽ ḽ Ṋ ṋ Ṱ ṱ`.
+
+Romanian keeps its Latin; its secondary orthography in Cyrillic
+(`Ӂ ӂ`, `cyrnorth`) is no longer written (D-100).
+
+Checked on the build (Hyperglot 0.8.2): all 26 are written again.
+Every base and auxiliary grapheme of the 591 orthographies whose
+letters stay, NFC and NFD, 1,244 forms, shaped on both builds: 43
+differ in each style. They stay cut, the rule being base letters of
+the large languages (Geist and Fixel carry none of them either):
+
+- Serbian 9.5M and Bosnian 3M, auxiliary `ǅ ǆ Ǉ ǈ ǉ Ǌ ǋ ǌ`:
+  `.notdef`;
+- Danish 6M, auxiliary `Ǻ ǻ`: set from parts, other ink;
+- Agni 1.5M and Bissa 590k, auxiliary `Ʊ ʊ`: `.notdef`;
+- Southern Dagaare 1.1M, auxiliary `ɦ`: `.notdef`;
+- Assyrian Neo-Aramaic 829k, its Latin, auxiliary `Ḏ ḏ`: `.notdef`,
+  U+0331 is cut too;
+- Icelandic 330k, auxiliary `Ǫ ǫ`: set from parts, other ink;
+- Algonquin 3,330, auxiliary `Ȣ ȣ`: `.notdef`;
+- Tlingit 100, auxiliary `Ǫ ǫ` with marks, and Ume Sami 100, `Ǖ ǖ`:
+  other ink;
+- Central Yupik 10k, its base clusters `u͡g u͡r`: `.notdef` for
+  U+0361. Its letters stay, its text does not: D-100 counts it lost.
+
+### D-108 OS/2 claims only the ranges the fonts hold
+
+2026-12-10, by the trim agent. The Unicode ranges and code pages of
+OS/2 are those the sources declare, less any the font holds no
+character of, as fontTools reads them off `cmap` (`build.held_ranges`).
+The trim takes code page 1253 (Greek), Greek Extended, private use
+and combining marks for symbols; Greek and Coptic stays, for the
+Greek symbols (D-110). Hebrew, alphabetic presentation forms,
+combining half marks and specials were claimed without a character
+before. A group brought back sets its bits again by the same rule.
+Metadata only: no glyph changes.
+
+### D-107 Notes that name a cut glyph say so
+
+2026-12-10, by the trim agent. 13 notes of glyphs that stay named a
+cut one (`/Gamma` in `Ge-cy`'s, `/ezhcurl /ezhreversed` in
+`three.1`'s): the link would name no glyph (`test_sources`). The cut
+writes `Gamma (trimmed: greek)`; the restore puts the note back word
+for word where no one changed it since.
+
+### D-106 `swinter diff --trimmed`: a declared cut, all else as strict
+
+2026-12-10, the chief agent's specification, sharpened by #42's
+review. The characters, glyphs and switches `trimmed.toml` declares
+are removals, each named by its group. A test follows from them only
+where a trimmed character is in it or beside it, or a removed switch
+is set in it. Kept text the cut changes (`d` + U+0323, once set as
+`ḍ`) gets the cause `cut_glyphs` and stays open and counted. A glyph
+that stays and changes in any way stays open. OS/2 ranges, `head` and
+`hhea` bounds and GDEF mark sets follow only when they move exactly as
+the removals move them (`tests/test_diff.py` tries to cheat it).
+
+### D-105 The way back: one record, one command per group
+
+2026-12-10, the maintainer: "coming back without pain is a
+requirement". `trimmed.toml` holds, per group, its glyphs per style,
+code points, switches, the revision it was cut at, and every feature
+line, class member and note the cut took; besides, what tests and
+`dot_kerning.py --floors` need without history. `restore_glyphs.py
+--group ID` brings a group back and prints what waits and what is
+left by hand. Measured on a copy of the cut: all 12 groups restored
+one by one, in three orders, give back the sources byte for byte but
+12 dead pairs (SW-360); text the cut's PR wrote by hand stays as it
+is: `sources/features/README.md` says `ss01` and `ss02` went. Tests
+and `--floors` pass over exactly what the record holds
+(`tests/away.py`); a check with nothing left to test skips, naming
+the group it waits for, and a tuck measured with members a cut took
+keeps its value until they come back (SW-374).
+
+### D-104 `ss01` and `ss02` go with the circled group
+
+2026-12-10, the maintainer's set. The circled and squared letters and
+figures were most of what the two switches gave; their feature blocks,
+`aalt` lines, names and files went with them, and their tags wait for
+the group in `trimmed.toml`. `ss01` also turned `+ − × ÷ ⁄` into
+`⊕ ⊖ ⊗ ⨸ ⊘`: those stay as characters of their own, typed, and no
+switch reaches them from the plain signs. The other switches keep
+their tags (D-15, SW-113).
+
+### D-103 A character kept only as a part loses its code point
+
+2026-12-10, by the trim agent, from the maintainer's set. 42 code
+points (41 in the Italic) of dropped groups sat on glyphs that stay as
+parts of kept ones (`Λ` in `₳`, `γ`, `ε`, `ϴ` in `Ө`, superscript
+letters): they are unencoded, the glyphs stay. `Ω Δ µ` are not
+among them (D-110). All 360 private-use
+code points go (`pua`); `0`-`9` keep their tabular forms through
+`tnum`.
+
+### D-102 What goes with a group, what stays
+
+2026-12-10, by the trim agent. A dropped glyph takes its alternates
+and round twins; a part stays while a kept glyph uses it. A round twin
+follows its base: `⨸`'s stays, though the circled group held it by
+name. What a kept switch gives a kept character stays, though a
+dropped group held it: `ʳ ᵛ ʲ` (`sups`) and `ᵢ ⱼ ᵣ ᵥ` (`subs`,
+`sinf`), unencoded, with their 3 round twins. Every rule of a kept
+feature whose input stays gives what it gave, but `ccmp`'s 104
+compositions into dropped precomposed letters and `aalt`'s dropped
+alternates (`lost_rules`, SW-363's PR). A glyph a shared feature file
+names is cut in both styles or neither: `dblgravecmb` stays in both
+(the Roman needs it).
+
+What no character reaches after the cut (cmap, any feature, a part of
+a glyph the fonts hold; checked on the build with the subsetter's
+closure) goes too, with the group whose cut stranded it: such as
+`three.1` (its users, the ezh letters) and `ogonek.o` (its private-use
+code point). A part a kept glyph still holds stays in the sources and
+leaves the fonts, skipped until its group comes back (the record's
+`skipped`): 13 in the Roman, 12 in the Italic, such as `Λ` in `₳` and
+`Ӡ` in `Ʒ`, which the build flattens into their users. 38 Roman and
+29 Italic glyphs built on them draw their contours in another order,
+the same drawing (variable fonts, 8 locations; 36 and 27 in a static
+font, where `ƙ` and `Ƭ` may also start a contour elsewhere).
+
+### D-101 The set: 16 groups stay, 12 go
+
+2026-12-10. The maintainer, on the trim page: "Swinter trim: custom.
+Drop: pinyin, translit, latrare, ipa, cyrnorth, cyrhist, greek,
+polytonic, circled, punct, marks, pua. Result: 931 characters, 1,381
+glyphs, 474 drawn."
+
+- Stay: core, latin, vi, africa, cyr, cyrasia, cyrminor, greeksym,
+  figures, supsub, currency, arrows, math, keys, letterlike, shapes;
+  and `living`, 58 letters from the dropped groups (D-109);
+  `greeksym` holds U+03A9, U+0394 and U+03BC too (D-110).
+- Every number here comes from `uv run scripts/trim_counts.py BEFORE`,
+  BEFORE a `--static` build of `cut_at`.
+- Built, before and after: Roman 2,452 to 992 characters, 2,899 to
+  1,445 glyphs; Italic 2,454 to 992, 2,853 to 1,413. Drawn and
+  exported source glyphs: 866 to 461 in the Roman, 899 to 476 in the
+  Italic, which draws more of its own. The page's 931, 1,381 and 474
+  were its estimate by group, before D-109 and D-110; these are the
+  fonts'.
+- What went: 1,460 characters in the Roman, 1,462 in the Italic, 345
+  and 347 of them private use. The record lists 1,475: 15 (13 in the
+  Italic) were mapped only by glyphs out of the fonts already (`t.1`)
+  or by the other style (`unmapped`).
+- WOFF2, the variable fonts, in kB of 1,000 bytes, rounded: Roman
+  360 to 195, Italic 394 to 211. The name table carries the commit,
+  so each build moves them by a few hundred bytes.
+- Cut per group, characters (Roman glyphs, a part shared by two
+  groups in each): pinyin 10 (34), translit 136 (252), latrare 151
+  (219), ipa 184 (176), cyrnorth 53 (67), cyrhist 38 (40), greek 73
+  (83), polytonic 263 (311), circled 74 (115), punct 41 (59), marks
+  92 (108), pua 360 (55); 1,465 Roman glyphs in all, each once.
+
+### D-100 Trim the coverage to a stable core first
+
+2026-12-10. The maintainer: "I kind of want to bring most of it back
+some day. but i want stability of core first." The fonts carried
+2,452 characters, most of them Inter's, unreviewed in Swinter's
+design; each change to a dot, a quote or a letter had to be carried
+through all of them (SW-296: 73 glyphs per style followed the full
+stop alone). The core keeps Latin with Vietnamese, the Latin of
+Africa's large languages (Hausa, Yoruba, Igbo, Swahili, Lingala, Ewe,
+Kabyle and more), Cyrillic, figures, signs and symbols, and every
+living language of a million speakers or more but Greek and Pinyin
+(D-109). Of the 672 orthographies the fonts wrote (Hyperglot 0.8.2:
+primary, local and secondary, in Latin, Cyrillic and Greek), it no
+longer writes 82: 81 lack a letter, Central Yupik a mark of its base
+clusters (U+0361 in `u͡g u͡r`). Two are of languages of a million
+speakers or more: Greek 13.4M, and Romanian 26M in Cyrillic, its
+secondary orthography (`Ӂ ӂ`); the largest of the other 80 is
+Tawallammat Tamajaq, 810k. Pinyin, Mandarin's and Hakka's, is a
+transliteration to Hyperglot, outside the 672. The cut groups come
+back later, one by one, each as a visual PR (D-105).
+
 ### D-82 The dot in `ʘ Ͼ Ͽ` stays a dot; the raised dots follow
 
 2026-12-02, by the chief agent under D-52 (the rule), by the design

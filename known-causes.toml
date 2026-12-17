@@ -25,3 +25,31 @@ capitals and figures by themselves, (HH) H-H 3+4 FAQ: Yes *H; the \
 smiley :-) stays down; -> and <=> stay as typed, the arrows are ss03. \
 case raises the signs on request. The colon between two figures \
 still rises (12:30): where it does, no record has this cause."""
+
+[held_ranges]
+issue = "SW-364"
+title = "OS/2: no range claimed without its characters"
+text = """\
+The Unicode ranges and code pages of OS/2 are the ones the sources \
+declare, less those the font holds no character of, as fontTools \
+computes them from cmap (D-108): the trim takes code page 1253 \
+(Greek), Greek Extended, private use and combining marks for \
+symbols; Hebrew, alphabetic presentation forms, combining half marks \
+and specials were claimed without a character before. Metadata only: no glyph \
+changes. A group a trim brings back sets its bits again."""
+
+[cut_glyphs]
+issue = "SW-368"
+title = "Kept letters typed with a mark, once a cut letter"
+text = """\
+A letter the trim cut, typed as a letter and a combining mark (d with \
+a cedilla for ḑ, O with an ogonek for Ǫ): the shaper used to put \
+the cut letter's glyph in their place; now the mark sits on the \
+letter by its anchors. Most look as before; where an anchor is \
+missing or elsewhere, the mark strays (d has no bottom anchor, O's \
+ogonek anchor is high, Cyrillic marks do not attach: SW-33). A cut \
+letter typed as itself is set so too, no fallback font takes over: \
+the shaper splits it into the letter and mark the font has (161 per \
+style; the page's first lines show them). Each comes back with its \
+group, or the anchors get fixed. Also: an aalt alternate the trim \
+took, set beside these in a test."""

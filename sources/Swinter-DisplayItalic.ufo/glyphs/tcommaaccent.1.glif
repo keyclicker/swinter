@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="tcommaaccent.1" format="2">
   <advance width="560"/>
-  <unicode hex="EE20"/>
   <anchor x="223" y="0" name="bottom"/>
   <anchor x="237" y="0" name="cedilla"/>
   <anchor x="423" y="0" name="lfthook"/>

@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="r.sups" format="2">
   <advance width="491"/>
-  <unicode hex="02B3"/>
   <anchor x="227" y="916" name="bottom"/>
   <anchor x="250" y="916" name="bottomr"/>
   <anchor x="273" y="1192" name="cross"/>

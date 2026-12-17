@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="r.sc" format="2">
   <advance width="1224"/>
-  <unicode hex="0280"/>
   <outline>
     <contour>
       <point x="102" y="0" type="line"/>

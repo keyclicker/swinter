@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="brevecomb_hookabovecomb" format="2">
-  <unicode hex="EE90"/>
   <guideline x="1" y="1616" angle="0"/>
   <guideline x="1" y="1529" angle="0"/>
   <anchor x="477" y="1118" name="_top"/>

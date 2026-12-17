@@ -10,12 +10,14 @@ compression runs (see `swinter.static`).
 
 Everything the font says about itself lives in the sources. The build
 adds only what exists at build time: the version from `version.txt`
-and the git commit.
+and the git commit; and it drops a Unicode range or code page the
+sources declare that the font holds no character of (`held_ranges`).
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import multiprocessing
 import os
 import shutil
@@ -257,6 +259,7 @@ def compile_variable(root: Path, target: Target, version: tuple[int, int],
     font = TTFont(ttf)
     stamp_version(font, version, commit)
     patch_fontc(font, root / target.source)
+    held_ranges(font)
     font.save(ttf)
     timings["stamp"] = time.perf_counter() - t
     return ttf, timings
@@ -297,6 +300,29 @@ def compile_font(source: Path, output: Path, work_dir: Path) -> None:
     if proc.returncode != 0:
         sys.stderr.write(proc.stderr)
         raise RuntimeError(f"fontc failed on {source}, log: {log}")
+
+
+# ---------------------------------------------------------------------------
+# OS/2 ranges
+
+
+def held_ranges(font: TTFont) -> None:
+    """Keep the Unicode ranges and code pages of `OS/2` the sources
+    declare only where the font holds characters of them, as fontTools
+    computes them from `cmap`: a font claims no script it lacks, and a
+    group a trim brings back sets its bits again (D-108)."""
+
+    os2 = font["OS/2"]
+    held = copy.deepcopy(os2)
+    held.recalcUnicodeRanges(font)
+    held.recalcCodePageRanges(font)
+    for key in RANGE_FIELDS:
+        setattr(os2, key, getattr(os2, key) & getattr(held, key))
+
+
+RANGE_FIELDS = ("ulUnicodeRange1", "ulUnicodeRange2", "ulUnicodeRange3",
+                "ulUnicodeRange4", "ulCodePageRange1", "ulCodePageRange2")
+"""The `OS/2` bit fields of Unicode ranges and code pages."""
 
 
 # ---------------------------------------------------------------------------

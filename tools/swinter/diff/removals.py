@@ -467,6 +467,9 @@ class Removals:
         switched back (``own``, font glyph ids,
         `promotions.redrawn_composites`, `promotions.switched_back`)
         counts at its own advance, which its advance records report.
+        An `OS/2` bit field the removals do not explain, but the bits
+        the font holds no character of (`_held_cause`), stays open with
+        its cause.
         """
 
         dead = {(d.detail["table"], _lookup_xml(font.tt, d.detail["table"],
@@ -478,6 +481,11 @@ class Removals:
             found = self._table_cause(diff, font, ref, dead, own)
             if found:
                 diff.detail["follows_from"] = found
+            elif diff.check == "OS/2" and diff.detail.get("key") \
+                    in RANGE_FIELDS:
+                held = _held_cause(diff.detail, font)
+                if held:
+                    diff.detail["cause"] = held
         self._mark_set_causes(ref, report)
 
     def _mark_set_causes(self, ref: Font, report: Report) -> None:
@@ -633,6 +641,20 @@ def _cmap_field_cause(detail: dict[str, Any], ref: Font,
         return {}
     return {"cmap_fields": [f"{key} bit {b}" for b in range(32)
                             if flipped >> b & 1]}
+
+
+def _held_cause(detail: dict[str, Any], font: Font
+                ) -> dict[str, list[str]]:
+    """An `OS/2` bit field that is the reference's less the bits the
+    font holds no character of, as fontTools computes them from its
+    `cmap` (`swinter.build.held_ranges`): open, with its cause."""
+
+    key = detail["key"]
+    reference, value = detail.get("reference", 0), detail.get("font")
+    if value != reference & _cmap_fields(font.tt)[key]:
+        return {}
+    return {"held_ranges": [f"{key} bit {b}" for b in range(32)
+                            if (reference ^ value) >> b & 1]}
 
 
 BOUND_FIELDS = {("head", k) for k in ("xMin", "yMin", "xMax", "yMax")} | {

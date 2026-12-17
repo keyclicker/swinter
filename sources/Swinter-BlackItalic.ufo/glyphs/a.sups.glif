@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="a.sups" format="2">
   <advance width="979"/>
-  <unicode hex="1D43"/>
   <anchor x="524" y="886" name="bottom"/>
   <anchor x="921" y="886" name="bottomr"/>
   <anchor x="921" y="886" name="ogonek"/>

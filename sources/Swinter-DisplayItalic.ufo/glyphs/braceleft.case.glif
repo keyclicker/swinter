@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="braceleft.case" format="2">
   <advance width="788"/>
-  <unicode hex="E085"/>
   <outline>
     <component base="braceleft" xOffset="18" yOffset="109"/>
   </outline>

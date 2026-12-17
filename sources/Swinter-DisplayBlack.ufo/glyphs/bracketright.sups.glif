@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="bracketright.sups" format="2">
   <advance width="498"/>
-  <unicode hex="E0A8"/>
   <anchor x="286" y="1249" name="cross"/>
   <outline>
     <contour>

@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="epsilon" format="2">
   <advance width="915"/>
-  <unicode hex="03B5"/>
   <anchor x="550" y="1056" name="top"/>
   <outline>
     <contour>
