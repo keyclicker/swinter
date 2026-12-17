@@ -3074,6 +3074,75 @@
       <key>public.kern2.o</key>
       <integer>-60</integer>
     </dict>
+    <key>public.kern1.R.curved</key>
+    <dict>
+      <key>adieresis</key>
+      <integer>-19</integer>
+      <key>adieresis.round</key>
+      <integer>-19</integer>
+      <key>edieresis</key>
+      <integer>-20</integer>
+      <key>edieresis.round</key>
+      <integer>-20</integer>
+      <key>edotaccent</key>
+      <integer>-20</integer>
+      <key>edotaccent.round</key>
+      <integer>-20</integer>
+      <key>ibar</key>
+      <integer>112</integer>
+      <key>ibar.round</key>
+      <integer>112</integer>
+      <key>icircumflex</key>
+      <integer>72</integer>
+      <key>jcircumflex</key>
+      <integer>72</integer>
+      <key>jcrosstail</key>
+      <integer>0</integer>
+      <key>jcrosstail.ccmp</key>
+      <integer>0</integer>
+      <key>jcrosstail.round</key>
+      <integer>0</integer>
+      <key>jdotlessbar</key>
+      <integer>80</integer>
+      <key>jhookdblbar</key>
+      <integer>160</integer>
+      <key>odieresis</key>
+      <integer>-20</integer>
+      <key>odieresis.round</key>
+      <integer>-20</integer>
+      <key>pipedblbar</key>
+      <integer>128</integer>
+      <key>public.kern2.C</key>
+      <integer>-10</integer>
+      <key>public.kern2.T</key>
+      <integer>-50</integer>
+      <key>public.kern2.V</key>
+      <integer>-46</integer>
+      <key>public.kern2.Y</key>
+      <integer>-69</integer>
+      <key>public.kern2.a</key>
+      <integer>-30</integer>
+      <key>public.kern2.idieresis</key>
+      <integer>93</integer>
+      <key>public.kern2.o</key>
+      <integer>-60</integer>
+      <key>questiondown</key>
+      <integer>0</integer>
+      <key>questiondown.round</key>
+      <integer>0</integer>
+      <key>tcurl</key>
+      <integer>96</integer>
+      <key>underscoredbl</key>
+      <integer>8</integer>
+      <key>uni0249</key>
+      <integer>80</integer>
+      <key>uni0249.ccmp</key>
+      <integer>80</integer>
+      <key>uni0249.round</key>
+      <integer>80</integer>
+      <key>uni024D</key>
+      <integer>112</integer>
+    </dict>
     <key>public.kern1.S</key>
     <dict>
       <key>public.kern2.A</key>
@@ -5886,6 +5955,8 @@
       <key>uni0249.round</key>
       <integer>179</integer>
       <key>uni024C</key>
+      <integer>36</integer>
+      <key>uni024C.1</key>
       <integer>34</integer>
       <key>uni024E</key>
       <integer>38</integer>
@@ -7935,6 +8006,8 @@
       <integer>150</integer>
       <key>uni024C</key>
       <integer>2</integer>
+      <key>uni024C.1</key>
+      <integer>2</integer>
       <key>uni024E</key>
       <integer>28</integer>
       <key>uni02AC</key>
@@ -8319,6 +8392,8 @@
       <key>uni0249.round</key>
       <integer>150</integer>
       <key>uni024C</key>
+      <integer>2</integer>
+      <key>uni024C.1</key>
       <integer>2</integer>
       <key>uni024E</key>
       <integer>28</integer>

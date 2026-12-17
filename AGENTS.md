@@ -166,6 +166,11 @@ it.
   hold it. Latin `ï Ï` keep the wide dieresis (D-54). A change to the
   dieresis needs a look at the narrow one (its glyph note;
   `tests/test_dots.py` holds what must stay true).
+- The leg of `R` turns gradually in Text and more in the middle in
+  Display (Glide and Bend, D-111). Its forms use `public.kern1.R.curved`
+  when they end in the leg. `cv06` keeps Inter's straight leg, `R.1`,
+  with its old pairs. Keep the bar of `Ɍ` on the bar of its `R`.
+  `Я` has its own leg. See `tests/test_r.py` and `tests/test_sources.py`.
 - The dot of `i` is `dotaccentcomb`: as wide as the stem of
   `idotless`, from `BOTTOM` of `scripts/dot_rules.py` to the capital
   height, one height from Thin to Regular (D-68). About 240 glyphs

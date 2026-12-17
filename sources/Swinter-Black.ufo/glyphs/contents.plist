@@ -806,38 +806,70 @@
     <string>Q__rthook.glif</string>
     <key>R</key>
     <string>R_.glif</string>
+    <key>R.1</key>
+    <string>R_.1.glif</string>
     <key>R.circled</key>
     <string>R_.circled.glif</string>
+    <key>R.circled.1</key>
+    <string>R_.circled.1.glif</string>
     <key>R.squared</key>
     <string>R_.squared.glif</string>
+    <key>R.squared.1</key>
+    <string>R_.squared.1.glif</string>
     <key>Racute</key>
     <string>R_acute.glif</string>
+    <key>Racute.1</key>
+    <string>R_acute.1.glif</string>
     <key>Rcaron</key>
     <string>R_caron.glif</string>
+    <key>Rcaron.1</key>
+    <string>R_caron.1.glif</string>
     <key>Rcommaaccent</key>
     <string>R_commaaccent.glif</string>
+    <key>Rcommaaccent.1</key>
+    <string>R_commaaccent.1.glif</string>
+    <key>Rcommaaccent.1.round</key>
+    <string>R_commaaccent.1.round.glif</string>
     <key>Rcommaaccent.round</key>
     <string>R_commaaccent.round.glif</string>
     <key>Rdblgrave</key>
     <string>R_dblgrave.glif</string>
+    <key>Rdblgrave.1</key>
+    <string>R_dblgrave.1.glif</string>
     <key>Rdotaccent</key>
     <string>R_dotaccent.glif</string>
+    <key>Rdotaccent.1</key>
+    <string>R_dotaccent.1.glif</string>
+    <key>Rdotaccent.1.round</key>
+    <string>R_dotaccent.1.round.glif</string>
     <key>Rdotaccent.round</key>
     <string>R_dotaccent.round.glif</string>
     <key>Rdotbelow</key>
     <string>R_dotbelow.glif</string>
+    <key>Rdotbelow.1</key>
+    <string>R_dotbelow.1.glif</string>
+    <key>Rdotbelow.1.round</key>
+    <string>R_dotbelow.1.round.glif</string>
     <key>Rdotbelow.round</key>
     <string>R_dotbelow.round.glif</string>
     <key>Rdotbelowmacron</key>
     <string>R_dotbelowmacron.glif</string>
+    <key>Rdotbelowmacron.1</key>
+    <string>R_dotbelowmacron.1.glif</string>
+    <key>Rdotbelowmacron.1.round</key>
+    <string>R_dotbelowmacron.1.round.glif</string>
     <key>Rdotbelowmacron.round</key>
     <string>R_dotbelowmacron.round.glif</string>
     <key>Rho</key>
     <string>R_ho.glif</string>
     <key>Rinvertedbreve</key>
     <string>R_invertedbreve.glif</string>
+    <key>Rinvertedbreve.1</key>
+    <string>R_invertedbreve.1.glif</string>
     <key>Rlinebelow</key>
     <string>R_linebelow.glif</string>
+    <key>Rlinebelow.1</key>
+    <string>R_linebelow.1.glif</string>
     <key>Rturnsuper</key>
     <string>R_turnsuper.glif</string>
     <key>Rx</key>
@@ -3940,6 +3972,8 @@
     <string>registered.glif</string>
     <key>response</key>
     <string>response.glif</string>
+    <key>response.1</key>
+    <string>response.1.glif</string>
     <key>returnsymbol</key>
     <string>returnsymbol.glif</string>
     <key>reversedsemicolon</key>
@@ -4062,6 +4096,8 @@
     <string>rturnsuper.glif</string>
     <key>rupee</key>
     <string>rupee.glif</string>
+    <key>rupee.1</key>
+    <string>rupee.1.glif</string>
     <key>s</key>
     <string>s.glif</string>
     <key>s.subs</key>
@@ -4688,6 +4724,8 @@
     <string>uni0249.round.glif</string>
     <key>uni024C</key>
     <string>uni024C_.glif</string>
+    <key>uni024C.1</key>
+    <string>uni024C_.1.glif</string>
     <key>uni024D</key>
     <string>uni024D_.glif</string>
     <key>uni024E</key>

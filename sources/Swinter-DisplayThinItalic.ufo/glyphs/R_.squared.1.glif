@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="R.squared.1" format="2">
+  <advance width="2828"/>
+  <anchor x="1363" y="0" name="bottom"/>
+  <anchor x="1610" y="1490" name="top"/>
+  <outline>
+    <component base="whiteLargeSquare"/>
+    <component base="R.1" xOffset="854"/>
+  </outline>
+</glyph>

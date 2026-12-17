@@ -6,10 +6,10 @@
   <anchor x="598" y="1490" name="top"/>
   <outline>
     <contour>
-      <point x="186" y="642" type="line"/>
-      <point x="186" y="690" type="line"/>
-      <point x="-32" y="690" type="line"/>
-      <point x="-32" y="642" type="line"/>
+      <point x="186" y="686" type="line"/>
+      <point x="186" y="732" type="line"/>
+      <point x="-32" y="732" type="line"/>
+      <point x="-32" y="686" type="line"/>
     </contour>
     <component base="R" xOffset="2"/>
   </outline>

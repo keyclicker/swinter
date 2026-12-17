@@ -260,20 +260,31 @@ def compile_target(index: int, tmp_path_factory) -> Path:
     return out
 
 
-@pytest.fixture(scope="session")
-def single_storey_rules() -> dict[str, str]:
-    """`cv05`'s rules, Roman only (SW-251): each `a` to its single-storey
-    twin, ``sub X by Y;`` as X to Y."""
+def _substitutions(file: str) -> dict[str, str]:
+    """Read single substitutions of the form `sub X by Y;`."""
 
     import re
 
     from swinter.paths import repo_root
 
-    path = repo_root(Path(__file__).parent) / "sources" / "features" \
-        / "cv05-single-storey-a.fea"
+    path = repo_root(Path(__file__).parent) / "sources" / "features" / file
     rule = re.compile(r"^sub (\S+) by (\S+);$")
     return dict(m.groups() for line in path.read_text().splitlines()
                 if (m := rule.match(line.split("#")[0].strip())))
+
+
+@pytest.fixture(scope="session")
+def single_storey_rules() -> dict[str, str]:
+    """Each `a` to its single-storey twin, Roman only (SW-251)."""
+
+    return _substitutions("cv05-single-storey-a.fea")
+
+
+@pytest.fixture(scope="session")
+def straight_r_rules() -> dict[str, str]:
+    """Every form of `R` to its straight-legged twin (SW-22)."""
+
+    return _substitutions("cv06-straight-r.fea")
 
 
 @pytest.fixture(scope="session")

@@ -7,7 +7,7 @@ or regenerates anything here (SW-32).
 | ---------------------- | ------------------------------------ |
 | `Swinter-Roman.fea`    | the whole feature file of the Roman  |
 | `Swinter-Italic.fea`   | the same for the Italic              |
-| the 13 they include    | one feature's rules each, no wrapper |
+| the 14 they include    | one feature's rules each, no wrapper |
 | `subs.fea`, `sups.fea` | nothing the build reads (see below)  |
 
 ## How it is wired
@@ -33,6 +33,7 @@ or regenerates anything here (SW-32).
   | `cv03` | alternate `ß`        | `cv03-germandbls.fea`      |
   | `cv04` | footless tabular `1` | `cv04-one_tf.fea`          |
   | `cv05` | single-storey `a`    | `cv05-single-storey-a.fea` |
+  | `cv06` | straight-legged `R`   | `cv06-straight-r.fea`      |
   | `ss01` | circled characters   | `ss01-circled.fea`         |
   | `ss02` | squared characters   | `ss02-squared.fea`         |
   | `ss03` | arrows: `->`, `<=>`  | `ss03-arrows.fea`          |
@@ -51,11 +52,14 @@ or regenerates anything here (SW-32).
 - `cv05-single-storey-a.fea` turns every `a` single-storey (SW-251):
   each glyph that is `a` or built on it has its twin built on `a.1`
   (`tests/test_features.py`). The Italic `a` is single-storey already.
+- `cv06-straight-r.fea` restores Inter's straight leg on `R` and every
+  glyph built on it. It follows the enclosures and round marks in the
+  lookup order and comes last in `aalt` to keep existing numbers.
 - `ss04` in each style's file turns the square punctuation, the
   default since SW-19, round: one rule per glyph that carries a dot,
   comma or quote, to its `.round` twin (`tests/test_features.py`).
-  The `cv01`, `cv02` and `cv05` rules name the `.round` forms too, so
-  the switches combine.
+  The `cv01`, `cv02`, `cv05` and `cv06` rules name the `.round` forms
+  too, so the switches combine.
 - `aalt` names the features whose alternates it offers, in order; the
   build puts every glyph's list into one alternate substitution
   (`swinter.build.join_aalt`, SW-190), and `tests/test_aalt.py` shapes

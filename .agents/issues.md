@@ -1406,9 +1406,9 @@ close or open them for good.
 
 ### SW-22 Redraw `R`, `a`, `Q` (task)
 
-The tail of `a` and the leg of `R` are one job and one PR, their
-curves in one rhythm (the maintainer, 2026-12-01). `Q` may follow on
-its own.
+The curved `R` has its own review (D-111). The tail of `a` still
+needs the same rhythm, particularly in the heavy weights. `Q` may
+follow on its own.
 
 - Research first, then draw. The classic Swiss fonts have two kinds
   of tail: kind 1, as in Nimbus Sans and TeX Gyre Heros; kind 2,
@@ -1487,6 +1487,18 @@ To redo: Nimbus Sans Bold was compared with our Black (advance 1368 /
 1479 `R`, 1222 / 1139 `a`, 1612 / 1593 `Q`), but it matches our
 `wght` 700: `H` stem 307 against our 305 (`notes/reference-fonts.md`,
 2026-12-01). Measure its widths against `--at wght=700`.
+
+### SW-377 Mixed-script neighbors of the new R (risk)
+
+In the SW-22 drawings, joining scripts without a space can put a
+mark or bar of the next letter against the bowl. Examples include
+`Ɍῖ` at Display Thin and `Ɍῒ` at 600 Text in the Roman. The old
+outlines cleared both by about 3 units. A sweep with `Weight.room`
+in `tests/test_floors.py` at each 100 of weight, `opsz` 14, 23, 32,
+found 21 such contacts in Roman and 19 in Italic across `R Ɍ ℟`
+before `ῖ Ὸ ῒ ΐ ῗ ΐ ғ ӻ Ѣ Ҍ` where the straight form cleared.
+Check the scripts together in real text. A kern across a script
+boundary need not reach it (SW-232).
 
 ### SW-153 Width and side space of `f` and `t` (task)
 
