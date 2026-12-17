@@ -566,13 +566,6 @@ library that commands share, and no command imports another. As of
 
 No font changes: `swinter diff` against the base shows none.
 
-### SW-81 Refresh the README (task)
-
-After #18 lands: it edits the README and adds `swinter build
---static` there. Still stale then: "Static fonts, renaming and every
-design change are still ahead", but the 36 static fonts build since
-#6. `swinter lint` is not mentioned.
-
 ### SW-230 What the better diff sees against Inter's build (task)
 
 Found in SW-192, `master` (`5ad74581`) against Inter's build at

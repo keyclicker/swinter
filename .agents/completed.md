@@ -52,6 +52,8 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   and diffs `var` and `static`.
 - SW-72, 2026-12-01, #18: `swinter diff` sees hinting, `glyf` flags and
   every variation region; proof refuses tolerant or mixed builds.
+- SW-81, 2026-12-16, #47: README shows the design, documents static
+  builds and adds the font lint and proof workflow.
 - SW-82, 2026-12-01, #23: sources renamed `Inter-*` to `Swinter-*`; fonts
   unchanged (`swinter diff`: none).
 - SW-90, 2026-12-01, #22: `swinter compare` lays reference fonts over

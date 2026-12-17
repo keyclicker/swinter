@@ -1,70 +1,112 @@
-# Swinter
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)"
+            srcset="docs/images/logo-dark.svg">
+    <img src="docs/images/logo.svg" alt="swinter" width="273">
+  </picture>
+</p>
 
-Swinter is [Inter](https://github.com/rsms/inter) with a Swiss accent:
-a bit more like the classic Swiss fonts, plus the maintainer's own
-preferences. It starts as an exact copy of Inter and diverges on
-purpose, one reviewed change at a time. Built with FOSS tools only, on
-Linux first, mostly by agents.
+<p align="center">
+  Inter with a Swiss accent.
+</p>
 
-## State
+<p align="center">
+  <a href="#build">
+    <img src="docs/images/badge-fontc.svg" alt="fontc"></a>
+  <a href="#inspect-the-design">
+    <img src="docs/images/badge-ufo.svg" alt="UFO"></a>
+  <a href="#credits-and-license">
+    <img src="docs/images/badge-license.svg" alt="OFL-1.1"></a>
+</p>
 
-Work in progress, nothing to install yet. The sources are ported from
-Inter's Glyphs files to UFO + designspace and build with `fontc`; the
-fonts are named Swinter, version 0.2: Inter's design at `353b61b9f`
-with the first changes of Stage 1. Hinted static fonts and most design
-changes are still ahead: see the [plan](.agents/general-plan.md) and
-the [issues](.agents/issues.md).
+<p align="center">
+  <a href="#build">Build</a> ·
+  <a href="#inspect-the-design">Inspect</a> ·
+  <a href="#check-the-build">Check</a> ·
+  <a href="#credits-and-license">Credits</a>
+</p>
 
-## Build and check
+Swinter is a fork of [Inter](https://rsms.me/inter/) that borrows details
+from classic Swiss typefaces. Start with the small things. Look at the
+dot on the **i**, the full stop and the spacing around quotation marks.
 
-Needs [uv](https://docs.astral.sh/uv/) and
-[Git LFS](https://git-lfs.com/) (`git lfs install`, once, before you
-clone); Linux, macOS or Windows.
+The family is a work in progress, based on Inter at `353b61b9f`.
+You can build variable and static fonts on Linux, macOS or Windows
+before the first release. See the [plan](.agents/general-plan.md)
+and [open issues](.agents/issues.md) for what comes next.
+
+![Zürich in four weights of Swinter](docs/images/preview.png)
+
+<p align="center">
+  <em>Look at the dots over the ü and i as the strokes get heavier.</em>
+</p>
+
+## Build
+
+Install [uv](https://docs.astral.sh/uv/) and [Git LFS](https://git-lfs.com/).
+Enable Git LFS before cloning so Git downloads the font sources.
 
 ```sh
-uv sync                     # once
-uv run swinter build        # build/fonts/var/*.ttf, *.woff2
-uv run pytest
-uv run ruff check
+git lfs install
+git clone https://github.com/keyclicker/swinter.git
+cd swinter
+uv sync
+uv run swinter build
 ```
 
-To see what a change does to the fonts, build both states with
-`--static` and compare the whole build, variable and static (OLD is
-the old state's `build/fonts`; both diffs 23 s on 24 threads):
+The build uses `fontc` to compile the Roman and Italic families. Find
+the variable TTF and WOFF2 files in `build/fonts/var/`. To build the
+static fonts too, run `uv run swinter build --static`.
+
+## Inspect the design
+
+Swinter stores the outlines in UFO files and describes how they vary in
+designspace files. Inspect the **i** and the full stop across the source
+masters, then shape a word in the compiled font.
+
+```sh
+uv run swinter render i period -m all
+uv run swinter shape "Zürich" --at wght=700
+```
+
+Look in `build/` for the PNGs and their JSON reports. In an OpenType
+editor, switch on stylistic set `ss04` to compare round punctuation
+with Swinter's default square marks.
+
+## Check the build
+
+CI runs on demand. Run the tests and lint the built fonts locally.
+The first run of `swinter lint` downloads the pinned fontspector binary.
+
+```sh
+uv run pytest
+uv run ruff check
+uv run swinter lint
+```
+
+To compare with another typeface, pass a font file to
+`uv run swinter compare --ref` and open `build/compare/index.html`.
+
+### Compare two builds
+
+Build both revisions with `--static`. Set `OLD` to the absolute path of
+the earlier checkout's `build/fonts` directory. In the newer checkout,
+run both diffs before generating the proof.
 
 ```sh
 uv run swinter build --static
-uv run swinter diff build/fonts/var OLD/var --json build/diff
-uv run swinter diff build/fonts/static OLD/static --json build/diff/static
-uv run swinter proof --before OLD/var   # build/proof/index.html
+uv run swinter diff build/fonts/var "$OLD/var" --json build/diff
+uv run swinter diff build/fonts/static "$OLD/static" --json build/diff/static
+uv run swinter proof --before "$OLD/var"
 ```
 
-`swinter diff` compares by behaviour (shaping, kerning, marks,
-outlines, hinting, tables), exactly: a point moved by one unit is a
-difference. `--other-compiler` is only for Inter's own build (with
-`--rename Inter=Swinter`, as its files are named `Inter*`); a report
-made with it says so, and `swinter proof` refuses it.
-`swinter proof` writes a page to judge the change by eye: it draws
-the variable fonts and counts the static reports, which it requires.
-Until the first release CI runs only when started by hand, so run
-them yourself.
+Open `build/proof/index.html` to inspect the variable fonts and the
+static reports. The diff checks outlines, hinting, kerning, marks,
+shaping and tables. Even a point moving one unit counts. The proof
+requires exact comparisons. For Inter's own build, use
+`--other-compiler --rename Inter=Swinter` with `swinter diff` alone.
 
-To look at the design itself, as pictures and as numbers:
-
-```sh
-uv run swinter render R a -m all    # glyphs from the sources: points,
-                                    # metrics, every master
-uv run swinter render R --ref FONT  # over a reference font's glyph
-uv run swinter shape "зʼїзд" --at wght=700   # text in the built font
-```
-
-Both write a PNG and a JSON into `build/`; `--help` has the rest.
-
-To judge it against other fonts by eye, `uv run swinter compare --ref
-FONT` writes a page, `build/compare/index.html`: each reference over
-ours, glyph by glyph, in text, in kerning pairs and across the weights.
-
-## Credits and licence
+## Credits and license
 
 Swinter is a derivative of [Inter](https://rsms.me/inter/) by Rasmus
 Andersson and the Inter Project Authors, made by the Swinter Project
