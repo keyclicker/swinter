@@ -12,536 +12,6 @@
 
 
 [[group]]
-id = "pinyin"
-name = "Pinyin tone letters"
-cut_at = "c1d93586929a1b89f0f828fea11677f0c87d4c73"
-features = []
-files = []
-codepoints = [
-  "U+01D3", "U+01D4", "U+01D5", "U+01D6", "U+01D7", "U+01D8", "U+01D9",
-  "U+01DA", "U+01DB", "U+01DC",
-]
-
-[group.glyphs]
-Roman = [
-  "Ucaron", "Udieresisacute", "Udieresisacute.round", "Udieresiscaron",
-  "Udieresiscaron.round", "Udieresisgrave", "Udieresisgrave.round",
-  "Udieresismacron", "Udieresismacron.round", "dieresisacutecomb.lc",
-  "dieresisacutecomb.lc.round", "dieresisacutecomb.uc",
-  "dieresisacutecomb.uc.round", "dieresiscaroncomb.lc",
-  "dieresiscaroncomb.lc.round", "dieresiscaroncomb.uc",
-  "dieresiscaroncomb.uc.round", "dieresisgravecomb.lc",
-  "dieresisgravecomb.lc.round", "dieresisgravecomb.uc",
-  "dieresisgravecomb.uc.round", "dieresismacroncomb.lc",
-  "dieresismacroncomb.lc.round", "dieresismacroncomb.uc",
-  "dieresismacroncomb.uc.round", "ucaron", "udieresisacute",
-  "udieresisacute.round", "udieresiscaron", "udieresiscaron.round",
-  "udieresisgrave", "udieresisgrave.round", "udieresismacron",
-  "udieresismacron.round",
-]
-Italic = [
-  "Ucaron", "Udieresisacute", "Udieresisacute.round", "Udieresiscaron",
-  "Udieresiscaron.round", "Udieresisgrave", "Udieresisgrave.round",
-  "Udieresismacron", "Udieresismacron.round", "dieresisacutecomb.lc",
-  "dieresisacutecomb.lc.round", "dieresisacutecomb.uc",
-  "dieresisacutecomb.uc.round", "dieresiscaroncomb.lc",
-  "dieresiscaroncomb.lc.round", "dieresiscaroncomb.uc",
-  "dieresiscaroncomb.uc.round", "dieresisgravecomb.lc",
-  "dieresisgravecomb.lc.round", "dieresisgravecomb.uc",
-  "dieresisgravecomb.uc.round", "dieresismacroncomb.lc",
-  "dieresismacroncomb.lc.round", "dieresismacroncomb.uc",
-  "dieresismacroncomb.uc.round", "ucaron", "udieresisacute",
-  "udieresisacute.round", "udieresiscaron", "udieresiscaron.round",
-  "udieresisgrave", "udieresisgrave.round", "udieresismacron",
-  "udieresismacron.round",
-]
-
-[group.skipped]
-Roman = [
-  "acute_compact", "grave_compact",
-]
-Italic = [
-  "acute_compact", "grave_compact",
-]
-
-[group.production.Roman]
-"Ucaron" = "uni01D3"
-"Udieresisacute" = "uni01D7"
-"Udieresisacute.round" = "uni01D7.round"
-"Udieresiscaron" = "uni01D9"
-"Udieresiscaron.round" = "uni01D9.round"
-"Udieresisgrave" = "uni01DB"
-"Udieresisgrave.round" = "uni01DB.round"
-"Udieresismacron" = "uni01D5"
-"Udieresismacron.round" = "uni01D5.round"
-"ucaron" = "uni01D4"
-"udieresisacute" = "uni01D8"
-"udieresisacute.round" = "uni01D8.round"
-"udieresiscaron" = "uni01DA"
-"udieresiscaron.round" = "uni01DA.round"
-"udieresisgrave" = "uni01DC"
-"udieresisgrave.round" = "uni01DC.round"
-"udieresismacron" = "uni01D6"
-"udieresismacron.round" = "uni01D6.round"
-
-[group.production.Italic]
-"Ucaron" = "uni01D3"
-"Udieresisacute" = "uni01D7"
-"Udieresisacute.round" = "uni01D7.round"
-"Udieresiscaron" = "uni01D9"
-"Udieresiscaron.round" = "uni01D9.round"
-"Udieresisgrave" = "uni01DB"
-"Udieresisgrave.round" = "uni01DB.round"
-"Udieresismacron" = "uni01D5"
-"Udieresismacron.round" = "uni01D5.round"
-"ucaron" = "uni01D4"
-"udieresisacute" = "uni01D8"
-"udieresisacute.round" = "uni01D8.round"
-"udieresiscaron" = "uni01DA"
-"udieresiscaron.round" = "uni01DA.round"
-"udieresisgrave" = "uni01DC"
-"udieresisgrave.round" = "uni01DC.round"
-"udieresismacron" = "uni01D6"
-"udieresismacron.round" = "uni01D6.round"
-
-[group.thinned.Roman]
-"public.kern1.J" = [
-  "J", "Jcircumflex", "uni0248", "uni037F", "afii10057", "U", "Ugrave",
-  "Uacute", "Ucircumflex", "Udieresis.round", "Udieresis", "Utilde", "Umacron",
-  "Ubreve", "Uring", "Uhungarumlaut", "Uogonek", "Ucaron",
-  "Udieresismacron.round", "Udieresismacron", "Udieresisacute.round",
-  "Udieresisacute", "Udieresiscaron.round", "Udieresiscaron",
-  "Udieresisgrave.round", "Udieresisgrave", "Udblgrave", "Uinvertedbreve",
-  "Udieresisbelow.round", "Udieresisbelow", "Utildebelow", "Ucircumflexbelow",
-  "Utildeacute", "Umacrondieresis.round", "Umacrondieresis", "Udotbelow.round",
-  "Udotbelow", "Uhookabove", "uni0244",
-]
-"public.kern1.u" = [
-  "uni01F6", "a.1", "aacute", "abreve", "abreveacute", "abrevegrave",
-  "abrevehookabove", "abrevetilde", "acaron", "acircumflex", "acircumflexgrave",
-  "acircumflextilde", "adblgrave", "adotmacron.round", "adotmacron", "agrave",
-  "ahookabove", "ainvertedbreve", "amacron", "aogonek", "arighthalfring",
-  "aring", "aringacute", "aringbelow", "atilde", "hv", "mturn", "u",
-  "udieresis.round", "udieresis", "utilde", "micro", "ubar", "ugrave", "uacute",
-  "ucircumflex", "umacron", "ubreve", "uring", "uhungarumlaut", "uogonek",
-  "ucaron", "udieresismacron.round", "udieresismacron", "udieresisacute.round",
-  "udieresisacute", "udieresiscaron.round", "udieresiscaron",
-  "udieresisgrave.round", "udieresisgrave", "udblgrave", "uinvertedbreve",
-  "udieresisbelow.round", "udieresisbelow", "utildebelow", "ucircumflexbelow",
-  "utildeacute", "umacrondieresis.round", "umacrondieresis", "udotbelow.round",
-  "udotbelow", "uhookabove", "uhornacute", "uhorngrave", "uhorntilde",
-  "uhorndotbelow.round", "uhorndotbelow", "u.1", "upsilon",
-  "upsilondieresistonos.round", "upsilondieresistonos", "upsilondieresis.round",
-  "upsilondieresis", "upsilontonos", "uni1F50", "uni1F51", "uni1F52", "uni1F53",
-  "uni1F54", "uni1F55", "uni1F56", "uni1F57", "uni1F7A", "uni1FE0", "uni1FE1",
-  "uni1FE2.round", "uni1FE2", "uni1FE6", "uni1FE7.round", "uni1FE7",
-  "dzhecyrillic", "pecyrillicturn", "aringogonek", "aacute.1", "abreve.1",
-  "abreveacute.1", "abrevedotbelow.1.round", "abrevedotbelow.1",
-  "abrevegrave.1", "abrevehookabove.1", "abrevetilde.1", "acaron.1",
-  "acircumflex.1", "acircumflexdotbelow.1.round", "acircumflexdotbelow.1",
-  "acircumflexgrave.1", "acircumflextilde.1", "adblgrave.1",
-  "adieresis.1.round", "adieresis.1", "adieresismacron.1.round",
-  "adieresismacron.1", "adotaccent.1.round", "adotaccent.1",
-  "adotbelow.1.round", "adotbelow.1", "adotmacron.1.round", "adotmacron.1",
-  "agrave.1", "ahookabove.1", "ainvertedbreve.1", "amacron.1", "aogonek.1",
-  "arighthalfring.1", "aring.1", "aringacute.1", "aringbelow.1", "atilde.1",
-  "acyrillic.1", "abrevecyrillic.1", "adieresiscyrillic.1.round",
-  "adieresiscyrillic.1", "aringogonek.1",
-]
-"public.kern2.U" = [
-  "U", "Uhorn", "Ugrave", "Uacute", "Ucircumflex", "Udieresis.round",
-  "Udieresis", "Utilde", "Umacron", "Ubreve", "Uring", "Uhungarumlaut",
-  "Uogonek", "Ucaron", "Udieresismacron.round", "Udieresismacron",
-  "Udieresisacute.round", "Udieresisacute", "Udieresiscaron.round",
-  "Udieresiscaron", "Udieresisgrave.round", "Udieresisgrave", "Udblgrave",
-  "Uinvertedbreve", "Udieresisbelow.round", "Udieresisbelow", "Utildebelow",
-  "Ucircumflexbelow", "Utildeacute", "Umacrondieresis.round", "Umacrondieresis",
-  "Udotbelow.round", "Udotbelow", "Uhookabove", "Uhornacute", "Uhorngrave",
-  "Uhornhookabove", "Uhorntilde", "Uhorndotbelow.round", "Uhorndotbelow",
-  "uni0244",
-]
-"public.kern2.u" = [
-  "hturn", "mturn", "mturndescend", "u", "udieresis.round", "udieresis",
-  "utilde", "uhorn", "micro", "ubar", "ugrave", "uacute", "ucircumflex",
-  "umacron", "ubreve", "uring", "uhungarumlaut", "uogonek", "ucaron",
-  "udieresismacron.round", "udieresismacron", "udieresisacute.round",
-  "udieresisacute", "udieresiscaron.round", "udieresiscaron",
-  "udieresisgrave.round", "udieresisgrave", "udblgrave", "uinvertedbreve",
-  "udieresisbelow.round", "udieresisbelow", "utildebelow", "ucircumflexbelow",
-  "utildeacute", "umacrondieresis.round", "umacrondieresis", "udotbelow.round",
-  "udotbelow", "uhookabove", "uhornacute", "uhorngrave", "uhornhookabove",
-  "uhorntilde", "uhorndotbelow.round", "uhorndotbelow", "dzhecyrillic",
-  "pecyrillicturn",
-]
-
-[group.thinned.Italic]
-"public.kern1.J" = [
-  "J", "Jcircumflex", "uni0248", "uni037F", "afii10057", "U", "Ugrave",
-  "Uacute", "Ucircumflex", "Udieresis.round", "Udieresis", "Utilde", "Umacron",
-  "Ubreve", "Uring", "Uhungarumlaut", "Uogonek", "Ucaron",
-  "Udieresismacron.round", "Udieresismacron", "Udieresisacute.round",
-  "Udieresisacute", "Udieresiscaron.round", "Udieresiscaron",
-  "Udieresisgrave.round", "Udieresisgrave", "Udblgrave", "Uinvertedbreve",
-  "Udieresisbelow.round", "Udieresisbelow", "Utildebelow", "Ucircumflexbelow",
-  "Utildeacute", "Umacrondieresis.round", "Umacrondieresis", "Udotbelow.round",
-  "Udotbelow", "Uhookabove", "uni0244",
-]
-"public.kern1.u" = [
-  "uni01F6", "hv", "mturn", "u", "udieresis.round", "udieresis", "utilde",
-  "micro", "ubar", "ugrave", "uacute", "ucircumflex", "umacron", "ubreve",
-  "uring", "uhungarumlaut", "uogonek", "ucaron", "udieresismacron.round",
-  "udieresismacron", "udieresisacute.round", "udieresisacute",
-  "udieresiscaron.round", "udieresiscaron", "udieresisgrave.round",
-  "udieresisgrave", "udblgrave", "uinvertedbreve", "udieresisbelow.round",
-  "udieresisbelow", "utildebelow", "ucircumflexbelow", "utildeacute",
-  "umacrondieresis.round", "udotbelow.round", "udotbelow", "uhookabove",
-  "uhornacute", "uhorngrave", "uhornhookabove", "uhorntilde",
-  "uhorndotbelow.round", "uhorndotbelow", "u.1", "upsilon",
-  "upsilondieresistonos.round", "upsilondieresis.round", "upsilondieresis",
-  "upsilontonos", "uni1F50", "uni1F51", "uni1F52", "uni1F53", "uni1F54",
-  "uni1F55", "uni1F56", "uni1F57", "uni1F7A", "uni1FE0", "uni1FE1",
-  "uni1FE2.round", "uni1FE6", "uni1FE7.round", "umacrondieresis",
-  "upsilondieresistonos", "uni1FE2", "uni1FE7", "pecyrillicturn",
-]
-"public.kern2.U" = [
-  "U", "Uhorn", "Ugrave", "Uacute", "Ucircumflex", "Udieresis.round",
-  "Udieresis", "Utilde", "Umacron", "Ubreve", "Uring", "Uhungarumlaut",
-  "Uogonek", "Ucaron", "Udieresismacron.round", "Udieresismacron",
-  "Udieresisacute.round", "Udieresisacute", "Udieresiscaron.round",
-  "Udieresiscaron", "Udieresisgrave.round", "Udieresisgrave", "Udblgrave",
-  "Uinvertedbreve", "Udieresisbelow.round", "Udieresisbelow", "Utildebelow",
-  "Ucircumflexbelow", "Utildeacute", "Umacrondieresis.round", "Umacrondieresis",
-  "Udotbelow.round", "Udotbelow", "Uhookabove", "Uhornacute", "Uhorngrave",
-  "Uhornhookabove", "Uhorntilde", "Uhorndotbelow.round", "Uhorndotbelow",
-  "uni0244",
-]
-"public.kern2.u" = [
-  "hturn", "mturn", "mturndescend", "u", "udieresis.round", "udieresis",
-  "utilde", "uhorn", "micro", "ubar", "ugrave", "uacute", "ucircumflex",
-  "umacron", "ubreve", "uring", "uhungarumlaut", "uogonek", "ucaron",
-  "udieresismacron.round", "udieresismacron", "udieresisacute.round",
-  "udieresisacute", "udieresiscaron.round", "udieresiscaron",
-  "udieresisgrave.round", "udieresisgrave", "udblgrave", "uinvertedbreve",
-  "udieresisbelow.round", "udieresisbelow", "utildebelow", "ucircumflexbelow",
-  "utildeacute", "umacrondieresis.round", "umacrondieresis", "udotbelow.round",
-  "udotbelow", "uhookabove", "uhornacute", "uhorngrave", "uhornhookabove",
-  "uhorntilde", "uhorndotbelow.round", "uhorndotbelow", "pecyrillicturn",
-]
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 531
-text = "sub Udieresisacute by Udieresisacute.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 533
-text = "sub Udieresiscaron by Udieresiscaron.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 534
-text = "sub Udieresisgrave by Udieresisgrave.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 535
-text = "sub Udieresismacron by Udieresismacron.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 609
-text = "sub udieresisacute by udieresisacute.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 611
-text = "sub udieresiscaron by udieresiscaron.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 612
-text = "sub udieresisgrave by udieresisgrave.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 613
-text = "sub udieresismacron by udieresismacron.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 701
-text = "sub dieresisacutecomb.lc by dieresisacutecomb.lc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 702
-text = "sub dieresisacutecomb.uc by dieresisacutecomb.uc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 703
-text = "sub dieresiscaroncomb.lc by dieresiscaroncomb.lc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 704
-text = "sub dieresiscaroncomb.uc by dieresiscaroncomb.uc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 705
-text = "sub dieresisgravecomb.lc by dieresisgravecomb.lc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 706
-text = "sub dieresisgravecomb.uc by dieresisgravecomb.uc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 707
-text = "sub dieresismacroncomb.lc by dieresismacroncomb.lc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 708
-text = "sub dieresismacroncomb.uc by dieresismacroncomb.uc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 13
-names = [
-  "Ucaron", "Udieresismacron", "Udieresismacron.round", "Udieresisacute",
-  "Udieresisacute.round", "Udieresiscaron", "Udieresiscaron.round",
-  "Udieresisgrave", "Udieresisgrave.round",
-]
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 16
-names = [
-  "ucaron", "udieresismacron", "udieresismacron.round", "udieresisacute",
-  "udieresisacute.round", "udieresiscaron", "udieresiscaron.round",
-  "udieresisgrave", "udieresisgrave.round",
-]
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 19
-names = [
-  "Ucaron", "Udieresismacron", "Udieresisacute", "Udieresiscaron",
-  "Udieresisgrave", "ucaron", "udieresismacron", "udieresisacute",
-  "udieresiscaron", "udieresisgrave", "Udieresisacute.round",
-  "Udieresiscaron.round", "Udieresisgrave.round", "Udieresismacron.round",
-  "udieresisacute.round", "udieresiscaron.round", "udieresisgrave.round",
-  "udieresismacron.round", "dieresisacutecomb.lc.round",
-  "dieresisacutecomb.uc.round", "dieresiscaroncomb.lc.round",
-  "dieresiscaroncomb.uc.round", "dieresisgravecomb.lc.round",
-  "dieresisgravecomb.uc.round", "dieresismacroncomb.lc.round",
-  "dieresismacroncomb.uc.round", "dieresisacutecomb.lc",
-  "dieresismacroncomb.lc", "dieresisgravecomb.lc", "dieresiscaroncomb.lc",
-  "dieresiscaroncomb.uc", "dieresismacroncomb.uc", "dieresisacutecomb.uc",
-  "dieresisgravecomb.uc", "grave_compact", "acute_compact",
-]
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 537
-text = "sub Udieresisacute by Udieresisacute.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 539
-text = "sub Udieresiscaron by Udieresiscaron.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 540
-text = "sub Udieresisgrave by Udieresisgrave.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 541
-text = "sub Udieresismacron by Udieresismacron.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 615
-text = "sub udieresisacute by udieresisacute.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 617
-text = "sub udieresiscaron by udieresiscaron.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 618
-text = "sub udieresisgrave by udieresisgrave.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 619
-text = "sub udieresismacron by udieresismacron.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 713
-text = "sub dieresisacutecomb.lc by dieresisacutecomb.lc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 714
-text = "sub dieresisacutecomb.uc by dieresisacutecomb.uc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 715
-text = "sub dieresiscaroncomb.lc by dieresiscaroncomb.lc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 716
-text = "sub dieresiscaroncomb.uc by dieresiscaroncomb.uc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 717
-text = "sub dieresisgravecomb.lc by dieresisgravecomb.lc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 718
-text = "sub dieresisgravecomb.uc by dieresisgravecomb.uc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 719
-text = "sub dieresismacroncomb.lc by dieresismacroncomb.lc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 720
-text = "sub dieresismacroncomb.uc by dieresismacroncomb.uc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 13
-names = [
-  "Ucaron", "Udieresismacron", "Udieresismacron.round", "Udieresisacute",
-  "Udieresisacute.round", "Udieresiscaron", "Udieresiscaron.round",
-  "Udieresisgrave", "Udieresisgrave.round",
-]
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 16
-names = [
-  "ucaron", "udieresismacron", "udieresismacron.round", "udieresisacute",
-  "udieresisacute.round", "udieresiscaron", "udieresiscaron.round",
-  "udieresisgrave", "udieresisgrave.round",
-]
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 19
-names = [
-  "Ucaron", "Udieresismacron", "Udieresisacute", "Udieresiscaron",
-  "Udieresisgrave", "ucaron", "udieresismacron", "udieresisacute",
-  "udieresiscaron", "udieresisgrave", "Udieresisacute.round",
-  "Udieresiscaron.round", "Udieresisgrave.round", "Udieresismacron.round",
-  "udieresisacute.round", "udieresiscaron.round", "udieresisgrave.round",
-  "udieresismacron.round", "dieresisacutecomb.lc.round",
-  "dieresisacutecomb.uc.round", "dieresiscaroncomb.lc.round",
-  "dieresiscaroncomb.uc.round", "dieresisgravecomb.lc.round",
-  "dieresisgravecomb.uc.round", "dieresismacroncomb.lc.round",
-  "dieresismacroncomb.uc.round", "dieresisacutecomb.lc",
-  "dieresismacroncomb.lc", "dieresisgravecomb.lc", "dieresiscaroncomb.lc",
-  "dieresiscaroncomb.uc", "dieresismacroncomb.uc", "dieresisacutecomb.uc",
-  "dieresisgravecomb.uc", "grave_compact", "acute_compact",
-]
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 325
-text = "  sub U caroncomb by Ucaron;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 326
-text = "  sub u caroncomb by ucaron;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 327
-text = "  sub U dieresiscomb macroncomb by Udieresismacron;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 328
-text = "  sub u dieresismacroncomb.uc by udieresismacron;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 329
-text = "  sub U dieresiscomb acutecomb by Udieresisacute;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 330
-text = "  sub u dieresisacutecomb.uc by udieresisacute;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 331
-text = "  sub U dieresiscomb caroncomb by Udieresiscaron;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 332
-text = "  sub u dieresiscaroncomb.uc by udieresiscaron;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 333
-text = "  sub U dieresiscomb gravecomb by Udieresisgrave;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 334
-text = "  sub u dieresisgravecomb.uc by udieresisgrave;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 336
-text = "  sub a dieresismacroncomb.uc by adieresismacron;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 382
-text = "  sub o dieresismacroncomb.uc by uni022B;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 432
-text = "  sub idotless dieresisacutecomb.uc by idieresisacute;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 5
-names = [
-  "dieresismacroncomb.uc", "dieresisacutecomb.uc",
-]
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 6
-names = [
-  "dieresiscaroncomb.uc", "dieresisgravecomb.uc",
-]
-
-[[group]]
 id = "translit"
 name = "Transliteration and scholarly Latin"
 cut_at = "c1d93586929a1b89f0f828fea11677f0c87d4c73"
@@ -600,29 +70,27 @@ Roman = [
   "bdotaccent", "bdotaccent.round", "bdotbelow", "bdotbelow.round",
   "blinebelow", "brevesubcomb", "carondot.lc", "carondot.lc.round",
   "carondot.uc", "carondot.uc.round", "ccedillaacute", "dcedilla",
-  "dcedilla.round", "ddotaccent", "ddotaccent.round", "delta",
-  "dieresisacutecomb.lc", "dieresisacutecomb.lc.round", "dieresisacutecomb.uc",
-  "dieresisacutecomb.uc.round", "dlinebelow", "dotdblsubcomb",
-  "dotdblsubcomb.round", "doubleprimemod", "ecedillabreve", "ecircumflexbelow",
-  "emacronacute", "emacrongrave", "etildebelow", "fdotaccent", "fdotaccent.1",
-  "fdotaccent.1.round", "fdotaccent.round", "gmacron", "hbrevebelow",
-  "hcedilla", "hdieresis", "hdieresis.round", "hdotaccent", "hdotaccent.round",
-  "hlinebelow", "idieresisacute", "idieresisacute.round", "itildebelow",
-  "itildebelow.round", "kacute", "kdotbelow", "kdotbelow.round", "klinebelow",
-  "ldotbelow", "ldotbelow.1", "ldotbelow.1.round", "ldotbelow.round",
-  "ldotbelowmacron", "ldotbelowmacron.1", "ldotbelowmacron.1.round",
-  "ldotbelowmacron.round", "llinebelow", "llinebelow.1", "longs",
-  "macronacutecomb", "macronacutecomb.cn", "macrondieresiscomb.cn",
-  "macrondieresiscomb.cn.round", "macrondieresiscomb.lc",
-  "macrondieresiscomb.lc.round", "macrongravecomb.cn", "macrongravecomb.lc",
-  "macronsub", "mdotaccent", "mdotaccent.round", "mdotbelow", "mdotbelow.round",
-  "ndotbelow", "ndotbelow.round", "nlinebelow", "omacronacute", "omacrongrave",
-  "otildeacute", "otildedieresis", "otildedieresis.round", "pacute",
-  "pdotaccent", "pdotaccent.round", "primemod", "rdotaccent",
-  "rdotaccent.round", "rdotbelowmacron", "rdotbelowmacron.round",
-  "righthalfringabovecomb", "ringhalfleft", "ringhalfright", "rlinebelow",
-  "sacutedotaccent", "sacutedotaccent.round", "scarondotaccent",
-  "scarondotaccent.round", "sdotaccent", "sdotaccent.round",
+  "dcedilla.round", "ddotaccent", "ddotaccent.round", "delta", "dlinebelow",
+  "dotdblsubcomb", "dotdblsubcomb.round", "doubleprimemod", "ecedillabreve",
+  "ecircumflexbelow", "emacronacute", "emacrongrave", "etildebelow",
+  "fdotaccent", "fdotaccent.1", "fdotaccent.1.round", "fdotaccent.round",
+  "gmacron", "hbrevebelow", "hcedilla", "hdieresis", "hdieresis.round",
+  "hdotaccent", "hdotaccent.round", "hlinebelow", "idieresisacute",
+  "idieresisacute.round", "itildebelow", "itildebelow.round", "kacute",
+  "kdotbelow", "kdotbelow.round", "klinebelow", "ldotbelow", "ldotbelow.1",
+  "ldotbelow.1.round", "ldotbelow.round", "ldotbelowmacron",
+  "ldotbelowmacron.1", "ldotbelowmacron.1.round", "ldotbelowmacron.round",
+  "llinebelow", "llinebelow.1", "longs", "macronacutecomb",
+  "macronacutecomb.cn", "macrondieresiscomb.cn", "macrondieresiscomb.cn.round",
+  "macrondieresiscomb.lc", "macrondieresiscomb.lc.round", "macrongravecomb.cn",
+  "macrongravecomb.lc", "macronsub", "mdotaccent", "mdotaccent.round",
+  "mdotbelow", "mdotbelow.round", "ndotbelow", "ndotbelow.round", "nlinebelow",
+  "omacronacute", "omacrongrave", "otildeacute", "otildedieresis",
+  "otildedieresis.round", "pacute", "pdotaccent", "pdotaccent.round",
+  "primemod", "rdotaccent", "rdotaccent.round", "rdotbelowmacron",
+  "rdotbelowmacron.round", "righthalfringabovecomb", "ringhalfleft",
+  "ringhalfright", "rlinebelow", "sacutedotaccent", "sacutedotaccent.round",
+  "scarondotaccent", "scarondotaccent.round", "sdotaccent", "sdotaccent.round",
   "sdotbelowdotaccent", "sdotbelowdotaccent.round", "slongdotaccent",
   "slongdotaccent.round", "tdieresis", "tdieresis.1", "tdieresis.1.round",
   "tdieresis.round", "tdotaccent", "tdotaccent.1", "tdotaccent.1.round",
@@ -666,28 +134,26 @@ Italic = [
   "bdotbelow.round", "blinebelow", "brevesubcomb", "carondot.lc",
   "carondot.lc.round", "carondot.uc", "carondot.uc.round", "ccedillaacute",
   "dcedilla", "dcedilla.round", "ddotaccent", "ddotaccent.round", "delta",
-  "dieresisacutecomb.lc", "dieresisacutecomb.lc.round", "dieresisacutecomb.uc",
-  "dieresisacutecomb.uc.round", "dlinebelow", "dotdblsubcomb",
-  "dotdblsubcomb.round", "doubleprimemod", "ecedillabreve", "ecircumflexbelow",
-  "emacronacute", "emacrongrave", "etildebelow", "fdotaccent", "fdotaccent.1",
-  "fdotaccent.1.round", "fdotaccent.round", "gmacron", "hbrevebelow",
-  "hcedilla", "hdieresis", "hdieresis.round", "hdotaccent", "hdotaccent.round",
-  "hlinebelow", "idieresisacute", "idieresisacute.round", "itildebelow",
-  "itildebelow.round", "kacute", "kdotbelow", "kdotbelow.round", "klinebelow",
-  "ldotbelow", "ldotbelow.1", "ldotbelow.1.round", "ldotbelow.round",
-  "ldotbelowmacron", "ldotbelowmacron.1", "ldotbelowmacron.1.round",
-  "ldotbelowmacron.round", "llinebelow", "llinebelow.1", "longs",
-  "macronacutecomb", "macronacutecomb.cn", "macrondieresiscomb.cn",
-  "macrondieresiscomb.cn.round", "macrondieresiscomb.lc",
-  "macrondieresiscomb.lc.round", "macrongravecomb.cn", "macrongravecomb.lc",
-  "macronsub", "mdotaccent", "mdotaccent.round", "mdotbelow", "mdotbelow.round",
-  "ndotbelow", "ndotbelow.round", "nlinebelow", "omacronacute", "omacrongrave",
-  "otildeacute", "otildedieresis", "otildedieresis.round", "pacute",
-  "pdotaccent", "pdotaccent.round", "primemod", "rdotaccent",
-  "rdotaccent.round", "rdotbelowmacron", "rdotbelowmacron.round",
-  "righthalfringabovecomb", "ringhalfleft", "ringhalfright", "rlinebelow",
-  "sacutedotaccent", "sacutedotaccent.round", "scarondotaccent",
-  "scarondotaccent.round", "sdotaccent", "sdotaccent.round",
+  "dlinebelow", "dotdblsubcomb", "dotdblsubcomb.round", "doubleprimemod",
+  "ecedillabreve", "ecircumflexbelow", "emacronacute", "emacrongrave",
+  "etildebelow", "fdotaccent", "fdotaccent.1", "fdotaccent.1.round",
+  "fdotaccent.round", "gmacron", "hbrevebelow", "hcedilla", "hdieresis",
+  "hdieresis.round", "hdotaccent", "hdotaccent.round", "hlinebelow",
+  "idieresisacute", "idieresisacute.round", "itildebelow", "itildebelow.round",
+  "kacute", "kdotbelow", "kdotbelow.round", "klinebelow", "ldotbelow",
+  "ldotbelow.1", "ldotbelow.1.round", "ldotbelow.round", "ldotbelowmacron",
+  "ldotbelowmacron.1", "ldotbelowmacron.1.round", "ldotbelowmacron.round",
+  "llinebelow", "llinebelow.1", "longs", "macronacutecomb",
+  "macronacutecomb.cn", "macrondieresiscomb.cn", "macrondieresiscomb.cn.round",
+  "macrondieresiscomb.lc", "macrondieresiscomb.lc.round", "macrongravecomb.cn",
+  "macrongravecomb.lc", "macronsub", "mdotaccent", "mdotaccent.round",
+  "mdotbelow", "mdotbelow.round", "ndotbelow", "ndotbelow.round", "nlinebelow",
+  "omacronacute", "omacrongrave", "otildeacute", "otildedieresis",
+  "otildedieresis.round", "pacute", "pdotaccent", "pdotaccent.round",
+  "primemod", "rdotaccent", "rdotaccent.round", "rdotbelowmacron",
+  "rdotbelowmacron.round", "righthalfringabovecomb", "ringhalfleft",
+  "ringhalfright", "rlinebelow", "sacutedotaccent", "sacutedotaccent.round",
+  "scarondotaccent", "scarondotaccent.round", "sdotaccent", "sdotaccent.round",
   "sdotbelowdotaccent", "sdotbelowdotaccent.round", "slongdotaccent",
   "slongdotaccent.round", "tdieresis", "tdieresis.1", "tdieresis.1.round",
   "tdieresis.round", "tdotaccent", "tdotaccent.1", "tdotaccent.1.round",
@@ -705,10 +171,10 @@ Italic = [
 
 [group.skipped]
 Roman = [
-  "acute_compact", "circumflexsubcomb", "grave_compact",
+  "circumflexsubcomb",
 ]
 Italic = [
-  "acute_compact", "circumflexsubcomb", "grave_compact",
+  "circumflexsubcomb",
 ]
 
 [group.unbuilt]
@@ -2882,16 +2348,6 @@ text = "sub carondot.uc by carondot.uc.round;"
 
 [[group.edit]]
 file = "sources/features/Swinter-Italic.fea"
-line = 701
-text = "sub dieresisacutecomb.lc by dieresisacutecomb.lc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 702
-text = "sub dieresisacutecomb.uc by dieresisacutecomb.uc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
 line = 709
 text = "sub macrondieresiscomb.cn by macrondieresiscomb.cn.round;"
 
@@ -3034,18 +2490,16 @@ names = [
   "wdotbelow.round", "xdieresis.round", "ydotaccent.round", "ldotbelow.1.round",
   "ldotbelowmacron.1.round", "slongdotaccent.round", "dotdblsubcomb.round",
   "acutedotcomb.lc.round", "carondot.lc.round", "carondot.uc.round",
-  "dieresisacutecomb.lc.round", "dieresisacutecomb.uc.round",
   "macrondieresiscomb.cn.round", "macrondieresiscomb.lc.round",
   "tildedieresiscomb.lc.round", "tildedieresiscomb.uc.round", "uni1EFA",
   "uni1EFC", "uni1EFE", "uni1E9D", "uni1E9F", "uni1EFB", "uni1EFD", "uni1EFF",
   "uni02F3", "righthalfringabovecomb", "macronacutecomb", "macronacutecomb.cn",
   "macrongravecomb.cn", "macronsub", "ringhalfleft", "ringhalfright",
-  "dieresisacutecomb.lc", "macrondieresiscomb.lc", "tildeacute.lc",
-  "dieresisacutecomb.uc", "tildeacutecomb.uc", "macrongravecomb.lc",
-  "grave_compact", "acute_compact", "brevesubcomb", "circumflexsubcomb",
-  "dotdblsubcomb", "tildesubcomb", "acutedotcomb.lc", "carondot.lc",
-  "carondot.uc", "tildedieresiscomb.lc", "tildedieresiscomb.uc",
-  "acutedotcomb.cn", "acutedotcomb.cn.round", "macrondieresiscomb.cn",
+  "macrondieresiscomb.lc", "tildeacute.lc", "tildeacutecomb.uc",
+  "macrongravecomb.lc", "brevesubcomb", "circumflexsubcomb", "dotdblsubcomb",
+  "tildesubcomb", "acutedotcomb.lc", "carondot.lc", "carondot.uc",
+  "tildedieresiscomb.lc", "tildedieresiscomb.uc", "acutedotcomb.cn",
+  "acutedotcomb.cn.round", "macrondieresiscomb.cn",
 ]
 
 [[group.edit]]
@@ -3395,16 +2849,6 @@ text = "sub carondot.uc by carondot.uc.round;"
 
 [[group.edit]]
 file = "sources/features/Swinter-Roman.fea"
-line = 713
-text = "sub dieresisacutecomb.lc by dieresisacutecomb.lc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 714
-text = "sub dieresisacutecomb.uc by dieresisacutecomb.uc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
 line = 721
 text = "sub macrondieresiscomb.cn by macrondieresiscomb.cn.round;"
 
@@ -3548,29 +2992,22 @@ names = [
   "wdotbelow.round", "xdieresis.round", "ydotaccent.round", "ldotbelow.1.round",
   "ldotbelowmacron.1.round", "slongdotaccent.round", "dotdblsubcomb.round",
   "acutedotcomb.lc.round", "carondot.lc.round", "carondot.uc.round",
-  "dieresisacutecomb.lc.round", "dieresisacutecomb.uc.round",
   "macrondieresiscomb.cn.round", "macrondieresiscomb.lc.round",
   "tildedieresiscomb.lc.round", "tildedieresiscomb.uc.round", "uni1EFA",
   "uni1EFC", "uni1EFE", "uni1E9D", "uni1E9F", "uni1EFB", "uni1EFD", "uni1EFF",
   "uni02F3", "righthalfringabovecomb", "macronacutecomb", "macronacutecomb.cn",
-  "macrongravecomb.cn", "dieresisacutecomb.lc", "macrondieresiscomb.lc",
-  "tildeacute.lc", "dieresisacutecomb.uc", "tildeacutecomb.uc", "brevesubcomb",
-  "circumflexsubcomb", "dotdblsubcomb", "tildesubcomb", "acutedotcomb.lc",
-  "carondot.lc", "carondot.uc", "tildedieresiscomb.lc", "tildedieresiscomb.uc",
-  "acutedotcomb.cn", "acutedotcomb.cn.round", "macrondieresiscomb.cn",
-  "macronsub", "ringhalfleft", "ringhalfright", "macrongravecomb.lc",
-  "grave_compact", "acute_compact",
+  "macrongravecomb.cn", "macrondieresiscomb.lc", "tildeacute.lc",
+  "tildeacutecomb.uc", "brevesubcomb", "circumflexsubcomb", "dotdblsubcomb",
+  "tildesubcomb", "acutedotcomb.lc", "carondot.lc", "carondot.uc",
+  "tildedieresiscomb.lc", "tildedieresiscomb.uc", "acutedotcomb.cn",
+  "acutedotcomb.cn.round", "macrondieresiscomb.cn", "macronsub", "ringhalfleft",
+  "ringhalfright", "macrongravecomb.lc",
 ]
 
 [[group.edit]]
 file = "sources/features/ccmp.fea"
 line = 41
 text = "  sub itildebelow' @CCMP_ACC by uni1E2D.ccmp; # uni1E2D.ccmp is generated"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 330
-text = "  sub u dieresisacutecomb.uc by udieresisacute;"
 
 [[group.edit]]
 file = "sources/features/ccmp.fea"
@@ -4174,13 +3611,6 @@ text = "  sub a ringsubcomb by aringbelow;"
 
 [[group.edit]]
 file = "sources/features/ccmp.fea"
-line = 5
-names = [
-  "dieresisacutecomb.uc",
-]
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
 line = 7
 names = [
   "tildeacutecomb.uc", "macrongravecomb.cn", "macronacutecomb",
@@ -4310,29 +3740,28 @@ Roman = [
   "adotmacron.1", "adotmacron.1.round", "adotmacron.round", "aeacute",
   "aemacron", "ainvertedbreve", "ainvertedbreve.1", "aringacute",
   "aringacute.1", "aringogonek", "aringogonek.1", "bbar", "breveinvcomb",
-  "btopbar", "cstroke", "dcurl", "deltaturn", "dieresismacroncomb.lc",
-  "dieresismacroncomb.lc.round", "dieresismacroncomb.uc",
-  "dieresismacroncomb.uc.round", "dotmacron.lc", "dotmacron.lc.round",
-  "dotmacroncomb.uc", "dotmacroncomb.uc.round", "dtopbar", "dz", "dzcaron",
-  "edblgrave", "einvertedbreve", "eshlooprev", "eta", "exclam1",
-  "exclam1.round", "ezhcaron", "ezhreversed", "ezhtail", "gacute", "gbar",
-  "glottalstopbarinv", "hv", "idblgrave", "iinvertedbreve", "jcaron", "kcaron",
-  "kgreenlandic", "lambda", "lambdabar", "lbar", "lbar.1", "lcurl", "lj",
-  "lj.round", "longs", "mcapturn", "ncurl", "nj", "nj.round", "nlegrightlong",
-  "odblgrave", "ogonek.O", "ogonek.o", "ogonek.y", "oi", "oinvertedbreve",
-  "oogonek", "oogonekmacron", "oslashacute", "pipe", "pipedbl", "pipedblbar",
-  "qrthook", "rdblgrave", "ringacute.lc", "ringacute.uc", "rinvertedbreve",
-  "slongstroke", "tcurl", "tildemacroncomb.cn", "tildemacroncomb.lc",
-  "tonefive", "tonesix", "tonetwo", "tpalatalhook", "tpalatalhook.1",
-  "twostroke", "udblgrave", "uinvertedbreve", "uni01F6", "uni01F7", "uni021C",
-  "uni021D", "uni021E", "uni021F", "uni0220", "uni0222", "uni0223", "uni0226",
-  "uni0226.round", "uni0228", "uni0229", "uni022A", "uni022A.round", "uni022B",
-  "uni022B.round", "uni022C", "uni022D", "uni022E", "uni022E.round", "uni022F",
-  "uni022F.round", "uni0230", "uni0230.round", "uni0231", "uni0231.round",
-  "uni0232", "uni0233", "uni0238", "uni0239", "uni023A", "uni023E", "uni023F",
-  "uni0240", "uni0241", "uni0242", "uni0243", "uni0246", "uni0247", "uni0248",
-  "uni0249", "uni0249.ccmp", "uni0249.round", "uni024E", "uni024F", "uni2C7F",
-  "uniA7FF", "wynn", "yogonek", "zbar", "zhook",
+  "btopbar", "cstroke", "dcurl", "deltaturn", "dotmacron.lc",
+  "dotmacron.lc.round", "dotmacroncomb.uc", "dotmacroncomb.uc.round", "dtopbar",
+  "dz", "dzcaron", "edblgrave", "einvertedbreve", "eshlooprev", "eta",
+  "exclam1", "exclam1.round", "ezhcaron", "ezhreversed", "ezhtail", "gacute",
+  "gbar", "glottalstopbarinv", "hv", "idblgrave", "iinvertedbreve", "jcaron",
+  "kcaron", "kgreenlandic", "lambda", "lambdabar", "lbar", "lbar.1", "lcurl",
+  "lj", "lj.round", "longs", "mcapturn", "ncurl", "nj", "nj.round",
+  "nlegrightlong", "odblgrave", "ogonek.O", "ogonek.o", "ogonek.y", "oi",
+  "oinvertedbreve", "oogonek", "oogonekmacron", "oslashacute", "pipe",
+  "pipedbl", "pipedblbar", "qrthook", "rdblgrave", "ringacute.lc",
+  "ringacute.uc", "rinvertedbreve", "slongstroke", "tcurl",
+  "tildemacroncomb.cn", "tildemacroncomb.lc", "tonefive", "tonesix", "tonetwo",
+  "tpalatalhook", "tpalatalhook.1", "twostroke", "udblgrave", "uinvertedbreve",
+  "uni01F6", "uni01F7", "uni021C", "uni021D", "uni021E", "uni021F", "uni0220",
+  "uni0222", "uni0223", "uni0226", "uni0226.round", "uni0228", "uni0229",
+  "uni022A", "uni022A.round", "uni022B", "uni022B.round", "uni022C", "uni022D",
+  "uni022E", "uni022E.round", "uni022F", "uni022F.round", "uni0230",
+  "uni0230.round", "uni0231", "uni0231.round", "uni0232", "uni0233", "uni0238",
+  "uni0239", "uni023A", "uni023E", "uni023F", "uni0240", "uni0241", "uni0242",
+  "uni0243", "uni0246", "uni0247", "uni0248", "uni0249", "uni0249.ccmp",
+  "uni0249.round", "uni024E", "uni024F", "uni2C7F", "uniA7FF", "wynn",
+  "yogonek", "zbar", "zhook",
 ]
 Italic = [
   "AEacute", "AEmacron", "Adblgrave", "Adieresismacron",
@@ -4351,29 +3780,27 @@ Italic = [
   "adblgrave", "adieresismacron", "adieresismacron.round", "adotaccent",
   "adotaccent.round", "adotmacron", "adotmacron.round", "aeacute", "aemacron",
   "ainvertedbreve", "aringacute", "aringogonek", "bbar", "breveinvcomb",
-  "btopbar", "cstroke", "dcurl", "deltaturn", "dieresismacroncomb.lc",
-  "dieresismacroncomb.lc.round", "dieresismacroncomb.uc",
-  "dieresismacroncomb.uc.round", "dotmacron.lc", "dotmacron.lc.round",
-  "dotmacroncomb.uc", "dotmacroncomb.uc.round", "dtopbar", "dz", "dzcaron",
-  "edblgrave", "einvertedbreve", "eshlooprev", "eta", "exclam1",
-  "exclam1.round", "ezhcaron", "ezhreversed", "ezhtail", "gacute", "gbar",
-  "glottalstopbarinv", "hv", "idblgrave", "iinvertedbreve", "jcaron", "kcaron",
-  "kgreenlandic", "lambdabar", "lbar", "lbar.1", "lcurl", "lj", "lj.round",
-  "longs", "mcapturn", "ncurl", "nj", "nj.round", "nlegrightlong", "odblgrave",
-  "ogonek.O", "ogonek.o", "ogonek.y", "oi", "oinvertedbreve", "oogonek",
-  "oogonekmacron", "oslashacute", "pipe", "pipedbl", "pipedblbar", "qrthook",
-  "rdblgrave", "ringacute.uc", "rinvertedbreve", "slongstroke", "tcurl",
-  "tildemacroncomb.cn", "tildemacroncomb.lc", "tonefive", "tonesix", "tonetwo",
-  "tpalatalhook", "tpalatalhook.1", "twostroke", "udblgrave", "uinvertedbreve",
-  "uni01F6", "uni01F7", "uni021C", "uni021D", "uni021E", "uni021F", "uni0220",
-  "uni0222", "uni0223", "uni0226", "uni0226.round", "uni0228", "uni0229",
-  "uni022A", "uni022A.round", "uni022B", "uni022B.round", "uni022C", "uni022D",
-  "uni022E", "uni022E.round", "uni022F", "uni022F.round", "uni0230",
-  "uni0230.round", "uni0231", "uni0231.round", "uni0232", "uni0233", "uni0238",
-  "uni0239", "uni023A", "uni023E", "uni023F", "uni0240", "uni0241", "uni0242",
-  "uni0243", "uni0246", "uni0247", "uni0248", "uni0249", "uni0249.ccmp",
-  "uni0249.round", "uni024E", "uni024F", "uni2C7F", "uniA7FF", "wynn",
-  "yogonek", "zbar", "zhook",
+  "btopbar", "cstroke", "dcurl", "deltaturn", "dotmacron.lc",
+  "dotmacron.lc.round", "dotmacroncomb.uc", "dotmacroncomb.uc.round", "dtopbar",
+  "dz", "dzcaron", "edblgrave", "einvertedbreve", "eshlooprev", "eta",
+  "exclam1", "exclam1.round", "ezhcaron", "ezhreversed", "ezhtail", "gacute",
+  "gbar", "glottalstopbarinv", "hv", "idblgrave", "iinvertedbreve", "jcaron",
+  "kcaron", "kgreenlandic", "lambdabar", "lbar", "lbar.1", "lcurl", "lj",
+  "lj.round", "longs", "mcapturn", "ncurl", "nj", "nj.round", "nlegrightlong",
+  "odblgrave", "ogonek.O", "ogonek.o", "ogonek.y", "oi", "oinvertedbreve",
+  "oogonek", "oogonekmacron", "oslashacute", "pipe", "pipedbl", "pipedblbar",
+  "qrthook", "rdblgrave", "ringacute.uc", "rinvertedbreve", "slongstroke",
+  "tcurl", "tildemacroncomb.cn", "tildemacroncomb.lc", "tonefive", "tonesix",
+  "tonetwo", "tpalatalhook", "tpalatalhook.1", "twostroke", "udblgrave",
+  "uinvertedbreve", "uni01F6", "uni01F7", "uni021C", "uni021D", "uni021E",
+  "uni021F", "uni0220", "uni0222", "uni0223", "uni0226", "uni0226.round",
+  "uni0228", "uni0229", "uni022A", "uni022A.round", "uni022B", "uni022B.round",
+  "uni022C", "uni022D", "uni022E", "uni022E.round", "uni022F", "uni022F.round",
+  "uni0230", "uni0230.round", "uni0231", "uni0231.round", "uni0232", "uni0233",
+  "uni0238", "uni0239", "uni023A", "uni023E", "uni023F", "uni0240", "uni0241",
+  "uni0242", "uni0243", "uni0246", "uni0247", "uni0248", "uni0249",
+  "uni0249.ccmp", "uni0249.round", "uni024E", "uni024F", "uni2C7F", "uniA7FF",
+  "wynn", "yogonek", "zbar", "zhook",
 ]
 
 [group.skipped]
@@ -6003,16 +5430,6 @@ text = "sub uni022F by uni022F.round;"
 
 [[group.edit]]
 file = "sources/features/Swinter-Italic.fea"
-line = 707
-text = "sub dieresismacroncomb.lc by dieresismacroncomb.lc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
-line = 708
-text = "sub dieresismacroncomb.uc by dieresismacroncomb.uc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Italic.fea"
 line = 736
 text = "sub exclam1 by exclam1.round;"
 
@@ -6102,17 +5519,16 @@ names = [
   "Upsilon2", "eta", "twostroke", "Tonefive", "Adieresismacron.round",
   "uni0226.round", "uni022A.round", "uni022E.round", "adieresismacron.round",
   "adotaccent.round", "uni0249.round", "uni022B.round", "uni022F.round",
-  "dieresismacroncomb.lc.round", "dieresismacroncomb.uc.round", "Btopbar", "DZ",
-  "Dtopbar", "Esh", "Ezhcaron", "Ezhreversed", "uni021C", "LJ", "NJ", "OI",
-  "Tonesix", "YR", "mcapturn", "uni01F7", "uni0220", "uni0222", "uni0241",
-  "deltaturn", "eshlooprev", "ezhcaron", "ezhreversed", "ezhtail",
+  "Btopbar", "DZ", "Dtopbar", "Esh", "Ezhcaron", "Ezhreversed", "uni021C", "LJ",
+  "NJ", "OI", "Tonesix", "YR", "mcapturn", "uni01F7", "uni0220", "uni0222",
+  "uni0241", "deltaturn", "eshlooprev", "ezhcaron", "ezhreversed", "ezhtail",
   "glottalstopbarinv", "uni021D", "kgreenlandic", "lambdabar", "oi", "tonefive",
   "tonesix", "uni0223", "uni0238", "uni0239", "uni0242", "wynn", "exclam1",
   "exclam1.round", "pipe", "pipedbl", "pipedblbar", "uniA7FF",
   "_part.crossbar_compact_rext", "dotmacron.lc", "dotmacron.lc.round",
-  "dieresismacroncomb.lc", "dieresismacroncomb.uc", "dotmacroncomb.uc",
-  "dotmacroncomb.uc.round", "ogonek.O", "ogonek.o", "ogonek.y", "breveinvcomb",
-  "ringacute.uc", "tildemacroncomb.lc", "tildemacroncomb.cn",
+  "dotmacroncomb.uc", "dotmacroncomb.uc.round", "ogonek.O", "ogonek.o",
+  "ogonek.y", "breveinvcomb", "ringacute.uc", "tildemacroncomb.lc",
+  "tildemacroncomb.cn",
 ]
 
 [[group.edit]]
@@ -6217,16 +5633,6 @@ text = "sub adotaccent.1 by adotaccent.1.round;"
 
 [[group.edit]]
 file = "sources/features/Swinter-Roman.fea"
-line = 719
-text = "sub dieresismacroncomb.lc by dieresismacroncomb.lc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
-line = 720
-text = "sub dieresismacroncomb.uc by dieresismacroncomb.uc.round;"
-
-[[group.edit]]
-file = "sources/features/Swinter-Roman.fea"
 line = 748
 text = "sub exclam1 by exclam1.round;"
 
@@ -6318,18 +5724,17 @@ names = [
   "Upsilon2", "eta", "lambda", "twostroke", "Tonefive", "Adieresismacron.round",
   "uni0226.round", "uni022A.round", "uni022E.round", "adieresismacron.round",
   "adotaccent.round", "uni0249.round", "uni022B.round", "uni022F.round",
-  "adieresismacron.1.round", "adotaccent.1.round",
-  "dieresismacroncomb.lc.round", "dieresismacroncomb.uc.round", "Btopbar", "DZ",
-  "Dtopbar", "Esh", "Ezhcaron", "Ezhreversed", "uni021C", "LJ", "NJ", "OI",
-  "Tonesix", "YR", "mcapturn", "uni01F7", "uni0220", "uni0222", "uni0241",
-  "deltaturn", "eshlooprev", "ezhcaron", "ezhreversed", "ezhtail",
-  "glottalstopbarinv", "uni021D", "kgreenlandic", "lambdabar", "oi", "tonefive",
-  "tonesix", "uni0223", "uni0238", "uni0239", "uni0242", "wynn", "exclam1",
+  "adieresismacron.1.round", "adotaccent.1.round", "Btopbar", "DZ", "Dtopbar",
+  "Esh", "Ezhcaron", "Ezhreversed", "uni021C", "LJ", "NJ", "OI", "Tonesix",
+  "YR", "mcapturn", "uni01F7", "uni0220", "uni0222", "uni0241", "deltaturn",
+  "eshlooprev", "ezhcaron", "ezhreversed", "ezhtail", "glottalstopbarinv",
+  "uni021D", "kgreenlandic", "lambdabar", "oi", "tonefive", "tonesix",
+  "uni0223", "uni0238", "uni0239", "uni0242", "wynn", "exclam1",
   "exclam1.round", "pipe", "pipedbl", "pipedblbar", "uniA7FF", "dotmacron.lc",
-  "dotmacron.lc.round", "dieresismacroncomb.lc", "dieresismacroncomb.uc",
-  "dotmacroncomb.uc", "dotmacroncomb.uc.round", "breveinvcomb", "ringacute.lc",
-  "ringacute.uc", "tildemacroncomb.lc", "tildemacroncomb.cn",
-  "_part.crossbar_compact_rext", "ogonek.O", "ogonek.o", "ogonek.y",
+  "dotmacron.lc.round", "dotmacroncomb.uc", "dotmacroncomb.uc.round",
+  "breveinvcomb", "ringacute.lc", "ringacute.uc", "tildemacroncomb.lc",
+  "tildemacroncomb.cn", "_part.crossbar_compact_rext", "ogonek.O", "ogonek.o",
+  "ogonek.y",
 ]
 
 [[group.edit]]
@@ -6401,11 +5806,6 @@ text = "  sub oslash acutecomb by oslashacute;"
 file = "sources/features/ccmp.fea"
 line = 238
 text = "  sub jdotless caroncomb by jcaron;"
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
-line = 328
-text = "  sub u dieresismacroncomb.uc by udieresismacron;"
 
 [[group.edit]]
 file = "sources/features/ccmp.fea"
@@ -6674,13 +6074,6 @@ text = "  sub longs dotaccentcomb by slongdotaccent;"
 
 [[group.edit]]
 file = "sources/features/ccmp.fea"
-line = 5
-names = [
-  "dieresismacroncomb.uc",
-]
-
-[[group.edit]]
-file = "sources/features/ccmp.fea"
 line = 6
 names = [
   "dotmacroncomb.uc",
@@ -6879,11 +6272,9 @@ Italic = [
 
 [group.skipped]
 Roman = [
-  "acute_compact", "r.sc",
+  "r.sc",
 ]
-Italic = [
-  "acute_compact",
-]
+Italic = []
 
 [group.unbuilt]
 Roman = [
@@ -8261,8 +7652,7 @@ names = [
   "colontriangularhalfmod", "colontriangularmod", "commareversedmod",
   "glottalstopmod", "glottalstopreversedmod", "gravelowmod", "linevert",
   "macronsub", "ringhalfleft", "verticallinelowmod", "uni02B2.ccmp",
-  "caronsubcomb", "ascript_uni02DE", "acute_compact", "acutedblcomb",
-  "_tildecross.cn",
+  "caronsubcomb", "ascript_uni02DE", "acutedblcomb", "_tildecross.cn",
 ]
 
 [[group.edit]]
@@ -8340,7 +7730,7 @@ names = [
   "acutelowmod", "colontriangularhalfmod", "colontriangularmod",
   "commareversedmod", "glottalstopmod", "glottalstopreversedmod", "gravelowmod",
   "linevert", "macronsub", "ringhalfleft", "verticallinelowmod", "uni02B2.ccmp",
-  "ascript_uni02DE", "acute_compact", "_tildecross.cn",
+  "ascript_uni02DE", "_tildecross.cn",
 ]
 
 [[group.edit]]

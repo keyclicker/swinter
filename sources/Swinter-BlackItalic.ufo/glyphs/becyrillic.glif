@@ -2,6 +2,7 @@
 <glyph name="becyrillic" format="2">
   <advance width="1274"/>
   <unicode hex="0431"/>
+  <anchor x="791" y="1490" name="top"/>
   <outline>
     <contour>
       <point x="539" y="-24" type="curve" smooth="yes"/>

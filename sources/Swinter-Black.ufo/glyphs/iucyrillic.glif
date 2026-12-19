@@ -7,9 +7,9 @@
 </note>
   <anchor x="1178" y="0" name="bottom"/>
   <anchor x="1178" y="559" name="center"/>
-  <anchor x="1756" y="556" name="ogonek"/>
   <anchor x="1178" y="1118" name="top"/>
   <anchor x="1178" y="1132" name="tophorn"/>
+  <anchor x="1579" y="0" name="ogonek"/>
   <outline>
     <contour>
       <point x="102" y="0" type="line"/>

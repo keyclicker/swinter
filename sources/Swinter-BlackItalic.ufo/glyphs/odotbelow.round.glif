@@ -3,9 +3,9 @@
   <advance width="1280"/>
   <anchor x="547" y="0" name="bottom"/>
   <anchor x="640" y="559" name="center"/>
-  <anchor x="1218" y="556" name="ogonek"/>
   <anchor x="733" y="1118" name="top"/>
   <anchor x="735" y="1132" name="tophorn"/>
+  <anchor x="1013" y="0" name="ogonek"/>
   <outline>
     <component base="o"/>
     <component base="dotbelow.round" xOffset="306"/>

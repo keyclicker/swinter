@@ -492,30 +492,27 @@ def _style_plan(group: trim.Group, others: list[trim.Group], style: str,
 
 
 def _codepoints(back: Back, plan: dict[str, dict]) -> None:
-    """Map the code points of the kin again that are due: each to the
-    glyph REV mapped it to, in each style, once that glyph is there,
-    in REV's order of the glyph's code points. Hand over the group's
-    own that wait for a glyph still away."""
+    """Map the group's code points again: each to the glyph REV mapped
+    it to, in each style, once that glyph is there, in REV's order of
+    the glyph's code points. Hand over those that wait for a glyph
+    still away. Another group's, on a glyph that comes back now
+    (`pua`'s on a Pinyin mark), stays its own: it comes back with that
+    group."""
 
-    for group in back.kin:
-        keep = []
-        for code in group.codepoints:
-            holders = {s: n for s, p in plan.items()
-                       for g in p["olds"][0] if code in g.unicodes
-                       for n in [g.name]}
-            missing = sorted({n for s, n in holders.items()
-                              if n not in back.after[s]})
-            if missing or not back.due(group, set(holders.values())):
-                if group is back.group and missing:
-                    _hand_over(back, missing, code=code)
-                elif group is not back.group:
-                    keep.append(code)
-                continue
-            for style, name in holders.items():
-                for old, font in zip(plan[style]["olds"],
-                                     plan[style]["masters"], strict=True):
-                    _map(old, font, name, code, back.hand)
-        group.codepoints = keep
+    for code in back.group.codepoints:
+        holders = {s: n for s, p in plan.items()
+                   for g in p["olds"][0] if code in g.unicodes
+                   for n in [g.name]}
+        missing = sorted({n for s, n in holders.items()
+                          if n not in back.after[s]})
+        if missing:
+            _hand_over(back, missing, code=code)
+            continue
+        for style, name in holders.items():
+            for old, font in zip(plan[style]["olds"],
+                                 plan[style]["masters"], strict=True):
+                _map(old, font, name, code, back.hand)
+    back.group.codepoints = []
 
 
 def _map(old: ufoLib2.Font, font: ufoLib2.Font, name: str, code: int,

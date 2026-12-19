@@ -3,6 +3,7 @@
   <advance width="2160"/>
   <unicode hex="0429"/>
   <anchor x="1891" y="0" name="cyrtic"/>
+  <anchor x="1194" y="1490" name="top"/>
   <outline>
     <component base="Sha-cy"/>
     <component base="_part.cyrtic" xOffset="1584"/>

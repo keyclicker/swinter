@@ -6,9 +6,9 @@
   <guideline x="562" y="1120" angle="90"/>
   <anchor x="562" y="0" name="bottom"/>
   <anchor x="562" y="528" name="center"/>
-  <anchor x="1052" y="526" name="ogonek"/>
   <anchor x="562" y="1056" name="top"/>
   <anchor x="562" y="1080" name="tophorn"/>
+  <anchor x="890" y="0" name="ogonek"/>
   <outline>
     <contour>
       <point x="562" y="-24" type="curve" smooth="yes"/>

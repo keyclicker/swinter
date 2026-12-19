@@ -5,6 +5,7 @@
   <note>
 /h.sc + /softsigncyrillic mixed to have center stroke aligned
 </note>
+  <anchor x="868" y="1056" name="top"/>
   <outline>
     <contour>
       <point x="906" y="0" type="line"/>

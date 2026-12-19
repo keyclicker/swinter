@@ -138,6 +138,79 @@ Recommendation: 1, and revisit only if Word breaks.
 
 All by the maintainer, unless the entry says otherwise.
 
+### D-114 `cut_at` names the master commit a group was cut from
+
+2026-12-19, by the design agent, asked by the chief of staff. The trim
+and the dots land as one squashed commit; a `cut_at` that named a
+commit of the branch would name nothing after it, and the restore
+reads the glyphs there. `cut_at` stays `c1d93586` (#42): the commit
+the trim's branch started from, on `master`, whose sources hold every
+group. Rule: a group is cut at a revision that still has it, so never
+at the trim's own commit. `tests/test_repo.py` holds both: each
+`cut_at` is an ancestor of HEAD, and its own `trimmed.toml` has no
+entry of the groups cut there.
+
+### D-113 A typed mark sits on its letter: Cyrillic, Greek, and the cut
+
+2026-12-19, by the chief of staff on the maintainer's 1.6 ("help me
+to decide"), his to reverse: fix the root, not the symptom. A cut
+letter typed as letter and mark (`ж` + U+0306 for `ӂ`), and any text
+so typed, sets the mark on the letter as the precomposed letter did.
+
+- `mark`, `mkmk` and `cpsp` act on Cyrillic and Greek: the feature
+  code names `cyrl` and `grek` (`languagesystem`); GSUB is the same
+  for them as `DFLT` was. Closes SW-33. The 12 Cyrillic letters of
+  `cyrnorth` typed in parts now draw the cut letters' ink exactly.
+- Every Cyrillic letter has a `top` (`scripts/mark_anchors.py`): 25
+  had none in the Roman, 29 in the Italic, and the Italic `Һ` had it
+  at the origin. By Inter's placing: the cap height or the x-height,
+  the middle of the ink between baseline and that height; an Italic
+  letter takes its Roman's where Inter gave the Roman one. A letter
+  with no anchor before becomes a base glyph in the GDEF classes, or
+  no mark attaches (15 per master).
+- Latin, where the precomposed letter hid a missing anchor: `cedilla`
+  of `d D` where `ḑ Ḑ` hung their comma, `ogonek` of `O o` under the
+  middle of `Ǫ ǫ`'s ogonek, carried into the 48 composites that
+  wrote out the old one (`Ơ Ỡ`, SW-31); the ring has a `top` and
+  `å Å ů Ů` take it, so `ǻ Ǻ` stack (SW-27).
+- Measured on static fonts against the base, each text alone (1.6:
+  the cut characters the fonts still set, other ink, by 50 units or
+  more; 1.7: 424 spellings of letter and mark, other ink, by 50 or
+  more). Regular: 1.6 161, 70, 53 before; 151, 50, 35 now; 1.7 189,
+  165 before, 177, 79 now. Italic 161, 70, 53 to 151, 50, 35; 192,
+  159 to 180, 82. Black 161, 75, 65 to 151, 55, 41; 195, 174 to 183,
+  105.
+- What is left is no mark beside its letter. Greek and polytonic
+  (`΅ ῭ Ώ Ὼ`, the raised dot) wait for `greek` (SW-341); the rest
+  stack a second mark a little higher or lower than the precomposed
+  letter drew it (`Ṥ`, `ȭ`, `Ȱ`), or take the cedilla Unicode names
+  where Inter drew a comma (`ḑ Ḑ`).
+- Not done: `bottom` on Cyrillic (SW-379); the stress on `ю` (SW-380).
+
+### D-112 Pinyin comes back
+
+2026-12-19. The maintainer: "Ok, let's bring Pinyin back; everything
+else stays." `restore_glyphs.py --group pinyin` brings `Ǔ ǔ Ǖ ǖ Ǘ ǘ Ǚ
+ǚ Ǜ ǜ`, 36 glyphs per style: its own 34 and `acute_compact`
+`grave_compact`, parts it shares with `translit` and `ipa`. 1,002
+characters, 1,482 glyphs in the Roman and 1,450 in the Italic. Amends
+D-100 and D-101.
+
+- "Everything else stays": ten private-use code points of `pua`, on
+  Pinyin's marks, came back with them; the restore now maps a
+  group's own code points only, another's waits for that group
+  (`restore_glyphs.py` `_codepoints`; `tests/test_trim_glyphs.py`).
+  Six of those marks are unreachable until then (SW-381).
+- By the rules made since the cut (SW-341): the round dieresis is a
+  circle (D-89, D-90), so the mark over it inside a round Pinyin mark
+  rises with it, 6 units in Thin, 7 at Black, 12 at Display Black
+  (`scripts/pinyin_rules.py`). `--floors` changes no pair.
+- Checked against SW-369 to SW-373 for this group: the record matches
+  the sources, no pair waits, no glyph comes back on a skipped part,
+  no other group's code point comes back.
+- `accepted-lint.toml` takes back Pinyin's 9 overlap ids of
+  `c1d93586` (SW-45).
+
 ### D-110 `Ω Δ µ` keep their Greek code points
 
 2026-12-11, by the chief agent. The trim kept `Omega` and `Delta` for
@@ -307,7 +380,8 @@ glyphs, 474 drawn."
 - Every number here comes from `uv run scripts/trim_counts.py BEFORE`,
   BEFORE a `--static` build of `cut_at`.
 - Built, before and after: Roman 2,452 to 992 characters, 2,899 to
-  1,445 glyphs; Italic 2,454 to 992, 2,853 to 1,413. Drawn and
+  1,445 glyphs; Italic 2,454 to 992, 2,853 to 1,413 (with Pinyin back,
+  D-112: 1,002 characters, 1,482 and 1,450 glyphs). Drawn and
   exported source glyphs: 866 to 461 in the Roman, 899 to 476 in the
   Italic, which draws more of its own. The page's 931, 1,381 and 474
   were its estimate by group, before D-109 and D-110; these are the
@@ -345,6 +419,8 @@ secondary orthography (`Ӂ ӂ`); the largest of the other 80 is
 Tawallammat Tamajaq, 810k. Pinyin, Mandarin's and Hakka's, is a
 transliteration to Hyperglot, outside the 672. The cut groups come
 back later, one by one, each as a visual PR (D-105).
+
+Amended by D-112: Pinyin is back, 1,002 characters.
 
 ### D-95 The combining comma below is the comma below a letter
 

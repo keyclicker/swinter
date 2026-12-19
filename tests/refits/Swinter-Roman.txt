@@ -13,7 +13,7 @@ Swinter-Thin addresssubject width=1729 contours=0 a.sups@0,0 fraction@752,0 s.su
 Swinter-Thin guarani width=1536 contours=1 G@0,0 | bottom@756,0 cross@1060,354 top@756,1490 topr@1336,1024
 Swinter-Thin insertionsymbol width=1630 contours=1 a.sups@390,-186 | bottom@758,730 ogonek@1113,732 top@756,1311
 Swinter-Thin Ldot width=1118 contours=0 L@-6,0 periodcentered@381,104 | bottom@622,0 cross@378,745 dot@600,748 raccent@620,1490 top@658,846
-Swinter-Thin Odieresiscyrillic width=1530 contours=0 Odieresis@0,0 | bottom@766,0 center@766,745 ogonek@1382,744 tonos@286,1490 top@766,1862 tophorn@766,1510
+Swinter-Thin Odieresiscyrillic width=1530 contours=0 Odieresis@0,0 | bottom@766,0 center@766,745 tonos@286,1490 top@766,1862 tophorn@766,1510 ogonek@1139,0
 Swinter-Thin eightroman width=2440 contours=0 v@0,0 i@1114,0 i@1556,0 i@1998,0 | bottom_1@557,0 bottom_2@1334,0 bottom_3@1776,0 bottom_4@2218,0 cross_1@1334,582 cross_2@1776,582 cross_3@2218,582 ogonek_1@1358,0 ogonek_2@1800,0 ogonek_3@2242,0 top_1@557,1118 top_2@1334,1467 top_3@1776,1467 top_4@2218,1467
 Swinter-Thin elevenroman width=1466 contours=0 x@0,0 i@1024,0 | bottom_1@512,0 bottom_2@1244,0 cross@1244,582 cyrtic@933,0 ogonek@1268,0 right@834,0 top_1@512,1118 top_2@1244,1467
 Swinter-Thin exclamdown width=538 contours=0 exclam@538,1125x(-1,0,0,-1) | 
@@ -22,9 +22,9 @@ Swinter-Thin ibar width=442 contours=0 i@0,0 crossbar@-204,-163 | bottom@220,0 c
 Swinter-Thin icyrillic width=442 contours=0 i@0,0 | bottom@220,0 cross@220,582 ogonek@244,0 top@220,1490
 Swinter-Thin ij width=890 contours=0 i@0,0 j@442,0 | bottom@220,0 cross@220,582 ogonek@244,0 top@220,1490
 Swinter-Thin iocyrillic width=1172 contours=0 edieresis@0,0 | bottom@590,0 cedilla@594,0 ogonek@1004,198 top@590,1490
-Swinter-Thin jecyrillic width=448 contours=0 j@0,0 | 
+Swinter-Thin jecyrillic width=448 contours=0 j@0,0 | top@227,1490
 Swinter-Thin nineroman width=1466 contours=0 i@0,0 x@442,0 | bottom_1@220,0 bottom_2@954,0 cross@220,582 cyrtic@1375,0 ogonek@244,0 right@1276,0 top_1@220,1467 top_2@954,1118
-Swinter-Thin odieresiscyrillic width=1186 contours=0 odieresis@0,0 | bottom@594,0 center@594,559 ogonek@1056,556 top@594,1490 tophorn@594,1134
+Swinter-Thin odieresiscyrillic width=1186 contours=0 odieresis@0,0 | bottom@594,0 center@594,559 top@594,1490 tophorn@594,1134 ogonek@889,0
 Swinter-Thin oneroman width=512 contours=0 i@-20,0 | bottom@200,0 cross@200,582 ogonek@224,0 top@200,1490
 Swinter-Thin period.dnom width=434 contours=0 period@-60,0 | 
 Swinter-Thin period.numr width=434 contours=0 period@-60,701 | 
@@ -56,7 +56,7 @@ Swinter-DisplayThin addresssubject width=1552 contours=0 a.sups@0,66 fraction@67
 Swinter-DisplayThin guarani width=1422 contours=1 G@0,0 | bottom@692,0 cross@996,354 top@692,1490 topr@1272,1024
 Swinter-DisplayThin insertionsymbol width=1502 contours=1 a.sups@411,-186 | bottom@751,700 ogonek@1057,700 top@749,1244
 Swinter-DisplayThin Ldot width=990 contours=0 L@-6,0 periodcentered@394,66 | bottom@558,0 cross@332,745 dot@536,748 raccent@556,1490 top@594,799
-Swinter-DisplayThin Odieresiscyrillic width=1402 contours=0 Odieresis@0,0 | bottom@702,0 center@702,745 ogonek@1318,744 tonos@206,1490 top@702,1924 tophorn@702,1506
+Swinter-DisplayThin Odieresiscyrillic width=1402 contours=0 Odieresis@0,0 | bottom@702,0 center@702,745 tonos@206,1490 top@702,1924 tophorn@702,1506 ogonek@1094,0
 Swinter-DisplayThin eightroman width=1940 contours=0 v@0,0 i@998,0 i@1312,0 i@1626,0 | bottom_1@499,0 bottom_2@1155,0 bottom_3@1469,0 bottom_4@1783,0 cross_1@1155,582 cross_2@1469,582 cross_3@1783,582 ogonek_1@1178,0 ogonek_2@1492,0 ogonek_3@1806,0 top_1@499,1056 top_2@1155,1425 top_3@1469,1425 top_4@1783,1425
 Swinter-DisplayThin elevenroman width=1288 contours=0 x@0,0 i@974,0 | bottom_1@487,0 bottom_2@1131,0 cross@1131,582 cyrtic@899,0 ogonek@1154,0 right@761,0 top_1@487,1056 top_2@1131,1425
 Swinter-DisplayThin exclamdown width=372 contours=0 exclam@372,1072x(-1,0,0,-1) | 
@@ -65,9 +65,9 @@ Swinter-DisplayThin ibar width=314 contours=0 i@0,0 crossbar@-203,-163 | bottom@
 Swinter-DisplayThin icyrillic width=314 contours=0 i@0,0 | bottom@157,0 cross@157,582 ogonek@180,0 top@157,1490
 Swinter-DisplayThin ij width=634 contours=0 i@0,0 j@314,0 | bottom@157,0 cross@157,582 ogonek@180,0 top@157,1490
 Swinter-DisplayThin iocyrillic width=1048 contours=0 edieresis@0,0 | bottom@526,0 cedilla@530,0 ogonek@968,316 top@526,1490
-Swinter-DisplayThin jecyrillic width=320 contours=0 j@0,0 | 
+Swinter-DisplayThin jecyrillic width=320 contours=0 j@0,0 | top@163,1490
 Swinter-DisplayThin nineroman width=1288 contours=0 i@0,0 x@314,0 | bottom_1@157,0 bottom_2@801,0 cross@157,582 cyrtic@1213,0 ogonek@180,0 right@1075,0 top_1@157,1425 top_2@801,1056
-Swinter-DisplayThin odieresiscyrillic width=1058 contours=0 odieresis@0,0 | bottom@530,0 center@530,528 ogonek@992,528 top@530,1490 tophorn@530,1072
+Swinter-DisplayThin odieresiscyrillic width=1058 contours=0 odieresis@0,0 | bottom@530,0 center@530,528 top@530,1490 tophorn@530,1072 ogonek@827,0
 Swinter-DisplayThin oneroman width=384 contours=0 i@-20,0 | bottom@137,0 cross@137,582 ogonek@160,0 top@137,1490
 Swinter-DisplayThin period.dnom width=280 contours=0 period@-60,0 | 
 Swinter-DisplayThin period.numr width=280 contours=0 period@-60,703 | 
@@ -99,7 +99,7 @@ Swinter-Regular addresssubject width=1965 contours=0 a.sups@0,-8 fraction@846,0 
 Swinter-Regular guarani width=1550 contours=1 G@0,0 | bottom@773,0 cross@1151,392 top@777,1490 topr@1389,1023
 Swinter-Regular insertionsymbol width=1630 contours=1 a.sups@362,-186 | bottom@764,712 ogonek@1177,724 top@768,1329
 Swinter-Regular Ldot width=1152 contours=0 L@0,0 periodcentered@415,148 | bottom@619,0 cross@399,745 dot@610,797 raccent@622,1490 top@710,968
-Swinter-Regular Odieresiscyrillic width=1566 contours=0 Odieresis@0,0 | bottom@784,0 center@784,745 ogonek@1444,744 tonos@262,1490 top@784,1862 tophorn@784,1510
+Swinter-Regular Odieresiscyrillic width=1566 contours=0 Odieresis@0,0 | bottom@784,0 center@784,745 tonos@262,1490 top@784,1862 tophorn@784,1510 ogonek@1167,0
 Swinter-Regular eightroman width=2639 contours=0 v@0,0 i@1151,0 i@1647,0 i@2143,0 | bottom_1@575,0 bottom_2@1400,0 bottom_3@1896,0 bottom_4@2392,0 cross_1@1400,595 cross_2@1896,595 cross_3@2392,595 ogonek_1@1489,0 ogonek_2@1985,0 ogonek_3@2481,0 top_1@575,1118 top_2@1400,1539 top_3@1896,1539 top_4@2392,1539
 Swinter-Regular elevenroman width=1614 contours=0 x@0,0 i@1118,0 | bottom_1@559,0 bottom_2@1367,0 cross@1367,595 cyrtic@1005,0 ogonek@1456,0 right@872,0 top_1@559,1118 top_2@1367,1539
 Swinter-Regular exclamdown width=554 contours=0 exclam@554,1129x(-1,0,0,-1) | 
@@ -108,9 +108,9 @@ Swinter-Regular ibar width=496 contours=0 i@0,0 crossbar@-214,-150 | bottom@249,
 Swinter-Regular icyrillic width=496 contours=0 i@0,0 | bottom@249,0 cross@249,595 ogonek@338,0 top@249,1490
 Swinter-Regular ij width=992 contours=0 i@0,0 j@496,0 | bottom@249,0 cross@249,595 ogonek@338,0 top@249,1490
 Swinter-Regular iocyrillic width=1194 contours=0 edieresis@0,0 | bottom@603,0 cedilla@605,0 ogonek@1076,260 top@603,1490
-Swinter-Regular jecyrillic width=496 contours=0 j@0,0 | 
+Swinter-Regular jecyrillic width=496 contours=0 j@0,0 | top@248,1490
 Swinter-Regular nineroman width=1614 contours=0 i@0,0 x@496,0 | bottom_1@249,0 bottom_2@1055,0 cross@249,595 cyrtic@1501,0 ogonek@338,0 right@1368,0 top_1@249,1539 top_2@1055,1118
-Swinter-Regular odieresiscyrillic width=1228 contours=0 odieresis@0,0 | bottom@613,0 center@613,559 ogonek@1124,552 top@613,1490 tophorn@613,1132
+Swinter-Regular odieresiscyrillic width=1228 contours=0 odieresis@0,0 | bottom@613,0 center@613,559 top@613,1490 tophorn@613,1132 ogonek@924,0
 Swinter-Regular oneroman width=546 contours=0 i@-12,0 | bottom@237,0 cross@237,595 ogonek@326,0 top@237,1490
 Swinter-Regular period.dnom width=472 contours=0 period@0,0x(0.8,0,0,0.8) | 
 Swinter-Regular period.numr width=472 contours=0 period@0,650x(0.8,0,0,0.8) | 
@@ -142,7 +142,7 @@ Swinter-Display addresssubject width=1521 contours=0 a.sups@0,54 fraction@668,0 
 Swinter-Display guarani width=1521 contours=1 G@0,0 | bottom@760,0 cross@1152,392 top@760,1490 topr@1391,1008
 Swinter-Display insertionsymbol width=1566 contours=1 a.sups@391,-186 | bottom@754,688 ogonek@1090,688 top@755,1264
 Swinter-Display Ldot width=1088 contours=0 L@0,0 periodcentered@449,102 | bottom@584,0 cross@350,745 dot@574,794 raccent@582,1490 top@674,918
-Swinter-Display Odieresiscyrillic width=1534 contours=0 Odieresis@0,0 | bottom@767,0 center@767,745 ogonek@1444,744 tonos@257,1490 top@767,1924 tophorn@767,1514
+Swinter-Display Odieresiscyrillic width=1534 contours=0 Odieresis@0,0 | bottom@767,0 center@767,745 tonos@257,1490 top@767,1924 tophorn@767,1514 ogonek@1184,0
 Swinter-Display eightroman width=2314 contours=0 v@0,0 i@1048,0 i@1470,0 i@1892,0 | bottom_1@524,0 bottom_2@1259,0 bottom_3@1681,0 bottom_4@2103,0 cross_1@1260,594 cross_2@1682,594 cross_3@2104,594 ogonek_1@1344,0 ogonek_2@1766,0 ogonek_3@2188,0 top_1@524,1056 top_2@1259,1494 top_3@1681,1494 top_4@2103,1494
 Swinter-Display elevenroman width=1460 contours=0 x@0,0 i@1038,0 | bottom_1@519,0 bottom_2@1249,0 cross@1250,594 cyrtic@961,0 ogonek@1334,0 right@843,0 top_1@519,1056 top_2@1249,1494
 Swinter-Display exclamdown width=428 contours=0 exclam@416,1072x(-1,0,0,-1) | 
@@ -151,9 +151,9 @@ Swinter-Display ibar width=422 contours=0 i@0,0 crossbar@-236,-151 | bottom@211,
 Swinter-Display icyrillic width=422 contours=0 i@0,0 | bottom@211,0 cross@212,594 ogonek@296,0 top@211,1490
 Swinter-Display ij width=844 contours=0 i@0,0 j@422,0 | bottom@211,0 cross@212,594 ogonek@296,0 top@211,1490
 Swinter-Display iocyrillic width=1098 contours=0 edieresis@0,0 | bottom@550,0 cedilla@556,0 ogonek@1012,316 top@550,1490
-Swinter-Display jecyrillic width=422 contours=0 j@0,0 | 
+Swinter-Display jecyrillic width=422 contours=0 j@0,0 | top@211,1490
 Swinter-Display nineroman width=1460 contours=0 i@0,0 x@422,0 | bottom_1@211,0 bottom_2@941,0 cross@212,594 cyrtic@1383,0 ogonek@296,0 right@1265,0 top_1@211,1494 top_2@941,1056
-Swinter-Display odieresiscyrillic width=1124 contours=0 odieresis@0,0 | bottom@562,0 center@562,528 ogonek@1052,526 top@562,1490 tophorn@562,1080
+Swinter-Display odieresiscyrillic width=1124 contours=0 odieresis@0,0 | bottom@562,0 center@562,528 top@562,1490 tophorn@562,1080 ogonek@890,0
 Swinter-Display oneroman width=482 contours=0 i@-12,0 | bottom@199,0 cross@200,594 ogonek@284,0 top@199,1490
 Swinter-Display period.dnom width=300 contours=0 period@-30,0x(0.8,0,0,0.8) | 
 Swinter-Display period.numr width=300 contours=0 period@-30,650x(0.8,0,0,0.8) | 
@@ -185,7 +185,7 @@ Swinter-Black addresssubject width=2194 contours=0 a.sups@0,-29 fraction@921,0 s
 Swinter-Black guarani width=1562 contours=1 G@0,0 | bottom@782,0 cross@1201,434 top@786,1490 topr@1452,998
 Swinter-Black insertionsymbol width=1630 contours=1 a.sups@330,-186 | bottom@775,700 ogonek@1228,725 top@789,1349
 Swinter-Black Ldot width=1210 contours=0 L@8,0 periodcentered@402,232 | bottom@608,0 cross@368,745 dot@614,872 raccent@712,1490 top@784,1128
-Swinter-Black Odieresiscyrillic width=1588 contours=0 Odieresis@0,0 | bottom@794,0 center@794,745 ogonek@1518,744 tonos@208,1490 top@794,1862 tophorn@794,1510
+Swinter-Black Odieresiscyrillic width=1588 contours=0 Odieresis@0,0 | bottom@794,0 center@794,745 tonos@208,1490 top@794,1862 tophorn@794,1510 ogonek@1265,0
 Swinter-Black eightroman width=3112 contours=0 v@0,0 i@1294,0 i@1900,0 i@2506,0 | bottom_1@647,0 bottom_2@1600,0 bottom_3@2206,0 bottom_4@2812,0 cross_1@1594,610 cross_2@2200,610 cross_3@2806,610 ogonek_1@1798,0 ogonek_2@2404,0 ogonek_3@3010,0 top_1@647,1118 top_2@1596,1600 top_3@2202,1600 top_4@2808,1600
 Swinter-Black elevenroman width=1854 contours=0 x@0,0 i@1248,0 | bottom_1@623,0 bottom_2@1554,0 cross@1548,610 cyrtic@1159,0 ogonek@1752,0 right@991,0 top_1@623,1118 top_2@1550,1600
 Swinter-Black exclamdown width=776 contours=0 exclam@776,1118x(-1,0,0,-1) | 
@@ -194,9 +194,9 @@ Swinter-Black ibar width=606 contours=0 i@0,0 crossbar@-220,-135 | bottom@306,0 
 Swinter-Black icyrillic width=606 contours=0 i@0,0 | bottom@306,0 cross@300,610 ogonek@504,0 top@302,1490
 Swinter-Black ij width=1212 contours=0 i@0,0 j@606,0 | bottom@306,0 cross@300,610 ogonek@504,0 top@302,1490
 Swinter-Black iocyrillic width=1242 contours=0 edieresis@0,0 | bottom@622,0 cedilla@628,0 ogonek@1168,307 top@622,1490
-Swinter-Black jecyrillic width=606 contours=0 j@0,0 | 
+Swinter-Black jecyrillic width=606 contours=0 j@0,0 | top@303,1490
 Swinter-Black nineroman width=1854 contours=0 i@0,0 x@606,0 | bottom_1@306,0 bottom_2@1229,0 cross@300,610 cyrtic@1765,0 ogonek@504,0 right@1597,0 top_1@302,1600 top_2@1229,1118
-Swinter-Black odieresiscyrillic width=1280 contours=0 odieresis@0,0 | bottom@640,0 center@640,559 ogonek@1218,556 top@640,1490 tophorn@640,1132
+Swinter-Black odieresiscyrillic width=1280 contours=0 odieresis@0,0 | bottom@640,0 center@640,559 top@640,1490 tophorn@640,1132 ogonek@1041,0
 Swinter-Black oneroman width=606 contours=0 i@0,0 | bottom@306,0 cross@300,610 ogonek@504,0 top@302,1490
 Swinter-Black period.dnom width=611 contours=0 period@0,0x(0.8,0,0,0.8) | 
 Swinter-Black period.numr width=611 contours=0 period@0,602x(0.8,0,0,0.8) | 
@@ -228,7 +228,7 @@ Swinter-DisplayBlack addresssubject width=1763 contours=0 a.sups@0,41 fraction@6
 Swinter-DisplayBlack guarani width=1530 contours=1 G@0,0 | bottom@752,0 cross@1175,432 top@756,1490 topr@1449,976
 Swinter-DisplayBlack insertionsymbol width=1598 contours=1 a.sups@367,-186 | bottom@749,668 ogonek@1105,668 top@750,1265
 Swinter-DisplayBlack Ldot width=1178 contours=0 L@8,0 periodcentered@497,134 | bottom@596,0 cross@389,745 dot@602,872 raccent@700,1490 top@769,1030
-Swinter-DisplayBlack Odieresiscyrillic width=1528 contours=0 Odieresis@0,0 | bottom@764,0 center@764,745 ogonek@1488,744 tonos@194,1490 top@764,1924 tophorn@764,1514
+Swinter-DisplayBlack Odieresiscyrillic width=1528 contours=0 Odieresis@0,0 | bottom@764,0 center@764,745 tonos@194,1490 top@764,1924 tophorn@764,1514 ogonek@1263,0
 Swinter-DisplayBlack eightroman width=2924 contours=0 v@0,0 i@1208,0 i@1780,0 i@2352,0 | bottom_1@604,0 bottom_2@1494,0 bottom_3@2066,0 bottom_4@2638,0 cross_1@1494,594 cross_2@2066,594 cross_3@2638,594 ogonek_1@1694,0 ogonek_2@2266,0 ogonek_3@2838,0 top_1@604,1056 top_2@1493,1531 top_3@2065,1531 top_4@2637,1531
 Swinter-DisplayBlack elevenroman width=1724 contours=0 x@0,0 i@1152,0 | bottom_1@576,0 bottom_2@1438,0 cross@1438,594 cyrtic@1070,0 ogonek@1638,0 right@942,0 top_1@576,1056 top_2@1437,1531
 Swinter-DisplayBlack exclamdown width=552 contours=0 exclam@552,1072x(-1,0,0,-1) | 
@@ -237,9 +237,9 @@ Swinter-DisplayBlack ibar width=572 contours=0 i@0,0 crossbar@-210,-151 | bottom
 Swinter-DisplayBlack icyrillic width=572 contours=0 i@0,0 | bottom@286,0 cross@286,594 ogonek@486,0 top@286,1490
 Swinter-DisplayBlack ij width=1146 contours=0 i@0,0 j@572,0 | bottom@286,0 cross@286,594 ogonek@486,0 top@286,1490
 Swinter-DisplayBlack iocyrillic width=1194 contours=0 edieresis@0,0 | bottom@599,0 cedilla@608,0 ogonek@1148,345 top@599,1490
-Swinter-DisplayBlack jecyrillic width=574 contours=0 j@0,0 | 
+Swinter-DisplayBlack jecyrillic width=574 contours=0 j@0,0 | top@288,1490
 Swinter-DisplayBlack nineroman width=1724 contours=0 i@0,0 x@572,0 | bottom_1@286,0 bottom_2@1148,0 cross@286,594 cyrtic@1642,0 ogonek@486,0 right@1514,0 top_1@285,1531 top_2@1148,1056
-Swinter-DisplayBlack odieresiscyrillic width=1244 contours=0 odieresis@0,0 | bottom@622,0 center@622,528 ogonek@1198,528 top@622,1490 tophorn@622,1080
+Swinter-DisplayBlack odieresiscyrillic width=1244 contours=0 odieresis@0,0 | bottom@622,0 center@622,528 top@622,1490 tophorn@622,1080 ogonek@1038,0
 Swinter-DisplayBlack oneroman width=572 contours=0 i@0,0 | bottom@286,0 cross@286,594 ogonek@486,0 top@286,1490
 Swinter-DisplayBlack period.dnom width=381 contours=0 period@0,0x(0.7,0,0,0.7) | 
 Swinter-DisplayBlack period.numr width=381 contours=0 period@0,613x(0.7,0,0,0.7) | 

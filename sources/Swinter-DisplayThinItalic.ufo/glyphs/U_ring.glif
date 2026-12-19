@@ -6,7 +6,7 @@
   <anchor x="1209" y="508" name="ogonek"/>
   <anchor x="651" y="0" name="right"/>
   <anchor x="1323" y="1490" name="rtophorn"/>
-  <anchor x="835" y="1490" name="top"/>
+  <anchor x="913" y="1963" name="top"/>
   <outline>
     <component base="U"/>
     <component base="ringcomb.uc" xOffset="388"/>

@@ -5,10 +5,10 @@
   <guideline x="1024" y="1432" angle="90"/>
   <anchor x="794" y="0" name="bottom"/>
   <anchor x="794" y="745" name="center"/>
-  <anchor x="1518" y="744" name="ogonek"/>
   <anchor x="208" y="1490" name="tonos"/>
   <anchor x="794" y="1490" name="top"/>
   <anchor x="794" y="1510" name="tophorn"/>
+  <anchor x="1265" y="0" name="ogonek"/>
   <outline>
     <contour>
       <point x="672" y="552" type="line"/>

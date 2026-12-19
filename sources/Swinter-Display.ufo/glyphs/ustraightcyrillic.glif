@@ -3,6 +3,7 @@
   <advance width="1048"/>
   <unicode hex="04AF"/>
   <anchor x="524" y="-73" name="cross"/>
+  <anchor x="524" y="1056" name="top"/>
   <outline>
     <component base="gamma"/>
   </outline>

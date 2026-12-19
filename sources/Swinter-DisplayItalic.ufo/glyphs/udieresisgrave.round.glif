@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="udieresisgrave.round" format="2">
+  <advance width="1121"/>
+  <anchor x="481" y="0" name="bottom"/>
+  <anchor x="907" y="0" name="ogonek"/>
+  <anchor x="912" y="1056" name="rtophorn"/>
+  <anchor x="648" y="1056" name="top"/>
+  <outline>
+    <component base="u"/>
+    <component base="dieresisgravecomb.lc.round" xOffset="-8"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.99,0.62,0.11,1</string>
+    </dict>
+  </lib>
+</glyph>

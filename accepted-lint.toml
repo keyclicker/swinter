@@ -24,6 +24,9 @@
 # it brought are open, SW-365). D-95 (2026-12-11): `commabelowcmb` is
 # the comma below a letter now, `uni0326`, and has a round twin: 2
 # SW-45 overlap ids, the comma's own, measured with skia-pathops.
+# Pinyin back (D-112, 2026-12-19): its 9 overlap ids of `c1d93586`
+# come back with its glyphs; no other id came in (the 6 unreachable
+# parts it brought are open, SW-381).
 
 # -- case_mapping:missing-case-counterparts ------------------------------------
 
@@ -517,6 +520,15 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni01B4",
     "overlaps_bit:no-overlaps-bit:uni01B7",
     "overlaps_bit:no-overlaps-bit:uni01CD",
+    "overlaps_bit:no-overlaps-bit:uni01D4",
+    "overlaps_bit:no-overlaps-bit:uni01D6",
+    "overlaps_bit:no-overlaps-bit:uni01D6.round",
+    "overlaps_bit:no-overlaps-bit:uni01D8",
+    "overlaps_bit:no-overlaps-bit:uni01D8.round",
+    "overlaps_bit:no-overlaps-bit:uni01DA",
+    "overlaps_bit:no-overlaps-bit:uni01DA.round",
+    "overlaps_bit:no-overlaps-bit:uni01DC",
+    "overlaps_bit:no-overlaps-bit:uni01DC.round",
     "overlaps_bit:no-overlaps-bit:uni01F8",
     "overlaps_bit:no-overlaps-bit:uni01F9",
     "overlaps_bit:no-overlaps-bit:uni0218",
@@ -866,7 +878,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:zero.sups.slash",
     "overlaps_bit:no-overlaps-bit:zero.tf.slash",
 ]
-hits = 684
+hits = 693
 kind = "defect"
 cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
 

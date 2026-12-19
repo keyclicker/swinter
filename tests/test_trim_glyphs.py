@@ -254,6 +254,11 @@ def test_every_byte_comes_back(cut: Path, order: tuple[str, str]):
     # Between the two: what the record holds is out, notes name glyphs
     # that are there
     font = ufoLib2.Font.open(cut / "sources" / trim.MASTERS["Roman"])
+    if order[0] == "circled":
+        # circ.a is back, greek's private-use code point on it is not
+        assert font["circ.a"].unicodes == []
+        (greek,) = trim.load(cut / trim.RECORD)
+        assert 0xE001 in greek.codepoints
     assert trim.away(cut)["Roman"] & set(font.keys()) == set()
     assert all(note_refs(g.note) <= set(font.keys()) for g in font)
     _run(cut, "restore_glyphs.py", "--group", order[1])

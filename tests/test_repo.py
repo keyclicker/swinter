@@ -66,3 +66,25 @@ def test_the_trims_were_cut_on_this_history():
         done = subprocess.run(["git", "merge-base", "--is-ancestor", rev,
                                "HEAD"], cwd=ROOT, capture_output=True)
         assert done.returncode == 0, f"{rev} is not an ancestor of HEAD"
+
+
+def test_a_trim_was_cut_at_a_revision_before_it():
+    """`cut_at` names a revision that still had the group: its record
+    holds no entry of it. So it is never the trim's own commit, which
+    a squash at landing rewrites, but one the branch started from: a
+    commit of `master` that stays (`c1d93586`, #42)."""
+
+    from swinter import trim
+
+    groups = trim.load(ROOT / trim.RECORD)
+    for rev in sorted({g.cut_at for g in groups}):
+        known = subprocess.run(["git", "cat-file", "-e", f"{rev}^{{commit}}"],
+                               cwd=ROOT, capture_output=True)
+        if known.returncode != 0:
+            pytest.skip(f"{rev} is not in this clone's history")
+        record = subprocess.run(["git", "show", f"{rev}:{trim.RECORD}"],
+                                cwd=ROOT, capture_output=True, text=True)
+        then = record.stdout if record.returncode == 0 else ""
+        cut = [g.id for g in groups if g.cut_at == rev
+               and f'id = "{g.id}"' in then]
+        assert cut == [], f"{rev} has cut {cut} already"

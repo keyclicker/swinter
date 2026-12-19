@@ -19,8 +19,7 @@ an upright cut. From here:
 
 1. SW-261: the maintainer said fix; the four symbols get
    single-storey forms.
-2. His pick: the letter work (SW-151, SW-22, SW-153), or Stage 2
-   (SW-33 first: it brings `cpsp` to Cyrillic and Greek).
+2. His pick: the letter work (SW-151, SW-22, SW-153), or Stage 2.
 
 Found in the dot job, small, each for his approval: SW-321 (`T.`),
 SW-328 (the turned comma of `ģ`), SW-330 (the raised dots of Thin),
@@ -29,8 +28,10 @@ over their zone), SW-345 (built fonts up to 2.3 under a floor).
 
 Automatic casing waits for his call on D-50 (SW-297).
 
-The trim (SW-363, D-100 to D-110) cut the fonts to a core of 992
-characters; the 12 groups come back later, one by one: SW-364.
+The trim (SW-363, D-100 to D-110) cut the fonts to a core; Pinyin
+came back (D-112): 1,002 characters. The 11 other groups come back
+later, one by one: SW-364. Marks sit on Cyrillic and Greek letters
+(D-113); what is left of it: SW-379, SW-380.
 
 Any time, on the maintainer's word only: SW-151 (the kerning that
 fuses `ff`, `ft`).
@@ -1323,46 +1324,6 @@ Hyperglot's version, and test that each language stays written.
 
 ## Stage 2: shaping
 
-### SW-33 Marks do not attach on Cyrillic and Greek (bug)
-
-Inter registers `mark` and `mkmk` (and `cpsp`) for `DFLT` and `latn`
-only; its `cyrl` and `grek` script records hold `kern` alone. HarfBuzz
-picks the `cyrl` record for Cyrillic text, so combining marks stay at
-their default place: `а` + U+0301 (the Ukrainian stress mark) gives
-the acute an offset of (0, 0), where Latin `a` + U+0301 composes or
-attaches. Same in Inter and the port. Check with `hb-shape`, fix the
-`languagesystem` lines of the feature code, test first. Related:
-`rsms/inter#871`.
-
-The same lines bring `cpsp` to Cyrillic and Greek (D-15): `cpsp`
-is registered for `DFLT` and `latn` only. Naming `cyrl` and `grek`
-in the feature code turns it on there (feaLib on a copy, 2026-12-01;
-not tried with `fontc`). So `cpsp` ships in this PR, not in Stage 1.
-
-Measured 2026-12-01 with Hyperglot 0.8.2 on Inter's fonts (living
-languages, primary orthography, base characters): of 605 languages
-that have all their letters, 29 fail its mark attachment check, the
-same in Roman and Italic.
-
-- Greek, both: Modern Greek (13.4 million speakers), Pontic Greek.
-  By this check Inter supports no Greek language.
-- Cyrillic, about 10: Evenki, Dido, Bezhta, Nanai, Khinalugh, Archi,
-  Gilyak, Itelmen. Ukrainian, Russian, Bulgarian and the other large
-  ones pass: they need no unencoded letter + mark.
-- Latin, 20: Zapotec, Buamu, Kom, Ifè, Navajo, Southern Nuni, Lyele,
-  Kako, Marshallese and others. `latn` has `mark`, so these have
-  another cause, not looked at: probably base letters without the
-  anchor.
-
-From SW-275 (closed into this one, D-60): the stress mark on `ї` is
-the same bug, not a dot problem. `ї` + U+0301 or U+0300 (stress in
-Ukrainian dictionaries) leaves the accent unattached, 168 units
-behind the letter (HarfBuzz: offset 0, 0), as after `е ё`. `ї Ї` have
-their `top` anchor on the dots, the narrow ones since #38: once marks
-attach on `cyrl`, the accent stacks over the dots as on `ä` (146
-above them). Check `ї́ ї̀ Ї́` in this issue's test, text and Display,
-Roman and Italic; nothing to draw.
-
 ### SW-111 `cv08` skips plain Greek, `Ĳ`, `Ӏ` and roman numerals (bug)
 
 `cv08` (I with serifs) maps `I` and polytonic `Ἰ Ἱ …`
@@ -1713,7 +1674,8 @@ stable. Each is a visual PR of its own: `uv run
 scripts/restore_glyphs.py --group ID`, then what it prints (rules made
 since the cut, the floors, snapshots, `swinter diff` against the base,
 the proof page). First fix SW-369 to SW-373: before them, no real
-restore. Cut at the revision the record names; characters (Roman
+restore. `pinyin` was checked against each for itself (D-112) and is
+back. Cut at the revision the record names; characters (Roman
 glyphs):
 
 - [ ] `greek` 73 (83): modern Greek. Its return wakes the checks that
@@ -1722,24 +1684,29 @@ glyphs):
 - [ ] `polytonic` 263 (311): after `greek`; most of its lines wait
   for it.
 - [ ] `cyrnorth` 53 (67), `cyrhist` 38 (40): Cyrillic.
-- [ ] `translit` 136 (252), `latrare` 151 (219), `pinyin` 10 (34):
-  Latin.
+- [ ] `translit` 136 (252), `latrare` 151 (219): Latin.
 - [ ] `ipa` 184 (176), `marks` 92 (108), `punct` 41 (59).
 - [ ] `circled` 74 (115): with `ss01` and `ss02` (D-104); 107 of its
   feature lines wait for `marks`.
 - [ ] `pua` 360 (55): Inter's private-use code points. `--group pua`
-  brings them all back, though D-15 dropped them: likely never.
+  brings them all back, though D-15 dropped them: likely never. Ten
+  are on Pinyin's marks; they wait for it (D-112), and six of those
+  marks are unreachable until then (SW-381).
 
 What a group needs of another waits for it in the record and comes
 back with it; `tests/away.py` `FLOORS` rise with each. SW-53's counts
 are of the set before the trim.
 
 Unwritten until then (Hyperglot 0.8.2; D-100, D-109): Greek 13.4M,
-its alphabet but `Ω Δ μ` (D-110); Mandarin 920M and Hakka 48M in
-Pinyin, which lack `Ǔ ǔ Ǖ ǖ Ǘ ǘ Ǚ ǚ Ǜ ǜ Ẑ ẑ` (`pinyin`, `translit`);
-Romanian in Cyrillic, its secondary orthography (`Ӂ ӂ`, `cyrnorth`).
-Of the 672 orthographies the fonts wrote, 82 are no longer written,
-the other 80 of languages under a million speakers. Cut on purpose
+its alphabet but `Ω Δ μ` (D-110); Romanian in Cyrillic, its
+secondary orthography (`Ӂ ӂ`, `cyrnorth`), which the fonts now set
+from `Ж ж` and the breve with the cut letters' ink (D-113). Mandarin
+and Hakka in Pinyin lack `Ẑ ẑ` (`translit`) only; the fonts set them
+from parts, with the base's ink.
+Of the 672 orthographies the fonts wrote, 71 are no longer written,
+the other 69 of languages under a million speakers; 82 before Pinyin
+came back (D-112), whose `Ǔ ǔ` write 11 more, Ewondo's 580k the
+largest. Cut on purpose
 (D-109): auxiliary letters of 11 languages, Serbian and Bosnian
 `ǅ ǆ Ǉ ǈ ǉ Ǌ ǋ ǌ`, Danish `Ǻ ǻ`, Agni and Bissa `Ʊ ʊ`, Southern
 Dagaare `ɦ`, Assyrian Neo-Aramaic `Ḏ ḏ`, Icelandic `Ǫ ǫ`, Algonquin
@@ -1779,11 +1746,18 @@ those of `c1d93586`. To redo after each restore, before its diff
   `dieresistonos_narrow` draws the narrow dots: `dot_rules.py`
   `drawn` with D-83's widths.
 - Round dots built on a part, with `top` on the old dot: `anchors`
-  of `dot_round_two.py`. `translit` 74 glyphs, `latrare` 24, `pinyin`
-  16, `cyrnorth` 11, `polytonic` 5, `greek` 2, `ipa` 1, `marks` 1. A
-  mark set over a round dot inside a glyph (`pinyin` and `translit`:
-  `dieresisacutecomb.lc.round` and the like) keeps its distance from
-  the dot: move it by the dot's rise.
+  of `dot_round_two.py`. `translit` 74 glyphs, `latrare` 24,
+  `cyrnorth` 11, `polytonic` 5, `greek` 2, `ipa` 1, `marks` 1. A
+  mark set over a round dot inside a glyph (`translit`:
+  `dieresisacutecomb.uc.round` and the like) keeps its distance from
+  the dot: move it by the dot's rise, as `scripts/pinyin_rules.py`
+  did for Pinyin (D-112).
+- `greek`: marks act on Greek now (D-113), and `Ω` + U+0301 sets the
+  acute over the letter, where `Ώ` drew the tonos before it. Look at
+  every capital with a tonos typed in parts.
+- A Cyrillic or Latin letter that comes back without `top`, or whose
+  precomposed letter hid a missing anchor: `scripts/mark_anchors.py`
+  (D-113) and `tests/test_marks.py`.
 - Round dots drawn again are Inter's ovals: `circle` of
   `dot_round_two.py`, by D-89. `greek` `dieresistonos.round`,
   `dieresistonos_narrow.round`; `polytonic` `ͼ ͽ` round, in the
@@ -1799,6 +1773,47 @@ those of `c1d93586`. To redo after each restore, before its diff
 Found by the components and the contours of the cut glyphs at
 `c1d93586` (a dot of 4 or 12 points, a comma of 15 or 23): a list to
 start from, each glyph to be looked at.
+
+### SW-379 Cyrillic letters have no `bottom` (bug)
+
+Found 2026-12-19 (D-113). Marks act on Cyrillic now, and every
+Cyrillic letter has `top`; 89 of them, in both styles, have no
+`bottom`: `Б Г Д Ж З К П Ч Ш б г д ж з к п ч ш я` and more
+(`scripts/mark_anchors.py` lists them as `cyrillic`). A mark below
+(U+0323, U+0331) typed after one stands beside it, at offset 0. Add
+`bottom` by Inter's placing, as `top` was, with a test in
+`tests/test_marks.py`.
+
+### SW-380 The stress mark on `ю` stands over its bowl (question)
+
+Found 2026-12-19 (D-113). Inter's `ю` has the `top` of its `o`,
+propagated: `ю́`, the Russian stress mark, stands 221 units right of
+the letter's middle at Regular, over the bowl. `Ю` had only the
+ligature's `top_1 top_2`; it got a `top` in the middle (D-113), so
+`Ю́` and `ю́` differ. Keep the bowl's, or move `ю`'s to the middle:
+his call.
+
+### SW-381 Six Pinyin parts nothing reaches (task)
+
+Found 2026-12-19 (D-112). `dieresisacutecomb.uc`, `dieresiscaroncomb.uc`,
+`dieresisgravecomb.uc`, `dieresismacroncomb.uc`, `acute_compact`,
+`grave_compact` came back exported; at `c1d93586` a private-use code
+point reached each, and those stay with `pua`. The `ccmp` lines that
+reach the `.uc` marks wait for `latrare` and `translit`. `swinter lint`
+has them open (`unreachable_glyphs`, 6 ids in each of the 38 fonts).
+Skip them as parts until a group reaches them, or accept the ids: his
+call; no `accepted-lint.toml` entry until then.
+
+### SW-382 `swinter diff` starts a worker per core (bug)
+
+Found 2026-12-19: twice the machine ran out of memory. On a folder,
+`swinter diff` runs `min(fonts, os.cpu_count())` workers
+(`tools/swinter/diff/__init__.py`); here 24 cores, so the 36 static
+fonts start 24 workers, each over 1.1 GB with the mark tests of
+D-113: about 27 GB of 29. `ulimit -v` bounds each process, not the
+sum. Until fixed, run it as `AGENTS.md` says (`systemd-run --scope -p
+MemoryMax=14G`, `PYTHON_CPU_COUNT=6`). Fix: a `--jobs` option, and a
+default sized by the memory free, not the cores.
 
 ### SW-365 Two lint findings the trim brought (task)
 
@@ -1816,32 +1831,6 @@ glyph that stays:
 
 Both read as kind `check`; accepting them is the maintainer's call.
 
-### SW-368 The fonts still set cut letters, some with a stray mark (bug)
-
-Found 2026-12-10 (SW-363). A letter the trim cut is still set by
-the font, not by a fallback font, two ways:
-
-- Typed composed: HarfBuzz decomposes a precomposed character the
-  font lacks into parts it has. 161 cut characters per style; in
-  Regular 92 draw the base's ink, 69 other ink, 53 of them by 50
-  units or more (Italic 91, 70, 53; Black 87, 74, 65). Set and other
-  ink by group, Regular: translit 89/24, latrare 39/16, cyrnorth
-  12/12, pinyin 10/8, polytonic 6/6, greek 4/3, marks 1/0.
-- Typed decomposed (`d` + U+0327 for `ḑ`, `O` + U+0328 for `Ǫ`,
-  `ж` + U+0306 for `ӂ`): the shaper composed it into its glyph; now
-  the mark sits by its anchors. Of the 442 such spellings `swinter
-  diff` names (`cut_glyphs`, `aalt` aside), 205 draw other ink in
-  Regular, 169 by 50 units or more (Italic 208, 163; Black 211, 190).
-
-Both counted on static fonts against a build of the base: each text
-shaped alone, its contours compared. Where the base glyph lacks the
-anchor, the mark strays: `d` has `bottomr`, not `bottom`; `O`'s
-`ogonek` is at y 744; the 12 Cyrillic letters `Ӂ ӂ Ӓ ӓ Ӛ ӛ Ӫ ӫ Ӭ ӭ
-Ӹ ӹ` set their mark beside the letter, unattached (SW-33). Fix the
-anchors, or let each come back with its group.
-
-## Stage 7: upstream issues and release
-
 ### SW-27 Mark attachment that newer glyphsLib propagates (task)
 
 The port keeps Inter's anchors (glyphsLib 6.7.1). glyphsLib 6.17.2,
@@ -1854,7 +1843,8 @@ one, each with a preview:
 - `j` + U+0300: `j` gets a top anchor, the grave sits above it.
 - `IJ` (U+0132) gets anchors and takes marks.
 - Stacked Vietnamese marks (`ằ`, `Ǖ` + U+0300): a further mark goes
-  above the stack, not into it.
+  above the stack, not into it. Done for the ring (D-113: `ǻ Ǻ` typed
+  in parts); `Ő ű Ӳ ӳ` and the rest keep `top` on the base.
 - `d` + U+F6C3 attaches.
 
 Seen on the proof page of that state, to settle there:

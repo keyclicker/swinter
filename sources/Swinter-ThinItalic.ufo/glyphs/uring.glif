@@ -5,7 +5,7 @@
   <anchor x="506" y="0" name="bottom"/>
   <anchor x="906" y="0" name="ogonek"/>
   <anchor x="1045" y="1118" name="rtophorn"/>
-  <anchor x="691" y="1118" name="top"/>
+  <anchor x="768" y="1585" name="top"/>
   <outline>
     <component base="u"/>
     <component base="ringcomb" xOffset="358"/>

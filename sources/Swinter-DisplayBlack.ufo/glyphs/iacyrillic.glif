@@ -5,6 +5,7 @@
   <note>
 Mirrored /r.sc
 </note>
+  <anchor x="559" y="1056" name="top"/>
   <outline>
     <component base="r.sc" xScale="-1" xOffset="1196"/>
   </outline>

@@ -11,6 +11,7 @@ mirror of b
   <anchor x="1252" y="1490" name="raccent"/>
   <anchor x="653" y="1262" name="top"/>
   <anchor x="1144" y="1490" name="topbar"/>
+  <anchor x="444" y="0" name="cedilla"/>
   <outline>
     <contour>
       <point x="444" y="-16" type="curve" smooth="yes"/>

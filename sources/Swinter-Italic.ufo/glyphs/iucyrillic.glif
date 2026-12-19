@@ -4,9 +4,9 @@
   <unicode hex="044E"/>
   <anchor x="1019" y="0" name="bottom"/>
   <anchor x="1112" y="559" name="center"/>
-  <anchor x="1622" y="552" name="ogonek"/>
   <anchor x="1205" y="1118" name="top"/>
   <anchor x="1207" y="1132" name="tophorn"/>
+  <anchor x="1407" y="0" name="ogonek"/>
   <outline>
     <contour>
       <point x="66" y="0" type="line"/>

@@ -6,6 +6,7 @@
   <anchor x="407" y="745" name="cross"/>
   <anchor x="746" y="1490" name="top"/>
   <anchor x="240" y="1490" name="topl"/>
+  <anchor x="579" y="0" name="cedilla"/>
   <outline>
     <contour>
       <point x="655" y="0" type="line"/>

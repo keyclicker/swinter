@@ -30,13 +30,15 @@ the head of comma and quotes, the straight quotes end with the curly
 ones and stand as their head does, and a quote keeps the floor from
 the letter beside it at `opsz` 14, 23 and 32 (D-74 to D-82). Then
 the trim (SW-363): the fonts keep a
-core of 992 characters, 1,446 glyphs in the Roman and 1,414 in the
-Italic: Latin with Vietnamese and the letters of every living language
-of a million speakers or more, Cyrillic, figures, signs and symbols.
-Greek, the phonetic alphabet, the circled characters with `ss01` and
-`ss02`, and 9 more groups wait in `trimmed.toml`, to come back one by
-one; until then Greek and Mandarin and Hakka in Pinyin are the only
-such languages unwritten (D-100 to D-110, SW-364). Round two of the
+core of 1,002 characters, 1,482 glyphs in the Roman and 1,450 in the
+Italic: Latin with Vietnamese and Pinyin, the letters of every living
+language of a million speakers or more, Cyrillic, figures, signs and
+symbols. Greek, the phonetic alphabet, the circled characters with
+`ss01` and `ss02`, and 8 more groups wait in `trimmed.toml`, to come
+back one by one; until then Greek is the only such language unwritten
+(D-100 to D-110, D-112, SW-364). A mark typed after a letter sits on
+it, in Cyrillic and Greek too, and the cut letters typed in parts set
+their mark as they did (D-113). Round two of the
 dot job (SW-340) is what the maintainer chose from its brief: the
 dots of `ї` are as wide as the dot of `i` on a wider letter, and a
 pair keeps the dots of `її` 1.5 gaps apart; the full stop is as tall
@@ -95,7 +97,9 @@ What comes next: "Next" in `.agents/issues.md`.
   `dot_kerning.py` for its second (SW-296), `dot_rules.py` for the
   dot rules (SW-325), `quote_rules.py` for the quote rules (SW-326),
   `dot_round_two.py` for the dot job's second round (SW-340),
-  `trim_counts.py` for the counts of the trim (SW-363)
+  `trim_counts.py` for the counts of the trim (SW-363),
+  `pinyin_rules.py` for Pinyin's return (SW-378), `mark_anchors.py`
+  for the anchors a typed mark needs (SW-33)
 
 ## Commands
 
@@ -134,7 +138,11 @@ it.
   group; a kept glyph that changes stays open, and kept text the cut
   changes gets the cause `cut_glyphs` (SW-362). A restore needs none.
   Against the base, diff both folders of a `--static` build, `var`
-  and `static` (23 s)
+  and `static` (23 s), one at a time: on a folder it starts a worker
+  per core, over 1 GB each (SW-382). Run it, `pytest` and `--floors`
+  as `systemd-run --user --scope -q -p MemoryMax=14G -- env
+  PYTHON_CPU_COUNT=6 uv run …`, so a runaway kills only itself; never
+  `json.load` a report, they pass 1 GB
 - `swinter lint` (2 s): `fontspector` on the built fonts (`build
   --static` first) against its baseline, `accepted-lint.toml`
 - `swinter proof --before DIR` (<1 s): the page the maintainer judges
@@ -162,9 +170,11 @@ it.
   points, the feature lines and class members that name it, its
   switches' files; a part it leaves to kept glyphs only stays in the
   sources and leaves the fonts (`skipped`); the record takes all of
-  it. `restore_glyphs.py --group ID` brings it back and prints what is
-  left by hand: groups cut at one revision and restored in any order
-  leave the sources byte for byte as they were, but the dead pair of
+  it. `restore_glyphs.py --group ID` brings it back, with its own code
+  points only (another group's waits for that group, D-112), and
+  prints what is left by hand: groups cut at one revision and
+  restored in any order leave the sources byte for byte as they
+  were, but the dead pair of
   SW-360 in each master and text written by hand, such as
   `sources/features/README.md` on `ss01` and `ss02`
   (`tests/test_trim_glyphs.py`). A line naming
@@ -271,6 +281,11 @@ it.
   loses it.
 - Anchors in composites are written out, not propagated (SW-31): an
   anchor moved in a base glyph needs the same move in its composites.
+- Every Cyrillic letter has a `top`, placed as `scripts/mark_anchors.py`
+  says (D-113). A glyph that gets its first anchor needs `base` in the
+  masters' `public.openTypeCategories`: Inter's GDEF classes name only
+  glyphs it gave anchors, and a mark attaches to a base glyph only
+  (`tests/test_marks.py`).
 - The features Glyphs generated are frozen code (SW-32): a new
   suffixed glyph (`.tf`, `.case`) joins no feature by itself.
 - A switch changed on purpose: `pytest tests/test_switches.py

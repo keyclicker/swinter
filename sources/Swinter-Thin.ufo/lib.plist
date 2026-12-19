@@ -242,6 +242,11 @@
       <string>Uring</string>
       <string>Uhungarumlaut</string>
       <string>Uogonek</string>
+      <string>Ucaron</string>
+      <string>Udieresismacron</string>
+      <string>Udieresisacute</string>
+      <string>Udieresiscaron</string>
+      <string>Udieresisgrave</string>
       <string>Udotbelow</string>
       <string>Uhookabove</string>
       <string>Uhornacute</string>
@@ -521,6 +526,11 @@
       <string>uring</string>
       <string>uhungarumlaut</string>
       <string>uogonek</string>
+      <string>ucaron</string>
+      <string>udieresismacron</string>
+      <string>udieresisacute</string>
+      <string>udieresiscaron</string>
+      <string>udieresisgrave</string>
       <string>udotbelow</string>
       <string>uhookabove</string>
       <string>uhornacute</string>
@@ -1219,6 +1229,10 @@
       <string>Sdotbelow.round</string>
       <string>Tdotbelow.round</string>
       <string>Udieresis.round</string>
+      <string>Udieresisacute.round</string>
+      <string>Udieresiscaron.round</string>
+      <string>Udieresisgrave.round</string>
+      <string>Udieresismacron.round</string>
       <string>Udotbelow.round</string>
       <string>Uhorndotbelow.round</string>
       <string>Wdieresis.round</string>
@@ -1257,6 +1271,10 @@
       <string>sdotbelow.round</string>
       <string>tdotbelow.round</string>
       <string>udieresis.round</string>
+      <string>udieresisacute.round</string>
+      <string>udieresiscaron.round</string>
+      <string>udieresisgrave.round</string>
+      <string>udieresismacron.round</string>
       <string>udotbelow.round</string>
       <string>uhorndotbelow.round</string>
       <string>wdieresis.round</string>
@@ -1303,6 +1321,14 @@
       <string>dieresis.round</string>
       <string>dotaccent.round</string>
       <string>dotbelow.round</string>
+      <string>dieresisacutecomb.lc.round</string>
+      <string>dieresisacutecomb.uc.round</string>
+      <string>dieresiscaroncomb.lc.round</string>
+      <string>dieresiscaroncomb.uc.round</string>
+      <string>dieresisgravecomb.lc.round</string>
+      <string>dieresisgravecomb.uc.round</string>
+      <string>dieresismacroncomb.lc.round</string>
+      <string>dieresismacroncomb.uc.round</string>
       <string>Gcommaaccent.round</string>
       <string>Kcommaaccent.round</string>
       <string>Lcommaaccent.round</string>
@@ -1452,6 +1478,14 @@
       <string>cedillacomb</string>
       <string>ogonekcomb</string>
       <string>ogonek.a.2</string>
+      <string>dieresisacutecomb.lc</string>
+      <string>dieresismacroncomb.lc</string>
+      <string>dieresisgravecomb.lc</string>
+      <string>dieresiscaroncomb.lc</string>
+      <string>dieresiscaroncomb.uc</string>
+      <string>dieresismacroncomb.uc</string>
+      <string>dieresisacutecomb.uc</string>
+      <string>dieresisgravecomb.uc</string>
       <string>ringcomb.uc</string>
       <string>circumflexsubcomb</string>
       <string>hookabove_compact</string>
@@ -1813,6 +1847,8 @@
       <string>base</string>
       <key>Kadescendercyrillic</key>
       <string>base</string>
+      <key>Kaverticalstrokecyrillic</key>
+      <string>base</string>
       <key>Kcommaaccent</key>
       <string>base</string>
       <key>Kcommaaccent.round</key>
@@ -1931,6 +1967,8 @@
       <string>base</string>
       <key>P</key>
       <string>base</string>
+      <key>Pe-cy</key>
+      <string>base</string>
       <key>Pe-cy.turn</key>
       <string>base</string>
       <key>Phook</key>
@@ -2009,15 +2047,33 @@
       <string>base</string>
       <key>Ubreve</key>
       <string>base</string>
+      <key>Ucaron</key>
+      <string>base</string>
       <key>Ucircumflex</key>
       <string>base</string>
       <key>Udieresis</key>
       <string>base</string>
       <key>Udieresis.round</key>
       <string>base</string>
+      <key>Udieresisacute</key>
+      <string>base</string>
+      <key>Udieresisacute.round</key>
+      <string>base</string>
+      <key>Udieresiscaron</key>
+      <string>base</string>
+      <key>Udieresiscaron.round</key>
+      <string>base</string>
       <key>Udieresiscyrillic</key>
       <string>base</string>
       <key>Udieresiscyrillic.round</key>
+      <string>base</string>
+      <key>Udieresisgrave</key>
+      <string>base</string>
+      <key>Udieresisgrave.round</key>
+      <string>base</string>
+      <key>Udieresismacron</key>
+      <string>base</string>
+      <key>Udieresismacron.round</key>
       <string>base</string>
       <key>Udotbelow</key>
       <string>base</string>
@@ -2253,7 +2309,11 @@
       <string>base</string>
       <key>afii10017</key>
       <string>base</string>
+      <key>afii10018</key>
+      <string>base</string>
       <key>afii10019</key>
+      <string>base</string>
+      <key>afii10021</key>
       <string>base</string>
       <key>afii10022</key>
       <string>base</string>
@@ -2276,6 +2336,8 @@
       <key>afii10034</key>
       <string>base</string>
       <key>afii10035</key>
+      <string>base</string>
+      <key>afii10038</key>
       <string>base</string>
       <key>afii10039</key>
       <string>base</string>
@@ -2354,6 +2416,8 @@
       <key>b.sups</key>
       <string>base</string>
       <key>baht</key>
+      <string>base</string>
+      <key>becyrillic</key>
       <string>base</string>
       <key>bhook</key>
       <string>base</string>
@@ -2467,6 +2531,8 @@
       <string>base</string>
       <key>ddotbelow.round</key>
       <string>base</string>
+      <key>decyrillic</key>
+      <string>base</string>
       <key>degreecentigrade</key>
       <string>base</string>
       <key>degreefarenheit</key>
@@ -2544,6 +2610,8 @@
       <key>edotbelow</key>
       <string>base</string>
       <key>edotbelow.round</key>
+      <string>base</string>
+      <key>efcyrillic</key>
       <string>base</string>
       <key>egrave</key>
       <string>base</string>
@@ -2655,6 +2723,8 @@
       <string>base</string>
       <key>hadescendercyrillic</key>
       <string>base</string>
+      <key>hardsigncyrillic</key>
+      <string>base</string>
       <key>hbar</key>
       <string>base</string>
       <key>hcircumflex</key>
@@ -2680,6 +2750,8 @@
       <key>i.sups.round</key>
       <string>base</string>
       <key>iacute</key>
+      <string>base</string>
+      <key>iacyrillic</key>
       <string>base</string>
       <key>ibar</key>
       <string>base</string>
@@ -2753,6 +2825,8 @@
       <string>base</string>
       <key>jdotless</key>
       <string>base</string>
+      <key>jecyrillic</key>
+      <string>base</string>
       <key>k</key>
       <string>base</string>
       <key>k.base</key>
@@ -2766,6 +2840,8 @@
       <key>kacyrillic</key>
       <string>base</string>
       <key>kadescendercyrillic</key>
+      <string>base</string>
+      <key>kaverticalstrokecyrillic</key>
       <string>base</string>
       <key>kcommaaccent</key>
       <string>base</string>
@@ -2856,6 +2932,8 @@
       <key>nineroman</key>
       <string>base</string>
       <key>nineroman.round</key>
+      <string>base</string>
+      <key>njecyrillic</key>
       <string>base</string>
       <key>nlfthook</key>
       <string>base</string>
@@ -3069,6 +3147,8 @@
       <string>base</string>
       <key>sixroman.round</key>
       <string>base</string>
+      <key>softsigncyrillic</key>
+      <string>base</string>
       <key>t</key>
       <string>base</string>
       <key>t.1</key>
@@ -3183,6 +3263,8 @@
       <string>base</string>
       <key>ubreve</key>
       <string>base</string>
+      <key>ucaron</key>
+      <string>base</string>
       <key>ucircumflex</key>
       <string>base</string>
       <key>ucyrillic</key>
@@ -3191,9 +3273,25 @@
       <string>base</string>
       <key>udieresis.round</key>
       <string>base</string>
+      <key>udieresisacute</key>
+      <string>base</string>
+      <key>udieresisacute.round</key>
+      <string>base</string>
+      <key>udieresiscaron</key>
+      <string>base</string>
+      <key>udieresiscaron.round</key>
+      <string>base</string>
       <key>udieresiscyrillic</key>
       <string>base</string>
       <key>udieresiscyrillic.round</key>
+      <string>base</string>
+      <key>udieresisgrave</key>
+      <string>base</string>
+      <key>udieresisgrave.round</key>
+      <string>base</string>
+      <key>udieresismacron</key>
+      <string>base</string>
+      <key>udieresismacron.round</key>
       <string>base</string>
       <key>udotbelow</key>
       <string>base</string>
@@ -3286,6 +3384,8 @@
       <key>v.subs</key>
       <string>base</string>
       <key>v.sups</key>
+      <string>base</string>
+      <key>vecyrillic</key>
       <string>base</string>
       <key>vturn</key>
       <string>base</string>
@@ -3678,10 +3778,28 @@
       <string>uni040B</string>
       <key>U-cy</key>
       <string>uni0423</string>
+      <key>Ucaron</key>
+      <string>uni01D3</string>
+      <key>Udieresisacute</key>
+      <string>uni01D7</string>
+      <key>Udieresisacute.round</key>
+      <string>uni01D7.round</string>
+      <key>Udieresiscaron</key>
+      <string>uni01D9</string>
+      <key>Udieresiscaron.round</key>
+      <string>uni01D9.round</string>
       <key>Udieresiscyrillic</key>
       <string>uni04F0</string>
       <key>Udieresiscyrillic.round</key>
       <string>uni04F0.round</string>
+      <key>Udieresisgrave</key>
+      <string>uni01DB</string>
+      <key>Udieresisgrave.round</key>
+      <string>uni01DB.round</string>
+      <key>Udieresismacron</key>
+      <string>uni01D5</string>
+      <key>Udieresismacron.round</key>
+      <string>uni01D5.round</string>
       <key>Udotbelow</key>
       <string>uni1EE4</string>
       <key>Udotbelow.round</key>
@@ -4564,12 +4682,30 @@
       <string>uni2154</string>
       <key>ubar</key>
       <string>uni0289</string>
+      <key>ucaron</key>
+      <string>uni01D4</string>
       <key>ucyrillic</key>
       <string>uni0443</string>
+      <key>udieresisacute</key>
+      <string>uni01D8</string>
+      <key>udieresisacute.round</key>
+      <string>uni01D8.round</string>
+      <key>udieresiscaron</key>
+      <string>uni01DA</string>
+      <key>udieresiscaron.round</key>
+      <string>uni01DA.round</string>
       <key>udieresiscyrillic</key>
       <string>uni04F1</string>
       <key>udieresiscyrillic.round</key>
       <string>uni04F1.round</string>
+      <key>udieresisgrave</key>
+      <string>uni01DC</string>
+      <key>udieresisgrave.round</key>
+      <string>uni01DC.round</string>
+      <key>udieresismacron</key>
+      <string>uni01D6</string>
+      <key>udieresismacron.round</key>
+      <string>uni01D6.round</string>
       <key>udotbelow</key>
       <string>uni1EE5</string>
       <key>udotbelow.round</key>
@@ -4703,8 +4839,6 @@
       <string>tcommaaccent.1.round</string>
       <string>tdotbelow.1</string>
       <string>tdotbelow.1.round</string>
-      <string>acute_compact</string>
-      <string>grave_compact</string>
       <string>circumflexsubcomb</string>
       <string>_part.f_base</string>
       <string>r.sc</string>

@@ -310,6 +310,15 @@
       <string>Uring</string>
       <string>Uhungarumlaut</string>
       <string>Uogonek</string>
+      <string>Ucaron</string>
+      <string>Udieresismacron.round</string>
+      <string>Udieresismacron</string>
+      <string>Udieresisacute.round</string>
+      <string>Udieresisacute</string>
+      <string>Udieresiscaron.round</string>
+      <string>Udieresiscaron</string>
+      <string>Udieresisgrave.round</string>
+      <string>Udieresisgrave</string>
       <string>Udotbelow.round</string>
       <string>Udotbelow</string>
       <string>Uhookabove</string>
@@ -1264,6 +1273,15 @@
       <string>uring</string>
       <string>uhungarumlaut</string>
       <string>uogonek</string>
+      <string>ucaron</string>
+      <string>udieresismacron.round</string>
+      <string>udieresismacron</string>
+      <string>udieresisacute.round</string>
+      <string>udieresisacute</string>
+      <string>udieresiscaron.round</string>
+      <string>udieresiscaron</string>
+      <string>udieresisgrave.round</string>
+      <string>udieresisgrave</string>
       <string>udotbelow.round</string>
       <string>udotbelow</string>
       <string>uhookabove</string>
@@ -1829,6 +1847,15 @@
       <string>Uring</string>
       <string>Uhungarumlaut</string>
       <string>Uogonek</string>
+      <string>Ucaron</string>
+      <string>Udieresismacron.round</string>
+      <string>Udieresismacron</string>
+      <string>Udieresisacute.round</string>
+      <string>Udieresisacute</string>
+      <string>Udieresiscaron.round</string>
+      <string>Udieresiscaron</string>
+      <string>Udieresisgrave.round</string>
+      <string>Udieresisgrave</string>
       <string>Udotbelow.round</string>
       <string>Udotbelow</string>
       <string>Uhookabove</string>
@@ -2673,6 +2700,15 @@
       <string>uring</string>
       <string>uhungarumlaut</string>
       <string>uogonek</string>
+      <string>ucaron</string>
+      <string>udieresismacron.round</string>
+      <string>udieresismacron</string>
+      <string>udieresisacute.round</string>
+      <string>udieresisacute</string>
+      <string>udieresiscaron.round</string>
+      <string>udieresiscaron</string>
+      <string>udieresisgrave.round</string>
+      <string>udieresisgrave</string>
       <string>udotbelow.round</string>
       <string>udotbelow</string>
       <string>uhookabove</string>

@@ -3,6 +3,7 @@
   <advance width="1961"/>
   <unicode hex="0428"/>
   <anchor x="1688" y="0" name="cyrtic"/>
+  <anchor x="1135" y="1490" name="top"/>
   <outline>
     <contour>
       <point x="334" y="1490" type="line"/>

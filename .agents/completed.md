@@ -35,6 +35,9 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   top on the capital height at Regular; text Black, 96 above, is left.
 - SW-30, 2026-11-30, #6: the 18 static instances per style, Display too,
   in `Inter-*-Static.designspace`.
+- SW-33, 2026-12-19, #48: marks act on Cyrillic and Greek; every
+  Cyrillic letter has a `top`, and `d D O o` and the ring the anchors
+  their cut letters hid (D-113).
 - SW-34, 2026-11-30, #10: closed, `remove_overlaps` sets every lsb itself
   (SW-44).
 - SW-40, 2026-11-30, #6: stale ruff exclude removed.
@@ -123,5 +126,9 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   `swinter diff --trimmed`.
 - SW-363, 2026-12-10, #43: the trim: 12 groups cut, 992 characters
   and 1,445 glyphs left in the Roman (D-100 to D-110).
+- SW-368, 2026-12-19, #48: the 12 Cyrillic cut letters typed in parts
+  set as before, no mark beside its letter is left but Greek's (D-113).
 - SW-374, 2026-12-11, #44: `--floors` takes the tucks of thinned
   kerning groups again, over the letters left; the test checks all (D-85).
+- SW-378, 2026-12-19, #48: Pinyin is back by today's rules; a restore
+  maps only its own group's code points (D-112).

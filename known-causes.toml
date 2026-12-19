@@ -39,17 +39,16 @@ and specials were claimed without a character before. Metadata only: no glyph \
 changes. A group a trim brings back sets its bits again."""
 
 [cut_glyphs]
-issue = "SW-368"
+issue = "SW-364"
 title = "Kept letters typed with a mark, once a cut letter"
 text = """\
 A letter the trim cut, typed as a letter and a combining mark (d with \
 a cedilla for ḑ, O with an ogonek for Ǫ): the shaper used to put \
 the cut letter's glyph in their place; now the mark sits on the \
-letter by its anchors. Most look as before; where an anchor is \
-missing or elsewhere, the mark strays (d has no bottom anchor, O's \
-ogonek anchor is high, Cyrillic marks do not attach: SW-33). A cut \
-letter typed as itself is set so too, no fallback font takes over: \
-the shaper splits it into the letter and mark the font has (161 per \
-style; the page's first lines show them). Each comes back with its \
-group, or the anchors get fixed. Also: an aalt alternate the trim \
-took, set beside these in a test."""
+letter by its anchors, as the cut letter had it, in Cyrillic and \
+Greek too (D-113). A cut letter typed as itself is set so too, no \
+fallback font takes over: the shaper splits it into the letter and \
+mark the font has (151 per style). Most look as before; a second \
+mark may stack a little higher or lower, Greek's tonos stands over \
+the letter until Greek comes back. Each comes back with its group. \
+Also: an aalt alternate the trim took, set beside these in a test."""

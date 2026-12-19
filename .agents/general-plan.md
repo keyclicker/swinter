@@ -27,7 +27,7 @@ time.
 9. Finish the coverage of Latin, Cyrillic and Greek: every living
    language written in them has its letters and shapes right. Other
    scripts: maybe later, not now. A stable core first: the fonts are
-   trimmed to 992 characters, and the cut groups, Greek among them,
+   trimmed to 1,002 characters, and the cut groups, Greek among them,
    come back one by one (D-100, D-105).
 
 ## Rules

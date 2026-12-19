@@ -4,6 +4,7 @@
   <unicode hex="0432"/>
   <guideline x="-147" y="992" angle="0"/>
   <guideline x="-147" y="612" angle="0"/>
+  <anchor x="719" y="1118" name="top"/>
   <outline>
     <contour>
       <point x="10" y="0" type="line"/>

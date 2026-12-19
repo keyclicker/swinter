@@ -528,16 +528,34 @@
     <string>U_acute.glif</string>
     <key>Ubreve</key>
     <string>U_breve.glif</string>
+    <key>Ucaron</key>
+    <string>U_caron.glif</string>
     <key>Ucircumflex</key>
     <string>U_circumflex.glif</string>
     <key>Udieresis</key>
     <string>U_dieresis.glif</string>
     <key>Udieresis.round</key>
     <string>U_dieresis.round.glif</string>
+    <key>Udieresisacute</key>
+    <string>U_dieresisacute.glif</string>
+    <key>Udieresisacute.round</key>
+    <string>U_dieresisacute.round.glif</string>
+    <key>Udieresiscaron</key>
+    <string>U_dieresiscaron.glif</string>
+    <key>Udieresiscaron.round</key>
+    <string>U_dieresiscaron.round.glif</string>
     <key>Udieresiscyrillic</key>
     <string>U_dieresiscyrillic.glif</string>
     <key>Udieresiscyrillic.round</key>
     <string>U_dieresiscyrillic.round.glif</string>
+    <key>Udieresisgrave</key>
+    <string>U_dieresisgrave.glif</string>
+    <key>Udieresisgrave.round</key>
+    <string>U_dieresisgrave.round.glif</string>
+    <key>Udieresismacron</key>
+    <string>U_dieresismacron.glif</string>
+    <key>Udieresismacron.round</key>
+    <string>U_dieresismacron.round.glif</string>
     <key>Udotbelow</key>
     <string>U_dotbelow.glif</string>
     <key>Udotbelow.round</key>
@@ -1236,6 +1254,22 @@
     <string>dieresis.glif</string>
     <key>dieresis.round</key>
     <string>dieresis.round.glif</string>
+    <key>dieresisacutecomb.lc</key>
+    <string>dieresisacutecomb.lc.glif</string>
+    <key>dieresisacutecomb.lc.round</key>
+    <string>dieresisacutecomb.lc.round.glif</string>
+    <key>dieresisacutecomb.uc</key>
+    <string>dieresisacutecomb.uc.glif</string>
+    <key>dieresisacutecomb.uc.round</key>
+    <string>dieresisacutecomb.uc.round.glif</string>
+    <key>dieresiscaroncomb.lc</key>
+    <string>dieresiscaroncomb.lc.glif</string>
+    <key>dieresiscaroncomb.lc.round</key>
+    <string>dieresiscaroncomb.lc.round.glif</string>
+    <key>dieresiscaroncomb.uc</key>
+    <string>dieresiscaroncomb.uc.glif</string>
+    <key>dieresiscaroncomb.uc.round</key>
+    <string>dieresiscaroncomb.uc.round.glif</string>
     <key>dieresiscomb</key>
     <string>dieresiscomb.glif</string>
     <key>dieresiscomb.narrow</key>
@@ -1244,6 +1278,22 @@
     <string>dieresiscomb.narrow.round.glif</string>
     <key>dieresiscomb.round</key>
     <string>dieresiscomb.round.glif</string>
+    <key>dieresisgravecomb.lc</key>
+    <string>dieresisgravecomb.lc.glif</string>
+    <key>dieresisgravecomb.lc.round</key>
+    <string>dieresisgravecomb.lc.round.glif</string>
+    <key>dieresisgravecomb.uc</key>
+    <string>dieresisgravecomb.uc.glif</string>
+    <key>dieresisgravecomb.uc.round</key>
+    <string>dieresisgravecomb.uc.round.glif</string>
+    <key>dieresismacroncomb.lc</key>
+    <string>dieresismacroncomb.lc.glif</string>
+    <key>dieresismacroncomb.lc.round</key>
+    <string>dieresismacroncomb.lc.round.glif</string>
+    <key>dieresismacroncomb.uc</key>
+    <string>dieresismacroncomb.uc.glif</string>
+    <key>dieresismacroncomb.uc.round</key>
+    <string>dieresismacroncomb.uc.round.glif</string>
     <key>divide</key>
     <string>divide.glif</string>
     <key>divide.case</key>
@@ -2684,6 +2734,8 @@
     <string>ubar.glif</string>
     <key>ubreve</key>
     <string>ubreve.glif</string>
+    <key>ucaron</key>
+    <string>ucaron.glif</string>
     <key>ucircumflex</key>
     <string>ucircumflex.glif</string>
     <key>ucyrillic</key>
@@ -2692,10 +2744,26 @@
     <string>udieresis.glif</string>
     <key>udieresis.round</key>
     <string>udieresis.round.glif</string>
+    <key>udieresisacute</key>
+    <string>udieresisacute.glif</string>
+    <key>udieresisacute.round</key>
+    <string>udieresisacute.round.glif</string>
+    <key>udieresiscaron</key>
+    <string>udieresiscaron.glif</string>
+    <key>udieresiscaron.round</key>
+    <string>udieresiscaron.round.glif</string>
     <key>udieresiscyrillic</key>
     <string>udieresiscyrillic.glif</string>
     <key>udieresiscyrillic.round</key>
     <string>udieresiscyrillic.round.glif</string>
+    <key>udieresisgrave</key>
+    <string>udieresisgrave.glif</string>
+    <key>udieresisgrave.round</key>
+    <string>udieresisgrave.round.glif</string>
+    <key>udieresismacron</key>
+    <string>udieresismacron.glif</string>
+    <key>udieresismacron.round</key>
+    <string>udieresismacron.round.glif</string>
     <key>udotbelow</key>
     <string>udotbelow.glif</string>
     <key>udotbelow.round</key>

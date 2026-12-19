@@ -4,10 +4,10 @@
   <unicode hex="01A0"/>
   <anchor x="678" y="0" name="bottom"/>
   <anchor x="801" y="745" name="center"/>
-  <anchor x="1535" y="893" name="ogonek"/>
   <anchor x="330" y="1490" name="tonos"/>
   <anchor x="924" y="1490" name="top"/>
   <anchor x="928" y="1514" name="tophorn"/>
+  <anchor x="1243" y="0" name="ogonek"/>
   <outline>
     <contour>
       <point x="888" y="1282" type="line"/>

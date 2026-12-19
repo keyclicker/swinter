@@ -5,6 +5,7 @@
 recipe: offset curve 30, no auto; then redrawn two circles manually for perfect fit.
 </note>
   <anchor x="432" y="1118" name="_top"/>
+  <anchor x="432" y="1723" name="top"/>
   <outline>
     <contour>
       <point x="432" y="1199" type="curve" smooth="yes"/>

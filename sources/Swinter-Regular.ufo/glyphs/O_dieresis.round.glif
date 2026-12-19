@@ -4,10 +4,10 @@
   <guideline x="1652" y="1556" angle="0"/>
   <anchor x="784" y="0" name="bottom"/>
   <anchor x="784" y="745" name="center"/>
-  <anchor x="1444" y="744" name="ogonek"/>
   <anchor x="262" y="1490" name="tonos"/>
   <anchor x="784" y="1910" name="top"/>
   <anchor x="784" y="1510" name="tophorn"/>
+  <anchor x="1167" y="0" name="ogonek"/>
   <outline>
     <component base="O"/>
     <component base="dieresiscomb.round" xOffset="179" yOffset="372"/>

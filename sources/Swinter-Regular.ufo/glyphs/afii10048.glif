@@ -14,6 +14,7 @@
   <anchor x="275" y="1490" name="top_1"/>
   <anchor x="1296" y="1490" name="top_2"/>
   <anchor x="1296" y="1510" name="tophorn"/>
+  <anchor x="1068" y="1490" name="top"/>
   <outline>
     <contour>
       <point x="686" y="832" type="line"/>
