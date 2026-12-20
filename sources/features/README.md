@@ -7,7 +7,7 @@ or regenerates anything here (SW-32).
 | ---------------------- | ------------------------------------ |
 | `Swinter-Roman.fea`    | the whole feature file of the Roman  |
 | `Swinter-Italic.fea`   | the same for the Italic              |
-| the 13 they include    | one feature's rules each, no wrapper |
+| the 15 they include    | one feature's rules each, no wrapper |
 | `subs.fea`, `sups.fea` | nothing the build reads (see below)  |
 
 ## How it is wired
@@ -33,10 +33,13 @@ or regenerates anything here (SW-32).
   | `cv03` | alternate `ß`        | `cv03-germandbls.fea`      |
   | `cv04` | footless tabular `1` | `cv04-one_tf.fea`          |
   | `cv05` | single-storey `a`    | `cv05-single-storey-a.fea` |
+  | `cv07` | flat-topped `t`      | `cv07-flat-t.fea`          |
+  | `cv08` | steep tail of `Q`    | `cv08-q-steep-tail.fea`    |
   | `ss03` | arrows: `->`, `<=>`  | `ss03-arrows.fea`          |
   | `ss04` | round punctuation    | the style's file           |
 
   `cv05` is the Roman's only: the Italic `a` is single-storey.
+  `cv06` waits for the leg of `R` (D-120).
   `ss01` (circled) and `ss02` (squared) went with the circled group
   (D-104): their tags wait for it in `trimmed.toml`.
 
@@ -51,11 +54,17 @@ or regenerates anything here (SW-32).
 - `cv05-single-storey-a.fea` turns every `a` single-storey (SW-251):
   each glyph that is `a` or built on it has its twin built on `a.1`
   (`tests/test_features.py`). The Italic `a` is single-storey already.
+- `cv07-flat-t.fea` and `cv08-q-steep-tail.fea` bring back what Inter
+  drew where the letters stage gave a new shape (D-120): the `t` with
+  a flat top, Inter's bar and advance (`t.2`, and every glyph built on
+  `t`; the Roman's `₧` by a rule in its own file, the Italic draws
+  it whole), and the tail of `Q` (`Q.1`). `tests/test_letter_rules.py`
+  holds a rule for each form.
 - `ss04` in each style's file turns the square punctuation, the
   default since SW-19, round: one rule per glyph that carries a dot,
   comma or quote, to its `.round` twin (`tests/test_features.py`).
-  The `cv01`, `cv02` and `cv05` rules name the `.round` forms too, so
-  the switches combine.
+  The `cv01`, `cv02`, `cv05` and `cv07` rules name the `.round` forms
+  too, so the switches combine.
 - `aalt` names the features whose alternates it offers, in order; the
   build puts every glyph's list into one alternate substitution
   (`swinter.build.join_aalt`, SW-190), and `tests/test_aalt.py` shapes

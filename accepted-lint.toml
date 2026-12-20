@@ -26,7 +26,10 @@
 # SW-45 overlap ids, the comma's own, measured with skia-pathops.
 # Pinyin back (D-112, 2026-12-19): its 9 overlap ids of `c1d93586`
 # come back with its glyphs; no other id came in (the 6 unreachable
-# parts it brought are open, SW-381).
+# parts it brought are open, SW-381). The letters (D-120, 2026-12-19):
+# Inter's `t` and `Q`, kept as `t.2` and `Q.1` for `cv07` and `cv08`,
+# add the SW-45 overlap ids their defaults have, 72 in all; no other
+# id came in (`tcaron.2` doubles a finding open for `tcaron`).
 
 # -- case_mapping:missing-case-counterparts ------------------------------------
 
@@ -228,6 +231,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:Oslash",
     "overlaps_bit:no-overlaps-bit:P",
     "overlaps_bit:no-overlaps-bit:Q",
+    "overlaps_bit:no-overlaps-bit:Q.1",
     "overlaps_bit:no-overlaps-bit:R",
     "overlaps_bit:no-overlaps-bit:Racute",
     "overlaps_bit:no-overlaps-bit:Rcaron",
@@ -461,10 +465,15 @@ ids = [
     "overlaps_bit:no-overlaps-bit:sterling",
     "overlaps_bit:no-overlaps-bit:summation",
     "overlaps_bit:no-overlaps-bit:t",
+    "overlaps_bit:no-overlaps-bit:t.2",
     "overlaps_bit:no-overlaps-bit:t.subs",
+    "overlaps_bit:no-overlaps-bit:t.2.subs",
     "overlaps_bit:no-overlaps-bit:t.sups",
+    "overlaps_bit:no-overlaps-bit:t.2.sups",
     "overlaps_bit:no-overlaps-bit:tbar",
+    "overlaps_bit:no-overlaps-bit:tbar.2",
     "overlaps_bit:no-overlaps-bit:tcaron",
+    "overlaps_bit:no-overlaps-bit:tcaron.2",
     "overlaps_bit:no-overlaps-bit:tel",
     "overlaps_bit:no-overlaps-bit:three.1",
     "overlaps_bit:no-overlaps-bit:threequarters",
@@ -504,6 +513,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni0157",
     "overlaps_bit:no-overlaps-bit:uni0157.round",
     "overlaps_bit:no-overlaps-bit:uni0163",
+    "overlaps_bit:no-overlaps-bit:uni0163.2",
     "overlaps_bit:no-overlaps-bit:uni0187",
     "overlaps_bit:no-overlaps-bit:uni0188",
     "overlaps_bit:no-overlaps-bit:uni018A",
@@ -539,7 +549,9 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni021A.1",
     "overlaps_bit:no-overlaps-bit:uni021A.round",
     "overlaps_bit:no-overlaps-bit:uni021B",
+    "overlaps_bit:no-overlaps-bit:uni021B.2",
     "overlaps_bit:no-overlaps-bit:uni021B.round",
+    "overlaps_bit:no-overlaps-bit:uni021B.2.round",
     "overlaps_bit:no-overlaps-bit:uni0244",
     "overlaps_bit:no-overlaps-bit:uni0245",
     "overlaps_bit:no-overlaps-bit:uni024C",
@@ -680,8 +692,11 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni1E5A",
     "overlaps_bit:no-overlaps-bit:uni1E5A.round",
     "overlaps_bit:no-overlaps-bit:uni1E6D",
+    "overlaps_bit:no-overlaps-bit:uni1E6D.2",
     "overlaps_bit:no-overlaps-bit:uni1E6D.round",
+    "overlaps_bit:no-overlaps-bit:uni1E6D.2.round",
     "overlaps_bit:no-overlaps-bit:uni1E71",
+    "overlaps_bit:no-overlaps-bit:uni1E71.2",
     "overlaps_bit:no-overlaps-bit:uni1E8A",
     "overlaps_bit:no-overlaps-bit:uni1E8A.round",
     "overlaps_bit:no-overlaps-bit:uni1E8B",
@@ -878,7 +893,16 @@ ids = [
     "overlaps_bit:no-overlaps-bit:zero.sups.slash",
     "overlaps_bit:no-overlaps-bit:zero.tf.slash",
 ]
-hits = 693
+hits = 705
+kind = "defect"
+cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
+
+[[accept]]
+font = "SwinterVariable"
+ids = [
+    "overlaps_bit:no-overlaps-bit:peseta.2",
+]
+hits = 1
 kind = "defect"
 cause = "SW-45: no OVERLAP_SIMPLE flag on glyphs with overlapping contours, as in Inter's variable fonts"
 
@@ -1006,6 +1030,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:scedilla",
     "overlaps_bit:no-overlaps-bit:uni012F.ccmp",
     "overlaps_bit:no-overlaps-bit:uni0163",
+    "overlaps_bit:no-overlaps-bit:uni0163.2",
     "overlaps_bit:no-overlaps-bit:uni0197",
     "overlaps_bit:no-overlaps-bit:uni0197.1",
     "overlaps_bit:no-overlaps-bit:uni021A",
@@ -1042,7 +1067,7 @@ ids = [
     "overlaps_bit:no-overlaps-bit:uni04B9",
     "overlaps_bit:no-overlaps-bit:uogonek",
 ]
-hits = 66
+hits = 67
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -1105,9 +1130,10 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 font = "Swinter-ExtraLight"
 ids = [
     "overlaps_bit:no-overlaps-bit:tcaron",
+    "overlaps_bit:no-overlaps-bit:tcaron.2",
     "overlaps_bit:no-overlaps-bit:uni0459",
 ]
-hits = 2
+hits = 3
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -1115,9 +1141,10 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 font = "Swinter-ExtraLightItalic"
 ids = [
     "overlaps_bit:no-overlaps-bit:tcaron",
+    "overlaps_bit:no-overlaps-bit:tcaron.2",
     "overlaps_bit:no-overlaps-bit:uni0459",
 ]
-hits = 2
+hits = 3
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -1155,9 +1182,10 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 font = "SwinterDisplay-Black"
 ids = [
     "overlaps_bit:no-overlaps-bit:peseta",
+    "overlaps_bit:no-overlaps-bit:peseta.2",
     "overlaps_bit:no-overlaps-bit:uni0459",
 ]
-hits = 2
+hits = 3
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -1176,9 +1204,10 @@ font = [
 ]
 ids = [
     "overlaps_bit:no-overlaps-bit:peseta",
+    "overlaps_bit:no-overlaps-bit:peseta.2",
     "overlaps_bit:no-overlaps-bit:uni0459",
 ]
-hits = 2
+hits = 3
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -1186,9 +1215,10 @@ cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND f
 font = "SwinterDisplay-ExtraBold"
 ids = [
     "overlaps_bit:no-overlaps-bit:peseta",
+    "overlaps_bit:no-overlaps-bit:peseta.2",
     "overlaps_bit:no-overlaps-bit:uni0459",
 ]
-hits = 2
+hits = 3
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 
@@ -1208,9 +1238,10 @@ font = [
 ]
 ids = [
     "overlaps_bit:no-overlaps-bit:peseta",
+    "overlaps_bit:no-overlaps-bit:peseta.2",
     "overlaps_bit:no-overlaps-bit:uni0459",
 ]
-hits = 2
+hits = 3
 kind = "defect"
 cause = "SW-45: composites with overlapping components and no OVERLAP_COMPOUND flag, as in Inter's statics"
 

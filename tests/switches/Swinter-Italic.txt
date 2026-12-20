@@ -1,4 +1,4 @@
-aalt names: locl sinf numr dnom case subs sups tnum ordn ss04 zero cv01 cv02 cv03 cv04
+aalt names: locl sinf numr dnom case subs sups tnum ordn ss04 zero cv01 cv02 cv03 cv04 cv07 cv08
 aalt=1 U+0020: space.tf
 aalt=1 U+0021: exclam.round
 aalt=1 U+0028: parenleft.subs
@@ -28,6 +28,7 @@ aalt=1 U+0040: at.case
 aalt=1 U+0041: ordfeminine
 aalt=1 U+0049: I.1
 aalt=1 U+004F: ordmasculine
+aalt=1 U+0051: Q.1
 aalt=1 U+005B: bracketleft.subs
 aalt=1 U+005D: bracketright.subs
 aalt=1 U+0061: a.subs
@@ -112,6 +113,8 @@ aalt=1 U+0157: uni0157.round
 aalt=1 U+015E: uni0218
 aalt=1 U+015F: uni0219
 aalt=1 U+0163: uni021B
+aalt=1 U+0165: tcaron.2
+aalt=1 U+0167: tbar.2
 aalt=1 U+0178: Ydieresis.round
 aalt=1 U+017B: Zdotaccent.round
 aalt=1 U+017C: zdotaccent.round
@@ -168,6 +171,7 @@ aalt=1 U+1E62: uni1E62.round
 aalt=1 U+1E63: uni1E63.round
 aalt=1 U+1E6C: uni1E6C.round
 aalt=1 U+1E6D: uni1E6D.round
+aalt=1 U+1E71: uni1E71.2
 aalt=1 U+1E84: Wdieresis.round
 aalt=1 U+1E85: wdieresis.round
 aalt=1 U+1E8A: uni1E8A.round
@@ -216,6 +220,7 @@ aalt=1 U+2026: ellipsis.round
 aalt=1 U+2070: zero.sups.slash
 aalt=1 U+2071: i.sups.round
 aalt=1 U+2080: zero.subs.slash
+aalt=1 U+209C: t.2.subs
 aalt=1 U+2170: uni2170.round
 aalt=1 U+2171: uni2171.round
 aalt=1 U+2172: uni2172.round
@@ -316,7 +321,10 @@ aalt=2 U+00F7: divide.tf
 aalt=2 U+0130: Idotaccent.1
 aalt=2 U+013C: uni013C.1
 aalt=2 U+0140: ldot.1
+aalt=2 U+0163: uni0163.2
+aalt=2 U+021B: uni021B.2
 aalt=2 U+0407: uni0407.1
+aalt=2 U+1E6D: uni1E6D.2
 aalt=2 U+1ECA: uni1ECA.1
 aalt=2 U+2212: minus.numr
 aalt=2 U+2248: approxequal.tf
@@ -348,6 +356,7 @@ aalt=3 U+006A: j.round
 aalt=3 U+006C: l.1
 aalt=3 U+006E: n.sups
 aalt=3 U+006F: ordmasculine
+aalt=3 U+0074: t.2
 aalt=3 U+00F7: divide.round
 aalt=3 U+2212: minus.dnom
 aalt=4 U+0028: parenleft.case
@@ -464,6 +473,15 @@ cv02 U+0407: uni0407.1
 cv02 U+1EC8: uni1EC8.1
 cv02 U+1ECA: uni1ECA.1
 cv03 U+00DF: germandbls.1
+cv07 U+0074: t.2
+cv07 U+0163: uni0163.2
+cv07 U+0165: tcaron.2
+cv07 U+0167: tbar.2
+cv07 U+021B: uni021B.2
+cv07 U+1E6D: uni1E6D.2
+cv07 U+1E71: uni1E71.2
+cv07 U+209C: t.2.subs
+cv08 U+0051: Q.1
 dnom U+0028: parenleft.dnom
 dnom U+0029: parenright.dnom
 dnom U+002B: plus.dnom
@@ -858,6 +876,11 @@ cv02+ss04 U+0130: Idotaccent.1.round
 cv02+ss04 U+0407: uni0407.1.round
 cv02+ss04 U+1ECA: uni1ECA.1.round
 cv04+tnum U+0031: one.tf.2
+cv07+sinf U+0074: t.2.subs
+cv07+ss04 U+021B: uni021B.2.round
+cv07+ss04 U+1E6D: uni1E6D.2.round
+cv07+subs U+0074: t.2.subs
+cv07+sups U+0074: t.2.sups
 dnom+ss04 U+002C: comma.dnom.round
 dnom+ss04 U+002E: period.dnom.round
 dnom+zero U+0030: zero.dnom.slash

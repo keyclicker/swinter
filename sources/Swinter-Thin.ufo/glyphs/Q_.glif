@@ -10,14 +10,14 @@
   <anchor x="1139" y="0" name="ogonek"/>
   <outline>
     <contour>
-      <point x="824" y="466" type="line"/>
-      <point x="1082" y="122" type="line"/>
-      <point x="1092" y="110" type="line"/>
-      <point x="1280" y="-140" type="line"/>
-      <point x="1338" y="-140" type="line"/>
-      <point x="1132" y="134" type="line"/>
-      <point x="1122" y="146" type="line"/>
-      <point x="882" y="466" type="line"/>
+      <point x="892" y="363" type="line"/>
+      <point x="1042" y="202" type="line"/>
+      <point x="1192" y="41" type="line"/>
+      <point x="1342" y="-120" type="line"/>
+      <point x="1372" y="-92" type="line"/>
+      <point x="1222" y="69" type="line"/>
+      <point x="1072" y="230" type="line"/>
+      <point x="922" y="391" type="line"/>
     </contour>
     <component base="O"/>
   </outline>

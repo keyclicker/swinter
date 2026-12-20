@@ -204,6 +204,7 @@
       <string>P</string>
       <string>Phook</string>
       <string>Q</string>
+      <string>Q.1</string>
       <string>R</string>
       <string>Racute</string>
       <string>Rcommaaccent</string>
@@ -499,19 +500,27 @@
       <string>germandbls</string>
       <string>germandbls.1</string>
       <string>_part.t_base</string>
+      <string>_part.t_base.2</string>
       <string>t</string>
       <string>tbar</string>
+      <string>tbar.2</string>
       <string>tcedilla</string>
       <string>tcaron</string>
       <string>tcommaaccent</string>
       <string>tdotbelow</string>
       <string>tcircumflexbelow</string>
       <string>t.1</string>
+      <string>t.2</string>
       <string>tcedilla.1</string>
+      <string>tcedilla.2</string>
       <string>tcaron.1</string>
+      <string>tcaron.2</string>
       <string>tcommaaccent.1</string>
+      <string>tcommaaccent.2</string>
       <string>tdotbelow.1</string>
+      <string>tdotbelow.2</string>
       <string>tcircumflexbelow.1</string>
+      <string>tcircumflexbelow.2</string>
       <string>u</string>
       <string>udieresis</string>
       <string>utilde</string>
@@ -668,6 +677,7 @@
       <string>uni20B9</string>
       <string>tenge</string>
       <string>peseta</string>
+      <string>peseta.2</string>
       <string>peso</string>
       <string>kip</string>
       <string>won</string>
@@ -914,6 +924,7 @@
       <string>r.sups</string>
       <string>s.sups</string>
       <string>t.sups</string>
+      <string>t.2.sups</string>
       <string>u.sups</string>
       <string>v.sups</string>
       <string>w.sups</string>
@@ -960,6 +971,7 @@
       <string>r.subs</string>
       <string>s.subs</string>
       <string>t.subs</string>
+      <string>t.2.subs</string>
       <string>u.subs</string>
       <string>v.subs</string>
       <string>w.subs</string>
@@ -1290,6 +1302,7 @@
       <string>uni1ECB.ccmp.round</string>
       <string>ldot.1.round</string>
       <string>tdotbelow.1.round</string>
+      <string>tdotbelow.2.round</string>
       <string>afii10023.round</string>
       <string>Yi-cy.round</string>
       <string>Zhedieresiscyrillic.round</string>
@@ -1343,6 +1356,7 @@
       <string>scommaaccent.round</string>
       <string>tcommaaccent.round</string>
       <string>tcommaaccent.1.round</string>
+      <string>tcommaaccent.2.round</string>
       <string>commaaccent.round</string>
       <string>quotesinglbase.round</string>
       <string>quotedblbase.round</string>
@@ -1975,6 +1989,8 @@
       <string>base</string>
       <key>Q</key>
       <string>base</string>
+      <key>Q.1</key>
+      <string>base</string>
       <key>R</key>
       <string>base</string>
       <key>Racute</key>
@@ -2196,6 +2212,8 @@
       <key>_part.f_base</key>
       <string>base</string>
       <key>_part.t_base</key>
+      <string>base</string>
+      <key>_part.t_base.2</key>
       <string>base</string>
       <key>a</key>
       <string>base</string>
@@ -3041,6 +3059,8 @@
       <string>base</string>
       <key>peseta</key>
       <string>base</string>
+      <key>peseta.2</key>
+      <string>base</string>
       <key>phook</key>
       <string>base</string>
       <key>q</key>
@@ -3153,6 +3173,12 @@
       <string>base</string>
       <key>t.1</key>
       <string>base</string>
+      <key>t.2</key>
+      <string>base</string>
+      <key>t.2.subs</key>
+      <string>base</string>
+      <key>t.2.sups</key>
+      <string>base</string>
       <key>t.sc</key>
       <string>base</string>
       <key>t.subs</key>
@@ -3161,23 +3187,35 @@
       <string>base</string>
       <key>tbar</key>
       <string>base</string>
+      <key>tbar.2</key>
+      <string>base</string>
       <key>tcaron</key>
       <string>base</string>
       <key>tcaron.1</key>
+      <string>base</string>
+      <key>tcaron.2</key>
       <string>base</string>
       <key>tcedilla</key>
       <string>base</string>
       <key>tcedilla.1</key>
       <string>base</string>
+      <key>tcedilla.2</key>
+      <string>base</string>
       <key>tcircumflexbelow</key>
       <string>base</string>
       <key>tcircumflexbelow.1</key>
+      <string>base</string>
+      <key>tcircumflexbelow.2</key>
       <string>base</string>
       <key>tcommaaccent</key>
       <string>base</string>
       <key>tcommaaccent.1</key>
       <string>base</string>
       <key>tcommaaccent.1.round</key>
+      <string>base</string>
+      <key>tcommaaccent.2</key>
+      <string>base</string>
+      <key>tcommaaccent.2.round</key>
       <string>base</string>
       <key>tcommaaccent.round</key>
       <string>base</string>
@@ -3186,6 +3224,10 @@
       <key>tdotbelow.1</key>
       <string>base</string>
       <key>tdotbelow.1.round</key>
+      <string>base</string>
+      <key>tdotbelow.2</key>
+      <string>base</string>
+      <key>tdotbelow.2.round</key>
       <string>base</string>
       <key>tdotbelow.round</key>
       <string>base</string>
@@ -4624,16 +4666,24 @@
       <string>uni0163</string>
       <key>tcedilla.1</key>
       <string>uni0163.1</string>
+      <key>tcedilla.2</key>
+      <string>uni0163.2</string>
       <key>tcircumflexbelow</key>
       <string>uni1E71</string>
       <key>tcircumflexbelow.1</key>
       <string>uni1E71.1</string>
+      <key>tcircumflexbelow.2</key>
+      <string>uni1E71.2</string>
       <key>tcommaaccent</key>
       <string>uni021B</string>
       <key>tcommaaccent.1</key>
       <string>uni021B.1</string>
       <key>tcommaaccent.1.round</key>
       <string>uni021B.1.round</string>
+      <key>tcommaaccent.2</key>
+      <string>uni021B.2</string>
+      <key>tcommaaccent.2.round</key>
+      <string>uni021B.2.round</string>
       <key>tcommaaccent.round</key>
       <string>uni021B.round</string>
       <key>tdotbelow</key>
@@ -4642,6 +4692,10 @@
       <string>uni1E6D.1</string>
       <key>tdotbelow.1.round</key>
       <string>uni1E6D.1.round</string>
+      <key>tdotbelow.2</key>
+      <string>uni1E6D.2</string>
+      <key>tdotbelow.2.round</key>
+      <string>uni1E6D.2.round</string>
       <key>tdotbelow.round</key>
       <string>uni1E6D.round</string>
       <key>tecyrillic</key>
@@ -4850,6 +4904,7 @@
       <string>Thook.base</string>
       <string>hookabove_compact</string>
       <string>k.base</string>
+      <string>_part.t_base.2</string>
     </array>
   </dict>
 </plist>

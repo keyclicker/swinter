@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="f.subs" format="2">
-  <advance width="593"/>
-  <anchor x="284" y="-346" name="bottom"/>
-  <anchor x="284" y="89" name="cross"/>
-  <anchor x="315" y="496" name="top"/>
+  <advance width="577"/>
+  <anchor x="268" y="-346" name="bottom"/>
+  <anchor x="268" y="89" name="cross"/>
+  <anchor x="299" y="496" name="top"/>
   <outline>
     <component base="f.sups" yOffset="-1200"/>
   </outline>

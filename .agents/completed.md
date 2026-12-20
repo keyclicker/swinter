@@ -71,6 +71,10 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   `v0.1`, its last build of Inter's design; whether to go on: D-37.
 - SW-150, 2026-12-01, #28: 16 features, 145 / 104 glyphs and 122 / 85
   PUA code points dropped, 18 compact `f t` held; default text unchanged.
+- SW-151, 2026-12-19, #48: no pair pulls the bars of `ff ft tf tt`
+  together: four group pairs out of every master (D-120).
+- SW-153, 2026-12-19, #48: the arms of `f t` are about a tenth shorter,
+  their bars 20 to 40 off the left edge (D-120); text room: SW-391.
 - SW-190, 2026-12-02, #35: `aalt` is one alternate substitution: every
   glyph its own list at every number, nothing past the end (D-46).
 - SW-191, 2026-12-02, #31: the Italic glyph order lists no glyph it
@@ -132,3 +136,5 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   kerning groups again, over the letters left; the test checks all (D-85).
 - SW-378, 2026-12-19, #48: Pinyin is back by today's rules; a restore
   maps only its own group's code points (D-112).
+- SW-390, 2026-12-19, #48: the letters he picked: `a` at Black, `Q`,
+  `t`, `f t`, `Я я` drawn; `cv07`, `cv08` keep Inter's `t`, `Q` (D-120).

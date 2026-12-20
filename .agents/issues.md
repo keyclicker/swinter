@@ -19,7 +19,9 @@ an upright cut. From here:
 
 1. SW-261: the maintainer said fix; the four symbols get
    single-storey forms.
-2. His pick: the letter work (SW-151, SW-22, SW-153), or Stage 2.
+2. The letters are in (SW-390, D-120). Of them, his pick: the leg
+   of `R` (SW-22) and the room left of the text bars (SW-391). Then
+   Stage 2.
 
 Found in the dot job, small, each for his approval: SW-321 (`T.`),
 SW-328 (the turned comma of `ģ`), SW-330 (the raised dots of Thin),
@@ -32,9 +34,6 @@ The trim (SW-363, D-100 to D-110) cut the fonts to a core; Pinyin
 came back (D-112): 1,002 characters. The 11 other groups come back
 later, one by one: SW-364. Marks sit on Cyrillic and Greek letters
 (D-113); what is left of it: SW-379, SW-380.
-
-Any time, on the maintainer's word only: SW-151 (the kerning that
-fuses `ff`, `ft`).
 
 Stage 0 leftovers, fitted in without moving that order: SW-6
 (hinted static TTFs, D-12), SW-60 (Thin zones), SW-61 and SW-62
@@ -801,7 +800,10 @@ forms. Also in `dlig` (joined bars), dropped too.
   pair `public.kern1.r` / `t.1` (0); `fontc` leaves skipped glyphs
   out of `kern`.
 - SW-19 squares their dots with the rest.
-- Ends when he decides: a start for SW-153, or deleted.
+- Ends when he decides: a start for SW-153, or deleted. SW-153 is
+  done without them (D-120): they wait for his word only. Since the
+  letters stage they stand on Inter's flat stem, `_part.t_base.2`,
+  the kept `t.2`'s.
 
 ### SW-261 `ª ℀ ℁ ⎀` keep their default `a` under `cv05` (task)
 
@@ -1209,30 +1211,6 @@ Found 2026-12-02, left as they were:
 - SW-261's body names the switch `cv11`; it is `cv05` since SW-113
   (its heading is fixed).
 
-### SW-151 Remove the kerning that fuses `ff` and `ft` (task)
-
-The maintainer, 2026-12-01: "i don't like this effect at all,
-honestly. i would remove it completely", and on order, "kernings is
-a quick fix". On his word only, "not now, but soon". No ligature
-and no fused option either (D-15 drops `dlig`). Width and side
-space are later: SW-153.
-
-- No ligature is involved: the bar pairs are kerned. On the build
-  of `babc1f19`, Regular: `f` has side bearings 20 and 32; `ff` is
-  kerned -80 (ink gap 20), `ft` -70 (gap 30), `tt` not at all (gap
-  92).
-- Group pairs `public.kern1.f`, `.t` with `public.kern2.f`, `.t`
-  (`ff ft tf tt`), sources at `17d6cf74`: Thin -30 0 -40 0, Regular
-  -80 -70 -50 0, Black -90 -90 -80 -40, Display -60 -70 -20 -70;
-  Italic as Roman. Measure every master.
-- Every pair where two bars meet, other scripts too: the `t` groups
-  also hold `ŧ`, `ʇ`, `τ`, `π`, `ӻ` and the tailed `ł`; find each
-  pair of bar glyphs, not only `f` and `t`.
-- Show him the gap at two or three sizes to choose from, in every
-  master.
-- Meets SW-150 only in `groups.plist` and `kerning.plist`.
-
-
 ### SW-360 `G` is not kerned against `A T V X Y` since #31 (bug)
 
 Found 2026-12-10, while the trim's tools were built (SW-362). Every
@@ -1543,31 +1521,40 @@ To redo: Nimbus Sans Bold was compared with our Black (advance 1368 /
 `wght` 700: `H` stem 307 against our 305 (`notes/reference-fonts.md`,
 2026-12-01). Measure its widths against `--at wght=700`.
 
-### SW-153 Width and side space of `f` and `t` (task)
+Done of it in the letters stage (2026-12-19, D-120): `a` (the foot at
+Black; lighter weights keep Inter's tail), `Q`, and `Я я` drawn on
+their own. Left: the leg of `R`. He picked none of the two legs
+shown and asked for the question again; whichever he picks comes
+with `cv06`, Inter's straight leg, and with the kerning of the tailed
+`a` (SW-210).
 
-Later, after SW-151, and it starts with a detailed measurement. The
-maintainer: "spacing and width for them should be revisited, let's
-settle on that"; "width - later". Nothing is fixed beyond D-15: no
-fused pairs, no ligatures.
+### SW-391 The room left of the text bars of `f` and `t` (task)
 
-Ink width, `wght` 400, at a cap height of 1490, and as a share of
-the width of `n` (sources at `babc1f19`):
+Found in the letters stage (D-120). His pick L6 A leaves `ff` at text
+sizes wider apart than the reference he asked to see it against:
+white between the bars, per 1000 of the em, ours and its, measured on
+the built fonts: 80 and 45 at `wght` 400, 60 and 41 at 100, 44 and 37
+at 900; Display is level (43 and 43 at 400, 38 and 32 at 900). He
+said "almost good" of L6. To try: about 70 units less left of the
+text bars (`ROOM` of `scripts/letter_rules.py`: 30, 40, 30 at Thin,
+Regular, Black), on a page, his pick.
 
-- Ours, `f`: 706 at `opsz` 14 (0.79; side bearings 20 and 32), 661
-  at 20 (0.75), 572 at 32 (0.66; 15 and 40). `t`: 609 at 14 (0.68).
-- Nimbus Sans and TeX Gyre Heros, one design for every size: `f`
-  491, `t` 491 (0.58).
-- Inter's compact `f.1` 486 (0.54) and `t.1` 441 (0.49) cut the bar
-  on the left (side bearing 158): held by SW-152.
+### SW-392 The Italic `₧` draws a `t` of its own (bug)
 
-His view: "display size width of f and probably t is very much
-swiss". So the Display `f` keeps its width, and the wider text `f`
-is an optical-size choice, not an error: no wholesale narrowing.
-What to look at in every size is the room beside the bars, ours 15
-to 20 units on the left and 32 to 40 on the right, minus the kerning
-(SW-151). The job: measure against references at a matching optical
-size, then side bearings and the text master's bar length by eye,
-on a proof page, in every master.
+Found in the letters stage. The Roman `₧` is `P`, `t` and `s` as
+parts and got the cut `t` (D-120), with `peseta.2` for `cv07`. The
+Italic draws it whole, 80 points: its `t` has Inter's flat top and
+long bar, and `cv07` has no rule for it. Redraw its `t` by
+`scripts/letter_rules.py`, or build it of parts as the Roman.
+
+### SW-393 `l д ц щ` before a closing quote follow the Black `a` (bug)
+
+Found in the letters stage (D-120). `public.kern1.ltail` holds `l д ц
+щ` with `ä ạ ậ ặ` (D-62). At Black `a` lost its tail and 30 units of
+advance, so a closing quote stands 30 nearer its bowl, and the tuck
+of the group before `’ ” ʼ` is 30 looser: -60 for -90 at `wght` 900,
+5 at `wght` 500, text sizes. `l’ д’ ц’ щ’` are looser by that with no
+change of their own. Give the tailed `a` its own group, with SW-210.
 
 ### SW-155 A lower hyphen (task)
 

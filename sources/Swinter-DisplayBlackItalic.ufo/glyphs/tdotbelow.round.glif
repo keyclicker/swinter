@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="tdotbelow.round" format="2">
-  <advance width="857"/>
-  <anchor x="402" y="0" name="bottom"/>
-  <anchor x="454" y="0" name="cedilla"/>
-  <anchor x="730" y="0" name="lfthook"/>
-  <anchor x="890" y="1490" name="raccent"/>
-  <anchor x="535" y="1344" name="top"/>
+  <advance width="848"/>
+  <anchor x="393" y="0" name="bottom"/>
+  <anchor x="445" y="0" name="cedilla"/>
+  <anchor x="721" y="0" name="lfthook"/>
+  <anchor x="894" y="1567" name="raccent"/>
+  <anchor x="539" y="1421" name="top"/>
   <outline>
     <component base="t"/>
-    <component base="dotbelow.round" xOffset="170"/>
+    <component base="dotbelow.round" xOffset="161"/>
   </outline>
   <lib>
     <dict>

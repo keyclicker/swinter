@@ -5,9 +5,9 @@
   <anchor x="149" y="-326" name="bottom"/>
   <anchor x="168" y="-326" name="cedilla"/>
   <anchor x="305" y="-326" name="lfthook"/>
-  <anchor x="387" y="486" name="raccent"/>
-  <anchor x="214" y="406" name="top"/>
+  <anchor x="394" y="530" name="raccent"/>
+  <anchor x="221" y="450" name="top"/>
   <outline>
-    <component base="t.sups" xOffset="-199" yOffset="-1200"/>
+    <component base="t.sups" xOffset="-176" yOffset="-1200"/>
   </outline>
 </glyph>

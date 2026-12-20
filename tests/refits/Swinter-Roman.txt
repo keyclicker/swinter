@@ -180,10 +180,10 @@ Swinter-Black oneseventh width=1894 contours=0 one.numr@0,0 fraction@611,0 seven
 Swinter-Black oneninth width=1892 contours=0 one.numr@0,0 fraction@611,0 nine.dnom@1075,0 | 
 Swinter-Black onetenth width=2486 contours=0 one.numr@0,0 fraction@611,0 one.dnom@1075,0 zero.dnom@1626,0 | center@2056,421 top@2056,842
 Swinter-Black onefraction width=1075 contours=0 one.numr@0,0 fraction@611,0 | 
-Swinter-Black accountof width=2210 contours=0 a.sups@0,-29 fraction@921,0 c.subs@1292,307 | bottom_1@446,857 bottom_2@1769,-7 cedilla@1769,-7 center@1765,320 ogonek@898,882 top_1@461,1511 top_2@1769,647 topr@2127,396
-Swinter-Black addresssubject width=2194 contours=0 a.sups@0,-29 fraction@921,0 s.subs@1292,307 | bottom_1@446,857 bottom_2@1739,-7 cedilla@1748,-7 ogonek@898,882 rthook@1292,130 top_1@461,1511 top_2@1735,647
+Swinter-Black accountof width=2210 contours=0 a.sups@0,-29 fraction@921,0 c.subs@1292,307 | bottom_1@446,857 bottom_2@1769,-7 cedilla@1769,-7 center@1765,320 ogonek@824,864 top_1@461,1511 top_2@1769,647 topr@2127,396
+Swinter-Black addresssubject width=2194 contours=0 a.sups@0,-29 fraction@921,0 s.subs@1292,307 | bottom_1@446,857 bottom_2@1739,-7 cedilla@1748,-7 ogonek@824,864 rthook@1292,130 top_1@461,1511 top_2@1735,647
 Swinter-Black guarani width=1562 contours=1 G@0,0 | bottom@782,0 cross@1201,434 top@786,1490 topr@1452,998
-Swinter-Black insertionsymbol width=1630 contours=1 a.sups@330,-186 | bottom@775,700 ogonek@1228,725 top@789,1349
+Swinter-Black insertionsymbol width=1630 contours=1 a.sups@330,-186 | bottom@775,700 ogonek@1154,707 top@789,1349
 Swinter-Black Ldot width=1210 contours=0 L@8,0 periodcentered@402,232 | bottom@608,0 cross@368,745 dot@614,872 raccent@712,1490 top@784,1128
 Swinter-Black Odieresiscyrillic width=1588 contours=0 Odieresis@0,0 | bottom@794,0 center@794,745 tonos@208,1490 top@794,1862 tophorn@794,1510 ogonek@1265,0
 Swinter-Black eightroman width=3112 contours=0 v@0,0 i@1294,0 i@1900,0 i@2506,0 | bottom_1@647,0 bottom_2@1600,0 bottom_3@2206,0 bottom_4@2812,0 cross_1@1594,610 cross_2@2200,610 cross_3@2806,610 ogonek_1@1798,0 ogonek_2@2404,0 ogonek_3@3010,0 top_1@647,1118 top_2@1596,1600 top_3@2202,1600 top_4@2808,1600
@@ -223,10 +223,10 @@ Swinter-DisplayBlack oneseventh width=1833 contours=0 one.numr@0,0 fraction@554,
 Swinter-DisplayBlack oneninth width=1812 contours=0 one.numr@0,0 fraction@554,0 nine.dnom@1034,0 | 
 Swinter-DisplayBlack onetenth width=2367 contours=0 one.numr@0,0 fraction@554,0 one.dnom@1034,0 zero.dnom@1548,0 | center@1957,421 top@1957,842
 Swinter-DisplayBlack onefraction width=1034 contours=0 one.numr@0,0 fraction@554,0 | 
-Swinter-DisplayBlack accountof width=1795 contours=0 a.sups@0,41 fraction@690,0 c.subs@1025,344 | bottom_1@381,895 bottom_2@1417,-2 cedilla@1417,-2 center@1422,296 ogonek@738,895 top_1@383,1492 top_2@1417,595 topr@1751,333
-Swinter-DisplayBlack addresssubject width=1763 contours=0 a.sups@0,41 fraction@690,0 s.subs@1017,344 | bottom_1@381,895 bottom_2@1393,-2 cedilla@1390,-2 ogonek@738,895 rthook@1055,197 top_1@383,1492 top_2@1393,595
+Swinter-DisplayBlack accountof width=1795 contours=0 a.sups@0,41 fraction@690,0 c.subs@1025,344 | bottom_1@381,895 bottom_2@1417,-2 cedilla@1417,-2 center@1422,296 ogonek@731,895 top_1@383,1492 top_2@1417,595 topr@1751,333
+Swinter-DisplayBlack addresssubject width=1763 contours=0 a.sups@0,41 fraction@690,0 s.subs@1017,344 | bottom_1@381,895 bottom_2@1393,-2 cedilla@1390,-2 ogonek@731,895 rthook@1055,197 top_1@383,1492 top_2@1393,595
 Swinter-DisplayBlack guarani width=1530 contours=1 G@0,0 | bottom@752,0 cross@1175,432 top@756,1490 topr@1449,976
-Swinter-DisplayBlack insertionsymbol width=1598 contours=1 a.sups@367,-186 | bottom@749,668 ogonek@1105,668 top@750,1265
+Swinter-DisplayBlack insertionsymbol width=1598 contours=1 a.sups@367,-186 | bottom@749,668 ogonek@1098,668 top@750,1265
 Swinter-DisplayBlack Ldot width=1178 contours=0 L@8,0 periodcentered@497,134 | bottom@596,0 cross@389,745 dot@602,872 raccent@700,1490 top@769,1030
 Swinter-DisplayBlack Odieresiscyrillic width=1528 contours=0 Odieresis@0,0 | bottom@764,0 center@764,745 tonos@194,1490 top@764,1924 tophorn@764,1514 ogonek@1263,0
 Swinter-DisplayBlack eightroman width=2924 contours=0 v@0,0 i@1208,0 i@1780,0 i@2352,0 | bottom_1@604,0 bottom_2@1494,0 bottom_3@2066,0 bottom_4@2638,0 cross_1@1494,594 cross_2@2066,594 cross_3@2638,594 ogonek_1@1694,0 ogonek_2@2266,0 ogonek_3@2838,0 top_1@604,1056 top_2@1493,1531 top_3@2065,1531 top_4@2637,1531

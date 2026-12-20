@@ -48,6 +48,12 @@ combining comma below is that comma, with a round twin, the one glyph
 the trim did not leave; `! ?` hold the full stop whole; with `ss04`
 every dot is a circle, the round dots of `ї` as large as its advance
 holds, and the comma and quotes end in an upright cut (D-83 to D-95).
+The letters stage (SW-390) is what he picked of its page: at Black
+`a` stands on its whole stem, the tail of `Q` is a straight bar cut
+square, the top of `t` is cut and taller, the bars of `f t` are
+shorter and no kerning makes them touch, `Я я` are drawings of their
+own; `cv07` and `cv08` bring back Inter's `t` and tail of `Q`
+(D-120). The leg of `R` waits for his pick (SW-22).
 What comes next: "Next" in `.agents/issues.md`.
 
 - `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
@@ -99,7 +105,8 @@ What comes next: "Next" in `.agents/issues.md`.
   `dot_round_two.py` for the dot job's second round (SW-340),
   `trim_counts.py` for the counts of the trim (SW-363),
   `pinyin_rules.py` for Pinyin's return (SW-378), `mark_anchors.py`
-  for the anchors a typed mark needs (SW-33)
+  for the anchors a typed mark needs (SW-33), `letter_rules.py` for
+  the letters stage (SW-390)
 
 ## Commands
 
@@ -279,6 +286,20 @@ it.
   that is not in `KEPT`, `NAMED` or the record: a pair kerned by
   hand (Fontra) must be added to `KEPT` first, or the next run
   loses it.
+- The letters (D-120; `scripts/letter_rules.py` has the numbers,
+  `tests/test_letter_rules.py` holds the rules): the stem of `t` is
+  `_part.t_base`, its top cut, and `t.sups` draws it again; the bars
+  of `f t` start `ROOM` off the left edge and no pair pulls two bars
+  together; the tail of `Q` is a bar at 43 degrees; the Black `a` of
+  the Roman stands on its stem; `Я я` are drawn, never `R` in a
+  mirror.
+- Inter's `t` and `Q` are kept for `cv07` and `cv08`: `t.2` and a
+  `.2` copy of every glyph built on `t`, on the flat stem
+  `_part.t_base.2`, and `Q.1`, with Inter's advances, in the kerning
+  groups of their defaults. A change of `t` or `Q` leaves them; a new
+  glyph built on `t` needs its `.2` copy and a rule. The compact
+  `t.1`, in no font (SW-152), stand on the flat stem too. `cv06` is
+  reserved for Inter's `R`.
 - Anchors in composites are written out, not propagated (SW-31): an
   anchor moved in a base glyph needs the same move in its composites.
 - Every Cyrillic letter has a `top`, placed as `scripts/mark_anchors.py`

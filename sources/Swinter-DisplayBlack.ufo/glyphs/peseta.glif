@@ -5,13 +5,13 @@
   <anchor x="1689" y="0" name="bottom"/>
   <anchor x="1741" y="0" name="cedilla"/>
   <anchor x="2017" y="0" name="lfthook"/>
-  <anchor x="1931" y="1490" name="raccent"/>
+  <anchor x="1931" y="1567" name="raccent"/>
   <anchor x="72" y="1490" name="tonos"/>
   <anchor x="654" y="1490" name="top_1"/>
-  <anchor x="1599" y="1344" name="top_2"/>
+  <anchor x="1599" y="1421" name="top_2"/>
   <anchor x="84" y="1490" name="topl"/>
   <outline>
     <component base="P"/>
-    <component base="t" xOffset="1201"/>
+    <component base="t" xOffset="1210"/>
   </outline>
 </glyph>

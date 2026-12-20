@@ -839,7 +839,7 @@
     <key>f</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>6</integer>
+      <integer>0</integer>
       <key>public.kern2.quoteright.ss08</key>
       <integer>40</integer>
     </dict>
@@ -2707,8 +2707,6 @@
       <integer>-116</integer>
       <key>public.kern2.eight.sups</key>
       <integer>0</integer>
-      <key>public.kern2.f</key>
-      <integer>-150</integer>
       <key>public.kern2.four</key>
       <integer>-128</integer>
       <key>public.kern2.four.subs</key>
@@ -2733,8 +2731,6 @@
       <integer>-29</integer>
       <key>public.kern2.slash</key>
       <integer>0</integer>
-      <key>public.kern2.t</key>
-      <integer>-100</integer>
       <key>public.kern2.v</key>
       <integer>10</integer>
       <key>public.kern2.w</key>
@@ -3499,6 +3495,8 @@
       <integer>-93</integer>
       <key>Q</key>
       <integer>-93</integer>
+      <key>Q.1</key>
+      <integer>-93</integer>
       <key>U-cy</key>
       <integer>-185</integer>
       <key>X</key>
@@ -3950,21 +3948,39 @@
       <integer>50</integer>
       <key>t</key>
       <integer>40</integer>
+      <key>t.2</key>
+      <integer>40</integer>
       <key>t.sc</key>
       <integer>40</integer>
       <key>tbar</key>
       <integer>40</integer>
+      <key>tbar.2</key>
+      <integer>40</integer>
       <key>tcaron</key>
+      <integer>40</integer>
+      <key>tcaron.2</key>
       <integer>40</integer>
       <key>tcedilla</key>
       <integer>40</integer>
+      <key>tcedilla.2</key>
+      <integer>40</integer>
       <key>tcircumflexbelow</key>
       <integer>40</integer>
+      <key>tcircumflexbelow.2</key>
+      <integer>40</integer>
       <key>tcommaaccent</key>
+      <integer>40</integer>
+      <key>tcommaaccent.2</key>
+      <integer>40</integer>
+      <key>tcommaaccent.2.round</key>
       <integer>40</integer>
       <key>tcommaaccent.round</key>
       <integer>40</integer>
       <key>tdotbelow</key>
+      <integer>40</integer>
+      <key>tdotbelow.2</key>
+      <integer>40</integer>
+      <key>tdotbelow.2.round</key>
       <integer>40</integer>
       <key>tdotbelow.round</key>
       <integer>40</integer>
@@ -4186,7 +4202,7 @@
       <key>elevenroman.round</key>
       <integer>0</integer>
       <key>f</key>
-      <integer>1</integer>
+      <integer>0</integer>
       <key>five.sups</key>
       <integer>1</integer>
       <key>fiveroman</key>
@@ -4302,25 +4318,43 @@
       <key>sixroman.round</key>
       <integer>25</integer>
       <key>t</key>
+      <integer>0</integer>
+      <key>t.2</key>
       <integer>1</integer>
       <key>t.sc</key>
       <integer>6</integer>
       <key>tbar</key>
+      <integer>0</integer>
+      <key>tbar.2</key>
       <integer>1</integer>
       <key>tcaron</key>
+      <integer>0</integer>
+      <key>tcaron.2</key>
       <integer>1</integer>
       <key>tcedilla</key>
+      <integer>0</integer>
+      <key>tcedilla.2</key>
       <integer>1</integer>
       <key>tcircumflexbelow</key>
+      <integer>0</integer>
+      <key>tcircumflexbelow.2</key>
       <integer>1</integer>
       <key>tcommaaccent</key>
+      <integer>0</integer>
+      <key>tcommaaccent.2</key>
+      <integer>1</integer>
+      <key>tcommaaccent.2.round</key>
       <integer>1</integer>
       <key>tcommaaccent.round</key>
-      <integer>1</integer>
+      <integer>0</integer>
       <key>tdotbelow</key>
+      <integer>0</integer>
+      <key>tdotbelow.2</key>
+      <integer>1</integer>
+      <key>tdotbelow.2.round</key>
       <integer>1</integer>
       <key>tdotbelow.round</key>
-      <integer>1</integer>
+      <integer>0</integer>
       <key>tecyrillic</key>
       <integer>1</integer>
       <key>tenroman</key>
@@ -4695,8 +4729,6 @@
       <integer>10</integer>
       <key>public.kern2.bullet</key>
       <integer>0</integer>
-      <key>public.kern2.f</key>
-      <integer>-130</integer>
       <key>public.kern2.four</key>
       <integer>0</integer>
       <key>public.kern2.four.subs</key>
@@ -4711,8 +4743,6 @@
       <integer>40</integer>
       <key>public.kern2.s</key>
       <integer>-11</integer>
-      <key>public.kern2.t</key>
-      <integer>-100</integer>
       <key>public.kern2.v</key>
       <integer>40</integer>
       <key>public.kern2.w</key>
@@ -5471,9 +5501,14 @@
     <key>t</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>6</integer>
+      <integer>0</integer>
     </dict>
     <key>t.1</key>
+    <dict>
+      <key>public.kern2.quoteleft.ss08</key>
+      <integer>6</integer>
+    </dict>
+    <key>t.2</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>6</integer>
@@ -5488,14 +5523,24 @@
     <key>tbar</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
+      <integer>0</integer>
+    </dict>
+    <key>tbar.2</key>
+    <dict>
+      <key>public.kern2.quoteleft.ss08</key>
       <integer>6</integer>
     </dict>
     <key>tcedilla</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>6</integer>
+      <integer>0</integer>
     </dict>
     <key>tcedilla.1</key>
+    <dict>
+      <key>public.kern2.quoteleft.ss08</key>
+      <integer>6</integer>
+    </dict>
+    <key>tcedilla.2</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>6</integer>
@@ -5503,9 +5548,14 @@
     <key>tcircumflexbelow</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>6</integer>
+      <integer>0</integer>
     </dict>
     <key>tcircumflexbelow.1</key>
+    <dict>
+      <key>public.kern2.quoteleft.ss08</key>
+      <integer>6</integer>
+    </dict>
+    <key>tcircumflexbelow.2</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>6</integer>
@@ -5513,7 +5563,7 @@
     <key>tcommaaccent</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
-      <integer>6</integer>
+      <integer>0</integer>
     </dict>
     <key>tcommaaccent.1</key>
     <dict>
@@ -5525,15 +5575,25 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>6</integer>
     </dict>
-    <key>tcommaaccent.round</key>
+    <key>tcommaaccent.2</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>6</integer>
     </dict>
-    <key>tdotbelow</key>
+    <key>tcommaaccent.2.round</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>6</integer>
+    </dict>
+    <key>tcommaaccent.round</key>
+    <dict>
+      <key>public.kern2.quoteleft.ss08</key>
+      <integer>0</integer>
+    </dict>
+    <key>tdotbelow</key>
+    <dict>
+      <key>public.kern2.quoteleft.ss08</key>
+      <integer>0</integer>
     </dict>
     <key>tdotbelow.1</key>
     <dict>
@@ -5545,10 +5605,20 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>6</integer>
     </dict>
-    <key>tdotbelow.round</key>
+    <key>tdotbelow.2</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>
       <integer>6</integer>
+    </dict>
+    <key>tdotbelow.2.round</key>
+    <dict>
+      <key>public.kern2.quoteleft.ss08</key>
+      <integer>6</integer>
+    </dict>
+    <key>tdotbelow.round</key>
+    <dict>
+      <key>public.kern2.quoteleft.ss08</key>
+      <integer>0</integer>
     </dict>
     <key>tecyrillic</key>
     <dict>

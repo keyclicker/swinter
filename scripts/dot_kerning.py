@@ -30,6 +30,7 @@ has changed: step 4 again, the tucks from their record
 from __future__ import annotations
 
 import math
+import re
 import sys
 import tomllib
 import unicodedata
@@ -736,9 +737,13 @@ def _letter(codes: list[int]) -> bool:
         and not any(kind == "Lm" or kind[0] == "P" for kind in kinds)
 
 
+NUMBERED = re.compile(r"\.\d+$")
+"""The number of a form a switch gives a letter: `a.1`, `t.2`."""
+
+
 def letters_of(font: ufoLib2.Font) -> list[str]:
-    """Every letter and figure the fonts encode, and the form `cv01`
-    to `cv05` give each: what a quote stands beside. All of them, not
+    """Every letter and figure the fonts encode, and the forms the
+    switches give each: what a quote stands beside. All of them, not
     those of `WRITTEN` alone: the straight quote, 99 units narrower a
     side at Display Regular (D-75), reached `Ư ǐ ɗ ῒ` too. Not the
     modifier letters (the caron U+02C7, and the apostrophe U+02BC, a
@@ -746,10 +751,10 @@ def letters_of(font: ufoLib2.Font) -> list[str]:
     scripts that have none."""
 
     held = {*font.lib["public.skipExportGlyphs"], *OVERHUNG}
-    letters = [glyph.name for glyph in font
-               if glyph.name not in held and _letter(glyph.unicodes)]
-    return sorted(name for letter in letters
-                  for name in (letter, letter + ".1") if name in font)
+    letters = {glyph.name for glyph in font
+               if glyph.name not in held and _letter(glyph.unicodes)}
+    return sorted(glyph.name for glyph in font
+                  if NUMBERED.sub("", glyph.name) in letters)
 
 
 def lines_of(style: str) -> tuple[list[ufoLib2.Font], list[list[Inks]]]:

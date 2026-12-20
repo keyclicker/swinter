@@ -22,6 +22,7 @@ interpolates them: both styles, both families.
 from __future__ import annotations
 
 import math
+import re
 import unicodedata
 from functools import cache
 from itertools import pairwise
@@ -63,6 +64,9 @@ leave less. `Ţ` had a pair of its own that passed the floor by
 
 OVERHUNG = ("onefraction",)
 """`⅟`, whose bar is made to pass its advance, over a denominator."""
+
+NUMBERED = re.compile(r"\.\d+$")
+"""The number of a form a switch gives a letter: `a.1`, `t.2`."""
 
 ARMS = (("U-cy", "yi-cy"), ("Upsilon", "iotadieresis"),
         ("Epsilon", "iotadieresis"))
@@ -309,21 +313,21 @@ def test_an_arm_keeps_the_floor_from_the_dots_at_every_weight(style, size,
 @pytest.mark.parametrize(("style", "size"), LINES)
 def test_a_quote_keeps_the_floor_from_the_letter_beside_it(style, size):
     """Every letter and figure the fonts encode, modifier letters
-    aside, and the form `cv01` to `cv05` give it, beside every quote,
+    aside, and the forms the switches give it, beside every quote,
     each family by itself: whole glyphs, the mark of a letter with
     it."""
 
     least = _floor(size)
     font = _line(style, size)[0][1].masters[0].font
     held = {*font.lib["public.skipExportGlyphs"], *OVERHUNG}
-    letters = sorted(
-        name for glyph in font for name in (glyph.name, glyph.name + ".1")
-        if name in font and glyph.name not in held
-        and _letter(glyph.unicodes))
+    encoded = {glyph.name for glyph in font
+               if glyph.name not in held and _letter(glyph.unicodes)}
+    letters = sorted(glyph.name for glyph in font
+                     if NUMBERED.sub("", glyph.name) in encoded)
     assert len(letters) >= FLOORS["letters beside quotes"][style]
     assert sum(1 for name in letters if any(
-        _marked(code) for code in font[name.removesuffix(".1")].unicodes)) \
-        > 170
+        _marked(code)
+        for code in font[NUMBERED.sub("", name)].unicodes)) > 170
 
     close = []
     for weight, at in _line(style, size):

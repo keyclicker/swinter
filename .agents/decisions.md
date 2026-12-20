@@ -138,6 +138,50 @@ Recommendation: 1, and revisit only if Word breaks.
 
 All by the maintainer, unless the entry says otherwise.
 
+### D-120 The letters: his picks, and Inter's shapes under switches
+
+2026-12-19. The maintainer, on the page of the letters stage: option
+A of L1, L3, L4, L5, L6 and L7; of L6 and L7 "almost good"; no pick
+for L2, the leg of `R`: "Looks confusing. Remake the presentation of
+the question." `scripts/letter_rules.py` has every number, per
+master; the Italic takes the Roman's, with the lean taken out.
+
+- L1, `a`: in the Black masters of the Roman the foot stands on the
+  whole stem, the notch between bowl and foot at most 150 high. Text
+  Black is 1230 wide (1260), Display Black 1204 as before; `a.sups`
+  871 (937) and 768 (778). Thin and Regular keep Inter's tail; the
+  Italic `a` is single-storey.
+- L3, `Я я`: drawings of their own, the shapes they had: a new leg
+  of `R` leaves them (SW-22).
+- L4, `Q`: the tail is a straight bar, 43 degrees off the vertical,
+  cut square; 0.90, 0.80 and 0.63 of the stem of `O` thick at Thin,
+  Regular and Black; it stands 300, 285 and 255 units inside the
+  counter and ends at -120, -140 and -150.
+- L5, `t`: the top is cut at 28 degrees (20 at Black, 21 at Display
+  Black) and the stem taller by half of what the cut drops: 12, 48
+  and 73 units in text, 12, 45 and 77 in Display. The marks above go
+  up with it.
+- L6, `f t`: each arm of the bars shorter (Regular: `f` 50 and 43
+  units, `t` 12 and 22) and the bars 20 to 40 off the left edge.
+  Regular: `f` 728 wide (758), `t` 678 (670). The superiors by the
+  share of their stem, side bearings kept. The room left of the text
+  bars is open: SW-391.
+- L7: the group pairs of `f t` before `f t` are out: `ff ft tf tt`
+  were -30 0 -40 0 at Thin, -80 -70 -50 0 at Regular, -90 -90 -80 -40
+  at Black; Display -80 0 -60 -40, -60 -70 -20 -70, -150 -100 -130
+  -100. Closes SW-151.
+- A letter whose default shape the stage changes visibly keeps
+  Inter's drawing under a switch, as `cv01` to `cv05` do for SW-18
+  (the chief of staff, on the maintainer's "do we leave inter's R and
+  T as options?"; his to reverse). `cv07`: Inter's `t`, flat top, bar
+  and advance, and every glyph built on it: 12 copies per style and
+  the Roman's `₧`, named `.2` (`t.1` is Inter's compact `t`, SW-152,
+  which stays on Inter's stem). `cv08`: Inter's tail of `Q`, `Q.1`.
+  `cv06` is reserved for Inter's `R` and comes with the leg he picks.
+  None for `a`, a fill at Black and no new shape, nor for the arms of
+  `f t`. The copies stand in the kerning groups of their defaults:
+  the pairs of L7 are out for them too.
+
 ### D-114 `cut_at` names the master commit a group was cut from
 
 2026-12-19, by the design agent, asked by the chief of staff. The trim

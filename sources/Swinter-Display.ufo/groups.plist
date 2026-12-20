@@ -113,6 +113,7 @@
       <string>Odieresiscyrillic</string>
       <string>Obarredcyrillic</string>
       <string>Q</string>
+      <string>Q.1</string>
       <string>afii10147</string>
       <string>afii10038</string>
       <string>afii10047</string>
@@ -1203,6 +1204,7 @@
       <string>lslash</string>
       <string>t</string>
       <string>tbar</string>
+      <string>tbar.2</string>
       <string>tcedilla</string>
       <string>tcaron</string>
       <string>tcommaaccent.round</string>
@@ -1211,22 +1213,32 @@
       <string>tdotbelow</string>
       <string>tcircumflexbelow</string>
       <string>t.1</string>
+      <string>t.2</string>
       <string>tcedilla.1</string>
+      <string>tcedilla.2</string>
       <string>tcaron.1</string>
+      <string>tcaron.2</string>
       <string>tcommaaccent.1.round</string>
+      <string>tcommaaccent.2.round</string>
       <string>tcommaaccent.1</string>
+      <string>tcommaaccent.2</string>
       <string>tdotbelow.1.round</string>
+      <string>tdotbelow.2.round</string>
       <string>tdotbelow.1</string>
+      <string>tdotbelow.2</string>
       <string>tcircumflexbelow.1</string>
+      <string>tcircumflexbelow.2</string>
       <string>pi</string>
       <string>endescendercyrillic</string>
       <string>chedescendercyrillic</string>
       <string>peseta</string>
+      <string>peseta.2</string>
       <string>thook</string>
     </array>
     <key>public.kern1.t.sups</key>
     <array>
       <string>t.sups</string>
+      <string>t.2.sups</string>
     </array>
     <key>public.kern1.two</key>
     <array>
@@ -1418,6 +1430,7 @@
       <string>r.subs</string>
       <string>s.subs</string>
       <string>t.subs</string>
+      <string>t.2.subs</string>
       <string>u.subs</string>
       <string>v.subs</string>
       <string>w.subs</string>
@@ -1659,6 +1672,7 @@
       <string>afii10048</string>
       <string>Ghemiddlehookcyrillic</string>
       <string>peseta</string>
+      <string>peseta.2</string>
       <string>rupee</string>
       <string>baht</string>
       <string>bitcoin</string>
@@ -1756,6 +1770,7 @@
       <string>Obarredcyrillic</string>
       <string>OE</string>
       <string>Q</string>
+      <string>Q.1</string>
       <string>afii10147</string>
       <string>afii10038</string>
       <string>afii10047</string>
@@ -2635,14 +2650,23 @@
       <string>ibar</string>
       <string>lslash</string>
       <string>t</string>
+      <string>t.2</string>
       <string>tbar</string>
+      <string>tbar.2</string>
       <string>tcedilla</string>
+      <string>tcedilla.2</string>
       <string>tcaron</string>
+      <string>tcaron.2</string>
       <string>tcommaaccent.round</string>
+      <string>tcommaaccent.2.round</string>
       <string>tcommaaccent</string>
+      <string>tcommaaccent.2</string>
       <string>tdotbelow.round</string>
+      <string>tdotbelow.2.round</string>
       <string>tdotbelow</string>
+      <string>tdotbelow.2</string>
       <string>tcircumflexbelow</string>
+      <string>tcircumflexbelow.2</string>
       <string>pi</string>
       <string>kabashkircyrillic</string>
       <string>tecyrillic</string>
@@ -2656,6 +2680,7 @@
     <key>public.kern2.t.sups</key>
     <array>
       <string>t.sups</string>
+      <string>t.2.sups</string>
     </array>
     <key>public.kern2.three</key>
     <array>
@@ -2816,6 +2841,7 @@
       <string>r.subs</string>
       <string>s.subs</string>
       <string>t.subs</string>
+      <string>t.2.subs</string>
       <string>u.subs</string>
       <string>v.subs</string>
       <string>w.subs</string>

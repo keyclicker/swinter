@@ -450,6 +450,8 @@
     <string>P_i.glif</string>
     <key>Q</key>
     <string>Q_.glif</string>
+    <key>Q.1</key>
+    <string>Q_.1.glif</string>
     <key>R</key>
     <string>R_.glif</string>
     <key>Racute</key>
@@ -710,6 +712,8 @@
     <string>_part.oslash.glif</string>
     <key>_part.t_base</key>
     <string>_part.t_base.glif</string>
+    <key>_part.t_base.2</key>
+    <string>_part.t_base.2.glif</string>
     <key>_part.top_left_hook</key>
     <string>_part.top_left_hook.glif</string>
     <key>_part.top_r_hook</key>
@@ -2538,6 +2542,12 @@
     <string>t.glif</string>
     <key>t.1</key>
     <string>t.1.glif</string>
+    <key>t.2</key>
+    <string>t.2.glif</string>
+    <key>t.2.subs</key>
+    <string>t.2.subs.glif</string>
+    <key>t.2.sups</key>
+    <string>t.2.sups.glif</string>
     <key>t.sc</key>
     <string>t.sc.glif</string>
     <key>t.subs</key>
@@ -2546,24 +2556,36 @@
     <string>t.sups.glif</string>
     <key>tbar</key>
     <string>tbar.glif</string>
+    <key>tbar.2</key>
+    <string>tbar.2.glif</string>
     <key>tcaron</key>
     <string>tcaron.glif</string>
     <key>tcaron.1</key>
     <string>tcaron.1.glif</string>
+    <key>tcaron.2</key>
+    <string>tcaron.2.glif</string>
     <key>tcedilla</key>
     <string>tcedilla.glif</string>
     <key>tcedilla.1</key>
     <string>tcedilla.1.glif</string>
+    <key>tcedilla.2</key>
+    <string>tcedilla.2.glif</string>
     <key>tcircumflexbelow</key>
     <string>tcircumflexbelow.glif</string>
     <key>tcircumflexbelow.1</key>
     <string>tcircumflexbelow.1.glif</string>
+    <key>tcircumflexbelow.2</key>
+    <string>tcircumflexbelow.2.glif</string>
     <key>tcommaaccent</key>
     <string>tcommaaccent.glif</string>
     <key>tcommaaccent.1</key>
     <string>tcommaaccent.1.glif</string>
     <key>tcommaaccent.1.round</key>
     <string>tcommaaccent.1.round.glif</string>
+    <key>tcommaaccent.2</key>
+    <string>tcommaaccent.2.glif</string>
+    <key>tcommaaccent.2.round</key>
+    <string>tcommaaccent.2.round.glif</string>
     <key>tcommaaccent.round</key>
     <string>tcommaaccent.round.glif</string>
     <key>tdotbelow</key>
@@ -2572,6 +2594,10 @@
     <string>tdotbelow.1.glif</string>
     <key>tdotbelow.1.round</key>
     <string>tdotbelow.1.round.glif</string>
+    <key>tdotbelow.2</key>
+    <string>tdotbelow.2.glif</string>
+    <key>tdotbelow.2.round</key>
+    <string>tdotbelow.2.round.glif</string>
     <key>tdotbelow.round</key>
     <string>tdotbelow.round.glif</string>
     <key>tecyrillic</key>

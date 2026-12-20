@@ -25,9 +25,13 @@ from swinter.paths import repo_root
 ROOT = repo_root(Path(__file__).parent)
 SOURCES = ROOT / "sources"
 
-SWITCHES = {"cv01", "cv02", "cv03", "cv04", "ss01", "ss02", "ss03", "ss04"}
+SWITCHES = {
+    "cv01", "cv02", "cv03", "cv04", "cv07", "cv08", "ss01", "ss02", "ss03",
+    "ss04",
+}
 """D-15's own switches, renumbered from 01 (SW-113): straight `l`,
-serif `I`, alternate `ß`, footless tabular `1`; circled, squared,
+serif `I`, alternate `ß`, footless tabular `1`; Inter's flat `t` and
+its tail of `Q` (D-120; `cv06` waits for `R`); circled, squared,
 arrows, round punctuation."""
 
 UPRIGHT = {"roman": {"cv05"}, "italic": set()}
@@ -49,6 +53,8 @@ NAMES = {
     "cv03": "Alternate sharp s",
     "cv04": "Simplified tabular one",
     "cv05": "Single-story a",
+    "cv07": "Lower-case t with flat top",
+    "cv08": "Upper-case Q with steep tail",
     "ss01": "Circled characters",
     "ss02": "Squared characters",
     "ss03": "Arrows",
