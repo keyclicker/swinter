@@ -9,10 +9,10 @@
   <anchor x="278" y="1389" name="top"/>
   <outline>
     <contour>
-      <point x="577" y="745" type="line"/>
-      <point x="5" y="745" type="line"/>
-      <point x="5" y="599" type="line"/>
-      <point x="577" y="599" type="line"/>
+      <point x="568" y="745" type="line"/>
+      <point x="28" y="745" type="line"/>
+      <point x="28" y="599" type="line"/>
+      <point x="568" y="599" type="line"/>
     </contour>
     <component base="t"/>
   </outline>

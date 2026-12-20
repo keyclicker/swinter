@@ -26,7 +26,7 @@
 # SW-45 overlap ids, the comma's own, measured with skia-pathops.
 # Pinyin back (D-112, 2026-12-19): its 9 overlap ids of `c1d93586`
 # come back with its glyphs; no other id came in (the 6 unreachable
-# parts it brought are open, SW-381). The letters (D-120, 2026-12-19):
+# parts it brought left the fonts again, SW-381). The letters (D-120, 2026-12-19):
 # Inter's `t` and `Q`, kept as `t.2` and `Q.1` for `cv07` and `cv08`,
 # add the SW-45 overlap ids their defaults have, 72 in all; no other
 # id came in (`tcaron.2` doubles a finding open for `tcaron`).

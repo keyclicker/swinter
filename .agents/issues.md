@@ -865,7 +865,9 @@ measuring, not by copying a group; look at the refitted composites
 then.
 
 The dot job left it for SW-22 (D-38, decided). Since #39 the round `ä
-ạ ȧ ǟ ậ ặ` are in `public.kern1.ltail` with their square twins (D-62).
+ạ ȧ ǟ ậ ặ` are in `public.kern1.ltail` with their square twins (D-62);
+since the letters stage the forms of `a` there have a group of their
+own, `public.kern1.adieresis`, with the pairs of `ltail` (D-120).
 `aT` is 0 where `nT` is -140; Fixel and IBM Plex Sans kern `aT` as
 `nT` (-149), Roboto, Noto Sans and Geist do not kern it.
 
@@ -1547,14 +1549,17 @@ Italic draws it whole, 80 points: its `t` has Inter's flat top and
 long bar, and `cv07` has no rule for it. Redraw its `t` by
 `scripts/letter_rules.py`, or build it of parts as the Roman.
 
-### SW-393 `l д ц щ` before a closing quote follow the Black `a` (bug)
+### SW-394 A restore exports parts no character reaches (bug)
 
-Found in the letters stage (D-120). `public.kern1.ltail` holds `l д ц
-щ` with `ä ạ ậ ặ` (D-62). At Black `a` lost its tail and 30 units of
-advance, so a closing quote stands 30 nearer its bowl, and the tuck
-of the group before `’ ” ʼ` is 30 looser: -60 for -90 at `wght` 900,
-5 at `wght` 500, text sizes. `l’ д’ ц’ щ’` are looser by that with no
-change of their own. Give the tailed `a` its own group, with SW-210.
+Found with SW-381. `restore_glyphs.py --group ID` takes every glyph
+its group skipped off the skip lists (`_unskip`), reached or not:
+Pinyin's return exported ten parts that only private-use code points
+set. `scripts/skip_parts.py` skipped them again, by hand, under `pua`,
+and a capital mark under `translit` and `latrare` too, whose `ccmp`
+rules read it; their return will export that mark again with nothing
+to set it. Have the restore hold what it un-skips against what the
+returned characters reach (D-102, the subsetter's closure), and leave
+the rest with the groups still away.
 
 ### SW-155 A lower hyphen (task)
 
@@ -1677,8 +1682,8 @@ glyphs):
   feature lines wait for `marks`.
 - [ ] `pua` 360 (55): Inter's private-use code points. `--group pua`
   brings them all back, though D-15 dropped them: likely never. Ten
-  are on Pinyin's marks; they wait for it (D-112), and six of those
-  marks are unreachable until then (SW-381).
+  are on Pinyin's marks; they wait for it (D-112), and those marks
+  are out of the fonts until then, skipped as parts (D-102).
 
 What a group needs of another waits for it in the record and comes
 back with it; `tests/away.py` `FLOORS` rise with each. SW-53's counts
@@ -1779,17 +1784,6 @@ the letter's middle at Regular, over the bowl. `Ю` had only the
 ligature's `top_1 top_2`; it got a `top` in the middle (D-113), so
 `Ю́` and `ю́` differ. Keep the bowl's, or move `ю`'s to the middle:
 his call.
-
-### SW-381 Six Pinyin parts nothing reaches (task)
-
-Found 2026-12-19 (D-112). `dieresisacutecomb.uc`, `dieresiscaroncomb.uc`,
-`dieresisgravecomb.uc`, `dieresismacroncomb.uc`, `acute_compact`,
-`grave_compact` came back exported; at `c1d93586` a private-use code
-point reached each, and those stay with `pua`. The `ccmp` lines that
-reach the `.uc` marks wait for `latrare` and `translit`. `swinter lint`
-has them open (`unreachable_glyphs`, 6 ids in each of the 38 fonts).
-Skip them as parts until a group reaches them, or accept the ids: his
-call; no `accepted-lint.toml` entry until then.
 
 ### SW-382 `swinter diff` starts a worker per core (bug)
 

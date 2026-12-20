@@ -4772,6 +4772,16 @@
       <string>hookabove_compact</string>
       <string>k.base</string>
       <string>_part.t_base.2</string>
+      <string>dieresisacutecomb.uc</string>
+      <string>dieresiscaroncomb.uc</string>
+      <string>dieresisgravecomb.uc</string>
+      <string>dieresismacroncomb.uc</string>
+      <string>dieresisacutecomb.uc.round</string>
+      <string>dieresiscaroncomb.uc.round</string>
+      <string>dieresisgravecomb.uc.round</string>
+      <string>dieresismacroncomb.uc.round</string>
+      <string>acute_compact</string>
+      <string>grave_compact</string>
     </array>
   </dict>
 </plist>

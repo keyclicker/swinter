@@ -6,7 +6,10 @@ On the sources, every master, both styles:
 - In the Black masters of the Roman, `a` and `a.sups` stand on the
   whole stem: the foot on the baseline is as wide as the stem beside
   the counter, and the notch between bowl and foot stays low (L1).
-  The ogonek of `ą` hangs from the tip of the foot and laps into it.
+  The notch is a corner: the outline laps over itself nowhere. The
+  ogonek of `ą` hangs from the tip of the foot and laps into it.
+- No form of `a` kerns on the right as the tailed `l`: the foot holds
+  no closing quote off `l д ц щ` (SW-393).
 - `Я я` are drawings of their own, not `R` and the small capital `R`
   in a mirror: a new leg of `R` leaves them as they are (L3).
 - The tail of `Q` is a straight bar at 43 degrees, cut square, as
@@ -20,6 +23,9 @@ On the sources, every master, both styles:
 - Every bar of `f t` and of their superiors crosses its stem: an arm
   on each side, the right one the longer, a superior's shorter than
   its letter's. The Italic superior `t` is as wide as the Roman's.
+- A form of `f t` follows its letter wherever it sets it: `ŧ` and the
+  subscripts have its advance, and the stroke of `ŧ` ends where the
+  bar ends, in both styles.
 - What Inter drew of `t` and `Q` is kept: `cv07` and `cv08` have a
   rule for every glyph built on them, to a copy built the same way on
   the copies, with the anchors of its default's kind and no code
@@ -73,6 +79,16 @@ ROOM = {
 
 BARS = [(f"public.kern1.{a}", f"public.kern2.{b}") for a in "ft"
         for b in "ft"]
+
+FORMS = [("tbar", "t"), ("t.subs", "t.sups"), ("f.subs", "f.sups")]
+"""A form with no mark that stands out of it, and its letter."""
+
+SHEAR = 2
+"""What the stroke of `ŧ` may miss the bar by: the Italic's, sheared
+and rounded."""
+
+TAILED = "public.kern1.ltail"
+"""The right side of the tailed `l`."""
 
 UNDER = 20
 """How far under its bar a stem is measured: no hook is there."""
@@ -178,6 +194,32 @@ def test_the_heavy_a_stands_on_its_stem(path: Path, name: str) -> None:
     closed = base + NOTCH * scale
     assert len(_runs(polys, closed)) == len(_runs(polys, closed + 40)) \
         or _runs(polys, closed)[-1][0] < left, name
+
+
+@pytest.mark.parametrize("name", ["a", "a.sups"])
+@pytest.mark.parametrize("path", HEAVY, ids=lambda p: p.stem)
+def test_the_notch_is_a_corner(path: Path, name: str) -> None:
+    """The underside of the bowl ends on the edge of the foot: the
+    outer contour covers no place twice."""
+
+    import pathops
+
+    font = _font(path)
+    outer = pathops.Path()
+    font[name].contours[0].draw(outer.getPen(glyphSet=font))
+    union = pathops.simplify(outer, fix_winding=False,
+                             keep_starting_points=False)
+
+    assert abs(outer.area) == pytest.approx(abs(union.area), abs=1)
+
+
+@pytest.mark.parametrize("path", UFOS, ids=lambda p: p.stem)
+def test_no_form_of_a_kerns_as_the_tailed_l(path: Path) -> None:
+    font = _font(path)
+    tailed = font.groups[TAILED]
+
+    assert "l" in tailed
+    assert not [name for name in tailed if "a" in _parts(font, name)]
 
 
 @pytest.mark.parametrize("path", HEAVY, ids=lambda p: p.stem)
@@ -352,6 +394,38 @@ def test_the_italic_superior_t_is_as_wide_as_the_roman(path: Path) -> None:
     roman, leaning = _font(path)["t.sups"], _font(italic)["t.sups"]
 
     assert leaning.width == pytest.approx(roman.width, abs=TWINS)
+
+
+@pytest.mark.parametrize(("form", "name"), FORMS)
+@pytest.mark.parametrize("path", UFOS, ids=lambda p: p.stem)
+def test_a_form_is_as_wide_as_its_letter(path: Path, form: str,
+                                         name: str) -> None:
+    """And sets it at its own left edge, however it writes that: the
+    Italic `ŧ` one unit in, an Italic subscript down the lean."""
+
+    font = _font(path)
+    (part,) = [c for c in font[form].components if c.baseGlyph == name]
+    lean, _ = _frame(font)
+    inset = part.transformation.dx - part.transformation.dy * lean
+
+    assert inset == pytest.approx(0, abs=1)
+    assert font[form].width == pytest.approx(font[name].width, abs=1)
+
+
+@pytest.mark.parametrize("path", UFOS, ids=lambda p: p.stem)
+def test_the_stroke_of_tbar_ends_with_the_bar(path: Path) -> None:
+    font = _font(path)
+    (stroke,) = font["tbar"].contours
+    (part,) = font["tbar"].components
+    bar = font["t"].contours[0]
+
+    def ends(contour, dx: float = 0) -> tuple[float, float]:
+        xs = [x + dx for x, _ in _upright(
+            font, [(p.x, p.y) for p in contour.points])]
+        return min(xs), max(xs)
+
+    assert ends(stroke) == pytest.approx(
+        ends(bar, part.transformation.dx), abs=SHEAR)
 
 
 @pytest.mark.parametrize("path", UFOS, ids=lambda p: p.stem)

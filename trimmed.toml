@@ -171,10 +171,10 @@ Italic = [
 
 [group.skipped]
 Roman = [
-  "circumflexsubcomb",
+  "circumflexsubcomb", "dieresisacutecomb.uc", "dieresisacutecomb.uc.round",
 ]
 Italic = [
-  "circumflexsubcomb",
+  "circumflexsubcomb", "dieresisacutecomb.uc", "dieresisacutecomb.uc.round",
 ]
 
 [group.unbuilt]
@@ -2348,6 +2348,11 @@ text = "sub carondot.uc by carondot.uc.round;"
 
 [[group.edit]]
 file = "sources/features/Swinter-Italic.fea"
+line = 702
+text = "sub dieresisacutecomb.uc by dieresisacutecomb.uc.round;"
+
+[[group.edit]]
+file = "sources/features/Swinter-Italic.fea"
 line = 709
 text = "sub macrondieresiscomb.cn by macrondieresiscomb.cn.round;"
 
@@ -2490,16 +2495,17 @@ names = [
   "wdotbelow.round", "xdieresis.round", "ydotaccent.round", "ldotbelow.1.round",
   "ldotbelowmacron.1.round", "slongdotaccent.round", "dotdblsubcomb.round",
   "acutedotcomb.lc.round", "carondot.lc.round", "carondot.uc.round",
-  "macrondieresiscomb.cn.round", "macrondieresiscomb.lc.round",
-  "tildedieresiscomb.lc.round", "tildedieresiscomb.uc.round", "uni1EFA",
-  "uni1EFC", "uni1EFE", "uni1E9D", "uni1E9F", "uni1EFB", "uni1EFD", "uni1EFF",
-  "uni02F3", "righthalfringabovecomb", "macronacutecomb", "macronacutecomb.cn",
+  "dieresisacutecomb.uc.round", "macrondieresiscomb.cn.round",
+  "macrondieresiscomb.lc.round", "tildedieresiscomb.lc.round",
+  "tildedieresiscomb.uc.round", "uni1EFA", "uni1EFC", "uni1EFE", "uni1E9D",
+  "uni1E9F", "uni1EFB", "uni1EFD", "uni1EFF", "uni02F3",
+  "righthalfringabovecomb", "macronacutecomb", "macronacutecomb.cn",
   "macrongravecomb.cn", "macronsub", "ringhalfleft", "ringhalfright",
-  "macrondieresiscomb.lc", "tildeacute.lc", "tildeacutecomb.uc",
-  "macrongravecomb.lc", "brevesubcomb", "circumflexsubcomb", "dotdblsubcomb",
-  "tildesubcomb", "acutedotcomb.lc", "carondot.lc", "carondot.uc",
-  "tildedieresiscomb.lc", "tildedieresiscomb.uc", "acutedotcomb.cn",
-  "acutedotcomb.cn.round", "macrondieresiscomb.cn",
+  "macrondieresiscomb.lc", "tildeacute.lc", "dieresisacutecomb.uc",
+  "tildeacutecomb.uc", "macrongravecomb.lc", "brevesubcomb",
+  "circumflexsubcomb", "dotdblsubcomb", "tildesubcomb", "acutedotcomb.lc",
+  "carondot.lc", "carondot.uc", "tildedieresiscomb.lc", "tildedieresiscomb.uc",
+  "acutedotcomb.cn", "acutedotcomb.cn.round", "macrondieresiscomb.cn",
 ]
 
 [[group.edit]]
@@ -2849,6 +2855,11 @@ text = "sub carondot.uc by carondot.uc.round;"
 
 [[group.edit]]
 file = "sources/features/Swinter-Roman.fea"
+line = 714
+text = "sub dieresisacutecomb.uc by dieresisacutecomb.uc.round;"
+
+[[group.edit]]
+file = "sources/features/Swinter-Roman.fea"
 line = 721
 text = "sub macrondieresiscomb.cn by macrondieresiscomb.cn.round;"
 
@@ -2992,22 +3003,28 @@ names = [
   "wdotbelow.round", "xdieresis.round", "ydotaccent.round", "ldotbelow.1.round",
   "ldotbelowmacron.1.round", "slongdotaccent.round", "dotdblsubcomb.round",
   "acutedotcomb.lc.round", "carondot.lc.round", "carondot.uc.round",
-  "macrondieresiscomb.cn.round", "macrondieresiscomb.lc.round",
-  "tildedieresiscomb.lc.round", "tildedieresiscomb.uc.round", "uni1EFA",
-  "uni1EFC", "uni1EFE", "uni1E9D", "uni1E9F", "uni1EFB", "uni1EFD", "uni1EFF",
-  "uni02F3", "righthalfringabovecomb", "macronacutecomb", "macronacutecomb.cn",
+  "dieresisacutecomb.uc.round", "macrondieresiscomb.cn.round",
+  "macrondieresiscomb.lc.round", "tildedieresiscomb.lc.round",
+  "tildedieresiscomb.uc.round", "uni1EFA", "uni1EFC", "uni1EFE", "uni1E9D",
+  "uni1E9F", "uni1EFB", "uni1EFD", "uni1EFF", "uni02F3",
+  "righthalfringabovecomb", "macronacutecomb", "macronacutecomb.cn",
   "macrongravecomb.cn", "macrondieresiscomb.lc", "tildeacute.lc",
-  "tildeacutecomb.uc", "brevesubcomb", "circumflexsubcomb", "dotdblsubcomb",
-  "tildesubcomb", "acutedotcomb.lc", "carondot.lc", "carondot.uc",
-  "tildedieresiscomb.lc", "tildedieresiscomb.uc", "acutedotcomb.cn",
-  "acutedotcomb.cn.round", "macrondieresiscomb.cn", "macronsub", "ringhalfleft",
-  "ringhalfright", "macrongravecomb.lc",
+  "dieresisacutecomb.uc", "tildeacutecomb.uc", "brevesubcomb",
+  "circumflexsubcomb", "dotdblsubcomb", "tildesubcomb", "acutedotcomb.lc",
+  "carondot.lc", "carondot.uc", "tildedieresiscomb.lc", "tildedieresiscomb.uc",
+  "acutedotcomb.cn", "acutedotcomb.cn.round", "macrondieresiscomb.cn",
+  "macronsub", "ringhalfleft", "ringhalfright", "macrongravecomb.lc",
 ]
 
 [[group.edit]]
 file = "sources/features/ccmp.fea"
 line = 41
 text = "  sub itildebelow' @CCMP_ACC by uni1E2D.ccmp; # uni1E2D.ccmp is generated"
+
+[[group.edit]]
+file = "sources/features/ccmp.fea"
+line = 330
+text = "  sub u dieresisacutecomb.uc by udieresisacute;"
 
 [[group.edit]]
 file = "sources/features/ccmp.fea"
@@ -3611,6 +3628,13 @@ text = "  sub a ringsubcomb by aringbelow;"
 
 [[group.edit]]
 file = "sources/features/ccmp.fea"
+line = 5
+names = [
+  "dieresisacutecomb.uc",
+]
+
+[[group.edit]]
+file = "sources/features/ccmp.fea"
 line = 7
 names = [
   "tildeacutecomb.uc", "macrongravecomb.cn", "macronacutecomb",
@@ -3805,10 +3829,10 @@ Italic = [
 
 [group.skipped]
 Roman = [
-  "_part.f_base",
+  "_part.f_base", "dieresismacroncomb.uc", "dieresismacroncomb.uc.round",
 ]
 Italic = [
-  "_part.f_base",
+  "_part.f_base", "dieresismacroncomb.uc", "dieresismacroncomb.uc.round",
 ]
 
 [group.unbuilt]
@@ -5430,6 +5454,11 @@ text = "sub uni022F by uni022F.round;"
 
 [[group.edit]]
 file = "sources/features/Swinter-Italic.fea"
+line = 708
+text = "sub dieresismacroncomb.uc by dieresismacroncomb.uc.round;"
+
+[[group.edit]]
+file = "sources/features/Swinter-Italic.fea"
 line = 736
 text = "sub exclam1 by exclam1.round;"
 
@@ -5519,13 +5548,14 @@ names = [
   "Upsilon2", "eta", "twostroke", "Tonefive", "Adieresismacron.round",
   "uni0226.round", "uni022A.round", "uni022E.round", "adieresismacron.round",
   "adotaccent.round", "uni0249.round", "uni022B.round", "uni022F.round",
-  "Btopbar", "DZ", "Dtopbar", "Esh", "Ezhcaron", "Ezhreversed", "uni021C", "LJ",
-  "NJ", "OI", "Tonesix", "YR", "mcapturn", "uni01F7", "uni0220", "uni0222",
-  "uni0241", "deltaturn", "eshlooprev", "ezhcaron", "ezhreversed", "ezhtail",
-  "glottalstopbarinv", "uni021D", "kgreenlandic", "lambdabar", "oi", "tonefive",
-  "tonesix", "uni0223", "uni0238", "uni0239", "uni0242", "wynn", "exclam1",
-  "exclam1.round", "pipe", "pipedbl", "pipedblbar", "uniA7FF",
-  "_part.crossbar_compact_rext", "dotmacron.lc", "dotmacron.lc.round",
+  "dieresismacroncomb.uc.round", "Btopbar", "DZ", "Dtopbar", "Esh", "Ezhcaron",
+  "Ezhreversed", "uni021C", "LJ", "NJ", "OI", "Tonesix", "YR", "mcapturn",
+  "uni01F7", "uni0220", "uni0222", "uni0241", "deltaturn", "eshlooprev",
+  "ezhcaron", "ezhreversed", "ezhtail", "glottalstopbarinv", "uni021D",
+  "kgreenlandic", "lambdabar", "oi", "tonefive", "tonesix", "uni0223",
+  "uni0238", "uni0239", "uni0242", "wynn", "exclam1", "exclam1.round", "pipe",
+  "pipedbl", "pipedblbar", "uniA7FF", "_part.crossbar_compact_rext",
+  "dotmacron.lc", "dotmacron.lc.round", "dieresismacroncomb.uc",
   "dotmacroncomb.uc", "dotmacroncomb.uc.round", "ogonek.O", "ogonek.o",
   "ogonek.y", "breveinvcomb", "ringacute.uc", "tildemacroncomb.lc",
   "tildemacroncomb.cn",
@@ -5633,6 +5663,11 @@ text = "sub adotaccent.1 by adotaccent.1.round;"
 
 [[group.edit]]
 file = "sources/features/Swinter-Roman.fea"
+line = 720
+text = "sub dieresismacroncomb.uc by dieresismacroncomb.uc.round;"
+
+[[group.edit]]
+file = "sources/features/Swinter-Roman.fea"
 line = 748
 text = "sub exclam1 by exclam1.round;"
 
@@ -5724,14 +5759,15 @@ names = [
   "Upsilon2", "eta", "lambda", "twostroke", "Tonefive", "Adieresismacron.round",
   "uni0226.round", "uni022A.round", "uni022E.round", "adieresismacron.round",
   "adotaccent.round", "uni0249.round", "uni022B.round", "uni022F.round",
-  "adieresismacron.1.round", "adotaccent.1.round", "Btopbar", "DZ", "Dtopbar",
-  "Esh", "Ezhcaron", "Ezhreversed", "uni021C", "LJ", "NJ", "OI", "Tonesix",
-  "YR", "mcapturn", "uni01F7", "uni0220", "uni0222", "uni0241", "deltaturn",
-  "eshlooprev", "ezhcaron", "ezhreversed", "ezhtail", "glottalstopbarinv",
-  "uni021D", "kgreenlandic", "lambdabar", "oi", "tonefive", "tonesix",
-  "uni0223", "uni0238", "uni0239", "uni0242", "wynn", "exclam1",
-  "exclam1.round", "pipe", "pipedbl", "pipedblbar", "uniA7FF", "dotmacron.lc",
-  "dotmacron.lc.round", "dotmacroncomb.uc", "dotmacroncomb.uc.round",
+  "adieresismacron.1.round", "adotaccent.1.round",
+  "dieresismacroncomb.uc.round", "Btopbar", "DZ", "Dtopbar", "Esh", "Ezhcaron",
+  "Ezhreversed", "uni021C", "LJ", "NJ", "OI", "Tonesix", "YR", "mcapturn",
+  "uni01F7", "uni0220", "uni0222", "uni0241", "deltaturn", "eshlooprev",
+  "ezhcaron", "ezhreversed", "ezhtail", "glottalstopbarinv", "uni021D",
+  "kgreenlandic", "lambdabar", "oi", "tonefive", "tonesix", "uni0223",
+  "uni0238", "uni0239", "uni0242", "wynn", "exclam1", "exclam1.round", "pipe",
+  "pipedbl", "pipedblbar", "uniA7FF", "dotmacron.lc", "dotmacron.lc.round",
+  "dieresismacroncomb.uc", "dotmacroncomb.uc", "dotmacroncomb.uc.round",
   "breveinvcomb", "ringacute.lc", "ringacute.uc", "tildemacroncomb.lc",
   "tildemacroncomb.cn", "_part.crossbar_compact_rext", "ogonek.O", "ogonek.o",
   "ogonek.y",
@@ -5806,6 +5842,11 @@ text = "  sub oslash acutecomb by oslashacute;"
 file = "sources/features/ccmp.fea"
 line = 238
 text = "  sub jdotless caroncomb by jcaron;"
+
+[[group.edit]]
+file = "sources/features/ccmp.fea"
+line = 328
+text = "  sub u dieresismacroncomb.uc by udieresismacron;"
 
 [[group.edit]]
 file = "sources/features/ccmp.fea"
@@ -6071,6 +6112,13 @@ text = "  sub y macroncomb by uni0233;"
 file = "sources/features/ccmp.fea"
 line = 528
 text = "  sub longs dotaccentcomb by slongdotaccent;"
+
+[[group.edit]]
+file = "sources/features/ccmp.fea"
+line = 5
+names = [
+  "dieresismacroncomb.uc",
+]
 
 [[group.edit]]
 file = "sources/features/ccmp.fea"
@@ -15995,10 +16043,18 @@ Italic = [
 
 [group.skipped]
 Roman = [
-  "Thook.base", "hookabove_compact", "k.base",
+  "Thook.base", "hookabove_compact", "k.base", "dieresisacutecomb.uc",
+  "dieresiscaroncomb.uc", "dieresisgravecomb.uc", "dieresismacroncomb.uc",
+  "dieresisacutecomb.uc.round", "dieresiscaroncomb.uc.round",
+  "dieresisgravecomb.uc.round", "dieresismacroncomb.uc.round", "acute_compact",
+  "grave_compact",
 ]
 Italic = [
-  "Thook.base", "hookabove_compact", "k.base",
+  "Thook.base", "hookabove_compact", "k.base", "dieresisacutecomb.uc",
+  "dieresiscaroncomb.uc", "dieresisgravecomb.uc", "dieresismacroncomb.uc",
+  "dieresisacutecomb.uc.round", "dieresiscaroncomb.uc.round",
+  "dieresisgravecomb.uc.round", "dieresismacroncomb.uc.round", "acute_compact",
+  "grave_compact",
 ]
 
 [group.unmapped]
@@ -17178,6 +17234,26 @@ text = "sub diaeresistonoscomb by diaeresistonoscomb.round;"
 
 [[group.edit]]
 file = "sources/features/Swinter-Italic.fea"
+line = 702
+text = "sub dieresisacutecomb.uc by dieresisacutecomb.uc.round;"
+
+[[group.edit]]
+file = "sources/features/Swinter-Italic.fea"
+line = 704
+text = "sub dieresiscaroncomb.uc by dieresiscaroncomb.uc.round;"
+
+[[group.edit]]
+file = "sources/features/Swinter-Italic.fea"
+line = 706
+text = "sub dieresisgravecomb.uc by dieresisgravecomb.uc.round;"
+
+[[group.edit]]
+file = "sources/features/Swinter-Italic.fea"
+line = 708
+text = "sub dieresismacroncomb.uc by dieresismacroncomb.uc.round;"
+
+[[group.edit]]
+file = "sources/features/Swinter-Italic.fea"
 line = 770
 text = "sub candrabinducomb by candrabinducomb.round;"
 
@@ -17187,20 +17263,23 @@ line = 19
 names = [
   "I.double", "Thook.base", "idotless.double", "k.base", "dieresis.three",
   "cyrillicbreve", "dieresistonos", "diamondwhite_x", "dieresistonos.round",
-  "dieresis.three.round", "diaeresistonoscomb.round", "downtackmod", "uni02FD",
-  "uptackmod", "righthalfringabovecomb", "commareversedmod", "linevert",
-  "ringhalfleft", "tonos.top", "acuterightcomb", "acutesubcomb",
-  "archdblsubcomb", "breveinvcomb", "breveinvsubcomb", "bridgeinvsubcomb",
-  "bridgesubcomb", "candrabinducomb", "candrabinducomb.round",
-  "commasuprevcomb", "diaeresistonoscomb", "graveleftcomb", "gravesubcomb",
-  "hookabove_compact", "hooksubpalatcomb", "hooksubretrocomb", "iotasubcomb",
-  "linevertcomb", "linevertdblcomb", "linevertsubcomb", "macronsubcomb",
-  "overscorecomb", "overscoredblcomb", "ringlefthalfsubcomb",
-  "ringrighthalfsubcomb", "ringsubcomb", "seagullsubcomb", "tildemidcomb",
-  "underscorecomb", "underscoredblcomb", "xsupcomb", "ringacute.lc",
-  "anglesupcomb", "barmidlongcomb", "crossbar_left_long", "squaresubcomb",
-  "tackdownsubcomb", "tackleftsubcomb", "tackrightsubcomb", "tackupsubcomb",
-  "tildevertsupcomb",
+  "dieresis.three.round", "diaeresistonoscomb.round",
+  "dieresisacutecomb.uc.round", "dieresiscaroncomb.uc.round",
+  "dieresisgravecomb.uc.round", "dieresismacroncomb.uc.round", "downtackmod",
+  "uni02FD", "uptackmod", "righthalfringabovecomb", "commareversedmod",
+  "linevert", "ringhalfleft", "dieresiscaroncomb.uc", "dieresismacroncomb.uc",
+  "dieresisacutecomb.uc", "dieresisgravecomb.uc", "tonos.top", "grave_compact",
+  "acute_compact", "acuterightcomb", "acutesubcomb", "archdblsubcomb",
+  "breveinvcomb", "breveinvsubcomb", "bridgeinvsubcomb", "bridgesubcomb",
+  "candrabinducomb", "candrabinducomb.round", "commasuprevcomb",
+  "diaeresistonoscomb", "graveleftcomb", "gravesubcomb", "hookabove_compact",
+  "hooksubpalatcomb", "hooksubretrocomb", "iotasubcomb", "linevertcomb",
+  "linevertdblcomb", "linevertsubcomb", "macronsubcomb", "overscorecomb",
+  "overscoredblcomb", "ringlefthalfsubcomb", "ringrighthalfsubcomb",
+  "ringsubcomb", "seagullsubcomb", "tildemidcomb", "underscorecomb",
+  "underscoredblcomb", "xsupcomb", "ringacute.lc", "anglesupcomb",
+  "barmidlongcomb", "crossbar_left_long", "squaresubcomb", "tackdownsubcomb",
+  "tackleftsubcomb", "tackrightsubcomb", "tackupsubcomb", "tildevertsupcomb",
 ]
 
 [[group.edit]]
@@ -17220,6 +17299,26 @@ text = "sub diaeresistonoscomb by diaeresistonoscomb.round;"
 
 [[group.edit]]
 file = "sources/features/Swinter-Roman.fea"
+line = 714
+text = "sub dieresisacutecomb.uc by dieresisacutecomb.uc.round;"
+
+[[group.edit]]
+file = "sources/features/Swinter-Roman.fea"
+line = 716
+text = "sub dieresiscaroncomb.uc by dieresiscaroncomb.uc.round;"
+
+[[group.edit]]
+file = "sources/features/Swinter-Roman.fea"
+line = 718
+text = "sub dieresisgravecomb.uc by dieresisgravecomb.uc.round;"
+
+[[group.edit]]
+file = "sources/features/Swinter-Roman.fea"
+line = 720
+text = "sub dieresismacroncomb.uc by dieresismacroncomb.uc.round;"
+
+[[group.edit]]
+file = "sources/features/Swinter-Roman.fea"
 line = 782
 text = "sub candrabinducomb by candrabinducomb.round;"
 
@@ -17229,17 +17328,21 @@ line = 19
 names = [
   "I.double", "Thook.base", "idotless.double", "k.base", "dieresis.three",
   "cyrillicbreve", "dieresistonos", "diamondwhite_x", "dieresistonos.round",
-  "dieresis.three.round", "diaeresistonoscomb.round", "downtackmod", "uni02FD",
-  "uptackmod", "righthalfringabovecomb", "tonos.top", "acuterightcomb",
-  "acutesubcomb", "archdblsubcomb", "breveinvcomb", "breveinvsubcomb",
-  "bridgeinvsubcomb", "bridgesubcomb", "candrabinducomb",
-  "candrabinducomb.round", "commasuprevcomb", "diaeresistonoscomb",
-  "graveleftcomb", "gravesubcomb", "hookabove_compact", "hooksubpalatcomb",
-  "hooksubretrocomb", "iotasubcomb", "linevertcomb", "linevertdblcomb",
-  "linevertsubcomb", "macronsubcomb", "overscorecomb", "overscoredblcomb",
-  "ringlefthalfsubcomb", "ringrighthalfsubcomb", "ringsubcomb",
-  "seagullsubcomb", "tildemidcomb", "underscorecomb", "underscoredblcomb",
-  "xsupcomb", "commareversedmod", "linevert", "ringhalfleft", "anglesupcomb",
+  "dieresis.three.round", "diaeresistonoscomb.round",
+  "dieresisacutecomb.uc.round", "dieresiscaroncomb.uc.round",
+  "dieresisgravecomb.uc.round", "dieresismacroncomb.uc.round", "downtackmod",
+  "uni02FD", "uptackmod", "righthalfringabovecomb", "dieresiscaroncomb.uc",
+  "dieresismacroncomb.uc", "dieresisacutecomb.uc", "dieresisgravecomb.uc",
+  "tonos.top", "acuterightcomb", "acutesubcomb", "archdblsubcomb",
+  "breveinvcomb", "breveinvsubcomb", "bridgeinvsubcomb", "bridgesubcomb",
+  "candrabinducomb", "candrabinducomb.round", "commasuprevcomb",
+  "diaeresistonoscomb", "graveleftcomb", "gravesubcomb", "hookabove_compact",
+  "hooksubpalatcomb", "hooksubretrocomb", "iotasubcomb", "linevertcomb",
+  "linevertdblcomb", "linevertsubcomb", "macronsubcomb", "overscorecomb",
+  "overscoredblcomb", "ringlefthalfsubcomb", "ringrighthalfsubcomb",
+  "ringsubcomb", "seagullsubcomb", "tildemidcomb", "underscorecomb",
+  "underscoredblcomb", "xsupcomb", "commareversedmod", "linevert",
+  "ringhalfleft", "grave_compact", "acute_compact", "anglesupcomb",
   "barmidlongcomb", "squaresubcomb", "tackdownsubcomb", "tackleftsubcomb",
   "tackrightsubcomb", "tackupsubcomb", "tildevertsupcomb",
 ]
@@ -17248,6 +17351,26 @@ names = [
 file = "sources/features/ccmp.fea"
 line = 86
 text = "  sub a ringacute.lc by aringacute;"
+
+[[group.edit]]
+file = "sources/features/ccmp.fea"
+line = 328
+text = "  sub u dieresismacroncomb.uc by udieresismacron;"
+
+[[group.edit]]
+file = "sources/features/ccmp.fea"
+line = 330
+text = "  sub u dieresisacutecomb.uc by udieresisacute;"
+
+[[group.edit]]
+file = "sources/features/ccmp.fea"
+line = 332
+text = "  sub u dieresiscaroncomb.uc by udieresiscaron;"
+
+[[group.edit]]
+file = "sources/features/ccmp.fea"
+line = 334
+text = "  sub u dieresisgravecomb.uc by udieresisgrave;"
 
 [[group.edit]]
 file = "sources/features/ccmp.fea"
@@ -17403,6 +17526,20 @@ text = "  sub A ringsubcomb by Aringbelow;"
 file = "sources/features/ccmp.fea"
 line = 530
 text = "  sub a ringsubcomb by aringbelow;"
+
+[[group.edit]]
+file = "sources/features/ccmp.fea"
+line = 5
+names = [
+  "dieresismacroncomb.uc", "dieresisacutecomb.uc",
+]
+
+[[group.edit]]
+file = "sources/features/ccmp.fea"
+line = 6
+names = [
+  "dieresiscaroncomb.uc", "dieresisgravecomb.uc",
+]
 
 [[group.edit]]
 file = "sources/features/ccmp.fea"

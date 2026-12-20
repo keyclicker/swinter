@@ -10,8 +10,8 @@
   <outline>
     <contour>
       <point x="762" y="703" type="line"/>
-      <point x="26" y="703" type="line"/>
-      <point x="26" y="483" type="line"/>
+      <point x="30" y="703" type="line"/>
+      <point x="30" y="483" type="line"/>
       <point x="762" y="483" type="line"/>
     </contour>
     <component base="t"/>

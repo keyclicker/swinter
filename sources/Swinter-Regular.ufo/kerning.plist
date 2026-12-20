@@ -2392,6 +2392,41 @@
       <key>public.kern2.w</key>
       <integer>-20</integer>
     </dict>
+    <key>public.kern1.adieresis</key>
+    <dict>
+      <key>nine</key>
+      <integer>0</integer>
+      <key>public.kern2.asciicircum</key>
+      <integer>-60</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-30</integer>
+      <key>public.kern2.comma</key>
+      <integer>30</integer>
+      <key>public.kern2.eight</key>
+      <integer>-20</integer>
+      <key>public.kern2.f</key>
+      <integer>-50</integer>
+      <key>public.kern2.four</key>
+      <integer>-50</integer>
+      <key>public.kern2.hyphen</key>
+      <integer>-60</integer>
+      <key>public.kern2.nine.1</key>
+      <integer>-50</integer>
+      <key>public.kern2.o</key>
+      <integer>-30</integer>
+      <key>public.kern2.quotedbl</key>
+      <integer>0</integer>
+      <key>public.kern2.quoteright.ss08</key>
+      <integer>-38</integer>
+      <key>public.kern2.six</key>
+      <integer>-20</integer>
+      <key>public.kern2.t</key>
+      <integer>-50</integer>
+      <key>public.kern2.v</key>
+      <integer>-40</integer>
+      <key>public.kern2.w</key>
+      <integer>-50</integer>
+    </dict>
     <key>public.kern1.approxequal</key>
     <dict>
       <key>public.kern2.A</key>

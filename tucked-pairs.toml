@@ -151,6 +151,13 @@ first = "public.kern1.iotadieresisgreek"
 second = "public.kern2.quotedblleft"
 inter = [-104, -104, -104, -104, -104, -104]
 
+# The forms of `a` that Inter kerned in `ltail`, in their own group
+# since the letters stage (SW-393): Inter's values are that group's.
+[[Roman.pairs]]
+first = "public.kern1.adieresis"
+second = "public.kern2.quotedblright"
+inter = [0, -45, -60, -48, -80, -60]
+
 [[Roman.pairs]]
 first = "public.kern1.ltail"
 second = "public.kern2.quotedblright"

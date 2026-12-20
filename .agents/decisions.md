@@ -147,7 +147,8 @@ the question." `scripts/letter_rules.py` has every number, per
 master; the Italic takes the Roman's, with the lean taken out.
 
 - L1, `a`: in the Black masters of the Roman the foot stands on the
-  whole stem, the notch between bowl and foot at most 150 high. Text
+  whole stem, the notch between bowl and foot at most 150 high, a
+  corner: the outline laps over itself nowhere. Text
   Black is 1230 wide (1260), Display Black 1204 as before; `a.sups`
   871 (937) and 768 (778). Thin and Regular keep Inter's tail; the
   Italic `a` is single-storey.
@@ -165,7 +166,10 @@ master; the Italic takes the Roman's, with the lean taken out.
   units, `t` 12 and 22) and the bars 20 to 40 off the left edge.
   Regular: `f` 728 wide (758), `t` 678 (670). The superiors by the
   share of their stem, side bearings kept. The room left of the text
-  bars is open: SW-391.
+  bars is open: SW-391. A letter built on `f t` follows it in both
+  styles, wherever it sets it: `ŧ` has the advance of `t` and a
+  stroke as long as its bar, a subscript the advance of its superior
+  (found in #48's review).
 - L7: the group pairs of `f t` before `f t` are out: `ff ft tf tt`
   were -30 0 -40 0 at Thin, -80 -70 -50 0 at Regular, -90 -90 -80 -40
   at Black; Display -80 0 -60 -40, -60 -70 -20 -70, -150 -100 -130
@@ -181,6 +185,15 @@ master; the Italic takes the Roman's, with the lean taken out.
   None for `a`, a fill at Black and no new shape, nor for the arms of
   `f t`. The copies stand in the kerning groups of their defaults:
   the pairs of L7 are out for them too.
+- `ä ạ ậ ặ` and the Cyrillic `a` kerned on the right with the tailed
+  `l` (`public.kern1.ltail`). They have their own group now,
+  `public.kern1.adieresis`, with every pair of `ltail` and its tuck
+  in `tucked-pairs.toml`, so the foot of the Black `a` holds no
+  closing quote off `l д ц щ`. Before `’ ” ʼ`, by D-63's level:
+  `l д ц щ` -98 at text Black and -48 at Display Black, by their own
+  ink (-90 and -42 before the stage: the tail of `ä` held them too);
+  the forms of `a` -60 and -42. Every other value is as it was.
+  Closes SW-393.
 
 ### D-114 `cut_at` names the master commit a group was cut from
 
@@ -244,7 +257,10 @@ D-100 and D-101.
   Pinyin's marks, came back with them; the restore now maps a
   group's own code points only, another's waits for that group
   (`restore_glyphs.py` `_codepoints`; `tests/test_trim_glyphs.py`).
-  Six of those marks are unreachable until then (SW-381).
+  Until then nothing reaches the capital marks, their round twins
+  and the two parts: by D-102 they are out of the fonts, skipped
+  under `pua` (`scripts/skip_parts.py`, SW-381): ten glyphs fewer in
+  each style.
 - By the rules made since the cut (SW-341): the round dieresis is a
   circle (D-89, D-90), so the mark over it inside a round Pinyin mark
   rises with it, 6 units in Thin, 7 at Black, 12 at Display Black

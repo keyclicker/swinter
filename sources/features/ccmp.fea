@@ -2,8 +2,7 @@
   gravecomb acutecomb tildecomb brevetildecomb.cn brevecomb_hookabovecomb
   breveacutecomb.cn circumflextildecomb.cn circumflexhookcomb.cn
   circumflexgravecomb.cn circumflexacutecomb.cn brevegravecomb.cn
-  macroncomb dieresismacroncomb.uc dieresisacutecomb.uc
-  dieresiscaroncomb.uc dieresisgravecomb.uc
+  macroncomb
   circumflexcomb
   brevecomb dotaccentcomb dieresiscomb hookabovecomb ringcomb caroncomb
   horncomb
@@ -282,13 +281,9 @@ lookup ccmp03 {
   sub U caroncomb by Ucaron;
   sub u caroncomb by ucaron;
   sub U dieresiscomb macroncomb by Udieresismacron;
-  sub u dieresismacroncomb.uc by udieresismacron;
   sub U dieresiscomb acutecomb by Udieresisacute;
-  sub u dieresisacutecomb.uc by udieresisacute;
   sub U dieresiscomb caroncomb by Udieresiscaron;
-  sub u dieresiscaroncomb.uc by udieresiscaron;
   sub U dieresiscomb gravecomb by Udieresisgrave;
-  sub u dieresisgravecomb.uc by udieresisgrave;
   sub G caroncomb by Gcaron;
   sub g caroncomb by gcaron;
   sub N gravecomb by uni01F8;

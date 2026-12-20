@@ -30,7 +30,7 @@ the head of comma and quotes, the straight quotes end with the curly
 ones and stand as their head does, and a quote keeps the floor from
 the letter beside it at `opsz` 14, 23 and 32 (D-74 to D-82). Then
 the trim (SW-363): the fonts keep a
-core of 1,002 characters, 1,482 glyphs in the Roman and 1,450 in the
+core of 1,002 characters, 1,485 glyphs in the Roman and 1,452 in the
 Italic: Latin with Vietnamese and Pinyin, the letters of every living
 language of a million speakers or more, Cyrillic, figures, signs and
 symbols. Greek, the phonetic alphabet, the circled characters with
@@ -106,7 +106,8 @@ What comes next: "Next" in `.agents/issues.md`.
   `trim_counts.py` for the counts of the trim (SW-363),
   `pinyin_rules.py` for Pinyin's return (SW-378), `mark_anchors.py`
   for the anchors a typed mark needs (SW-33), `letter_rules.py` for
-  the letters stage (SW-390)
+  the letters stage (SW-390), `skip_parts.py` for the Pinyin parts no
+  character reaches (SW-381)
 
 ## Commands
 
@@ -272,8 +273,8 @@ it.
   glyph pairs of `X` (D-61, D-62; `tests/test_families.py`): change
   both or neither. A pair that tucks a quote keeps the distance
   Inter's own pairs of the square quotes keep in that master (D-63,
-  D-80; `tests/test_dots.py` works each of the 84 out from
-  `tucked-pairs.toml`).
+  D-80; `tests/test_dots.py` works each one out from
+  `tucked-pairs.toml`: 85 in the Roman, 84 in the Italic).
 - The floors: 100 units, Display 80, between a capital and the dots
   after it and between a quote and every letter or figure the fonts
   encode, whole glyphs, at each 100 of `wght` and at `opsz` 14, 23
@@ -292,7 +293,11 @@ it.
   of `f t` start `ROOM` off the left edge and no pair pulls two bars
   together; the tail of `Q` is a bar at 43 degrees; the Black `a` of
   the Roman stands on its stem; `Я я` are drawn, never `R` in a
-  mirror.
+  mirror. A letter built on `f t` follows it (`users`): `ŧ` has the
+  advance of `t` and a stroke as long as its bar, a subscript the
+  advance of its superior, in both styles. `ä ạ ậ ặ` and the Cyrillic
+  `a` kern on the right as their own group, `adieresis`, no longer
+  with the tailed `l` (SW-393).
 - Inter's `t` and `Q` are kept for `cv07` and `cv08`: `t.2` and a
   `.2` copy of every glyph built on `t`, on the flat stem
   `_part.t_base.2`, and `Q.1`, with Inter's advances, in the kerning

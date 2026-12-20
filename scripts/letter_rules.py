@@ -24,11 +24,17 @@ trial the maintainer picked from (L1, L3 to L7, all option A):
    same; the marks above `t` go up with it.
 5. `f t` (L6, `arms`): every arm of their bars about a tenth shorter,
    and the bars 20 to 40 units off the left edge. `f.sups t.sups`:
-   arms by the same share, side bearings kept.
+   arms by the same share, side bearings kept. The stroke of `ŧ` is
+   as long as the bar: it loses what the bar does.
 6. The bars (L7, `bars`): the pairs of `f t` before `f t` leave the
    kerning, so the bars no longer touch.
+7. The group of `l` (`apart`): `ä ạ ậ ặ` and the two Cyrillic forms
+   of `a` kerned on the right as the tailed `l` does. They get a group
+   of their own with its pairs, so the foot of the heavy `a` holds no
+   closing quote off `l д ц щ` (SW-393); `tucked-pairs.toml` has its
+   tuck.
 
-7. The tucks and the floors, as `dot_kerning.py --floors` sets them:
+8. The tucks and the floors, as `dot_kerning.py --floors` sets them:
    `a f t` changed width and side bearings beside the quotes.
 
 Before any of it (`keep`), what Inter drew of a letter that gets a new
@@ -47,6 +53,7 @@ from __future__ import annotations
 
 import math
 import sys
+import unicodedata
 from itertools import product
 from pathlib import Path
 
@@ -97,11 +104,15 @@ FOOT = {
                          rise=220, pull=(.30, .50), room=96),
 }
 """The foot of `a` in the Black masters. fill: its left edge from the
-stem's; notch: how high the notch goes; at: where the right edge is
+stem's; notch: the height the underside of the bowl aims at, `INSIDE`
+the foot: the notch ends where the two meet; at: where the right edge is
 cut in two (Inter's point 15); tip: how far the foot reaches past the
 stem; cut: the upright end of the tip; rise: where the right edge
 leaves the stem; pull: its two handles, out of the tip and down the
 stem; room: from the stem's right edge to the advance."""
+
+INSIDE = 8
+"""How far inside the foot the underside of the bowl aims."""
 
 DRAWN = {"afii10049": "R", "iacyrillic": "r.sc"}
 """`Я я` and what they were a mirror of."""
@@ -157,9 +168,18 @@ the right."""
 UNDER = 20
 """How far under its bar the stem of `f t` is measured."""
 
+CROSSED = {"t": ("tbar",)}
+"""The forms that draw a stroke of their own, as long as the bar."""
+
 BARS = [(f"public.kern1.{a}", f"public.kern2.{b}") for a in "ft"
         for b in "ft"]
 """The kerning that makes the bars of `ff ft tf tt` touch."""
+
+TAILED = "public.kern1.ltail"
+"""The right side of the tailed `l`, and of `д ц щ`."""
+
+FOOTED = "public.kern1.adieresis"
+"""The right side of the forms of `a` that kerned as `TAILED`."""
 
 
 # ---------------------------------------------------------------------------
@@ -201,6 +221,16 @@ def build(font: ufoLib2.Font, points: list[tuple]) -> Contour:
 
 def lerp(a: float, b: float, t: float) -> float:
     return a + (b - a) * t
+
+
+def meets(curve: list[Point2], x: float) -> float:
+    """Where a cubic that runs to the right reaches ``x``: its `t`."""
+
+    low, high = 0.0, 1.0
+    for _ in range(40):
+        t = (low + high) / 2
+        low, high = (t, high) if split(*curve, t)[3][0] < x else (low, t)
+    return low
 
 
 def split(a, b, c, d, t: float) -> list[Point2]:
@@ -247,12 +277,23 @@ def runs(polys: list[list[Point2]], y: float) -> list[Point2]:
 # What is built on a glyph
 
 
-def users(font: ufoLib2.Font, name: str) -> list[Glyph]:
-    """The glyphs that set ``name`` where it stands, or only lowered:
-    its accented forms, round twins, the subscript of a superior."""
+def is_letter(font: ufoLib2.Font, name: str) -> bool:
+    """Is a glyph a letter, by the character of its plain form: the
+    name before the first ending (`tbar.2`, `t.subs`)."""
 
-    return [g for g in font if any(
-        c.baseGlyph == name and tuple(c.transformation)[:5] == (1, 0, 0, 1, 0)
+    plain = name.split(".")[0]
+    return plain in font and any(
+        unicodedata.category(chr(code)).startswith("L")
+        for code in font[plain].unicodes)
+
+
+def users(font: ufoLib2.Font, name: str) -> list[Glyph]:
+    """The forms of ``name``: the letters built on it, wherever they
+    set it. Its accented forms, round twins, the subscript of a
+    superior, `ŧ`; not a sign that holds it beside another (`₧`)."""
+
+    return [g for g in font if is_letter(font, g.name) and any(
+        c.baseGlyph == name and tuple(c.transformation)[:4] == (1, 0, 0, 1)
         for c in g.components)]
 
 
@@ -297,19 +338,17 @@ def move_anchor(font: ufoLib2.Font, name: str, anchor: str,
 
 
 def set_width(font: ufoLib2.Font, name: str, width: int) -> None:
-    """A new advance for ``name`` and the glyphs built on it."""
+    """A new advance for ``name``; its forms gain what it gains."""
 
-    old = font[name].width
+    wider = width - font[name].width
     for glyph in [font[name], *users(font, name)]:
-        if glyph.width == old:
-            glyph.width = width
+        glyph.width += wider
 
 
 def shift(font: ufoLib2.Font, name: str, dx: int, wider: int) -> None:
     """Move the ink of ``name`` right by ``dx`` and widen its advance
-    by ``wider``. A glyph built on it moves along, its own strokes and
-    marks too; one that sets it beside another letter keeps it where
-    it stood."""
+    by ``wider``. A form of it moves along, its own strokes and marks
+    too; any other glyph that holds it keeps it where it stood."""
 
     def move(glyph: Glyph, skip: str = "") -> None:
         for contour in glyph.contours:
@@ -322,17 +361,20 @@ def shift(font: ufoLib2.Font, name: str, dx: int, wider: int) -> None:
         for a in glyph.anchors:
             a.x += dx
 
+    forms = users(font, name)
+    held = [part for glyph in font if glyph not in forms
+            for part in glyph.components if part.baseGlyph == name]
+
     move(font[name])
     font[name].width += wider
-    for glyph in users(font, name):
+    for glyph in forms:
         move(glyph, skip=name)
         glyph.width += wider
 
-    for glyph in font:
-        for part in glyph.components:
-            t = part.transformation
-            if part.baseGlyph == name and t.dx != 0:
-                part.transformation = (t.xx, t.xy, t.yx, t.yy, t.dx - dx, t.dy)
+    for part in held:
+        t = part.transformation
+        part.transformation = (t.xx, t.xy, t.yx, t.yy,
+                               otRound(t.dx - dx * t.xx), t.dy)
 
 
 # ---------------------------------------------------------------------------
@@ -428,9 +470,10 @@ def keep(font: ufoLib2.Font, drawn: tuple[str, ...], number: str
 
 def foot(font: ufoLib2.Font, name: str) -> tuple[int, int] | None:
     """Redraw points 1 to 18 of the outer contour of ``name``: the
-    underside of the bowl, the notch, the foot. `a.sups` takes the
-    numbers of `a` scaled by its stem and its height. The advance,
-    before and after."""
+    underside of the bowl, the notch, the foot. The notch is a corner:
+    the contour laps over itself nowhere. `a.sups` takes the numbers
+    of `a` scaled by its stem and its height. The advance, before and
+    after."""
 
     p = FOOT.get(weight(font))
     if p is None or slant(font):
@@ -454,17 +497,20 @@ def foot(font: ufoLib2.Font, name: str) -> tuple[int, int] | None:
     tip, cut, rise = stem + p["tip"] * sx, p["cut"], p["rise"]
     left, top = stem_left + p["fill"] * sx, p["notch"]
 
-    # The underside of the bowl: up into the notch, at a slope
-    apex = (left + 8 * sx, top)
-    under = [(lerp(old[0][0], apex[0], .46), (old[0][1] - base) / sy),
-             (apex[0] - top * .42 * sx, lerp((old[0][1] - base) / sy, top,
-                                             .12))]
+    # The underside of the bowl: up into the notch, at a slope, as far
+    # as the left edge of the foot
+    low = (old[0][0], (old[0][1] - base) / sy)
+    aim = (left + INSIDE * sx, top)
+    whole = [low, (lerp(low[0], aim[0], .46), low[1]),
+             (aim[0] - top * .42 * sx, lerp(low[1], top, .12)), aim]
+    _, *under, apex = split(*whole, meets(whole, left))[:4]
+    apex = (left, apex[1])
 
-    # The left edge of the foot: a straight line down to a corner
-    heel, start = left + 12 * sx, (left, top - 20)
-    edge_left = [(left, top), start,
-                 (lerp(left, heel, 1 / 3), start[1] * 2 / 3),
-                 (lerp(left, heel, 2 / 3), start[1] / 3)]
+    # The left edge of the foot: a straight line from the notch down
+    # to a corner, in five equal steps
+    heel = (left + 12 * sx, 0)
+    edge_left = [(lerp(apex[0], heel[0], step / 5),
+                  lerp(apex[1], heel[1], step / 5)) for step in range(1, 5)]
 
     # The right side, from the tip up into the stem: one curve, cut in
     # two where Inter's tail has its point 15, so the handles of that
@@ -473,11 +519,14 @@ def foot(font: ufoLib2.Font, name: str) -> tuple[int, int] | None:
     edge = split((tip, cut), (lerp(tip, stem, out), cut + (rise - cut) * .16),
                  (stem, lerp(rise, cut, down)), (stem, rise), p["at"])
 
-    drawn = [*under, apex, *edge_left, (heel, 0), (lerp(heel, tip, 1 / 3), 0),
-             (lerp(heel, tip, 2 / 3), 0), (tip, 0), *edge]
+    drawn = [*under, apex, *edge_left, heel, (lerp(heel[0], tip, 1 / 3), 0),
+             (lerp(heel[0], tip, 2 / 3), 0), (tip, 0), *edge]
     place(font, glyph.contours[0],
           [old[0], *(at(x, y) for x, y in drawn), *old[19:]])
-    glyph.contours[0].points[8].smooth = False
+
+    # The ends of the straight runs are corners, not Inter's curve
+    for corner in (5, 8):
+        glyph.contours[0].points[corner].smooth = False
 
     # The ogonek hangs from the tip, as high as Inter joined it to the
     # tail, but no higher than the tip's upright end: it laps into the
@@ -666,6 +715,9 @@ def arms(font: ufoLib2.Font) -> dict:
         bar = font[name].contours[0]
         was = font[name].width
         shorten(font, bar, *ARMS[name][key])
+        for form in CROSSED.get(name, ()):
+            (stroke,) = font[form].contours
+            shorten(font, stroke, *ARMS[name][key])
         left, right = ROOM[name][key]
         dx = otRound(left - bar_left(font, bar))
         shift(font, name, dx, dx + right)
@@ -700,6 +752,29 @@ def bars(font: ufoLib2.Font) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# 7. The group of `l`
+
+
+def apart(font: ufoLib2.Font) -> list[str]:
+    """Give the forms of `a` in `TAILED` their group, `FOOTED`, with
+    every pair of `TAILED`. The forms: none in the Italic, where `a`
+    has its own group."""
+
+    forms = [name for name in font.groups[TAILED]
+             if "a" in [part.baseGlyph for part in font[name].components]]
+    if not forms:
+        return forms
+
+    font.groups[TAILED] = [name for name in font.groups[TAILED]
+                           if name not in forms]
+    font.groups[FOOTED] = forms
+    for (first, second), value in list(font.kerning.items()):
+        if first == TAILED:
+            font.kerning[(FOOTED, second)] = value
+    return forms
+
+
+# ---------------------------------------------------------------------------
 
 
 def edit(font: ufoLib2.Font) -> None:
@@ -711,11 +786,12 @@ def edit(font: ufoLib2.Font) -> None:
     t = top(font)
     widths = arms(font)
     pairs = bars(font)
+    footed = apart(font)
     print(f"{Path(font.path).stem:27} a {sizes['a']} a.sups "
           f"{sizes['a.sups']}  drawn {done}  Q tail {q['thick']:.0f} "
           f"thick, {q['long']:.0f} long  t up {t['t']:.0f}, sups "
           f"{t['t.sups']:.0f}, marks {t['top']}+{t['raccent']}  "
-          f"widths {widths}  pairs out {pairs}  "
+          f"widths {widths}  pairs out {pairs}  footed {footed}  "
           f"kept {' '.join(copies.values())}")
 
 
@@ -736,7 +812,7 @@ def main() -> None:
                           for number, drawn in KEPT.items()
                           for name in drawn if name.startswith(PART)])
 
-    # 7. The tucks and the floors
+    # 8. The tucks and the floors
     for style in STYLES:
         fonts, lines = dot_kerning.lines_of(style)
         dot_kerning.tucks(fonts, lines, dot_kerning.retaken(fonts))

@@ -539,6 +539,19 @@
       <string>a.sups</string>
       <string>a.1.sups</string>
     </array>
+    <key>public.kern1.adieresis</key>
+    <array>
+      <string>acyrillic</string>
+      <string>abrevecyrillic</string>
+      <string>abrevedotbelow</string>
+      <string>acircumflexdotbelow</string>
+      <string>adieresis</string>
+      <string>adotbelow</string>
+      <string>abrevedotbelow.round</string>
+      <string>acircumflexdotbelow.round</string>
+      <string>adieresis.round</string>
+      <string>adotbelow.round</string>
+    </array>
     <key>public.kern1.approxequal</key>
     <array>
       <string>lessequal.case.tf</string>
@@ -859,20 +872,10 @@
     </array>
     <key>public.kern1.ltail</key>
     <array>
-      <string>acyrillic</string>
-      <string>abrevecyrillic</string>
       <string>l</string>
       <string>decyrillic</string>
       <string>tsecyrillic</string>
       <string>shchacyrillic</string>
-      <string>abrevedotbelow</string>
-      <string>acircumflexdotbelow</string>
-      <string>adieresis</string>
-      <string>adotbelow</string>
-      <string>abrevedotbelow.round</string>
-      <string>acircumflexdotbelow.round</string>
-      <string>adieresis.round</string>
-      <string>adotbelow.round</string>
     </array>
     <key>public.kern1.nine</key>
     <array>

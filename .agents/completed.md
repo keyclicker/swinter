@@ -81,7 +81,7 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   lacks (41 names); the built fonts differ in build time only.
 - SW-192, 2026-12-02, #30: every kerning and mark test sets its glyphs
   or counts as not reachable by text; a `GPOS` gate compares every value.
-- SW-250, 2026-12-11, #44: the round comma and quotes end in an upright
+- SW-250, 2026-12-11, #48: the round comma and quotes end in an upright
   cut, in every master; the Italic's drawn ones are turned over (D-92).
 - SW-251, 2026-12-02, #32: the single-storey `a` is `cv11` again, every
   `a` of the Roman: 41 glyphs back, `ӓ ą̊` new; default text unchanged.
@@ -123,18 +123,22 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   as the dot of `i` to Regular, `'` after `’` (D-74 to D-82).
 - SW-332, 2026-12-02, #41: `tucked-pairs.toml` records D-63's 84 pairs
   per style; `--floors` takes them again, a test works each out.
-- SW-340, 2026-12-11, #44: round two of the dot job: `ї` wider with a
+- SW-340, 2026-12-11, #48: round two of the dot job: `ї` wider with a
   pair for `її`, full stops, tails, `! ?`, round circles (D-83 to D-95).
 - SW-362, 2026-12-10, #42: tools to trim glyph groups and bring them
   back byte for byte but SW-360's dead pairs (`trimmed.toml`);
   `swinter diff --trimmed`.
-- SW-363, 2026-12-10, #43: the trim: 12 groups cut, 992 characters
+- SW-363, 2026-12-10, #48: the trim: 12 groups cut, 992 characters
   and 1,445 glyphs left in the Roman (D-100 to D-110).
 - SW-368, 2026-12-19, #48: the 12 Cyrillic cut letters typed in parts
   set as before, no mark beside its letter is left but Greek's (D-113).
-- SW-374, 2026-12-11, #44: `--floors` takes the tucks of thinned
+- SW-374, 2026-12-11, #48: `--floors` takes the tucks of thinned
   kerning groups again, over the letters left; the test checks all (D-85).
 - SW-378, 2026-12-19, #48: Pinyin is back by today's rules; a restore
   maps only its own group's code points (D-112).
+- SW-381, 2026-12-19, #48: the ten Pinyin parts no character reaches
+  are out of the fonts, skipped under `pua` (D-102); lint is at 4 open.
 - SW-390, 2026-12-19, #48: the letters he picked: `a` at Black, `Q`,
   `t`, `f t`, `Я я` drawn; `cv07`, `cv08` keep Inter's `t`, `Q` (D-120).
+- SW-393, 2026-12-19, #48: `ä ạ ậ ặ` and the Cyrillic `a` kern on the
+  right in their own group; `l’` is -98 at Black, by `l` alone (D-120).
