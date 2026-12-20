@@ -5,8 +5,8 @@
   <anchor x="528" y="0" name="bottom"/>
   <anchor x="1006" y="0" name="bottomr"/>
   <anchor x="1006" y="0" name="ogonek"/>
-  <anchor x="720" y="1118" name="top"/>
   <anchor x="1191" y="1118" name="topr"/>
+  <anchor x="815" y="1692" name="top"/>
   <outline>
     <component base="a"/>
     <component base="ringcomb" xOffset="322"/>

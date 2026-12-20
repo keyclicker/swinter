@@ -4,9 +4,9 @@
   <unicode hex="1ED1"/>
   <anchor x="443" y="0" name="bottom"/>
   <anchor x="530" y="528" name="center"/>
-  <anchor x="992" y="528" name="ogonek"/>
   <anchor x="734" y="1764" name="top"/>
   <anchor x="620" y="1072" name="tophorn"/>
+  <anchor x="781" y="0" name="ogonek"/>
   <outline>
     <component base="o"/>
     <component base="circumflexacutecomb.cn" xOffset="177"/>

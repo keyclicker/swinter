@@ -2,7 +2,7 @@
 <glyph name="zedieresiscyrillic.round" format="2">
   <advance width="1107"/>
   <anchor x="558" y="0" name="cedilla"/>
-  <anchor x="558" y="1585" name="top"/>
+  <anchor x="558" y="1592" name="top"/>
   <outline>
     <component base="zecyrillic"/>
     <component base="dieresiscomb.round" xOffset="-107"/>

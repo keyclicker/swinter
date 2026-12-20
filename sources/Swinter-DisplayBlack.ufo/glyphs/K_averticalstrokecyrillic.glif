@@ -2,6 +2,7 @@
 <glyph name="Kaverticalstrokecyrillic" format="2">
   <advance width="1502"/>
   <unicode hex="049C"/>
+  <anchor x="791" y="1490" name="top"/>
   <outline>
     <contour>
       <point x="546" y="1176" type="line"/>

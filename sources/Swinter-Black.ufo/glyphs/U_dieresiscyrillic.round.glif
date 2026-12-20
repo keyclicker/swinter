@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Udieresiscyrillic.round" format="2">
   <advance width="1537"/>
-  <anchor x="771" y="1957" name="top"/>
+  <anchor x="771" y="1964" name="top"/>
   <outline>
     <component base="U-cy"/>
     <component base="dieresiscomb.round" xOffset="106" yOffset="372"/>

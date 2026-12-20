@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="f.sups" format="2">
   <advance width="449"/>
-  <unicode hex="1DA0"/>
   <anchor x="250" y="916" name="bottom"/>
   <anchor x="317" y="1313" name="cross"/>
   <anchor x="477" y="1720" name="top"/>
@@ -37,10 +36,10 @@
       <point x="26" y="674"/>
     </contour>
     <contour>
-      <point x="556" y="1499" type="line"/>
-      <point x="174" y="1499" type="line"/>
-      <point x="167" y="1458" type="line"/>
-      <point x="549" y="1458" type="line"/>
+      <point x="516" y="1499" type="line"/>
+      <point x="213" y="1499" type="line"/>
+      <point x="206" y="1458" type="line"/>
+      <point x="509" y="1458" type="line"/>
     </contour>
   </outline>
 </glyph>

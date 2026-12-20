@@ -5,7 +5,7 @@
   <anchor x="1384" y="0" name="cyrtic"/>
   <anchor x="1480" y="0" name="lfthook"/>
   <anchor x="96" y="0" name="lfthook2"/>
-  <anchor x="740" y="1957" name="top"/>
+  <anchor x="740" y="1964" name="top"/>
   <outline>
     <component base="Ii-cy"/>
     <component base="dieresiscomb.round" xOffset="75" yOffset="372"/>

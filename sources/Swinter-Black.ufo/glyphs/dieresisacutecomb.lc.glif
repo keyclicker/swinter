@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dieresisacutecomb.lc" format="2">
   <advance width="1330"/>
-  <unicode hex="E106"/>
   <guideline y="1632"/>
   <guideline y="1392"/>
   <anchor x="665" y="1118" name="_top"/>

@@ -2,6 +2,9 @@
 <glyph name="question" format="2">
   <advance width="1047"/>
   <unicode hex="003F"/>
+  <note>
+The dot is /period, whole. At Black the stem keeps Inter's white over it: redraw together with /period.
+</note>
   <guideline x="469" y="416" angle="90"/>
   <outline>
     <contour>

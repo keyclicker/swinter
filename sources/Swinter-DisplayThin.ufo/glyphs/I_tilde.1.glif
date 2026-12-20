@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Itilde.1" format="2">
   <advance width="508"/>
-  <unicode hex="E014"/>
   <anchor x="254" y="0" name="bottom"/>
   <anchor x="253" y="768" name="cross"/>
   <anchor x="438" y="0" name="ogonek"/>

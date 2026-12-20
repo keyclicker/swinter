@@ -4,6 +4,7 @@
   <unicode hex="0446"/>
   <anchor x="886" y="0" name="cyrtic"/>
   <anchor x="496" y="0" name="cyrtic_center"/>
+  <anchor x="751" y="1118" name="top"/>
   <outline>
     <component base="pecyrillicturn"/>
     <component base="_part.cyrtic" xOffset="883"/>

@@ -26,6 +26,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.ttLib import TTFont
 
+from away import AWAY, CUT, need_text
 from swinter.paths import repo_root
 
 ROOT = repo_root(Path(__file__).parent)
@@ -34,14 +35,19 @@ STYLES = {"roman": "Roman", "italic": "Italic"}
 MASTER = {"roman": "Swinter-Black.ufo", "italic": "Swinter-BlackItalic.ufo"}
 
 COLON = 0x3A
-FIGURES = [*range(0x30, 0x3A), *range(0xE071, 0xE07B)]
-"""The 20 characters the colon rises between: `0`-`9` and their
-private-use tabular forms."""
+FIGURE_NAMES = ("zero", "one", "two", "three", "four", "five", "six",
+                "seven", "eight", "nine")
 
-FIGURE_GLYPHS = frozenset(
-    [f"{n}{s}" for s in ("", ".tf") for n in (
-        "zero", "one", "two", "three", "four", "five", "six", "seven",
-        "eight", "nine")])
+FIGURE_GLYPHS = frozenset(f"{n}{s}" for s in ("", ".tf")
+                          for n in FIGURE_NAMES)
+"""The figures the colon rises between, the tabular ones too."""
+
+FIGURES = {code: glyph for code, glyph in (
+    *zip(range(0x30, 0x3A), FIGURE_NAMES, strict=True),
+    *zip(range(0xE071, 0xE07B), (f"{n}.tf" for n in FIGURE_NAMES),
+         strict=True)) if code not in CUT}
+"""The characters of `FIGURE_GLYPHS`: `0`-`9` and, where no trim cut
+them, their private-use tabular forms."""
 
 ARROW_STATEMENTS = 36
 ARROW_SHA256 = \
@@ -245,7 +251,7 @@ def test_calt_is_the_colon_rule_only(style, request):
     cmap = tt.getBestCmap()
 
     assert calt_problems(tt) == []
-    assert {cmap[cp] for cp in FIGURES} == FIGURE_GLYPHS
+    assert {cp: cmap[cp] for cp in FIGURES} == FIGURES
 
 
 @pytest.mark.parametrize("style", STYLES)
@@ -335,7 +341,8 @@ def test_case_reaches_every_case_glyph(style, request):
     shape = _shaper(path)
     text = " ".join(chr(cp) for cp in sorted(tt.getBestCmap()))
 
-    assert len(written) == 53
+    trimmed = {n for n in AWAY[STYLES[style]] if n.endswith(".case")}
+    assert len(written) == 53 - len(trimmed)
     assert written <= set(shape(text, case=1))
 
 
@@ -414,7 +421,8 @@ PLANTS = {
     raise_around_capitals: ("A:B", {}),
     raise_hyphen_before_figure: ("a-1", {}),
 }
-"""Each plant and a text that it changes."""
+"""Each plant and a text that it changes. The `.tf` figures meet
+`calt` as their private-use characters only: `tnum` comes after it."""
 
 
 @pytest.mark.parametrize("plant", PLANTS, ids=lambda f: f.__name__)
@@ -427,5 +435,6 @@ def test_a_planted_fault_fails_a_check(plant, roman, tmp_path):
     text, features = PLANTS[plant]
 
     assert calt_problems(planted) + ss03_problems(planted, "roman")
+    need_text(text)  # the text that shows it, if a trim left it
     assert _shaper(path)(text, **features) != _shaper(roman)(
         text, **features)

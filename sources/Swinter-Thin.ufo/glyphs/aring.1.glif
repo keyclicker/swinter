@@ -4,8 +4,8 @@
   <anchor x="600" y="0" name="bottom"/>
   <anchor x="992" y="0" name="bottomr"/>
   <anchor x="992" y="0" name="ogonek"/>
-  <anchor x="582" y="1118" name="top"/>
   <anchor x="992" y="1118" name="topr"/>
+  <anchor x="582" y="1585" name="top"/>
   <outline>
     <component base="a.1"/>
     <component base="ringcomb" xOffset="342"/>

@@ -30,6 +30,7 @@ has changed: step 4 again, the tucks from their record
 from __future__ import annotations
 
 import math
+import re
 import sys
 import tomllib
 import unicodedata
@@ -47,11 +48,22 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 from ufoLib2.objects import Contour, Glyph
 
+from swinter import trim
 from swinter.geometry import OpsPen, flatten
 
 STYLES = ("Roman", "Italic")
 TUCKED = SOURCES.parent / "tucked-pairs.toml"
 """The record of the pairs D-63 took from Inter's default quotes."""
+
+AWAY = trim.away(SOURCES.parent)
+"""Per style, the glyphs a coverage trim took (`trimmed.toml`): a
+pair or floor that names one waits for it."""
+
+AWAY_GROUPS = trim.away_groups(SOURCES.parent)
+"""Per style, the kerning groups a trim emptied: a pair of one waits
+for it too. A group it only took members from has its tucks taken
+again, over the letters left (SW-374)."""
+
 ROUND = ".round"
 
 
@@ -299,10 +311,27 @@ def retaken(fonts: list[ufoLib2.Font]) -> list[tuple[str, str]]:
     for font in fonts:
         table, i = record(font)
         take(font, {(pair["first"], pair["second"]): pair["inter"][i]
-                    for pair in table["pairs"]},
+                    for pair in _standing(font, table["pairs"])},
              {group: sides[i] for group, sides in table["bearings"].items()})
     return [square((pair["first"], pair["second"]))
-            for pair in table["pairs"]]
+            for pair in _standing(fonts[0], table["pairs"])]
+
+
+def _standing(font: ufoLib2.Font, pairs: list[dict]) -> list[dict]:
+    """The pairs of the record that can be taken: none of a glyph a
+    trim took or of a group it emptied, and none of a group it left
+    no written letter in, with nothing to keep the level for. Those
+    wait as they stand."""
+
+    style = STYLES[bool(font.info.italicAngle)]
+    away = AWAY[style] | AWAY_GROUPS[style]
+
+    def stands(pair: dict) -> bool:
+        names = square((pair["first"], pair["second"]))
+        return not set(names) & away and all(
+            members(font, name) for name in names)
+
+    return [pair for pair in pairs if stands(pair)]
 
 
 def same_groups(font: ufoLib2.Font) -> None:
@@ -402,6 +431,11 @@ drawn for Inter's wedges, and run a letter into the quote from Bold."""
 
 SLIGHT = 20
 """A tuck under this many units is none: 0.14 px at 14 px."""
+
+SLACK = tomllib.loads(TUCKED.read_text(encoding="utf-8"))["slack"]
+"""What a tuck may lack of its level and still keep it, the record's:
+`tests/test_dots.py` clears a tuck by the same. A floor has no
+slack."""
 
 FACES = {KERN1 + "quoteleft.ss08": ("quoteleft", "quotereversed"),
          KERN1 + "quoteright.ss08": ("quoteright",),
@@ -703,9 +737,13 @@ def _letter(codes: list[int]) -> bool:
         and not any(kind == "Lm" or kind[0] == "P" for kind in kinds)
 
 
+NUMBERED = re.compile(r"\.\d+$")
+"""The number of a form a switch gives a letter: `a.1`, `t.2`."""
+
+
 def letters_of(font: ufoLib2.Font) -> list[str]:
-    """Every letter and figure the fonts encode, and the form `cv01`
-    to `cv05` give each: what a quote stands beside. All of them, not
+    """Every letter and figure the fonts encode, and the forms the
+    switches give each: what a quote stands beside. All of them, not
     those of `WRITTEN` alone: the straight quote, 99 units narrower a
     side at Display Regular (D-75), reached `Ư ǐ ɗ ῒ` too. Not the
     modifier letters (the caron U+02C7, and the apostrophe U+02BC, a
@@ -713,10 +751,10 @@ def letters_of(font: ufoLib2.Font) -> list[str]:
     scripts that have none."""
 
     held = {*font.lib["public.skipExportGlyphs"], *OVERHUNG}
-    letters = [glyph.name for glyph in font
-               if glyph.name not in held and _letter(glyph.unicodes)]
-    return sorted(name for letter in letters
-                  for name in (letter, letter + ".1") if name in font)
+    letters = {glyph.name for glyph in font
+               if glyph.name not in held and _letter(glyph.unicodes)}
+    return sorted(glyph.name for glyph in font
+                  if NUMBERED.sub("", glyph.name) in letters)
 
 
 def lines_of(style: str) -> tuple[list[ufoLib2.Font], list[list[Inks]]]:
@@ -773,15 +811,16 @@ def under(font: ufoLib2.Font, left: str, right: str,
 def tucks(fonts: list[ufoLib2.Font], lines: list[list[Inks]],
           tucked: list[tuple[str, str]]) -> None:
     """Ease each pair of ``tucked``, the square quotes' new ones, to
-    the level of `OWN` in each family at the masters, for every glyph
-    of `WRITTEN` it stands for, never past 0, one value for both
-    families. One left with less than `SLIGHT` in every master goes."""
+    the level of `OWN`, less `SLACK`, in each family at the masters,
+    for every glyph of `WRITTEN` it stands for, never past 0, one
+    value for both families. One left with less than `SLIGHT` in every
+    master goes."""
 
     font = fonts[0]  # every master has the same glyphs, groups and pairs
 
     def level(first: str, second: str) -> Callable[[Inks], list[Spaced]]:
         return lambda inks: [
-            Spaced(*pair, inks.level(family))
+            Spaced(*pair, inks.level(family) - SLACK)
             for left in members(font, first)
             for right in members(font, second)
             for family, pair in enumerate(families(font, left, right))]
@@ -857,6 +896,8 @@ def floors(fonts: list[ufoLib2.Font], lines: list[list[Inks]],
                              in CAPITALS.items() for right in letters]),
                         (400, FLOORED)):
         for left, right in pairs:
+            if {left, right} & AWAY[STYLES[bool(font.info.italicAngle)]]:
+                continue  # comes back with its trimmed group
             group = group_of(font, KERN1, left)
             capitals.setdefault((group, right), ([], past))[0].extend(
                 both(left, right))

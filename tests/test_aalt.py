@@ -16,6 +16,7 @@ import pytest
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
+from away import FLOORS
 from swinter import aalt
 from swinter.diff.alternates import joined_lists
 from swinter.paths import repo_root
@@ -61,7 +62,7 @@ def test_every_glyph_gets_its_own_list_at_every_number(style, request):
     gid = {name: i for i, name in enumerate(order)}
     font = _by_id(path)
 
-    assert len(lists) > 500
+    assert len(lists) >= FLOORS["aalt lists"][STYLES[style]]
     wrong = []
     for name in order:
         own = lists.get(name, [])
@@ -82,19 +83,24 @@ def test_the_compiled_lists_are_the_named_features(style, request):
     assert aalt.read_lists(tt) == {g: xs for g, xs in lists.items() if xs}
 
 
+CEDILLAS = {"ş": 1, "ţ": 2, "Ş": 1}
+"""How many alternates each has of its own: `locl`'s comma, and for
+`ţ` Inter's flat `t` besides (`cv07`)."""
+
+
 def test_sw190s_cedillas_give_their_own_alternate_only(roman):
     """`ş ţ Ş` once reached `ș`'s alternates through it (SW-190): now
-    each offers what its own features give, at 1, and nothing at 2."""
+    each offers what its own features give, and nothing past them."""
 
     tt = TTFont(roman)
     cmap, order = tt.getBestCmap(), tt.getGlyphOrder()
     font = _by_id(roman)
     lists = aalt.read_lists(tt)
-    for char in "şţŞ":
+    for char, most in CEDILLAS.items():
         name = cmap[ord(char)]
         own = lists.get(name, [])
-        assert len(own) <= 1, char
-        for value in (1, 2):
+        assert len(own) <= most, char
+        for value in range(1, most + 2):
             want = own[value - 1] if value <= len(own) else name
             got = _shape(font, order.index(name), value)
             assert [order[g] for g in got] == [want], (char, value)

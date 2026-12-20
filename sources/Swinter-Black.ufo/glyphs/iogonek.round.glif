@@ -4,7 +4,7 @@
   <anchor x="302" y="-456" name="bottom"/>
   <anchor x="300" y="610" name="cross"/>
   <anchor x="504" y="0" name="ogonek"/>
-  <anchor x="302" y="1600" name="top"/>
+  <anchor x="302" y="1617" name="top"/>
   <outline>
     <component base="uni012F.ccmp"/>
     <component base="dotaccentcomb.round" xOffset="-32"/>

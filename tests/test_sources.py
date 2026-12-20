@@ -22,6 +22,7 @@ import ufoLib2
 from fontTools.designspaceLib import DesignSpaceDocument
 from fontTools.ufoLib import fontInfoAttributesVersion3
 
+from away import AWAY, CUT, CUT_FEATURES, here
 from swinter.build import TARGETS
 from swinter.notes import note_refs
 from swinter.paths import repo_root
@@ -307,6 +308,21 @@ def test_glyph_order_names_glyphs(masters):
                 if n not in font] == [], font.path
 
 
+def test_the_trimmed_glyphs_are_out(masters):
+    """What `trimmed.toml` holds is out of every master of its style:
+    its glyphs, its code points, its switches; so a test that passes
+    over them passes over nothing that is there."""
+
+    for font in masters:
+        assert AWAY[_style(masters)] & set(font.keys()) == set(), font.path
+        assert CUT.keys() & {u for g in font for u in g.unicodes} == set(), \
+            font.path
+    tags = {line.split()[1] for path in (SOURCES / "features").glob("*.fea")
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if line.startswith("feature ")}
+    assert CUT_FEATURES & tags == set()
+
+
 FRACTIONS = ("onehalf", "onequarter", "onethird", "oneeighth", "onefifth",
              "onesixth", "oneseventh", "oneninth", "onetenth",
              "onefraction")
@@ -446,7 +462,8 @@ def test_composed_glyphs_keep_their_parts_side_by_side(masters):
                 font.path, name)
             slash.add(gaps[cut])
         assert len(slash) == 1, (font.path, slash)
-        assert _gaps(font, "lj") == [0, 0, 0], font.path
+        for name in here(font.path, ["lj"]):
+            assert _gaps(font, name) == [0, 0, 0], font.path
 
 
 # ---------------------------------------------------------------------------
@@ -483,7 +500,8 @@ def test_new_twins_are_built_as_the_glyph_they_follow(masters,
         pytest.skip("no `cv05` in the Italic")
     rules = single_storey_rules
     for font in masters:
-        for name, like in BUILT_LIKE.items():
+        for name in here(font.path, BUILT_LIKE):
+            like = BUILT_LIKE[name]
             for x, b in ((name, like), (rules[name], rules[like])):
                 parts, model = _placed(font, x), _placed(font, b)
                 assert parts == [(b, 0, 0)] or (

@@ -1,5 +1,5 @@
-"""The floors of SW-296, at every weight (D-55, D-64, D-66, D-67,
-D-76).
+"""The floors of SW-296 and SW-395, at every weight (D-55, D-64,
+D-66, D-67, D-76, D-121).
 
 A pair may not bring two inks closer than 100 units in text, 80 in
 Display, in any direction:
@@ -12,6 +12,10 @@ Display, in any direction:
   French `île`, a closing quote after `í`, a low quote before `j`,
   an opening one after `к`, a straight one before `Ư`.
 
+The tail of `Q` keeps 40 units in both sizes from the neighbours its
+kerning group pulled into it. Inter's `Q` under `cv08` keeps the group's
+pairs.
+
 Kerning runs straight from master to master and a distance does not,
 so a floor kept at the masters sags between them. Checked on the
 sources, at each 100 of `wght`, at the optical sizes of the masters
@@ -22,6 +26,7 @@ interpolates them: both styles, both families.
 from __future__ import annotations
 
 import math
+import re
 import unicodedata
 from functools import cache
 from itertools import pairwise
@@ -33,6 +38,7 @@ import ufoLib2
 from fontTools.designspaceLib import DesignSpaceDocument
 from fontTools.pens.transformPen import TransformPen
 
+from away import FLOORS, need
 from swinter.geometry import OpsPen, flatten
 from swinter.paths import repo_root
 
@@ -62,6 +68,9 @@ leave less. `Ţ` had a pair of its own that passed the floor by
 
 OVERHUNG = ("onefraction",)
 """`⅟`, whose bar is made to pass its advance, over a denominator."""
+
+NUMBERED = re.compile(r"\.\d+$")
+"""The number of a form a switch gives a letter: `a.1`, `t.2`."""
 
 ARMS = (("U-cy", "yi-cy"), ("Upsilon", "iotadieresis"),
         ("Epsilon", "iotadieresis"))
@@ -277,6 +286,25 @@ def _families(font: ufoLib2.Font, left: str, right: str) -> set[tuple]:
 
 
 @pytest.mark.parametrize(("style", "size"), LINES)
+def test_the_tail_of_q_clears_the_next_glyph(style, size):
+    """D-121: the whole groups, including the round twins and the
+    separate pair with `Ж` in the group of `X`."""
+
+    font = _line(style, size)[0][1].masters[0].font
+    neighbours = {"underscore", "Zhe-cy"}
+    for group in ("A", "X", "four.subs"):
+        neighbours.update(font.groups["public.kern2." + group])
+    neighbours.difference_update(font.lib["public.skipExportGlyphs"])
+
+    for weight, at in _line(style, size):
+        for right in sorted(neighbours):
+            old = at.kerning("D", right)
+            assert at.kerning("Q.1", right) == old, (weight, right)
+            assert old <= at.kerning("Q", right) <= 0, (weight, right)
+            assert at.room("Q", right, 40) >= 39, (weight, right)
+
+
+@pytest.mark.parametrize(("style", "size"), LINES)
 def test_a_capital_keeps_the_floor_from_the_dots_at_every_weight(style, size):
     least = _floor(size)
     for weight, at in _line(style, size):
@@ -289,29 +317,40 @@ def test_a_capital_keeps_the_floor_from_the_dots_at_every_weight(style, size):
                 assert kerning == 0 or at.room(*pair, least) >= least - 1, \
                     (weight, pair)
 
-        for left, right in ARMS:
-            for pair in _families(font, left, right):
-                assert at.room(*pair, least) >= least - 1, (weight, pair)
+
+
+@pytest.mark.parametrize("arm", ARMS, ids="-".join)
+@pytest.mark.parametrize(("style", "size"), LINES)
+def test_an_arm_keeps_the_floor_from_the_dots_at_every_weight(style, size,
+                                                              arm):
+    """D-55: a capital whose arm reaches over the narrow dots after
+    it, whole glyphs."""
+
+    need(style, *arm)
+    least = _floor(size)
+    for weight, at in _line(style, size):
+        for pair in _families(at.masters[0].font, *arm):
+            assert at.room(*pair, least) >= least - 1, (weight, pair)
 
 
 @pytest.mark.parametrize(("style", "size"), LINES)
 def test_a_quote_keeps_the_floor_from_the_letter_beside_it(style, size):
     """Every letter and figure the fonts encode, modifier letters
-    aside, and the form `cv01` to `cv05` give it, beside every quote,
+    aside, and the forms the switches give it, beside every quote,
     each family by itself: whole glyphs, the mark of a letter with
     it."""
 
     least = _floor(size)
     font = _line(style, size)[0][1].masters[0].font
     held = {*font.lib["public.skipExportGlyphs"], *OVERHUNG}
-    letters = sorted(
-        name for glyph in font for name in (glyph.name, glyph.name + ".1")
-        if name in font and glyph.name not in held
-        and _letter(glyph.unicodes))
-    assert len(letters) > 1500
+    encoded = {glyph.name for glyph in font
+               if glyph.name not in held and _letter(glyph.unicodes)}
+    letters = sorted(glyph.name for glyph in font
+                     if NUMBERED.sub("", glyph.name) in encoded)
+    assert len(letters) >= FLOORS["letters beside quotes"][style]
     assert sum(1 for name in letters if any(
-        _marked(code) for code in font[name.removesuffix(".1")].unicodes)) \
-        > 170
+        _marked(code)
+        for code in font[NUMBERED.sub("", name)].unicodes)) > 170
 
     close = []
     for weight, at in _line(style, size):

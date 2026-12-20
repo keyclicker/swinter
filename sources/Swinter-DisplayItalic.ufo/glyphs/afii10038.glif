@@ -3,6 +3,7 @@
   <advance width="1660"/>
   <unicode hex="0424"/>
   <guideline x="831" y="1433" angle="80.6"/>
+  <anchor x="989" y="1490" name="top"/>
   <outline>
     <contour>
       <point x="704" y="108" type="curve" smooth="yes"/>

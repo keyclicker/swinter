@@ -678,7 +678,7 @@ def masters(style: str) -> list[ufoLib2.Font]:
 
 def skip_in_designspaces(names: list[str]) -> None:
     """Name the parts no font holds in every designspace's lib, as the
-    masters' libs do."""
+    masters' libs do: behind those it names."""
 
     for path in sorted(SOURCES.glob("*.designspace")):
         text = path.read_text(encoding="utf-8")
@@ -687,7 +687,7 @@ def skip_in_designspaces(names: list[str]) -> None:
         indent = re.match(r"\s*", block[2])[0]
         old = re.findall(r"<string>(.*?)</string>", block[2])
         new = "\n".join(f"{indent}<string>{n}</string>"
-                        for n in sorted([*old, *names]))
+                        for n in [*old, *names])
         path.write_text(text.replace(block[2], new), encoding="utf-8")
 
 

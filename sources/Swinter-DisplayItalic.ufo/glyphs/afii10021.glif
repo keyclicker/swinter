@@ -2,6 +2,7 @@
 <glyph name="afii10021" format="2">
   <advance width="1569"/>
   <unicode hex="0414"/>
+  <anchor x="944" y="1490" name="top"/>
   <outline>
     <contour>
       <point x="-90" y="-320" type="line"/>

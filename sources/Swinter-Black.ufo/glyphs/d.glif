@@ -10,6 +10,7 @@ mirror of b
   <anchor x="938" y="1304" name="cross"/>
   <anchor x="484" y="1304" name="top"/>
   <anchor x="1220" y="1490" name="topbar"/>
+  <anchor x="652" y="0" name="cedilla"/>
   <outline>
     <component base="b" xScale="-1" xOffset="1322"/>
   </outline>

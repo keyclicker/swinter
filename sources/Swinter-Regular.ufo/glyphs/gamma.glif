@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="gamma" format="2">
   <advance width="1151"/>
-  <unicode hex="03B3"/>
   <anchor x="575" y="-69" name="cross"/>
   <outline>
     <contour>

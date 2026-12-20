@@ -3,10 +3,10 @@
   <advance width="1204"/>
   <unicode hex="0105"/>
   <anchor x="590" y="0" name="bottom"/>
-  <anchor x="1174" y="0" name="ogonek"/>
+  <anchor x="1148" y="0" name="ogonek"/>
   <anchor x="592" y="1056" name="top"/>
   <outline>
     <component base="a"/>
-    <component base="ogonek.a.2" xOffset="591"/>
+    <component base="ogonek.a.2" xOffset="565"/>
   </outline>
 </glyph>

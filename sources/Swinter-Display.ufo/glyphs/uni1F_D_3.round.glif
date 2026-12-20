@@ -1,9 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<glyph name="uni1FD3.round" format="2">
-  <advance width="470"/>
-  <anchor x="210" y="1056" name="top"/>
-  <outline>
-    <component base="iota"/>
-    <component base="dieresistonos_narrow.round" xOffset="-318"/>
-  </outline>
-</glyph>

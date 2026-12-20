@@ -4,9 +4,9 @@
   <unicode hex="00F8"/>
   <anchor x="640" y="0" name="bottom"/>
   <anchor x="640" y="559" name="center"/>
-  <anchor x="1218" y="556" name="ogonek"/>
   <anchor x="640" y="1118" name="top"/>
   <anchor x="640" y="1132" name="tophorn"/>
+  <anchor x="1041" y="0" name="ogonek"/>
   <outline>
     <component base="o"/>
     <component base="_part.oslash" xOffset="-1"/>

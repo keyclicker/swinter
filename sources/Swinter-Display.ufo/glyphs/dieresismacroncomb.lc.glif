@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dieresismacroncomb.lc" format="2">
   <advance width="1120"/>
-  <unicode hex="E10D"/>
   <guideline y="1624"/>
   <guideline y="1328"/>
   <anchor x="560" y="1056" name="_top"/>

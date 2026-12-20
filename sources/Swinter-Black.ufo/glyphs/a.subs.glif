@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="a.subs" format="2">
-  <advance width="937"/>
+  <advance width="871"/>
   <unicode hex="2090"/>
   <anchor x="445" y="-314" name="bottom"/>
-  <anchor x="898" y="-289" name="ogonek"/>
+  <anchor x="824" y="-307" name="ogonek"/>
   <anchor x="459" y="335" name="top"/>
   <outline>
     <component base="a.sups" yOffset="-1200"/>

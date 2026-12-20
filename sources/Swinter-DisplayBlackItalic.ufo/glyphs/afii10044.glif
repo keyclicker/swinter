@@ -3,6 +3,7 @@
   <advance width="1680"/>
   <unicode hex="042A"/>
   <anchor x="822" y="1218" name="cross"/>
+  <anchor x="997" y="1490" name="top"/>
   <outline>
     <contour>
       <point x="141" y="1138" type="line"/>

@@ -1,8 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<glyph name="psili" format="2">
-  <advance width="426"/>
-  <unicode hex="1FBF"/>
-  <outline>
-    <component base="dasia" xScale="-1" xOffset="426"/>
-  </outline>
-</glyph>

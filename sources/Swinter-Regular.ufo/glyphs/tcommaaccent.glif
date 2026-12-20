@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="tcommaaccent" format="2">
-  <advance width="670"/>
+  <advance width="678"/>
   <unicode hex="021B"/>
-  <anchor x="377" y="0" name="bottom"/>
-  <anchor x="431" y="0" name="cedilla"/>
-  <anchor x="629" y="6" name="lfthook"/>
-  <anchor x="484" y="1562" name="raccent"/>
-  <anchor x="278" y="1384" name="top"/>
+  <anchor x="385" y="0" name="bottom"/>
+  <anchor x="439" y="0" name="cedilla"/>
+  <anchor x="637" y="6" name="lfthook"/>
+  <anchor x="492" y="1610" name="raccent"/>
+  <anchor x="286" y="1432" name="top"/>
   <outline>
     <component base="t"/>
-    <component base="commaaccent" xOffset="111"/>
+    <component base="commaaccent" xOffset="119"/>
   </outline>
 </glyph>

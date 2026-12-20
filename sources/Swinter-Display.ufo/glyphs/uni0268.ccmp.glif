@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni0268.ccmp" format="2">
   <advance width="422"/>
-  <unicode hex="E0F3"/>
   <anchor x="211" y="0" name="bottom"/>
   <anchor x="212" y="594" name="cross"/>
   <anchor x="296" y="0" name="ogonek"/>

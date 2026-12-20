@@ -6,8 +6,8 @@
   <guideline x="8" y="764" angle="0"/>
   <outline>
     <contour>
-      <point x="208" y="752" type="line"/>
-      <point x="504" y="752" type="line"/>
+      <point x="201" y="712" type="line"/>
+      <point x="497" y="712" type="line"/>
       <point x="663" y="1490" type="line"/>
       <point x="293" y="1490" type="line"/>
     </contour>

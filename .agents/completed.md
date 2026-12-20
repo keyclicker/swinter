@@ -35,6 +35,9 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   top on the capital height at Regular; text Black, 96 above, is left.
 - SW-30, 2026-11-30, #6: the 18 static instances per style, Display too,
   in `Inter-*-Static.designspace`.
+- SW-33, 2026-12-19, #48: marks act on Cyrillic and Greek; every
+  Cyrillic letter has a `top`, and `d D O o` and the ring the anchors
+  their cut letters hid (D-113).
 - SW-34, 2026-11-30, #10: closed, `remove_overlaps` sets every lsb itself
   (SW-44).
 - SW-40, 2026-11-30, #6: stale ruff exclude removed.
@@ -68,12 +71,18 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   `v0.1`, its last build of Inter's design; whether to go on: D-37.
 - SW-150, 2026-12-01, #28: 16 features, 145 / 104 glyphs and 122 / 85
   PUA code points dropped, 18 compact `f t` held; default text unchanged.
+- SW-151, 2026-12-19, #48: no pair pulls the bars of `ff ft tf tt`
+  together: four group pairs out of every master (D-120).
+- SW-153, 2026-12-19, #48: the arms of `f t` are about a tenth shorter,
+  their bars 20 to 40 off the left edge (D-120); text room: SW-391.
 - SW-190, 2026-12-02, #35: `aalt` is one alternate substitution: every
   glyph its own list at every number, nothing past the end (D-46).
 - SW-191, 2026-12-02, #31: the Italic glyph order lists no glyph it
   lacks (41 names); the built fonts differ in build time only.
 - SW-192, 2026-12-02, #30: every kerning and mark test sets its glyphs
   or counts as not reachable by text; a `GPOS` gate compares every value.
+- SW-250, 2026-12-11, #48: the round comma and quotes end in an upright
+  cut, in every master; the Italic's drawn ones are turned over (D-92).
 - SW-251, 2026-12-02, #32: the single-storey `a` is `cv11` again, every
   `a` of the Roman: 41 glyphs back, `ӓ ą̊` new; default text unchanged.
 - SW-260, 2026-12-02, #34: the 8 dotted single-storey `a` are square,
@@ -114,6 +123,24 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   as the dot of `i` to Regular, `'` after `’` (D-74 to D-82).
 - SW-332, 2026-12-02, #41: `tucked-pairs.toml` records D-63's 84 pairs
   per style; `--floors` takes them again, a test works each out.
+- SW-340, 2026-12-11, #48: round two of the dot job: `ї` wider with a
+  pair for `її`, full stops, tails, `! ?`, round circles (D-83 to D-95).
 - SW-362, 2026-12-10, #42: tools to trim glyph groups and bring them
   back byte for byte but SW-360's dead pairs (`trimmed.toml`);
   `swinter diff --trimmed`.
+- SW-363, 2026-12-10, #48: the trim: 12 groups cut, 992 characters
+  and 1,445 glyphs left in the Roman (D-100 to D-110).
+- SW-368, 2026-12-19, #48: the 12 Cyrillic cut letters typed in parts
+  set as before, no mark beside its letter is left but Greek's (D-113).
+- SW-374, 2026-12-11, #48: `--floors` takes the tucks of thinned
+  kerning groups again, over the letters left; the test checks all (D-85).
+- SW-378, 2026-12-19, #48: Pinyin is back by today's rules; a restore
+  maps only its own group's code points (D-112).
+- SW-381, 2026-12-19, #48: the ten Pinyin parts no character reaches
+  are out of the fonts, skipped under `pua` (D-102); lint is at 4 open.
+- SW-390, 2026-12-19, #48: the letters he picked: `a` at Black, `Q`,
+  `t`, `f t`, `Я я` drawn; `cv07`, `cv08` keep Inter's `t`, `Q` (D-120).
+- SW-393, 2026-12-19, #48: `ä ạ ậ ặ` and the Cyrillic `a` kern on the
+  right in their own group; `l’` is -98 at Black, by `l` alone (D-120).
+- SW-395, 2026-12-19, #48: ease five pairs for the new tail of `Q`
+  alone and check the gaps between masters (D-121).

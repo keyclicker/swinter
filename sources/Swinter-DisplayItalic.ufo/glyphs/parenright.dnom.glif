@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="parenright.dnom" format="2">
   <advance width="426"/>
-  <unicode hex="E0CC"/>
   <outline>
     <contour>
       <point x="-46" y="-82" type="curve"/>

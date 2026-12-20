@@ -2,7 +2,7 @@
 <glyph name="adotbelow.round" format="2">
   <advance width="1204"/>
   <anchor x="590" y="0" name="bottom"/>
-  <anchor x="1174" y="0" name="ogonek"/>
+  <anchor x="1148" y="0" name="ogonek"/>
   <anchor x="592" y="1056" name="top"/>
   <outline>
     <component base="a"/>

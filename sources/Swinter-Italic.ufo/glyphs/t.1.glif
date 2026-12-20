@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="t.1" format="2">
   <advance width="641"/>
-  <unicode hex="EE06"/>
   <anchor x="620" y="1562" name="raccent"/>
   <anchor x="254" y="0" name="bottom"/>
   <anchor x="309" y="0" name="cedilla"/>
@@ -14,7 +13,7 @@
       <point x="308" y="972" type="line"/>
       <point x="636" y="972" type="line"/>
     </contour>
-    <component base="_part.t_base" xOffset="-74"/>
+    <component base="_part.t_base.2" xOffset="-74"/>
   </outline>
   <lib>
     <dict>

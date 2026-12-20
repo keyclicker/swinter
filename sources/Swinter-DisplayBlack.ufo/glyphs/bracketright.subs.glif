@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="bracketright.subs" format="2">
   <advance width="498"/>
-  <unicode hex="E0B3"/>
   <anchor x="286" y="49" name="cross"/>
   <outline>
     <component base="bracketright.sups" yOffset="-1200"/>

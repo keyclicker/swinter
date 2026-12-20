@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="bracketright.case.tf" format="2">
   <advance width="800"/>
-  <unicode hex="EE53"/>
   <anchor x="398" y="745" name="cross"/>
   <outline>
     <component base="bracketright.tf" xOffset="16" yOffset="94"/>

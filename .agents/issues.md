@@ -12,21 +12,28 @@ Stage 1 is done and tagged `v0.2` (2026-12-02). From here:
 
 The dot job (SW-296) is finished: #38 and #39 (D-53 to D-67), the dot
 rules (SW-325, #40; D-68 to D-73) and the quote rules (SW-326, #41;
-D-74 to D-82). The maintainer judges them from the brief (D-52). From
-here:
+D-74 to D-82). The maintainer judges them from the brief (D-52). He
+did, and round two (SW-340, #44; D-83 to D-95) is what he chose: `ї`,
+the full stops, the tails, `! ?`, the round family with circles and
+an upright cut. From here:
 
 1. SW-261: the maintainer said fix; the four symbols get
    single-storey forms.
-2. His pick: the letter work (SW-151, SW-22, SW-153), or Stage 2
-   (SW-33 first: it brings `cpsp` to Cyrillic and Greek).
+2. The letters are in (SW-390, D-120). Of them, his pick: the leg
+   of `R` (SW-22) and the spacing of the text bars (SW-391). See
+   D-122 for the choices on the combined proof. Then Stage 2.
 
 Found in the dot job, small, each for his approval: SW-321 (`T.`),
-SW-328 (the turned comma of `ģ`), SW-330 (the raised dots of Thin).
+SW-328 (the turned comma of `ģ`), SW-330 (the raised dots of Thin),
+SW-343 (the Italic's round `! ?`), SW-344 (Display Black's round dots
+over their zone), SW-345 (built fonts up to 2.3 under a floor).
 
 Automatic casing waits for his call on D-50 (SW-297).
 
-Any time, on the maintainer's word only: SW-151 (the kerning that
-fuses `ff`, `ft`).
+The trim (SW-363, D-100 to D-110) cut the fonts to a core; Pinyin
+came back (D-112): 1,002 characters. The 11 other groups come back
+later, one by one: SW-364. Marks sit on Cyrillic and Greek letters
+(D-113); what is left of it: SW-379, SW-380.
 
 Stage 0 leftovers, fitted in without moving that order: SW-6
 (hinted static TTFs, D-12), SW-60 (Thin zones), SW-61 and SW-62
@@ -254,6 +261,75 @@ Found while using them (#8). Add each when a task needs it:
 - No command lists the findings of `swinter.render.checks` for a whole
   font; a loop over the 12 masters takes 2.8 s. That report is the
   first step of SW-21.
+
+### SW-342 `swinter render --size` divides by zero on a small sheet (bug)
+
+Found in SW-340. `uv run swinter render quoteright.round comma.round
+-m all --before HEAD --size 420` ends in a traceback:
+`ZeroDivisionError` in `tools/swinter/render/draw.py`, `window`,
+where the scale of a cell came to 0. One glyph in one master at that
+size draws; six masters, each before and after, do not. The default
+size (1560) draws them all.
+
+- A size too small for its cells should say so, or the cells should
+  wrap.
+
+### SW-345 Built fonts stand up to 2.3 units under a floor (bug)
+
+Found in #44's review (SW-340, D-91); not new, the base has it. The
+floors of D-64, D-67 and D-76 hold on the sources as `dot_kerning.py
+--floors` and `tests/test_floors.py` measure them: cubic curves
+flattened to half a unit, a unit allowed. In the built fonts they do
+not hold to the unit.
+
+Measured on the built variable fonts at the 12 masters: every quote
+beside every encoded letter and figure and the form `cv01` to `cv05`
+give it, the capitals of D-64 and the arm of D-55, both families, set
+by HarfBuzz, on the quadratic outlines flattened to 0.001:
+
+- 518 pairs under their floor, in 10 masters (none in Thin); the
+  base 533. Display Black has 258 (Roman) and 170 (Italic), the base
+  202 and 256; each other master 6 to 18.
+- Under by more than 0.1 / 0.3 / 1 / 2 units: 448 / 338 / 32 / 13;
+  the base 480 / 303 / 102 / 0.
+- The worst, 2.32: `Ư Ứ Ừ Ử Ữ Ự` before `‘` at Display Black Italic;
+  2.07 in the Roman, `ĩ‘` 2.09 there. The base's worst: 1.33, `„Ợ`
+  at Display Black.
+- 277 of the 518 are of the square family: not a matter of round
+  shapes.
+- The floor governs all 518: none stands on a pair of `KEPT`, `NAMED`
+  or the record (`tucked-pairs.toml`). 509 are pairs of a quote and
+  a letter that `--floors` wrote itself, 7 a capital's, 2 an arm's:
+  each stands right on its floor. 72 more settings under it are of
+  `⅟`, which the floor holds out (`OVERHUNG`).
+- Between the masters, at each 100 of `wght` and `opsz` 14, 23 and
+  32: 1,022 pairs (the base 1,177), 39 by more than a unit (107).
+
+Two causes:
+
+- The measure is coarse. On the sources' own curves flattened to
+  0.002, 139 pairs of a quote and a letter stand under the floor at
+  the masters (the base 143): 73 by more than 0.1, 36 by more than
+  0.3, the worst 0.92 (`„į` with `ss04` at Display Regular; the
+  base's 0.51).
+- The compiler's quadratic curves stand off the cubic ones: `G` by
+  1.69 units, `Ư` 1.37, the quotes 0.81 to 0.95 at Display Black;
+  `o` 1.37, `G` 1.32, the quotes 0.56 to 0.71 at text Regular (the
+  largest distance between the two outlines, seven glyphs measured).
+  `Ư‘` at Display Black: 80.00 as `--floors` measures it, 79.85 on
+  the fine curves, 77.93 built.
+
+`’ї` with `ss04` at Display Black, where the review met it: 80.2 on
+the sources, 79.9 built (the Italic 80.6 and 80.2). The comment of
+`tests/test_dots.py` on `’ϊ`, 79.8 built, is the same thing.
+
+- What it leaves, his call: a reserve in `--floors` (about 2.5 units
+  would cover the worst measured; it moves most floor pairs by 1 to
+  3 units); measuring finer in the script and the test (closes the
+  first cause only, moves up to 139 pairs by a unit); measuring the
+  quadratic outlines the compiler makes (closes both, needs the
+  compiler's conversion in the script and the test); or D-67 says
+  the floor is one of the sources, to the unit.
 
 ### SW-43 Drop the throwaway font of the canvas (task)
 
@@ -724,7 +800,10 @@ forms. Also in `dlig` (joined bars), dropped too.
   pair `public.kern1.r` / `t.1` (0); `fontc` leaves skipped glyphs
   out of `kern`.
 - SW-19 squares their dots with the rest.
-- Ends when he decides: a start for SW-153, or deleted.
+- Ends when he decides: a start for SW-153, or deleted. SW-153 is
+  done without them (D-120): they wait for his word only. Since the
+  letters stage they stand on Inter's flat stem, `_part.t_base.2`,
+  the kept `t.2`'s.
 
 ### SW-261 `ª ℀ ℁ ⎀` keep their default `a` under `cv05` (task)
 
@@ -786,7 +865,9 @@ measuring, not by copying a group; look at the refitted composites
 then.
 
 The dot job left it for SW-22 (D-38, decided). Since #39 the round `ä
-ạ ȧ ǟ ậ ặ` are in `public.kern1.ltail` with their square twins (D-62).
+ạ ȧ ǟ ậ ặ` are in `public.kern1.ltail` with their square twins (D-62);
+since the letters stage the forms of `a` there have a group of their
+own, `public.kern1.adieresis`, with the pairs of `ltail` (D-120).
 `aT` is 0 where `nT` is -140; Fixel and IBM Plex Sans kern `aT` as
 `nT` (-149), Roboto, Noto Sans and Geist do not kern it.
 
@@ -1132,30 +1213,6 @@ Found 2026-12-02, left as they were:
 - SW-261's body names the switch `cv11`; it is `cv05` since SW-113
   (its heading is fixed).
 
-### SW-151 Remove the kerning that fuses `ff` and `ft` (task)
-
-The maintainer, 2026-12-01: "i don't like this effect at all,
-honestly. i would remove it completely", and on order, "kernings is
-a quick fix". On his word only, "not now, but soon". No ligature
-and no fused option either (D-15 drops `dlig`). Width and side
-space are later: SW-153.
-
-- No ligature is involved: the bar pairs are kerned. On the build
-  of `babc1f19`, Regular: `f` has side bearings 20 and 32; `ff` is
-  kerned -80 (ink gap 20), `ft` -70 (gap 30), `tt` not at all (gap
-  92).
-- Group pairs `public.kern1.f`, `.t` with `public.kern2.f`, `.t`
-  (`ff ft tf tt`), sources at `17d6cf74`: Thin -30 0 -40 0, Regular
-  -80 -70 -50 0, Black -90 -90 -80 -40, Display -60 -70 -20 -70;
-  Italic as Roman. Measure every master.
-- Every pair where two bars meet, other scripts too: the `t` groups
-  also hold `ŧ`, `ʇ`, `τ`, `π`, `ӻ` and the tailed `ł`; find each
-  pair of bar glyphs, not only `f` and `t`.
-- Show him the gap at two or three sizes to choose from, in every
-  master.
-- Meets SW-150 only in `groups.plist` and `kerning.plist`.
-
-
 ### SW-360 `G` is not kerned against `A T V X Y` since #31 (bug)
 
 Found 2026-12-10, while the trim's tools were built (SW-362). Every
@@ -1226,48 +1283,26 @@ glyphs the subsetter's closure says kept text reaches, 58 show only in
 records filed as following (under `aalt` where looked), 30 in no
 kept-text record at all. Check each once. Before the first restore.
 
+### SW-375 `swinter proof` holds every diff report whole (bug)
+
+Found 2026-12-11 in #43's review. `load_reports` reads each `swinter
+diff` JSON whole; the trim's 36 static reports hold 3.8M open
+differences. Its page was built under `ulimit -v 20000000`: 2 min 6 s,
+peak resident 15.0 GB (`/usr/bin/time -v`); at 12 GB it runs out of
+memory. The page draws no static glyph: read the static reports as a
+stream and keep their counts.
+
+### SW-376 The kept groups are in prose only (task)
+
+Found 2026-12-11 in #43's review. `trimmed.toml` holds the cut groups;
+the kept ones, `living` (D-109) and `greeksym` with `Ω Δ μ` (D-110),
+were a script outside the repo. No record a tool reads says which
+letter stays for which language, so a restore or a new cut cannot
+check it. Record them too, `living` with its languages and
+Hyperglot's version, and test that each language stays written.
+
 
 ## Stage 2: shaping
-
-### SW-33 Marks do not attach on Cyrillic and Greek (bug)
-
-Inter registers `mark` and `mkmk` (and `cpsp`) for `DFLT` and `latn`
-only; its `cyrl` and `grek` script records hold `kern` alone. HarfBuzz
-picks the `cyrl` record for Cyrillic text, so combining marks stay at
-their default place: `а` + U+0301 (the Ukrainian stress mark) gives
-the acute an offset of (0, 0), where Latin `a` + U+0301 composes or
-attaches. Same in Inter and the port. Check with `hb-shape`, fix the
-`languagesystem` lines of the feature code, test first. Related:
-`rsms/inter#871`.
-
-The same lines bring `cpsp` to Cyrillic and Greek (D-15): `cpsp`
-is registered for `DFLT` and `latn` only. Naming `cyrl` and `grek`
-in the feature code turns it on there (feaLib on a copy, 2026-12-01;
-not tried with `fontc`). So `cpsp` ships in this PR, not in Stage 1.
-
-Measured 2026-12-01 with Hyperglot 0.8.2 on Inter's fonts (living
-languages, primary orthography, base characters): of 605 languages
-that have all their letters, 29 fail its mark attachment check, the
-same in Roman and Italic.
-
-- Greek, both: Modern Greek (13.4 million speakers), Pontic Greek.
-  By this check Inter supports no Greek language.
-- Cyrillic, about 10: Evenki, Dido, Bezhta, Nanai, Khinalugh, Archi,
-  Gilyak, Itelmen. Ukrainian, Russian, Bulgarian and the other large
-  ones pass: they need no unencoded letter + mark.
-- Latin, 20: Zapotec, Buamu, Kom, Ifè, Navajo, Southern Nuni, Lyele,
-  Kako, Marshallese and others. `latn` has `mark`, so these have
-  another cause, not looked at: probably base letters without the
-  anchor.
-
-From SW-275 (closed into this one, D-60): the stress mark on `ї` is
-the same bug, not a dot problem. `ї` + U+0301 or U+0300 (stress in
-Ukrainian dictionaries) leaves the accent unattached, 168 units
-behind the letter (HarfBuzz: offset 0, 0), as after `е ё`. `ї Ї` have
-their `top` anchor on the dots, the narrow ones since #38: once marks
-attach on `cyrl`, the accent stacks over the dots as on `ä` (146
-above them). Check `ї́ ї̀ Ї́` in this issue's test, text and Display,
-Roman and Italic; nothing to draw.
 
 ### SW-111 `cv08` skips plain Greek, `Ĳ`, `Ӏ` and roman numerals (bug)
 
@@ -1488,31 +1523,43 @@ To redo: Nimbus Sans Bold was compared with our Black (advance 1368 /
 `wght` 700: `H` stem 307 against our 305 (`notes/reference-fonts.md`,
 2026-12-01). Measure its widths against `--at wght=700`.
 
-### SW-153 Width and side space of `f` and `t` (task)
+Done of it in the letters stage (2026-12-19, D-120): `a` (the foot at
+Black; lighter weights keep Inter's tail), `Q`, and `Я я` drawn on
+their own. Left: the leg of `R`. He picked none of the two legs
+shown and asked for the question again; whichever he picks comes
+with `cv06`, Inter's straight leg, and with the kerning of the tailed
+`a` (SW-210).
 
-Later, after SW-151, and it starts with a detailed measurement. The
-maintainer: "spacing and width for them should be revisited, let's
-settle on that"; "width - later". Nothing is fixed beyond D-15: no
-fused pairs, no ligatures.
+### SW-391 The room left of the text bars of `f` and `t` (task)
 
-Ink width, `wght` 400, at a cap height of 1490, and as a share of
-the width of `n` (sources at `babc1f19`):
+Found in the letters stage (D-120). His pick L6 A leaves `ff` at text
+sizes wider apart than the reference he asked to see it against:
+white between the bars, per 1000 of the em, ours and its, measured on
+the built fonts: 80 and 45 at `wght` 400, 60 and 41 at 100, 44 and 37
+at 900; Display is level (43 and 43 at 400, 38 and 32 at 900). He
+said "almost good" of L6. The tighter trial on the combined proof
+uses pair kerning (D-122). Taking 70 units from the side bearing
+alone would put a bar outside its advance.
 
-- Ours, `f`: 706 at `opsz` 14 (0.79; side bearings 20 and 32), 661
-  at 20 (0.75), 572 at 32 (0.66; 15 and 40). `t`: 609 at 14 (0.68).
-- Nimbus Sans and TeX Gyre Heros, one design for every size: `f`
-  491, `t` 491 (0.58).
-- Inter's compact `f.1` 486 (0.54) and `t.1` 441 (0.49) cut the bar
-  on the left (side bearing 158): held by SW-152.
+### SW-392 The Italic `₧` draws a `t` of its own (bug)
 
-His view: "display size width of f and probably t is very much
-swiss". So the Display `f` keeps its width, and the wider text `f`
-is an optical-size choice, not an error: no wholesale narrowing.
-What to look at in every size is the room beside the bars, ours 15
-to 20 units on the left and 32 to 40 on the right, minus the kerning
-(SW-151). The job: measure against references at a matching optical
-size, then side bearings and the text master's bar length by eye,
-on a proof page, in every master.
+Found in the letters stage. The Roman `₧` is `P`, `t` and `s` as
+parts and got the cut `t` (D-120), with `peseta.2` for `cv07`. The
+Italic draws it whole, 80 points: its `t` has Inter's flat top and
+long bar, and `cv07` has no rule for it. Redraw its `t` by
+`scripts/letter_rules.py`, or build it of parts as the Roman.
+
+### SW-394 A restore exports parts no character reaches (bug)
+
+Found with SW-381. `restore_glyphs.py --group ID` takes every glyph
+its group skipped off the skip lists (`_unskip`), reached or not:
+Pinyin's return exported ten parts that only private-use code points
+set. `scripts/skip_parts.py` skipped them again, by hand, under `pua`,
+and a capital mark under `translit` and `latrare` too, whose `ccmp`
+rules read it; their return will export that mark again with nothing
+to set it. Have the restore hold what it un-skips against what the
+returned characters reach (D-102, the subsetter's closure), and leave
+the rest with the groups still away.
 
 ### SW-155 A lower hyphen (task)
 
@@ -1529,20 +1576,37 @@ change for his approval.
 
 Goes with SW-297, automatic casing (D-50).
 
-### SW-250 Straight terminals for the round commas and quotes (task)
+### SW-343 The Italic's round `! ?` stand off the Roman's (task)
 
-D-15 as amended 2026-12-02. The round commas and quotes of old
-`ss03`, restored as the round family's in SW-19, do not end in
-straight terminals; the square ones and the classic Swiss fonts do.
-His words: "the only problem, rounded has not straight terminals,
-they need to be redrawn in next stages". Redraw the drawn ones
-(`quoteright.ss03`, Italic also `reversedsemicolon.ss03
-quotereversed.ss03 quotedblreversed.ss03`, names before SW-19); the
-composites follow. With the punctuation work (SW-155). A
-visual change for his approval.
+Found in SW-340 (D-88, D-94). With `ss04` the white between the dot
+and the stem is Inter's, and in the Italic not the Roman's: `?` has
+346 / 199 / 99 units in Display Thin / Regular / Black for 258 / 167
+/ 75, `!` 84 at text Black for 92. The square ones agree in both
+styles (115 at Black, 88 at Display Black).
 
-Left the dot job (2026-12-02, D-60): a redraw of drawings, not a fix
-of the dot system. It stays for Stage 4, with the punctuation work.
+- A redraw of the Italic's round `?` in the three Display masters,
+  and of the stem of `!` at Black; `¡ ¿` follow. Then
+  `ROUND_BANG_GAP` of `tests/test_quote_rules.py` holds one number
+  per master. A visual change for his approval.
+
+### SW-344 Display Black's round dots stand over their zone (task)
+
+Found in #44's review (SW-340, D-89). The capital's overshoot zone of
+Display Black ends at 1514. Inter's round dots ended at 1510 there;
+made circles about their centre (D-89, D-90) they end at 1522
+(`dieresiscomb.round`, 402 across for 402 by 378) and 1518
+(`dotaccentcomb.round`, 400 for 426 by 384); 17 and 26 glyphs follow
+by component. Not meant: a circle that keeps its centre grows both
+ways, and no rule looked at the zone. In
+the text masters Inter's round dots stand far over it already (1545
+at Regular, 1617 at Black for zones to 1514 and 1522), so the round
+family has no rule here at all. The round superscript `i j` end at
+1734, 19 over the square ones, as Inter's did (1730).
+
+- Decide where a round dot may end: on the square dot's line with an
+  overshoot inside the zone, or free as Inter has it. Then one rule
+  for all six masters, and `top` follows. Only a hinted static font
+  would show the zone (SW-6). A visual change for his approval.
 
 ## Stage 5: Cyrillic
 
@@ -1595,7 +1659,167 @@ To do, in this order:
 - Draw the letters after Stages 4 and 5, so they are born in the
   final design, in all 12 masters, each on a proof page.
 
-## Stage 7: upstream issues and release
+### SW-364 Bring back the trimmed groups (task)
+
+D-100, D-105. The maintainer wants most of them back once the core is
+stable. Each is a visual PR of its own: `uv run
+scripts/restore_glyphs.py --group ID`, then what it prints (rules made
+since the cut, the floors, snapshots, `swinter diff` against the base,
+the proof page). First fix SW-369 to SW-373: before them, no real
+restore. `pinyin` was checked against each for itself (D-112) and is
+back. Cut at the revision the record names; characters (Roman
+glyphs):
+
+- [ ] `greek` 73 (83): modern Greek. Its return wakes the checks that
+  sleep for it (`pytest -rs` names them): the straight quotes' pairs
+  against the raised dot's group, the dots of `ϊ Ϊ`, two arms of D-55.
+- [ ] `polytonic` 263 (311): after `greek`; most of its lines wait
+  for it.
+- [ ] `cyrnorth` 53 (67), `cyrhist` 38 (40): Cyrillic.
+- [ ] `translit` 136 (252), `latrare` 151 (219): Latin.
+- [ ] `ipa` 184 (176), `marks` 92 (108), `punct` 41 (59).
+- [ ] `circled` 74 (115): with `ss01` and `ss02` (D-104); 107 of its
+  feature lines wait for `marks`.
+- [ ] `pua` 360 (55): Inter's private-use code points. `--group pua`
+  brings them all back, though D-15 dropped them: likely never. Ten
+  are on Pinyin's marks; they wait for it (D-112), and those marks
+  are out of the fonts until then, skipped as parts (D-102).
+
+What a group needs of another waits for it in the record and comes
+back with it; `tests/away.py` `FLOORS` rise with each. SW-53's counts
+are of the set before the trim.
+
+Unwritten until then (Hyperglot 0.8.2; D-100, D-109): Greek 13.4M,
+its alphabet but `Ω Δ μ` (D-110); Romanian in Cyrillic, its
+secondary orthography (`Ӂ ӂ`, `cyrnorth`), which the fonts now set
+from `Ж ж` and the breve with the cut letters' ink (D-113). Mandarin
+and Hakka in Pinyin lack `Ẑ ẑ` (`translit`) only; the fonts set them
+from parts, with the base's ink.
+Of the 672 orthographies the fonts wrote, 71 are no longer written,
+the other 69 of languages under a million speakers; 82 before Pinyin
+came back (D-112), whose `Ǔ ǔ` write 11 more, Ewondo's 580k the
+largest. Cut on purpose
+(D-109): auxiliary letters of 11 languages, Serbian and Bosnian
+`ǅ ǆ Ǉ ǈ ǉ Ǌ ǋ ǌ`, Danish `Ǻ ǻ`, Agni and Bissa `Ʊ ʊ`, Southern
+Dagaare `ɦ`, Assyrian Neo-Aramaic `Ḏ ḏ`, Icelandic `Ǫ ǫ`, Algonquin
+`Ȣ ȣ`, Tlingit's and Ume Sami's; and Central Yupik's base clusters
+`u͡g u͡r` (U+0361).
+
+### SW-341 A restored group brings back the old dots (task)
+
+From SW-340 (D-83 to D-95), for SW-364. `restore_glyphs.py` gives a
+glyph back as it was cut. What it builds on a part that stayed takes
+the part's new shape; its own placing, anchors and drawn dots are
+those of `c1d93586`. To redo after each restore, before its diff
+(names of the Roman; the Italic has the same but where said):
+
+- Built on the full stop or the comma: placed for the old head (text
+  Regular 220 by 196, Display Black 400 by 384) and the old tail.
+  `quote_rules.py` `follow` with the heads of D-86, for `punct` (`‼ ⁇
+  ⁈ ⁉ ‽ ⸘ ․ ‥ ‧ ⁏` and their round twins), `greek` (the raised dot
+  and `;`, with the pairs of the `anoteleia` group), `marks` (U+20DB,
+  U+20DC, U+20E8), `ipa` (`raisedcolonmod`), `latrare` (`ǃ`).
+- `‽ ⸘` (`punct`) draw a stem of their own over the full stop, held
+  whole: its foot stands at 466, so the white over the dot is 82 at
+  Black where `! ?` keep 115, and 128 at Display Black for 88 (D-88).
+  Add `interrobang` and its round twin to `BANGS` of
+  `dot_round_two.py` and of `tests/test_quote_rules.py`, and cut or
+  draw the stem (`stems`); `⸘` is `‽` turned and follows.
+- `⁏` in the Italic is drawn, square and round: add it to `TURNED`
+  of `dot_round_two.py`, turn it over and give it its extremes
+  (`turned`, `extremes`; D-93).
+- `circled`: the circled and squared `! ?` hold `! ?` scaled; at
+  Black their stems moved (D-88): look at each in its ring.
+- The comma below: `Ḑ ḑ` (`translit`) and the koronis (`polytonic`)
+  hang `commaaccent`, deeper now (D-87): no sign may end under
+  `LOWEST` of `tests/test_quote_rules.py`.
+- `greek`: `ϊ Ϊ` carry the narrow dieresis of D-83 on the advance of
+  `ι Ι`: measure `ϊϊ`, the arms of D-55 and the floors again.
+  `dieresistonos_narrow` draws the narrow dots: `dot_rules.py`
+  `drawn` with D-83's widths.
+- Round dots built on a part, with `top` on the old dot: `anchors`
+  of `dot_round_two.py`. `translit` 74 glyphs, `latrare` 24,
+  `cyrnorth` 11, `polytonic` 5, `greek` 2, `ipa` 1, `marks` 1. A
+  mark set over a round dot inside a glyph (`translit`:
+  `dieresisacutecomb.uc.round` and the like) keeps its distance from
+  the dot: move it by the dot's rise, as `scripts/pinyin_rules.py`
+  did for Pinyin (D-112).
+- `greek`: marks act on Greek now (D-113), and `Ω` + U+0301 sets the
+  acute over the letter, where `Ώ` drew the tonos before it. Look at
+  every capital with a tonos typed in parts.
+- A Cyrillic or Latin letter that comes back without `top`, or whose
+  precomposed letter hid a missing anchor: `scripts/mark_anchors.py`
+  (D-113) and `tests/test_marks.py`.
+- Round dots drawn again are Inter's ovals: `circle` of
+  `dot_round_two.py`, by D-89. `greek` `dieresistonos.round`,
+  `dieresistonos_narrow.round`; `polytonic` `ͼ ͽ` round, in the
+  Italic `dialytikavaria.round`; `translit` `acutedotcomb.cn.round`,
+  `acutedotcomb.lc.round`; `marks` U+0352, U+0365, U+1DC0, U+1DC1,
+  U+1DF2 to U+1DF4 round; `punct` `commercialMinusSign.round`,
+  `referencemark.round`; `ipa` U+034B round. `DRAWN_ROUND` of
+  `tests/test_dot_rules.py` rises with each.
+- Then `dot_kerning.py --floors`: the tucks of the group's kerning
+  groups are taken again with the letters that came back (D-85), the
+  floors found for them.
+
+Found by the components and the contours of the cut glyphs at
+`c1d93586` (a dot of 4 or 12 points, a comma of 15 or 23): a list to
+start from, each glyph to be looked at.
+
+### SW-379 Cyrillic letters have no `bottom` (bug)
+
+Found 2026-12-19 (D-113). Marks act on Cyrillic now, and every
+Cyrillic letter has `top`; 89 of them, in both styles, have no
+`bottom`: `Б Г Д Ж З К П Ч Ш б г д ж з к п ч ш я` and more
+(`scripts/mark_anchors.py` lists them as `cyrillic`). A mark below
+(U+0323, U+0331) typed after one stands beside it, at offset 0. Add
+`bottom` by Inter's placing, as `top` was, with a test in
+`tests/test_marks.py`.
+
+### SW-380 The stress mark on `ю` stands over its bowl (question)
+
+Found 2026-12-19 (D-113). Inter's `ю` has the `top` of its `o`,
+propagated: `ю́`, the Russian stress mark, stands 221 units right of
+the letter's middle at Regular, over the bowl. `Ю` had only the
+ligature's `top_1 top_2`; it got a `top` in the middle (D-113), so
+`Ю́` and `ю́` differ. Keep the bowl's, or move `ю`'s to the middle:
+his call.
+
+### SW-396 Marks that still miss or touch a base (bug)
+
+Found in #48, HarfBuzz and pathops on the built fonts. U+0301
+after `Δ μ` has offsets (0, 0), beside the letter. It attaches to
+`Ω`. On `Ґ ґ` it crosses the upturn at Black in both styles. These
+are synthetic tests, outside the 12 spellings of D-113. Check the
+anchors when restoring Greek (SW-341) and fitting Cyrillic marks
+(SW-379). For a second mark on `Ӳ ӳ` see SW-27.
+
+### SW-382 `swinter diff` starts a worker per core (bug)
+
+Found 2026-12-19: twice the machine ran out of memory. On a folder,
+`swinter diff` runs `min(fonts, os.cpu_count())` workers
+(`tools/swinter/diff/__init__.py`); here 24 cores, so the 36 static
+fonts start 24 workers, each over 1.1 GB with the mark tests of
+D-113: about 27 GB of 29. `ulimit -v` bounds each process, not the
+sum. Until fixed, run it as `AGENTS.md` says (`systemd-run --scope -p
+MemoryMax=14G`, `PYTHON_CPU_COUNT=6`). Fix: a `--jobs` option, and a
+default sized by the memory free, not the cores.
+
+### SW-365 Two lint findings the trim brought (task)
+
+Found 2026-12-10 (SW-363); `swinter lint` has them open, the trim may
+only take ids out of `accepted-lint.toml`. Neither is a change to a
+glyph that stays:
+
+- `contour_count:contour-count:plusminus.tf`, both variable fonts:
+  the glyph lost its private-use code point (`pua`), and the check now
+  takes its expected count from the name, `±`'s: a heuristic, not a
+  statistic.
+- `suspicious_sidebearings:large-rsb-variation:tcaron`, the Italic
+  variable font: a z-score over all glyphs (11.13); fewer glyphs move
+  it, `ť` is as before.
+
+Both read as kind `check`; accepting them is the maintainer's call.
 
 ### SW-27 Mark attachment that newer glyphsLib propagates (task)
 
@@ -1609,7 +1833,8 @@ one, each with a preview:
 - `j` + U+0300: `j` gets a top anchor, the grave sits above it.
 - `IJ` (U+0132) gets anchors and takes marks.
 - Stacked Vietnamese marks (`ằ`, `Ǖ` + U+0300): a further mark goes
-  above the stack, not into it.
+  above the stack, not into it. Done for the ring (D-113: `ǻ Ǻ` typed
+  in parts); `Ő ű Ӳ ӳ` and the rest keep `top` on the base.
 - `d` + U+F6C3 attaches.
 
 Seen on the proof page of that state, to settle there:

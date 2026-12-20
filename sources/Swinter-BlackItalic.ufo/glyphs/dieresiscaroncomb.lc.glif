@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dieresiscaroncomb.lc" format="2">
   <advance width="1360"/>
-  <unicode hex="E113"/>
   <guideline x="-22" y="1632" angle="0"/>
   <guideline x="-22" y="1392" angle="0"/>
   <guideline x="-22" y="1765" angle="0"/>

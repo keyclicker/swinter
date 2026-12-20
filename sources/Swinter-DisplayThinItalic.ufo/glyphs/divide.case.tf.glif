@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="divide.case.tf" format="2">
   <advance width="1320"/>
-  <unicode hex="EE6D"/>
   <outline>
     <component base="divide.tf" xOffset="27" yOffset="163"/>
   </outline>

@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="leftRightDoubleArrow.case" format="2">
   <advance width="2746"/>
-  <unicode hex="E1DE"/>
   <outline>
     <component base="leftRightDoubleArrow" yOffset="94"/>
   </outline>

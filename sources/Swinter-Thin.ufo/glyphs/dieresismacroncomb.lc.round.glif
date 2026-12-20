@@ -7,7 +7,7 @@
   <anchor x="582" y="1118" name="_top"/>
   <outline>
     <component base="dieresiscomb.round" yOffset="-28"/>
-    <component base="macroncomb" xOffset="182" yOffset="261"/>
+    <component base="macroncomb" xOffset="182" yOffset="267"/>
   </outline>
   <lib>
     <dict>

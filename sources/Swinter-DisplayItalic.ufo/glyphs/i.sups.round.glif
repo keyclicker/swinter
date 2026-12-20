@@ -4,7 +4,7 @@
   <anchor x="235" y="874" name="bottom"/>
   <anchor x="289" y="1198" name="cross"/>
   <anchor x="318" y="874" name="ogonek"/>
-  <anchor x="372" y="1700" name="top"/>
+  <anchor x="372" y="1703" name="top"/>
   <outline>
     <contour>
       <point x="152" y="874" type="line"/>
@@ -13,18 +13,18 @@
       <point x="247" y="1450" type="line"/>
     </contour>
     <contour>
-      <point x="342" y="1523" type="curve" smooth="yes"/>
-      <point x="398" y="1523"/>
-      <point x="445" y="1566"/>
-      <point x="452" y="1614" type="curve" smooth="yes"/>
-      <point x="459" y="1662"/>
-      <point x="424" y="1701"/>
-      <point x="372" y="1701" type="curve" smooth="yes"/>
-      <point x="319" y="1701"/>
-      <point x="272" y="1662"/>
-      <point x="263" y="1614" type="curve" smooth="yes"/>
-      <point x="253" y="1561"/>
-      <point x="292" y="1523"/>
+      <point x="342" y="1521" type="curve" smooth="yes"/>
+      <point x="396" y="1521"/>
+      <point x="442" y="1565"/>
+      <point x="449" y="1614" type="curve" smooth="yes"/>
+      <point x="456" y="1663"/>
+      <point x="423" y="1704"/>
+      <point x="372" y="1704" type="curve" smooth="yes"/>
+      <point x="321" y="1704"/>
+      <point x="275" y="1663"/>
+      <point x="266" y="1614" type="curve" smooth="yes"/>
+      <point x="256" y="1560"/>
+      <point x="293" y="1521"/>
     </contour>
   </outline>
 </glyph>

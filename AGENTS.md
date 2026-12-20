@@ -24,14 +24,37 @@ the square quotes tuck as Inter's default ones did, and a floor
 keeps a capital off the dots after it and a quote off the mark
 beside it, at every weight (D-53 to D-67). The dot rules followed
 (SW-325): the dot of `i` is as wide as its stem, ends on the capital
-height in every master and keeps one height from Thin to Regular; the
-round dots of `ї` are as heavy as the square ones (D-68 to D-73). The
-quote rules closed it (SW-326): from Thin to Regular the full stop
-and the head of comma and quotes are as tall as the dot of `i`, the
-straight quotes end with the curly ones and stand as their head does,
-and a quote keeps the floor from the letter beside it at `opsz` 14,
-23 and 32 (D-74 to D-82). What comes next: "Next" in
-`.agents/issues.md`.
+height in every master and keeps one height from Thin to Regular
+(D-68 to D-73). The quote rules closed it (SW-326): the full stop is
+the head of comma and quotes, the straight quotes end with the curly
+ones and stand as their head does, and a quote keeps the floor from
+the letter beside it at `opsz` 14, 23 and 32 (D-74 to D-82). Then
+the trim (SW-363): the fonts keep a
+core of 1,002 characters, 1,485 glyphs in the Roman and 1,452 in the
+Italic: Latin with Vietnamese and Pinyin, the letters of every living
+language of a million speakers or more, Cyrillic, figures, signs and
+symbols. Greek, the phonetic alphabet, the circled characters with
+`ss01` and `ss02`, and 8 more groups wait in `trimmed.toml`, to come
+back one by one; until then Greek is the only such language unwritten
+(D-100 to D-110, D-112, SW-364). A mark typed after a letter sits on
+it, in Cyrillic and Greek too, and the cut letters typed in parts set
+their mark as they did (D-113). Round two of the
+dot job (SW-340) is what the maintainer chose from its brief: the
+dots of `ї` are as wide as the dot of `i` on a wider letter, and a
+pair keeps the dots of `її` 1.5 gaps apart; the full stop is as tall
+as the dot of `i` in Thin and all of Display, and the square of
+`v0.2` again at text Regular; the comma hangs lower, and the
+combining comma below is that comma, with a round twin, the one glyph
+the trim did not leave; `! ?` hold the full stop whole; with `ss04`
+every dot is a circle, the round dots of `ї` as large as its advance
+holds, and the comma and quotes end in an upright cut (D-83 to D-95).
+The letters stage (SW-390) is what he picked of its page: at Black
+`a` stands on its whole stem, the tail of `Q` is a straight bar cut
+square, the top of `t` is cut and taller, the bars of `f t` are
+shorter and no kerning makes them touch, `Я я` are drawings of their
+own; `cv07` and `cv08` bring back Inter's `t` and tail of `Q`
+(D-120). The leg of `R` waits for his pick (SW-22).
+What comes next: "Next" in `.agents/issues.md`.
 
 - `sources/Swinter-*.ufo`: 12 UFO 3 masters: Thin, Regular, Black, each
   as text and Display, Roman and Italic
@@ -51,8 +74,9 @@ and a quote keeps the floor from the letter beside it at `opsz` 14,
 - `promoted-spacing.toml`: the spacing SW-19 changes beyond its
   switches, glyph by glyph (`swinter diff --spacing`)
 - `tucked-pairs.toml`: the pairs the square quotes took from Inter's
-  default ones (D-63), with Inter's values; `dot_kerning.py --floors`
-  takes them again from it
+  default ones (D-63), with Inter's values, and the slack a tuck
+  keeps its level by; `dot_kerning.py --floors` takes them again
+  from it
 - `trimmed.toml`: the groups of glyphs cut from the fonts, each with
   all it took and the revision it was cut at (`swinter.trim`)
 - `tests/switches/`: what every switch does to each character, per
@@ -77,7 +101,13 @@ and a quote keeps the floor from the letter beside it at `opsz` 14,
   `square_punctuation.py`: SW-19's edit of the sources, for the
   record; `dot_geometry.py`: the same for the dot job's first PR,
   `dot_kerning.py` for its second (SW-296), `dot_rules.py` for the
-  dot rules (SW-325), `quote_rules.py` for the quote rules (SW-326)
+  dot rules (SW-325), `quote_rules.py` for the quote rules (SW-326),
+  `dot_round_two.py` for the dot job's second round (SW-340),
+  `trim_counts.py` for the counts of the trim (SW-363),
+  `pinyin_rules.py` for Pinyin's return (SW-378), `mark_anchors.py`
+  for the anchors a typed mark needs (SW-33), `letter_rules.py` for
+  the letters stage (SW-390), `skip_parts.py` for the Pinyin parts no
+  character reaches (SW-381)
 
 ## Commands
 
@@ -116,7 +146,11 @@ it.
   group; a kept glyph that changes stays open, and kept text the cut
   changes gets the cause `cut_glyphs` (SW-362). A restore needs none.
   Against the base, diff both folders of a `--static` build, `var`
-  and `static` (23 s)
+  and `static` (23 s), one at a time: on a folder it starts a worker
+  per core, over 1 GB each (SW-382). Run it, `pytest` and `--floors`
+  as `systemd-run --user --scope -q -p MemoryMax=14G -- env
+  PYTHON_CPU_COUNT=6 uv run …`, so a runaway kills only itself; never
+  `json.load` a report, they pass 1 GB
 - `swinter lint` (2 s): `fontspector` on the built fonts (`build
   --static` first) against its baseline, `accepted-lint.toml`
 - `swinter proof --before DIR` (<1 s): the page the maintainer judges
@@ -142,12 +176,29 @@ it.
 - Cut a group of glyphs with `scripts/trim_glyphs.py ID`, from its
   entry in `trimmed.toml`: every master, the skip lists, notes, code
   points, the feature lines and class members that name it, its
-  switches' files; the record takes all of it. `restore_glyphs.py
-  --group ID` brings it back and prints what is left by hand: groups
-  cut at one revision and restored in any order leave the sources
-  byte for byte as they were, but the dead pair of SW-360 in each
-  master (`tests/test_trim_glyphs.py`). A line naming two groups comes
-  back with the last of them; a class member, with its own.
+  switches' files; a part it leaves to kept glyphs only stays in the
+  sources and leaves the fonts (`skipped`); the record takes all of
+  it. `restore_glyphs.py --group ID` brings it back and prints what
+  is left by hand. Private-use code points wait for their group
+  (D-112). Check shared parts for other groups' non-private code
+  points (SW-369, SW-372). Groups cut at one revision and
+  restored in any order leave the sources byte for byte as they
+  were, but the dead pair of
+  SW-360 in each master and text written by hand, such as
+  `sources/features/README.md` on `ss01` and `ss02`
+  (`tests/test_trim_glyphs.py`). A line naming
+  two groups comes back with the last of them; a class member, with
+  its own.
+- What `trimmed.toml` holds is out of the sources, and the rules here
+  that name it (`ϊ Ϊ`, the Greek raised dot, `ʘ Ͼ Ͽ`) hold again when
+  its group comes back. Tests pass over exactly the glyphs, groups,
+  characters and switches it holds (`tests/away.py`), and so does
+  `dot_kerning.py --floors`: a tuck on a kerning group a cut took
+  members from is taken over the letters left (D-85). The scripts
+  kept for the record and their lists name the design before the cut.
+- A group comes back with the dots, commas, quotes and stems of the
+  day it was cut, not with the rules made since: SW-341 lists what a
+  restore must redo, glyph by glyph and by which script.
 - Make alternates the default with `scripts/promote_alternates.py`:
   the drawing moves to the default's name, kerning follows it; it
   prints the feature lines to rewrite by hand. `--orphans` takes the
@@ -163,9 +214,13 @@ it.
 - `ї Ї ϊ Ϊ` carry `dieresiscomb.narrow`, not `dieresiscomb`: a part
   no font holds (`public.skipExportGlyphs`, in the masters and the
   designspaces), with a round twin; `ї Ї` are wider than `і І` to
-  hold it. Latin `ï Ï` keep the wide dieresis (D-54). A change to the
-  dieresis needs a look at the narrow one (its glyph note;
-  `tests/test_dots.py` holds what must stay true).
+  hold it. Latin `ï Ï` keep the wide dieresis (D-54). Its dots are as
+  wide as the dot of `i` to Regular, three quarters of the stem at
+  Black; `ї Ї` take their advance from it, and a kerning pair keeps
+  the dots of `її ЇЇ` 1.5 gaps apart (D-83, D-84; `YI` and `GROUPED`
+  of `scripts/dot_round_two.py`): change dots, advance and pair
+  together (its glyph note; `tests/test_dots.py` and
+  `tests/test_dot_rules.py` hold what must stay true).
 - The dot of `i` is `dotaccentcomb`: as wide as the stem of
   `idotless`, from `BOTTOM` of `scripts/dot_rules.py` to the capital
   height, one height from Thin to Regular (D-68). About 240 glyphs
@@ -174,16 +229,44 @@ it.
   rare marks draw it again and must be moved with it (`DRAWN`,
   `BY_RATIO`). A dot under
   an accent stays on its line; `tests/test_dot_rules.py` holds the
-  rules. The round family keeps Inter's dots (D-71).
+  rules.
+- With `ss04` every dot is a circle, as wide as tall, in the Italic
+  one that leans: the round dot of `i` and the round dieresis by the
+  diameters of `scripts/dot_round_two.py` (`ROUND_DOT`, `ROUND_PAIR`).
+  The round full stop keeps its width, but for Black (412 to 410); the
+  dots of the round `! ¡ ?` are the round full stop's (428 to 410 at
+  Black); the small `i j` get a circle of the ink their oval had (189
+  by 164 to 176 at Regular). 16 are drawn (`tests/test_dot_rules.py`);
+  `top` follows the top of the dot it sat on (D-89, D-90).
+- The round dots of `ї` (`dieresiscomb.narrow.round`, `ROUND_YI`)
+  reverse D-71: not as heavy as the square ones but as large as the
+  square letter's advance and pair hold with the dots of `її` 1.5
+  gaps apart, the gap never tighter than Inter's (D-91). A change to
+  the advance or the pair of `ї` changes them.
 - The full stop is `period`, and the head of `comma`; a quote is the
   comma with its head's top on the capital height, a low quote that
-  quote on the baseline, `commaaccent` the comma at nine tenths. From
-  Thin to Regular the full stop is as tall as the dot of `i` (D-74).
+  quote on the baseline, `commaaccent` the comma at nine tenths, and
+  the combining comma below, `commabelowcmb`, is `commaaccent` on its
+  own anchor, with a round twin (D-95). The
+  full stop is as tall as the dot of `i` in Thin and at every weight
+  of Display; text Regular has the square of `v0.2` (D-74, D-86). The
+  comma ends 313 units under the baseline, 303 in Display, deeper at
+  Black (D-87), and no comma below a letter may end under the lowest
+  sign of the fonts.
   A change to one of them goes through all: `scripts/quote_rules.py`
   has the rule of each glyph built on them (the colon keeps its top,
-  the middle dot its middle), and of the three the Italic draws
-  (`MIRRORED`); `ʘ Ͼ Ͽ` draw a dot of their own.
+  the middle dot its middle); `ʘ Ͼ Ͽ` draw a dot of their own.
   `tests/test_quote_rules.py` holds the rules.
+- `! ?` hold the full stop whole, never scaled; in the Black masters
+  their stem keeps Inter's white over it, 115 and 88 units, so a
+  change to the full stop there moves the end of the stem (D-88;
+  `cut_stem` of `scripts/dot_round_two.py`).
+- The round comma and quotes are one drawing, `quoteright.round`: its
+  tail ends in an upright cut (D-92). The Italic draws its reversed
+  quotes, `quotereversed` and the round two: each is its model
+  turned over, with a point more where a curve turns (D-93; `TURNED`,
+  `turned` and `extremes` of `scripts/dot_round_two.py`), to be
+  turned again after a change to `quoteright` or `quoteright.round`.
 - `'` ends where `’` ends and has the side bearings of its head; `"`
   is two of it (D-75). The Greek raised dot has its own kerning
   group, `anoteleia`, not the straight quotes' (D-79).
@@ -191,8 +274,8 @@ it.
   glyph pairs of `X` (D-61, D-62; `tests/test_families.py`): change
   both or neither. A pair that tucks a quote keeps the distance
   Inter's own pairs of the square quotes keep in that master (D-63,
-  D-80; `tests/test_dots.py` works each of the 84 out from
-  `tucked-pairs.toml`).
+  D-80; `tests/test_dots.py` works each one out from
+  `tucked-pairs.toml`: 85 in the Roman, 84 in the Italic).
 - The floors: 100 units, Display 80, between a capital and the dots
   after it and between a quote and every letter or figure the fonts
   encode, whole glyphs, at each 100 of `wght` and at `opsz` 14, 23
@@ -205,8 +288,35 @@ it.
   that is not in `KEPT`, `NAMED` or the record: a pair kerned by
   hand (Fontra) must be added to `KEPT` first, or the next run
   loses it.
+- The letters (D-120; `scripts/letter_rules.py` has the numbers,
+  `tests/test_letter_rules.py` holds the rules): the stem of `t` is
+  `_part.t_base`, its top cut, and `t.sups` draws it again; the bars
+  of `f t` start `ROOM` off the left edge and no pair pulls two bars
+  together; the tail of `Q` is a bar at 43 degrees; the Black `a` of
+  the Roman stands on its stem; `Я я` are drawn, never `R` in a
+  mirror. A letter built on `f t` follows it (`users`): `ŧ` has the
+  advance of `t` (one more in Italic) and a stroke as long as its
+  bar. The subscript has the advance of its superior in both styles.
+  `ä ạ ậ ặ` and the Cyrillic `a` kern on the right as their own group,
+  `adieresis`, no longer
+  with the tailed `l` (SW-393).
+- The five exceptions for the tail of `Q` belong to `Q` alone
+  (D-121). Keep the pairs of its group for `Q.1` and the other
+  round capitals. Check the interpolated gaps in `tests/test_floors.py`.
+- Inter's `t` and `Q` are kept for `cv07` and `cv08`: `t.2` and a
+  `.2` copy of every glyph built on `t`, on the flat stem
+  `_part.t_base.2`, and `Q.1`, with Inter's advances, in the kerning
+  groups of their defaults. A change of `t` or `Q` leaves them; a new
+  glyph built on `t` needs its `.2` copy and a rule. The compact
+  `t.1`, in no font (SW-152), stand on the flat stem too. `cv06` is
+  reserved for Inter's `R`.
 - Anchors in composites are written out, not propagated (SW-31): an
   anchor moved in a base glyph needs the same move in its composites.
+- Every Cyrillic letter has a `top`, placed as `scripts/mark_anchors.py`
+  says (D-113). A glyph that gets its first anchor needs `base` in the
+  masters' `public.openTypeCategories`: Inter's GDEF classes name only
+  glyphs it gave anchors, and a mark attaches to a base glyph only
+  (`tests/test_marks.py`).
 - The features Glyphs generated are frozen code (SW-32): a new
   suffixed glyph (`.tf`, `.case`) joins no feature by itself.
 - A switch changed on purpose: `pytest tests/test_switches.py
