@@ -234,6 +234,19 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>0</integer>
     </dict>
+    <key>Q</key>
+    <dict>
+      <key>Zhe-cy</key>
+      <integer>-104</integer>
+      <key>public.kern2.A</key>
+      <integer>-40</integer>
+      <key>public.kern2.X</key>
+      <integer>-23</integer>
+      <key>public.kern2.four.subs</key>
+      <integer>-190</integer>
+      <key>underscore</key>
+      <integer>-81</integer>
+    </dict>
     <key>T</key>
     <dict>
       <key>public.kern2.quoteleft.ss08</key>

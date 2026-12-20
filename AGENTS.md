@@ -178,9 +178,10 @@ it.
   points, the feature lines and class members that name it, its
   switches' files; a part it leaves to kept glyphs only stays in the
   sources and leaves the fonts (`skipped`); the record takes all of
-  it. `restore_glyphs.py --group ID` brings it back, with its own code
-  points only (another group's waits for that group, D-112), and
-  prints what is left by hand: groups cut at one revision and
+  it. `restore_glyphs.py --group ID` brings it back and prints what
+  is left by hand. Private-use code points wait for their group
+  (D-112). Check shared parts for other groups' non-private code
+  points (SW-369, SW-372). Groups cut at one revision and
   restored in any order leave the sources byte for byte as they
   were, but the dead pair of
   SW-360 in each master and text written by hand, such as
@@ -294,10 +295,14 @@ it.
   together; the tail of `Q` is a bar at 43 degrees; the Black `a` of
   the Roman stands on its stem; `Я я` are drawn, never `R` in a
   mirror. A letter built on `f t` follows it (`users`): `ŧ` has the
-  advance of `t` and a stroke as long as its bar, a subscript the
-  advance of its superior, in both styles. `ä ạ ậ ặ` and the Cyrillic
-  `a` kern on the right as their own group, `adieresis`, no longer
+  advance of `t` (one more in Italic) and a stroke as long as its
+  bar. The subscript has the advance of its superior in both styles.
+  `ä ạ ậ ặ` and the Cyrillic `a` kern on the right as their own group,
+  `adieresis`, no longer
   with the tailed `l` (SW-393).
+- The five exceptions for the tail of `Q` belong to `Q` alone
+  (D-121). Keep the pairs of its group for `Q.1` and the other
+  round capitals. Check the interpolated gaps in `tests/test_floors.py`.
 - Inter's `t` and `Q` are kept for `cv07` and `cv08`: `t.2` and a
   `.2` copy of every glyph built on `t`, on the flat stem
   `_part.t_base.2`, and `Q.1`, with Inter's advances, in the kerning

@@ -20,8 +20,8 @@ an upright cut. From here:
 1. SW-261: the maintainer said fix; the four symbols get
    single-storey forms.
 2. The letters are in (SW-390, D-120). Of them, his pick: the leg
-   of `R` (SW-22) and the room left of the text bars (SW-391). Then
-   Stage 2.
+   of `R` (SW-22) and the spacing of the text bars (SW-391). See
+   D-122 for the choices on the combined proof. Then Stage 2.
 
 Found in the dot job, small, each for his approval: SW-321 (`T.`),
 SW-328 (the turned comma of `ģ`), SW-330 (the raised dots of Thin),
@@ -1537,9 +1537,9 @@ sizes wider apart than the reference he asked to see it against:
 white between the bars, per 1000 of the em, ours and its, measured on
 the built fonts: 80 and 45 at `wght` 400, 60 and 41 at 100, 44 and 37
 at 900; Display is level (43 and 43 at 400, 38 and 32 at 900). He
-said "almost good" of L6. To try: about 70 units less left of the
-text bars (`ROOM` of `scripts/letter_rules.py`: 30, 40, 30 at Thin,
-Regular, Black), on a page, his pick.
+said "almost good" of L6. The tighter trial on the combined proof
+uses pair kerning (D-122). Taking 70 units from the side bearing
+alone would put a bar outside its advance.
 
 ### SW-392 The Italic `₧` draws a `t` of its own (bug)
 
@@ -1784,6 +1784,15 @@ the letter's middle at Regular, over the bowl. `Ю` had only the
 ligature's `top_1 top_2`; it got a `top` in the middle (D-113), so
 `Ю́` and `ю́` differ. Keep the bowl's, or move `ю`'s to the middle:
 his call.
+
+### SW-396 Marks that still miss or touch a base (bug)
+
+Found in #48, HarfBuzz and pathops on the built fonts. U+0301
+after `Δ μ` has offsets (0, 0), beside the letter. It attaches to
+`Ω`. On `Ґ ґ` it crosses the upturn at Black in both styles. These
+are synthetic tests, outside the 12 spellings of D-113. Check the
+anchors when restoring Greek (SW-341) and fitting Cyrillic marks
+(SW-379). For a second mark on `Ӳ ӳ` see SW-27.
 
 ### SW-382 `swinter diff` starts a worker per core (bug)
 

@@ -1,5 +1,5 @@
-"""The floors of SW-296, at every weight (D-55, D-64, D-66, D-67,
-D-76).
+"""The floors of SW-296 and SW-395, at every weight (D-55, D-64,
+D-66, D-67, D-76, D-121).
 
 A pair may not bring two inks closer than 100 units in text, 80 in
 Display, in any direction:
@@ -11,6 +11,10 @@ Display, in any direction:
   it, whole glyphs, every one the fonts encode: the apostrophe of
   French `île`, a closing quote after `í`, a low quote before `j`,
   an opening one after `к`, a straight one before `Ư`.
+
+The tail of `Q` keeps 40 units in both sizes from the neighbours its
+kerning group pulled into it. Inter's `Q` under `cv08` keeps the group's
+pairs.
 
 Kerning runs straight from master to master and a distance does not,
 so a floor kept at the masters sags between them. Checked on the
@@ -279,6 +283,25 @@ def _families(font: ufoLib2.Font, left: str, right: str) -> set[tuple]:
         return name + ROUND if name + ROUND in font else name
 
     return {(left, right), (twin(left), twin(right))}
+
+
+@pytest.mark.parametrize(("style", "size"), LINES)
+def test_the_tail_of_q_clears_the_next_glyph(style, size):
+    """D-121: the whole groups, including the round twins and the
+    separate pair with `Ж` in the group of `X`."""
+
+    font = _line(style, size)[0][1].masters[0].font
+    neighbours = {"underscore", "Zhe-cy"}
+    for group in ("A", "X", "four.subs"):
+        neighbours.update(font.groups["public.kern2." + group])
+    neighbours.difference_update(font.lib["public.skipExportGlyphs"])
+
+    for weight, at in _line(style, size):
+        for right in sorted(neighbours):
+            old = at.kerning("D", right)
+            assert at.kerning("Q.1", right) == old, (weight, right)
+            assert old <= at.kerning("Q", right) <= 0, (weight, right)
+            assert at.room("Q", right, 40) >= 39, (weight, right)
 
 
 @pytest.mark.parametrize(("style", "size"), LINES)

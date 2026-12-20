@@ -17,7 +17,8 @@ trial the maintainer picked from (L1, L3 to L7, all option A):
    whatever `R` gets. The Italic draws them already.
 3. `Q` (L4, `tail`): a straight tail at 43 degrees that stands well
    inside the counter and about as far outside, as thick as a share
-   of the stem of `O`.
+   of the stem of `O`. Ease the pairs that pulled a neighbour into
+   the new tail (`space_tail`, SW-395).
 4. `t` (L5, `top`): the top of the stem cut at 28 degrees (20 at
    Black), and the stem taller by half of what the cut drops: the
    middle of the cut stands where the flat top stood. `t.sups` the
@@ -132,6 +133,13 @@ stem of `O`."""
 
 TAIL_ANGLE = 43
 """Off the vertical, in degrees: the newest Swiss cut's."""
+
+TAIL_PAIRS = ("public.kern2.A", "public.kern2.X", "Zhe-cy",
+              "public.kern2.four.subs", "underscore")
+"""The pairs of the group of `D` that pull ink into the tail of `Q`."""
+
+TAIL_GAP = 40
+"""The white to keep around the new tail, in units, text and Display."""
 
 CUT = {"Thin": 28, "Regular": 28, "Black": 20, "DisplayThin": 28,
        "Display": 28, "DisplayBlack": 21}
@@ -621,6 +629,28 @@ def tail(font: ufoLib2.Font) -> dict:
     return dict(thick=thick, inside=p["inside"], long=long)
 
 
+def space_tail(fonts: list[ufoLib2.Font],
+               lines: list[list[dot_kerning.Inks]]) -> None:
+    """Ease the tucks of `Q` alone, never past zero. `Q.1` under `cv08`
+    stays with the pairs of `D` (D-121)."""
+
+    font = fonts[0]
+    held = font.lib[SKIP]
+    for right in TAIL_PAIRS:
+        # Ж belongs to X but has its own pair with D, hence with Q too.
+        members = font.groups.get(right, [right])
+        pairs = [dot_kerning.Spaced("Q", name, TAIL_GAP)
+                 for name in members if name not in held
+                 and (name == right or name not in TAIL_PAIRS)]
+
+        values = [master.kerning["public.kern1.D", right] for master in fonts]
+        for line in lines:
+            values = dot_kerning.settle(
+                line, lambda _, pairs=pairs: pairs, values, [0] * len(fonts))
+        for master, value in zip(fonts, values, strict=True):
+            master.kerning["Q", right] = value
+
+
 # ---------------------------------------------------------------------------
 # 4. The top of `t`
 
@@ -815,6 +845,7 @@ def main() -> None:
     # 8. The tucks and the floors
     for style in STYLES:
         fonts, lines = dot_kerning.lines_of(style)
+        space_tail(fonts, lines)
         dot_kerning.tucks(fonts, lines, dot_kerning.retaken(fonts))
         dot_kerning.floors(fonts, lines)
         for font in fonts:

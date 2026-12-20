@@ -142,3 +142,5 @@ issues below up to 2026-12-01, in `notes/stage-0-record.md`.
   `t`, `f t`, `Я я` drawn; `cv07`, `cv08` keep Inter's `t`, `Q` (D-120).
 - SW-393, 2026-12-19, #48: `ä ạ ậ ặ` and the Cyrillic `a` kern on the
   right in their own group; `l’` is -98 at Black, by `l` alone (D-120).
+- SW-395, 2026-12-19, #48: ease five pairs for the new tail of `Q`
+  alone and check the gaps between masters (D-121).

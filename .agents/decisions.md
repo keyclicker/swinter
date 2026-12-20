@@ -10,6 +10,25 @@ Ids (`D-7`) are never reused or renumbered.
 
 Waiting for the maintainer.
 
+### D-122 Choices left by the combined proof (#48)
+
+- `R` (SW-22). Keep the straight leg or draw the curved leg of #45
+  or the turned leg. Prefer the curve for the join the maintainer
+  liked in #45. Either new leg leaves the old one under `cv06`.
+- `f t` (SW-391). Keep the new spacing or tighten the text pairs.
+  At Regular the tighter trial takes 70 units out of `ff` and `ft`,
+  35 out of `tf` and `tt`. Display stays as drawn. Check the whole
+  groups before adopting it. Keep the positive pairs of Cyrillic
+  `тт тъ гт`: without them `тт` touches at Display Thin.
+- `a`. Keep Inter's old foot behind a switch or leave it out.
+  Recommend leaving it out: only the heavier Roman changes and
+  `cv05` already offers the single-storey form.
+- Stress on `ю` (SW-380). Prefer centring the anchor as on `Ю` over
+  keeping it on the bowl. At Regular the middle of the acute's ink
+  is 166 and 59 thousandths of an em right of the advance midpoint
+  on `ю́ Ю́`. HarfBuzz with mark positioning gives 52 and 57 in Roboto,
+  66 and 66 in Noto Sans and 49 and 49 in Onest.
+
 ### D-50 Automatic casing (SW-297)
 
 Needed before: SW-297; D-48 waits for it. The maintainer reconsidered
@@ -138,6 +157,23 @@ Recommendation: 1, and revisit only if Word breaks.
 
 All by the maintainer, unless the entry says otherwise.
 
+### D-121 Clear the tail of `Q` (SW-395)
+
+2026-12-19, by the lead, for the maintainer's review. The new tail
+crossed into the next glyph because `Q` still kerned like `D`. In
+Display Black Roman, HarfBuzz and pathops on the built font found
+that `QA` needed 50 more units and `QX` 79 just to separate the ink.
+Changing the tail would change the drawing picked for L4. Changing
+the group would move the other round capitals and Inter's `Q` under
+`cv08` too.
+
+Give `Q` alone exceptions before the groups of `A X ₄`, before `Ж`
+(its own pair within `X`) and before the underscore. Ease the tuck
+only as far as zero. Allow 40 units of white, half the Display
+quote floor, to keep a visible gap in the tighter size. Measure in
+all directions at each 100 of weight and `opsz` 14, 23 and 32
+(`scripts/letter_rules.py`, `tests/test_floors.py`).
+
 ### D-120 The letters: his picks, and Inter's shapes under switches
 
 2026-12-19. The maintainer, on the page of the letters stage: option
@@ -167,9 +203,9 @@ master; the Italic takes the Roman's, with the lean taken out.
   Regular: `f` 728 wide (758), `t` 678 (670). The superiors by the
   share of their stem, side bearings kept. The room left of the text
   bars is open: SW-391. A letter built on `f t` follows it in both
-  styles, wherever it sets it: `ŧ` has the advance of `t` and a
-  stroke as long as its bar, a subscript the advance of its superior
-  (found in #48's review).
+  styles, wherever it sets it: `ŧ` has the advance of `t` (one unit
+  more in the Italic) and a stroke as long as its bar. A subscript
+  has the advance of its superior (found in #48's review).
 - L7: the group pairs of `f t` before `f t` are out: `ff ft tf tt`
   were -30 0 -40 0 at Thin, -80 -70 -50 0 at Regular, -90 -90 -80 -40
   at Black; Display -80 0 -60 -40, -60 -70 -20 -70, -150 -100 -130
@@ -189,11 +225,10 @@ master; the Italic takes the Roman's, with the lean taken out.
   `l` (`public.kern1.ltail`). They have their own group now,
   `public.kern1.adieresis`, with every pair of `ltail` and its tuck
   in `tucked-pairs.toml`, so the foot of the Black `a` holds no
-  closing quote off `l д ц щ`. Before `’ ” ʼ`, by D-63's level:
-  `l д ц щ` -98 at text Black and -48 at Display Black, by their own
-  ink (-90 and -42 before the stage: the tail of `ä` held them too);
-  the forms of `a` -60 and -42. Every other value is as it was.
-  Closes SW-393.
+  closing quote off `l д ц щ`. Before `’ ” ʼ` in Roman Black, text
+  and Display respectively, both sets had -98 and -35 on `master`,
+  -90 and -42 after the dots. Now `l д ц щ` take -98 and -48 and
+  the six forms of `a` take -60 and -42 (SW-393).
 
 ### D-114 `cut_at` names the master commit a group was cut from
 
@@ -217,7 +252,9 @@ so typed, sets the mark on the letter as the precomposed letter did.
 - `mark`, `mkmk` and `cpsp` act on Cyrillic and Greek: the feature
   code names `cyrl` and `grek` (`languagesystem`); GSUB is the same
   for them as `DFLT` was. Closes SW-33. The 12 Cyrillic letters of
-  `cyrnorth` typed in parts now draw the cut letters' ink exactly.
+  `cyrnorth` typed in parts draw the cut letters' ink at this step.
+  The later `a` changes `ӓ` above Regular and `ss04` uses the new
+  round dots.
 - Every Cyrillic letter has a `top` (`scripts/mark_anchors.py`): 25
   had none in the Roman, 29 in the Italic, and the Italic `Һ` had it
   at the origin. By Inter's placing: the cap height or the x-height,
@@ -237,12 +274,13 @@ so typed, sets the mark on the letter as the precomposed letter did.
   165 before, 177, 79 now. Italic 161, 70, 53 to 151, 50, 35; 192,
   159 to 180, 82. Black 161, 75, 65 to 151, 55, 41; 195, 174 to 183,
   105.
-- What is left is no mark beside its letter. Greek and polytonic
+- In those spellings, Greek and polytonic
   (`΅ ῭ Ώ Ὼ`, the raised dot) wait for `greek` (SW-341); the rest
   stack a second mark a little higher or lower than the precomposed
   letter drew it (`Ṥ`, `ȭ`, `Ȱ`), or take the cedilla Unicode names
   where Inter drew a comma (`ḑ Ḑ`).
-- Not done: `bottom` on Cyrillic (SW-379); the stress on `ю` (SW-380).
+- Still open are `bottom` on Cyrillic (SW-379), stress on `ю`
+  (SW-380) and marks on `Δ μ Ґ ґ` (SW-396).
 
 ### D-112 Pinyin comes back
 
@@ -254,8 +292,9 @@ characters, 1,482 glyphs in the Roman and 1,450 in the Italic. Amends
 D-100 and D-101.
 
 - "Everything else stays": ten private-use code points of `pua`, on
-  Pinyin's marks, came back with them; the restore now maps a
-  group's own code points only, another's waits for that group
+  Pinyin's marks, came back with them. The restore now leaves
+  private-use code points to their group. For other shared code
+  points see SW-369 and SW-372
   (`restore_glyphs.py` `_codepoints`; `tests/test_trim_glyphs.py`).
   Until then nothing reaches the capital marks, their round twins
   and the two parts: by D-102 they are out of the fonts, skipped

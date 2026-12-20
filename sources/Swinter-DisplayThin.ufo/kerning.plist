@@ -179,6 +179,19 @@
       <key>public.kern2.quoteleft.ss08</key>
       <integer>0</integer>
     </dict>
+    <key>Q</key>
+    <dict>
+      <key>Zhe-cy</key>
+      <integer>-90</integer>
+      <key>public.kern2.A</key>
+      <integer>-40</integer>
+      <key>public.kern2.X</key>
+      <integer>-90</integer>
+      <key>public.kern2.four.subs</key>
+      <integer>-131</integer>
+      <key>underscore</key>
+      <integer>-63</integer>
+    </dict>
     <key>T</key>
     <dict>
       <key>public.kern2.quoteright.ss08</key>
